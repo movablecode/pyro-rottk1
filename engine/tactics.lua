@@ -158,6 +158,7 @@ function M.start(st, from_city_id, to_city_id, troops, attacker_general_id, opts
   local def_gs = pick_generals(st, to_city_id, to_c.faction_id, M.MAX_UNITS)
 
   local b = {
+    _st = st,
     from_city_id = from_c.id,
     to_city_id = to_c.id,
     attacker_faction = from_c.faction_id,
@@ -272,6 +273,11 @@ function M.attack(b, unit_id, target_id)
 
   -- M32: rock-paper-scissors unit advantage
   local advantage = ({ inf = "cav", cav = "arc", arc = "inf" })[u.type] == t.type and 1.20 or 1.0
+  -- M36: bond bonus (sworn friend in the same battle)
+  local okb, bonds = pcall(require, "engine.bonds")
+  if okb and bonds.combat_mult and u.general_id then
+    advantage = advantage * bonds.combat_mult(b._st or {}, u.general_id, b)
+  end
   local atk = u.atk * M.terrain_atk_mod(b, u.x, u.y) * (0.75 + (u.morale or 100) / 400) * advantage
   local def = t.def * M.terrain_def_mod(b, t.x, t.y)
   local dmg = math.max(1, math.floor(atk - def * 0.5))
