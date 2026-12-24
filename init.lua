@@ -518,7 +518,9 @@ local function end_turn()
     if res.events and #res.events > 0 then
       say(string.format("[%s] %s", res.events[1].title, res.events[1].msg), "info")
     else
-      say(string.format("%d년 %d월 시작 (AI 행동 %d건)", res.year, res.month, res.ai_actions or 0), "info")
+      local s2 = engine.summary(st)
+      say(string.format("%d년 %d월 — 내 도시 %d · 병력 %d · 금 %d (AI 행동 %d건)",
+        res.year, res.month, s2.cities, s2.troops, s2.gold, res.ai_actions or 0), "info")
     end
   end
   if st.status == "victory" then say("천하 통일! 승리!", "ok")
