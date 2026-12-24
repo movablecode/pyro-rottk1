@@ -944,6 +944,17 @@ do
   check("AI occupies unowned city", taken == true)
 end
 
+-- ------------------------------------------------------------ M71 instant capture
+do
+  local st = ui.open({ faction = "shu", seed = 711, skip_start = true })
+  local tc = engine.state.get_city(st, "c08")
+  tc.troops = 0
+  local ok = ui.start_battle("c02", "c08", 3000)
+  check("undefended city captured instantly", ok == true and tc.faction_id == "shu", tostring(tc.faction_id))
+  check("no battle screen opened", ui._mode ~= "battle")
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

@@ -948,6 +948,24 @@ function M.on_battle_key(ev)
 end
 
 function M.start_battle(from_id, to_id, troops)
+  -- M71: an undefended city is occupied instantly (no tactical battle)
+  local tc = engine.state.get_city(M._st, to_id)
+  if tc and (tc.troops or 0) <= 0 then
+    local fc = engine.state.get_city(M._st, from_id)
+    local send = math.floor(tonumber(troops) or 2000)
+    if fc and fc.troops >= send then
+      fc.troops = fc.troops - send
+      fc.acted = true
+      tc.faction_id = fc.faction_id
+      tc.troops = send
+      tc.acted = true
+      tc.unrest = math.min(100, (tc.unrest or 0) + 15)
+      engine.state.log(M._st, string.format("%s 무혈 점령 (%s)", tc.name, fc.name))
+      say(string.format("%s 무혈 점령!", tc.name), "ok")
+      render()
+      return true
+    end
+  end
   local ok, b = engine.tactics.start(M._st, from_id, to_id, troops or 2000, nil)
   if not ok then say(tostring(b), "err"); return false end
   M._battle = b
