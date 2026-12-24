@@ -1,5 +1,9 @@
 # CHANGELOG — ROTTK-1
 
+## v0.10.0 — 2026-12-25 (M10)
+- **세이브/로드**: `engine/save.lua` — 상태를 Lua 리터럴로 직렬화/복원(RNG 상태 포함), UI `S` 저장 / `L` 불러오기 (`pyro.fs`).
+- 테스트 94 checks.
+
 ## v0.9.0 — 2026-12-25 (M9)
 - **시작 화면**: 세력 선택(7세력) + 난이도 선택(easy/normal/hard). Enter 로 시작.
 - 테스트 88 checks.

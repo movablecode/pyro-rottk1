@@ -125,7 +125,7 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
 end
 
 local function draw_footer(t, cols, rows)
-  local keys = " ←→ 도시 D/C/A/R 내정 B 출진 G 외교 E 등용 T 세율 Y 식량 U 임명 Space 턴 H 도움 Q 종료"
+  local keys = " ←→ 도시 D/C/A/R 내정 B 출진 G 외교 E 등용 T 세율 Y 식량 U 임명 S 저장 L 불러오기 Space 턴 H 도움 Q 종료"
   t.fill(1, rows, cols, 1, COL.panel, COL.bg)
   t.print(1, rows, keys, COL.dim, COL.panel)
   if M._msg ~= "" then
@@ -149,6 +149,8 @@ local function draw_help(t, cols, rows)
     " T        세율 순환 (10/20/30/40%)",
     " Y        식량정책 순환 (normal/hoard/distribute)",
     " U        승상 임명 (정치 최고 장수)",
+    " S        저장 (저장 슬롯 1)",
+    " L        불러오기 (저장 슬롯 1)",
     " Enter    도시 상세",
     " H        이 도움말",
     " Q / Esc  종료",
@@ -316,6 +318,42 @@ local function end_turn()
   elseif st.status == "defeat" then say("패배...", "err") end
 end
 
+local function save_path()
+  local fs = pyro.fs
+  if not fs then return nil end
+  local dir = fs.config_dir and fs.config_dir() or fs.cwd()
+  return fs.join(dir, "rottk1_save.lua")
+end
+
+local function do_save()
+  local st = M._st
+  if not st then say("게임이 없습니다.", "err"); return end
+  local fs = pyro.fs
+  if not fs then say("저장 기능을 사용할 수 없습니다.", "err"); return end
+  local path = save_path()
+  local ok, res = pcall(fs.write_text, path, engine.save.dumps(st))
+  if ok and res ~= false then
+    say(string.format("%d년 %d월 저장 완료", st.year, st.month), "ok")
+  else
+    say("저장 실패", "err")
+  end
+end
+
+local function do_load()
+  local fs = pyro.fs
+  if not fs then say("불러오기 기능을 사용할 수 없습니다.", "err"); return end
+  local path = save_path()
+  local ok, text = pcall(fs.read_text, path)
+  if not ok or type(text) ~= "string" or text == "" then
+    say("저장 파일이 없습니다.", "err"); return
+  end
+  local st, err = engine.save.loads(text)
+  if not st then say(tostring(err), "err"); return end
+  M._st = st
+  M._mode = "map"
+  say(string.format("%d년 %d월 불러오기 완료", st.year, st.month), "ok")
+end
+
 local function do_diplomacy()
   local st = M._st
   if not st then return end
@@ -434,6 +472,10 @@ function M.on_key(ev)
         say("임명할 장수가 없습니다.", "err")
       end
     end
+  elseif text == "s" or text == "S" then
+    do_save()
+  elseif text == "l" or text == "L" then
+    do_load()
   elseif text == "g" or text == "G" then
     do_diplomacy()
   elseif text == "e" or text == "E" then

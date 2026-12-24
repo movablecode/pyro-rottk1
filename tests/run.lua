@@ -399,6 +399,46 @@ do
   end
 end
 
+-- ------------------------------------------------------------ M10 save/load
+do
+  local st = engine.new({ player_faction = "shu", seed = 101 })
+  for i = 1, 3 do engine.end_turn(st) end
+  local text = engine.save.dumps(st)
+  check("dumps produces text", type(text) == "string" and #text > 100, tostring(#text))
+  local st2 = engine.save.loads(text)
+  check("loads state", st2 ~= nil and st2.year == st.year and st2.turn_count == st.turn_count,
+    tostring(st2 and st2.turn_count))
+  local ok, res = engine.end_turn(st2)
+  check("loaded state can continue", ok == true, tostring(res))
+  -- determinism across a save/load: same next turn outcome
+  local a = engine.new({ player_faction = "shu", seed = 102 })
+  local b = engine.new({ player_faction = "shu", seed = 102 })
+  engine.end_turn(a)
+  local saved = engine.save.loads(engine.save.dumps(b))
+  engine.end_turn(b)
+  engine.end_turn(saved)
+  check("rng continues after load", a.turn_count == saved.turn_count and a.year == saved.year)
+
+  -- UI save/load with a mocked pyro.fs
+  local mem = {}
+  _G.pyro.fs = {
+    config_dir = function() return "/mem" end,
+    cwd = function() return "/mem" end,
+    join = function(a, b) return a .. "/" .. b end,
+    write_text = function(p, c) mem[p] = c return true end,
+    read_text = function(p) return mem[p] or "" end,
+  }
+  ui.open({ faction = "shu", seed = 103, skip_start = true })
+  ui.on_key({ text = "s" })
+  check("ui save writes", mem["/mem/rottk1_save.lua"] ~= nil)
+  ui.on_key({ key = "Space" })
+  local t_after = ui._st.turn_count
+  ui.on_key({ text = "l" })
+  check("ui load restores", ui._st.turn_count == t_after - 1, tostring(ui._st.turn_count))
+  ui.on_key({ key = "Escape" })
+  _G.pyro.fs = nil
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

@@ -13,6 +13,7 @@ local events = require("engine.events")
 local ai_policy = require("engine.ai_policy")
 local domain = require("engine.domain")
 local ai_tactics = require("engine.ai_tactics")
+local save = require("engine.save")
 
 local M = {
   version = "0.1.0",
@@ -29,6 +30,7 @@ local M = {
   ai_policy = ai_policy,
   domain = domain,
   ai_tactics = ai_tactics,
+  save = save,
 }
 
 function M.new(opts)
