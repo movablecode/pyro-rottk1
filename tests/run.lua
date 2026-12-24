@@ -874,6 +874,19 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M51 revolt
+do
+  local st = engine.new({ player_faction = "shu", seed = 511 })
+  local c = engine.state.get_city(st, "c01")
+  c.unrest = 95
+  local revolted = false
+  for i = 1, 200 do
+    engine.domain.tick(st)
+    if c.faction_id == nil then revolted = true break end
+  end
+  check("revolt can happen at extreme unrest", revolted == true)
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

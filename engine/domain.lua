@@ -93,6 +93,14 @@ function M.tick(st)
           c.troops = math.max(0, math.floor(c.troops * 0.95))
           state.log(st, string.format("%s: 민심 불안으로 병력 이탈", c.name))
         end
+        -- M51: severe unrest can break the city away (revolt -> unowned)
+        if (c.unrest or 0) >= 90 and st.rng:float() < 0.05 then
+          local old = c.faction_id
+          c.faction_id = nil
+          c.troops = math.max(0, math.floor(c.troops * 0.5))
+          c.unrest = 40
+          state.log(st, string.format("%s 반란! %s 세력이 도시를 잃었다", c.name, tostring(old)))
+        end
       end
       -- population curve: grows with dev, capped by food
       local growth = math.floor((c.dev or 0) * 2 + 50)
