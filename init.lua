@@ -72,12 +72,32 @@ local function draw_header(t, cols)
   t.print(math.max(1, cols - #right + 1), 1, right, COL.dim, COL.panel)
 end
 
+local function city_xy(c, x0, y0, w, h)
+  return x0 + math.floor(c.x * (w - 8)) + 4, y0 + math.floor(c.y * (h - 4)) + 2
+end
+
 local function draw_map(t, cols, rows, x0, y0, w, h)
   local st = M._st
   local px = t.px
   px.fill_rect(x0, y0, w, h, "#101820")
   px.rect(x0, y0, w, h, "#2a3a4a")
   local sel = cur_city()
+  -- links between neighbors (drawn once per pair)
+  local drawn = {}
+  for _, c in ipairs(st.cities) do
+    local ax, ay = city_xy(c, x0, y0, w, h)
+    for _, nid in ipairs(c.neighbors or {}) do
+      local key = (c.id < nid) and (c.id .. "|" .. nid) or (nid .. "|" .. c.id)
+      if not drawn[key] then
+        drawn[key] = true
+        local nc = engine.state.get_city(st, nid)
+        if nc then
+          local bx, by = city_xy(nc, x0, y0, w, h)
+          px.line(ax, ay, bx, by, "#23384a")
+        end
+      end
+    end
+  end
   for _, c in ipairs(st.cities) do
     local cx = x0 + math.floor(c.x * (w - 8)) + 4
     local cy = y0 + math.floor(c.y * (h - 4)) + 2
@@ -95,6 +115,14 @@ local function draw_map(t, cols, rows, x0, y0, w, h)
       px.fill_circle(cx, cy, 2, color)
     end
   end
+  -- legend: player / enemy / neutral
+  local lx, ly = x0 + 2, y0 + h - 2
+  px.fill_circle(lx, ly, 2, "#ffd400")
+  t.print(x0 + 2, y0 + h - 1, "내 도시", COL.gold, COL.bg)
+  px.fill_circle(lx + 12, ly, 2, "#a83848")
+  t.print(x0 + 14, y0 + h - 1, "적 도시", COL.red, COL.bg)
+  px.fill_circle(lx + 24, ly, 2, "#5a6a7a")
+  t.print(x0 + 26, y0 + h - 1, "중립", COL.dim, COL.bg)
 end
 
 local function draw_city_panel(t, cols, rows, x, y, w, h)
@@ -115,11 +143,16 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
   t.print(x + 2, y + 7, string.format("인구 %6d", c.pop), COL.dim, COL.panel)
   local acted = c.acted and "이번 달 행동 완료" or "행동 가능"
   t.print(x + 2, y + 8, acted, c.acted and COL.warn or COL.green, COL.panel)
+  t.print(x + 2, y + 9, string.format("세율 %d%%  식량 %s  민심 %d", c.tax or 20, c.food_policy or "normal", c.unrest or 0), COL.dim, COL.panel)
+  local nbs = engine.state.neighbors(st, c.id)
+  local nb_names = {}
+  for i = 1, math.min(3, #nbs) do nb_names[#nb_names + 1] = nbs[i].name end
+  t.print(x + 2, y + 10, "이웃 " .. table.concat(nb_names, ", "), COL.dim, COL.panel)
   local gs = engine.state.city_generals(st, c.id, c.faction_id)
-  t.print(x + 2, y + 10, string.format("장수 %d명", #gs), COL.dim, COL.panel)
-  for i = 1, math.min(4, #gs) do
+  t.print(x + 2, y + 11, string.format("장수 %d명", #gs), COL.dim, COL.panel)
+  for i = 1, math.min(3, #gs) do
     local g = gs[i]
-    t.print(x + 2, y + 10 + i, string.format(" %s 무%d 지%d 정%d 통%d 매%d",
+    t.print(x + 2, y + 11 + i, string.format(" %s 무%d 지%d 정%d 통%d 매%d",
       g.name, g.stats.war, g.stats.int, g.stats.pol, g.stats.ldr, g.stats.cha), COL.ink, COL.panel)
   end
 end
@@ -266,6 +299,12 @@ local function render()
   if M._st and M._st.event_pending then
     draw_event_modal(t, cols, rows, M._st.event_pending)
   end
+  if M._st and M._st.offers and #M._st.offers > 0 then
+    local o = M._st.offers[1]
+    local f = engine.state.get_faction(M._st, o.from)
+    t.print(2, rows - 2, string.format("[제안] %s — %s  (P 수락 / X 거절)",
+      f and f.name or o.from, o.kind == "alliance" and "동맹" or "휴전"), COL.gold, COL.bg)
+  end
   draw_footer(t, cols, rows)
 end
 
@@ -411,6 +450,17 @@ function M.on_key(ev)
     elseif key == "Escape" or text == "q" or text == "Q" then
       M.close()
       return
+    end
+    render()
+    return
+  end
+  if M._st and M._st.offers and #M._st.offers > 0 and (text == "p" or text == "P" or text == "x" or text == "X") then
+    if text == "p" or text == "P" then
+      local ok, msg = engine.diplomacy.accept_offer(M._st, 1)
+      say(tostring(msg), ok and "ok" or "err")
+    else
+      local ok, msg = engine.diplomacy.decline_offer(M._st, 1)
+      say(tostring(msg), ok and "ok" or "err")
     end
     render()
     return

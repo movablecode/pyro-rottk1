@@ -107,6 +107,38 @@ function M.can_attack(st, a, b)
   return true
 end
 
+-- AI may send the player an offer: stored in st.offers (list), the UI shows it.
+function M.offer(st, from_faction, to_faction, kind)
+  st.offers = st.offers or {}
+  for _, o in ipairs(st.offers) do
+    if o.from == from_faction and o.kind == kind then return false end
+  end
+  st.offers[#st.offers + 1] = { from = from_faction, to = to_faction, kind = kind }
+  return true
+end
+
+function M.accept_offer(st, index)
+  st.offers = st.offers or {}
+  local o = st.offers[index]
+  if not o then return false, "제안이 없습니다." end
+  table.remove(st.offers, index)
+  if o.kind == "truce" then
+    return M.propose_truce(st, o.from, o.to)
+  elseif o.kind == "alliance" then
+    return M.propose_alliance(st, o.from, o.to)
+  end
+  return false, "알 수 없는 제안입니다."
+end
+
+function M.decline_offer(st, index)
+  st.offers = st.offers or {}
+  local o = st.offers[index]
+  if not o then return false, "제안이 없습니다." end
+  table.remove(st.offers, index)
+  M.add_relation(st, o.from, o.to, -5)
+  return true, "제안을 거절했습니다."
+end
+
 -- Monthly drift: relations move toward 0 slowly, alliances/truces expire.
 function M.tick(st)
   st.relations = st.relations or {}

@@ -439,6 +439,32 @@ do
   _G.pyro.fs = nil
 end
 
+-- ------------------------------------------------------------ M11 offers + map
+do
+  local st = engine.new({ player_faction = "shu", seed = 111 })
+  engine.diplomacy.add_relation(st, "wei", "shu", 60)
+  local made = engine.ai_policy.offer_to_player(st, "wei")
+  check("offer created", made ~= nil and st.offers and #st.offers > 0, tostring(made))
+  local ok, msg = engine.diplomacy.accept_offer(st, 1)
+  check("offer accepted", ok == true, tostring(msg))
+  check("alliance after accept", engine.diplomacy.allied(st, "wei", "shu") == true)
+
+  -- decline path
+  local st2 = engine.new({ player_faction = "shu", seed = 112 })
+  engine.diplomacy.add_relation(st2, "wei", "shu", 25)
+  engine.ai_policy.offer_to_player(st2, "wei")
+  if st2.offers and #st2.offers > 0 then
+    local okd = engine.diplomacy.decline_offer(st2, 1)
+    check("offer declined", okd == true)
+  end
+
+  -- map render with links/legend still draws cells
+  local cells_before = #draw.cells
+  ui.open({ faction = "shu", seed = 113, skip_start = true })
+  check("map draws cells", #draw.cells > 5)
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

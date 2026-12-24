@@ -51,10 +51,31 @@ function M.biggest_threat(st, faction_id)
   return best, best_val
 end
 
+-- AI may offer a truce/alliance to the player when relations are good.
+function M.offer_to_player(st, faction_id)
+  local okd, dip = pcall(require, "engine.diplomacy")
+  if not okd then return nil end
+  local rel = dip.get_relation(st, faction_id, st.player_faction)
+  if rel >= 40 and not dip.allied(st, faction_id, st.player_faction)
+     and not dip.truced(st, faction_id, st.player_faction) then
+    if dip.offer(st, faction_id, st.player_faction, "alliance") then
+      return "동맹 제안"
+    end
+  elseif rel >= 20 and not dip.truced(st, faction_id, st.player_faction) then
+    if dip.offer(st, faction_id, st.player_faction, "truce") then
+      return "휴전 제안"
+    end
+  end
+  return nil
+end
+
 -- AI diplomacy: a faction at war-risk with a stronger neighbor tries a truce.
 function M.diplomacy_turn(st, faction_id)
   local okd, dip = pcall(require, "engine.diplomacy")
   if not okd then return nil end
+  if faction_id ~= st.player_faction then
+    M.offer_to_player(st, faction_id)
+  end
   local threat = M.threat_of(st, faction_id)
   if threat < 1.1 then return nil end
   local enemy = M.biggest_threat(st, faction_id)
