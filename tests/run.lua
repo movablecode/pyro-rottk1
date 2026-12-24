@@ -797,6 +797,21 @@ do
   check("multi-region bonus", g_after > g_before, tostring(g_after - g_before))
 end
 
+-- ------------------------------------------------------------ M40 log viewer
+do
+  ui.open({ faction = "shu", seed = 401, skip_start = true })
+  ui.on_key({ text = "k" })
+  check("log viewer opens", ui._mode == "logs")
+  local found = false
+  for _, c in ipairs(draw.cells) do
+    if c.s:find("최근 기록", 1, true) then found = true break end
+  end
+  check("log viewer drawn", found)
+  ui.on_key({ key = "x" })
+  check("log viewer closes", ui._mode == "map")
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

@@ -176,6 +176,20 @@ local function draw_gameover(t, cols, rows)
   t.print(x + 2, y + 6, "Q 종료   N 새 게임", COL.dim, COL.panel)
 end
 
+local function draw_logs(t, cols, rows)
+  local st = M._st
+  local logs = st.logs or {}
+  local x, y = 4, 3
+  t.fill(x - 1, y - 1, cols - 4, rows - 5, COL.panel, COL.bg)
+  t.box(x - 1, y - 1, cols - 4, rows - 5, COL.gold, COL.panel)
+  t.print(x + 1, y, string.format("최근 기록 — %d건", #logs), COL.gold, COL.panel)
+  local start = math.max(1, #logs - (rows - 8))
+  for i = start, #logs do
+    t.print(x + 1, y + (i - start) + 2, logs[i]:sub(1, cols - 8), COL.ink, COL.panel)
+  end
+  t.print(x + 1, y + (rows - 6), "아무 키나 누르면 돌아갑니다", COL.dim, COL.panel)
+end
+
 local function draw_detail(t, cols, rows)
   local st = M._st
   local c = cur_city()
@@ -282,6 +296,7 @@ local function draw_help(t, cols, rows)
     " N        인접 아군 도시로 장수 이동",
     " I        세력 순위 (통계)",
     " O        외교 현황 (관계·동맹)",
+    " K        최근 기록 (로그)",
     " B        출진 (인접 적 도시 → 전투 화면)",
     " Enter    도시 상세",
     " H        이 도움말",
@@ -416,6 +431,10 @@ local function render()
   end
   if M._mode == "detail" then
     draw_detail(t, cols, rows)
+    return
+  end
+  if M._mode == "logs" then
+    draw_logs(t, cols, rows)
     return
   end
   if M._mode == "help" then
@@ -636,7 +655,7 @@ function M.on_key(ev)
       return
     end
   end
-  if M._mode == "rank" or M._mode == "diplomacy" or M._mode == "detail" then
+  if M._mode == "rank" or M._mode == "diplomacy" or M._mode == "detail" or M._mode == "logs" then
     M._mode = "map"
     render()
     return
@@ -722,6 +741,10 @@ function M.on_key(ev)
     do_save()
   elseif text == "l" or text == "L" then
     do_load()
+  elseif text == "k" or text == "K" then
+    M._mode = "logs"
+    render()
+    return
   elseif text == "o" or text == "O" then
     M._mode = "diplomacy"
     render()
