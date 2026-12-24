@@ -968,6 +968,21 @@ do
   check("220 scenario has 3 factions", #engine.state.alive_factions(st2) == 3, tostring(#engine.state.alive_factions(st2)))
 end
 
+-- ------------------------------------------------------------ M76 city list
+do
+  ui.open({ faction = "shu", seed = 761, skip_start = true })
+  ui.on_key({ text = "1" })
+  check("city list opens", ui._mode == "citylist")
+  local found = false
+  for _, c in ipairs(draw.cells) do
+    if c.s:find("내 도시", 1, true) then found = true break end
+  end
+  check("city list drawn", found)
+  ui.on_key({ key = "x" })
+  check("city list closes", ui._mode == "map")
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

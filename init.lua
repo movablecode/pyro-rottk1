@@ -249,6 +249,20 @@ local function draw_diplomacy(t, cols, rows)
   t.print(x, y + #fs + 3, "아무 키나 누르면 돌아갑니다", COL.dim, COL.panel)
 end
 
+local function draw_citylist(t, cols, rows)
+  local st = M._st
+  local cities = engine.state.faction_cities(st, st.player_faction)
+  local x, y = 6, 4
+  t.fill(x - 2, y - 2, 66, #cities + 8, COL.panel, COL.bg)
+  t.box(x - 2, y - 2, 66, #cities + 8, COL.gold, COL.panel)
+  t.print(x, y - 1, string.format("내 도시 %d — %d년 %d월", #cities, st.year, st.month), COL.gold, COL.panel)
+  for i, c in ipairs(cities) do
+    t.print(x, y + i, string.format("%-10s 병력 %6d  금 %6d  식량 %6d  민심 %3d %s",
+      c.name, c.troops, c.gold, c.food, c.unrest or 0, c.acted and "(행동완료)" or ""), COL.ink, COL.panel)
+  end
+  t.print(x, y + #cities + 2, "아무 키나 누르면 돌아갑니다", COL.dim, COL.panel)
+end
+
 local function draw_rank(t, cols, rows)
   local st = M._st
   local rowsd = {}
@@ -313,6 +327,7 @@ local function draw_help(t, cols, rows)
     " I        세력 순위 (통계)",
     " O        외교 현황 (관계·동맹)",
     " K        최근 기록 (로그)",
+    " 1        내 도시 목록",
     " B        출진 (인접 적 도시 → 전투 화면)",
     " Enter    도시 상세",
     " H        이 도움말",
@@ -476,6 +491,10 @@ local function render()
   end
   if M._mode == "logs" then
     draw_logs(t, cols, rows)
+    return
+  end
+  if M._mode == "citylist" then
+    draw_citylist(t, cols, rows)
     return
   end
   if M._mode == "help" then
@@ -723,7 +742,7 @@ function M.on_key(ev)
       return
     end
   end
-  if M._mode == "rank" or M._mode == "diplomacy" or M._mode == "detail" or M._mode == "logs" then
+  if M._mode == "rank" or M._mode == "diplomacy" or M._mode == "detail" or M._mode == "logs" or M._mode == "citylist" then
     M._mode = "map"
     render()
     return
@@ -822,6 +841,10 @@ function M.on_key(ev)
     do_save()
   elseif text == "l" or text == "L" then
     do_load()
+  elseif text == "1" and M._st then
+    M._mode = "citylist"
+    render()
+    return
   elseif text == "k" or text == "K" then
     M._mode = "logs"
     render()
