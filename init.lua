@@ -423,7 +423,7 @@ local function draw_start(t, cols, rows)
     for _, c in ipairs(require("data.cities")) do
       if c.faction_id == f.id then cities = cities + 1 end
     end
-    t.print(x + 2, y + 2 + i, string.format("%s %-8s 도시 %2d", sel and ">" or " ", f.name, cities), sel and COL.white or COL.ink, COL.panel)
+    t.print(x + 2, y + 2 + i, string.format("%s %-8s 도시 %2d  특성 %s", sel and ">" or " ", f.name, cities, f.trait or "-"), sel and COL.white or COL.ink, COL.panel)
   end
   local dsel = (M._start_diff == "easy") and 1 or (M._start_diff == "normal") and 2 or 3
   local scen_name = ({ early = "190년 군웅할거", middle = "208년 적벽", late = "220년 삼국" })[M._start_scenario]
