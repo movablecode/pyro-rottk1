@@ -248,9 +248,13 @@ local function draw_help(t, cols, rows)
     " N        인접 아군 도시로 장수 이동",
     " I        세력 순위 (통계)",
     " O        외교 현황 (관계·동맹)",
+    " B        출진 (인접 적 도시 → 전투 화면)",
     " Enter    도시 상세",
     " H        이 도움말",
     " Q / Esc  종료",
+    "",
+    " 전투: Tab 부대, 방향키 이동, Enter 공격, Space 턴, Z/X 자동, F 종료",
+    " 외교 제안이 오면 P 수락 / X 거절, 이벤트 선택지는 1/2",
   }
   local w = 44
   local x = math.floor((cols - w) / 2) + 1
@@ -334,7 +338,11 @@ local function draw_start(t, cols, rows)
   t.print(x + 2, y + 2, "세력을 선택하세요", COL.dim, COL.panel)
   for i, f in ipairs(fs) do
     local sel = (i == M._start_faction)
-    t.print(x + 2, y + 2 + i, string.format("%s %s", sel and ">" or " ", f.name), sel and COL.white or COL.ink, COL.panel)
+    local cities = 0
+    for _, c in ipairs(require("data.cities")) do
+      if c.faction_id == f.id then cities = cities + 1 end
+    end
+    t.print(x + 2, y + 2 + i, string.format("%s %-8s 도시 %2d", sel and ">" or " ", f.name, cities), sel and COL.white or COL.ink, COL.panel)
   end
   local dsel = (M._start_diff == "easy") and 1 or (M._start_diff == "normal") and 2 or 3
   t.print(x + 2, y + 5 + #fs, string.format("난이도: %s  (D 로 변경)", M._start_diff), COL.gold, COL.panel)
