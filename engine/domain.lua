@@ -26,6 +26,24 @@ function M.init(st)
   st.court = st.court or {}
 end
 
+-- M47: pacify — spend gold to lower unrest (costs the city's action).
+function M.pacify(st, city_id, faction_id)
+  local c = state.get_city(st, city_id)
+  if not c then return false, "도시가 없습니다." end
+  if faction_id and c.faction_id ~= faction_id then return false, "소유하지 않은 도시입니다." end
+  if c.acted then return false, c.name .. "은(는) 이번 달에 이미 행동했습니다." end
+  local cost = 80
+  if c.gold < cost then return false, string.format("금이 부족합니다. (필요 %d)", cost) end
+  local g = state.best_general(st, city_id, "cha")
+  local cha = g and g.stats and g.stats.cha or 50
+  local drop = 8 + math.floor(cha / 10)
+  c.gold = c.gold - cost
+  c.unrest = clamp((c.unrest or 0) - drop, 0, 100)
+  c.acted = true
+  state.log(st, string.format("%s: 치안 강화 (민심 -%d, 금 -%d)", c.name, drop, cost))
+  return true, string.format("치안 강화 — 민심 -%d", drop)
+end
+
 function M.set_tax(st, city_id, rate)
   local c = state.get_city(st, city_id)
   if not c then return false, "도시가 없습니다." end

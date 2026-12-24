@@ -289,6 +289,7 @@ local function draw_help(t, cols, rows)
     " E        인물 등용 (자유 인물)",
     " T        세율 순환 (10/20/30/40%)",
     " V        교역 (지역 특산품 판매)",
+    " P        치안 강화 (금 80, 민심 하락)",
     " Y        식량정책 순환 (normal/hoard/distribute)",
     " U        직위 임명 순환 (승상→대장군→군사)",
     " S        저장 (현재 슬롯)",
@@ -714,6 +715,12 @@ function M.on_key(ev)
     M._mode = "rank"
     render()
     return
+  elseif text == "p" or text == "P" then
+    local c = cur_city()
+    if c then
+      local ok, res = engine.domain.pacify(M._st, c.id, M._st.player_faction)
+      say(ok and res or tostring(res), ok and "ok" or "err")
+    end
   elseif text == "v" or text == "V" then
     local c = cur_city()
     if c then

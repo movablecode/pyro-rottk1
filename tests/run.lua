@@ -839,6 +839,19 @@ do
   end
 end
 
+-- ------------------------------------------------------------ M47 pacify
+do
+  local st = engine.new({ player_faction = "shu", seed = 471 })
+  local c = engine.state.get_city(st, "c01")
+  c.unrest = 40
+  local ok, res = engine.domain.pacify(st, "c01", "shu")
+  check("pacify ok", ok == true, tostring(res))
+  check("unrest lowered", c.unrest < 40, tostring(c.unrest))
+  check("pacify uses action", c.acted == true)
+  local ok2 = engine.domain.pacify(st, "c01", "shu")
+  check("pacify twice blocked", ok2 == false)
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
