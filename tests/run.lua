@@ -1027,6 +1027,18 @@ do
   end
 end
 
+-- ------------------------------------------------------------ M93 batch agri
+do
+  ui.open({ faction = "shu", seed = 931, skip_start = true })
+  local before = 0
+  for _, c in ipairs(ui._player_cities()) do if not c.acted then before = before + 1 end end
+  ui.on_key({ text = "a", shift = true })
+  local acted = 0
+  for _, c in ipairs(ui._player_cities()) do if c.acted then acted = acted + 1 end end
+  check("batch agri acts on cities", acted > 0, tostring(acted))
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
