@@ -159,6 +159,7 @@ function M.accept_offer(st, index)
   local o = st.offers[index]
   if not o then return false, "제안이 없습니다." end
   table.remove(st.offers, index)
+  M.add_relation(st, o.from, o.to, 5)
   if o.kind == "truce" then
     return M.propose_truce(st, o.from, o.to)
   elseif o.kind == "alliance" then
