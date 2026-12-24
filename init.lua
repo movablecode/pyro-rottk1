@@ -321,6 +321,8 @@ local function draw_battle(t, cols, rows)
       if u then
         ch2 = u.side == "attacker" and "A" or "D"
         col = u.side == "attacker" and COL.gold or COL.red
+        local list = side_units(b, b.side)
+        if list[M._cur] and list[M._cur].id == u.id then ch2 = "@" col = COL.white end
       end
       t.print(gx + x * cw, gy + y * ch, ch2, col, COL.bg)
     end
@@ -338,7 +340,9 @@ local function draw_battle(t, cols, rows)
   t.print(ux, 3, "부대", COL.gold, COL.bg)
   for i, u in ipairs(list) do
     local sel = (i == M._cur)
-    t.print(ux, 3 + i, string.format("%s %s hp %d/%d", sel and ">" or " ", u.name, u.hp, u.max_hp), sel and COL.white or COL.ink, COL.bg)
+    local bar_n = math.max(0, math.floor((u.hp / math.max(1, u.max_hp)) * 8))
+    local bar = string.rep("#", bar_n) .. string.rep("-", 8 - bar_n)
+    t.print(ux, 3 + i, string.format("%s %-10s %s %d", sel and ">" or " ", u.name:sub(1, 12), bar, u.hp), sel and COL.white or COL.ink, COL.bg)
   end
   local u = list[M._cur]
   if u then
