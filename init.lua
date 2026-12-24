@@ -162,6 +162,13 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
   local nb_names = {}
   for i = 1, math.min(3, #nbs) do nb_names[#nb_names + 1] = nbs[i].name end
   t.print(x + 2, y + 10, "이웃 " .. table.concat(nb_names, ", "), COL.dim, COL.panel)
+  for _, nb in ipairs(nbs) do
+    if nb.faction_id and nb.faction_id ~= c.faction_id then
+      local est = engine.battle.estimate(st, c.id, nb.id, math.floor(c.troops * 0.5), nil)
+      t.print(x + 2, y + 15, string.format("→ %s 승산 약 %d%%", nb.name, est), COL.dim, COL.panel)
+      break
+    end
+  end
   local gs = engine.state.city_generals(st, c.id, c.faction_id)
   t.print(x + 2, y + 11, string.format("장수 %d명", #gs), COL.dim, COL.panel)
   for i = 1, math.min(3, #gs) do
