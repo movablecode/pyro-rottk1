@@ -323,7 +323,7 @@ local function draw_help(t, cols, rows)
     "",
     " ←→      도시 선택",
     " D        개발 (Shift+D 전체 도시)",
-    " C        상업 투자 (금 120)",
+    " C        상업 투자 (Shift+C 전체 도시)",
     " A        농업 장려 (Shift+A 전체 도시)",
     " R        징병 500명 (Shift+R 2000명)",
     " Space    턴 종료 (월 정산 + AI 행동)",
@@ -805,7 +805,19 @@ function M.on_key(ev)
     else
       do_command("develop")
     end
-  elseif text == "c" or text == "C" then do_command("commerce")
+  elseif text == "c" or text == "C" then
+    if ev.shift then
+      local n = 0
+      for _, c in ipairs(player_cities()) do
+        if not c.acted then
+          local ok = engine.command(M._st, "commerce", c.id, nil)
+          if ok then n = n + 1 end
+        end
+      end
+      say(string.format("전체 상업 %d개 도시", n), "ok")
+    else
+      do_command("commerce")
+    end
   elseif text == "a" or text == "A" then
     if ev.shift then
       local n = 0
