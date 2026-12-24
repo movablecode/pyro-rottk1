@@ -336,7 +336,11 @@ local function draw_battle(t, cols, rows)
   local b = M._battle
   if not b then return end
   local gx, gy, cw, ch = 2, 3, 4, 2
-  t.print(2, 2, string.format("전투 %d턴 — %s 차례", b.turn, b.side == "attacker" and "공격측" or "수비측"), COL.gold, COL.bg)
+  local from_c = engine.state.get_city(M._st, b.from_city_id)
+  local to_c = engine.state.get_city(M._st, b.to_city_id)
+  t.print(2, 2, string.format("전투 %d턴 — %s 차례 (%s → %s)", b.turn,
+    b.side == "attacker" and "공격측" or "수비측",
+    from_c and from_c.name or "?", to_c and to_c.name or "?"), COL.gold, COL.bg)
   -- terrain tiles (px layer): forest #1e3a1e, hill #4a3a20, river #14324a
   if t.px and t.px.fill_rect then
     local terra_col = { [1] = "#1e3a1e", [2] = "#4a3a20", [3] = "#14324a" }
