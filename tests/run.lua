@@ -930,6 +930,20 @@ do
   check("turns survive unowned cities", ok == true, tostring(err))
 end
 
+-- ------------------------------------------------------------ M65 AI occupies unowned
+do
+  local st = engine.new({ player_faction = "shu", seed = 651 })
+  local c = engine.state.get_city(st, "c08")
+  c.faction_id = nil
+  c.troops = 200
+  local taken = false
+  for i = 1, 60 do
+    engine.end_turn(st)
+    if c.faction_id then taken = true break end
+  end
+  check("AI occupies unowned city", taken == true)
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
