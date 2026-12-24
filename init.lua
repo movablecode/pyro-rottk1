@@ -237,6 +237,10 @@ local function draw_detail(t, cols, rows)
   t.print(x + 2, y + 5, string.format("금 %6d  식량 %6d", c.gold, c.food), COL.ink, COL.panel)
   t.print(x + 2, y + 6, string.format("세율 %d%%  식량정책 %s  민심 %d", c.tax or 20, c.food_policy or "normal", c.unrest or 0), COL.dim, COL.panel)
   local gs = engine.state.city_generals(st, c.id, c.faction_id)
+  -- M108: portrait of the first officer in the detail screen
+  if #gs > 0 and t.px and t.px.image then
+    t.px.image("assets/portraits/" .. gs[1].id .. ".png", x + w - 42, y + 8, 40, 40)
+  end
   t.print(x + 2, y + 8, string.format("장수 %d명", #gs), COL.dim, COL.panel)
   for i = 1, math.min(16, #gs) do
     local g = gs[i]
