@@ -157,7 +157,9 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
   t.print(x + 2, y + 7, string.format("인구 %6d", c.pop), COL.dim, COL.panel)
   local acted = c.acted and "이번 달 행동 완료" or "행동 가능"
   t.print(x + 2, y + 8, acted, c.acted and COL.warn or COL.green, COL.panel)
-  t.print(x + 2, y + 9, string.format("세율 %d%%  식량 %s  민심 %d", c.tax or 20, c.food_policy or "normal", c.unrest or 0), COL.dim, COL.panel)
+  local unrest_col = (c.unrest or 0) >= 70 and COL.red or ((c.unrest or 0) >= 40 and COL.warn or COL.dim)
+  t.print(x + 2, y + 9, string.format("세율 %d%%  식량 %s  민심 %d%s", c.tax or 20, c.food_policy or "normal", c.unrest or 0,
+    (c.unrest or 0) >= 70 and " ⚠반란위험" or ""), unrest_col, COL.panel)
   local nbs = engine.state.neighbors(st, c.id)
   local nb_names = {}
   for i = 1, math.min(3, #nbs) do nb_names[#nb_names + 1] = nbs[i].name end
