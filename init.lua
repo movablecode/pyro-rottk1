@@ -150,7 +150,7 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
   local f = engine.state.get_faction(st, c.faction_id)
   t.print(x + 2, y + 2, string.format("세력 %s", f and f.name or "-"), COL.dim, COL.panel)
   t.print(x + 2, y + 4, string.format("개발 %3d  상업 %3d  농업 %3d", c.dev, c.commerce, c.agri), COL.ink, COL.panel)
-  t.print(x + 2, y + 5, string.format("병력 %6d  성 %3d", c.troops, c.defense), COL.ink, COL.panel)
+  t.print(x + 2, y + 5, string.format("병력 %6d  성 %3d (+%d%%)", c.troops, c.defense, math.floor(c.defense * 0.55)), COL.ink, COL.panel)
   t.print(x + 2, y + 6, string.format("금 %6d  식량 %6d", c.gold, c.food), COL.ink, COL.panel)
   t.print(x + 2, y + 7, string.format("인구 %6d", c.pop), COL.dim, COL.panel)
   local acted = c.acted and "이번 달 행동 완료" or "행동 가능"
