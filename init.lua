@@ -408,7 +408,9 @@ local function draw_start(t, cols, rows)
   end
   local dsel = (M._start_diff == "easy") and 1 or (M._start_diff == "normal") and 2 or 3
   local scen_name = ({ early = "190년 군웅할거", middle = "208년 적벽", late = "220년 삼국" })[M._start_scenario]
-  t.print(x + 2, y + 5 + #fs, string.format("난이도: %s (D)   시나리오: %s (S)", M._start_diff, scen_name), COL.gold, COL.panel)
+  local len_name = ({ short = "단기전 20년", normal = "표준 50년", long = "장기전 75년" })[M._start_length or "normal"]
+  t.print(x + 2, y + 5 + #fs, string.format("난이도: %s (D)  시나리오: %s (S)", M._start_diff, scen_name), COL.gold, COL.panel)
+  t.print(x + 2, y + 6 + #fs, string.format("게임 길이: %s (G)", len_name), COL.gold, COL.panel)
   t.print(x + 2, y + 7 + #fs, "Enter 시작   D 난이도", COL.dim, COL.panel)
 end
 
@@ -651,9 +653,12 @@ function M.on_key(ev)
     elseif text == "s" or text == "S" then
       local order = { early = "middle", middle = "late", late = "early" }
       M._start_scenario = order[M._start_scenario] or "early"
+    elseif text == "g" or text == "G" then
+      local order = { short = "normal", normal = "long", long = "short" }
+      M._start_length = order[M._start_length or "normal"] or "normal"
     elseif key == "Enter" then
       local f = fs[M._start_faction]
-      M._st = engine.new({ player_faction = f and f.id or "shu", difficulty = M._start_diff, scenario = M._start_scenario, seed = M._seed or 20261225 })
+      M._st = engine.new({ player_faction = f and f.id or "shu", difficulty = M._start_diff, scenario = M._start_scenario, length = M._start_length or "normal", seed = M._seed or 20261225 })
       M._mode = "map"
       M._msg = "게임 시작 — ←→ 도시 선택, D/C/A/R 명령, Space 턴"
       M._msg_kind = "info"

@@ -864,6 +864,16 @@ do
   check("tiny gift rejected", ok2 == false)
 end
 
+-- ------------------------------------------------------------ M50 game length
+do
+  local st = ui.open({ seed = 501 })
+  ui.on_key({ text = "g" })
+  check("length cycles", ui._start_length == "long", tostring(ui._start_length))
+  ui.on_key({ key = "Enter" })
+  check("length applied", ui._st and ui._st.max_turns == 900, ui._st and tostring(ui._st.max_turns))
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

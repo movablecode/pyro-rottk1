@@ -103,7 +103,7 @@ function M.new(opts)
     year = math.floor(tonumber(opts.year) or (opts.scenario == "middle" and 208 or opts.scenario == "late" and 220 or 190)),
     month = math.floor(tonumber(opts.month) or 1),
     turn_count = 1,
-    max_turns = math.floor(tonumber(opts.max_turns) or 600),
+    max_turns = math.floor(tonumber(opts.max_turns) or (opts.length == "short" and 240 or opts.length == "long" and 900 or 600)),
     difficulty = diff,
     player_faction = player_faction,
     status = "playing", -- "playing" | "victory" | "defeat"
