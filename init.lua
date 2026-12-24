@@ -31,7 +31,10 @@ local function tui() return pyro.tui end
 
 M._st = nil
 M._sel = 1          -- selected city index in player's city list
-M._mode = "map"     -- "map" | "city" | "help"
+M._mode = "map"     -- "map" | "city" | "help" | "battle"
+M._battle = nil
+M._cur = 1          -- selected unit index within the current side's units
+M._battle_target = nil
 M._msg = ""
 M._msg_kind = "info"
 M._timer = nil
@@ -120,7 +123,7 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
 end
 
 local function draw_footer(t, cols, rows)
-  local keys = " ←→ 도시  D 개발  C 상업  A 농업  R 징병  Space 턴  H 도움  Q 종료"
+  local keys = " ←→ 도시  D/C/A/R 내정  B 출진  Space 턴  H 도움  Q 종료"
   t.fill(1, rows, cols, 1, COL.panel, COL.bg)
   t.print(1, rows, keys, COL.dim, COL.panel)
   if M._msg ~= "" then
@@ -153,6 +156,50 @@ local function draw_help(t, cols, rows)
   end
 end
 
+local function side_units(b, side)
+  local out = {}
+  for _, u in ipairs(b.units) do
+    if u.side == side and u.hp > 0 then out[#out + 1] = u end
+  end
+  return out
+end
+
+local function draw_battle(t, cols, rows)
+  local b = M._battle
+  if not b then return end
+  local gx, gy, cw, ch = 2, 3, 4, 2
+  t.print(2, 2, string.format("전투 %d턴 — %s 차례", b.turn, b.side == "attacker" and "공격측" or "수비측"), COL.gold, COL.bg)
+  -- grid cells
+  for y = 0, 7 do
+    for x = 0, 11 do
+      local u = engine.tactics.unit_at(b, x, y)
+      local ch2, col = ".", COL.dim
+      if u then
+        ch2 = u.side == "attacker" and "A" or "D"
+        col = u.side == "attacker" and COL.gold or COL.red
+      end
+      t.print(gx + x * cw, gy + y * ch, ch2, col, COL.bg)
+    end
+  end
+  -- unit list
+  local list = side_units(b, b.side)
+  local ux = 52
+  t.print(ux, 3, "부대", COL.gold, COL.bg)
+  for i, u in ipairs(list) do
+    local sel = (i == M._cur)
+    t.print(ux, 3 + i, string.format("%s %s hp %d/%d", sel and ">" or " ", u.name, u.hp, u.max_hp), sel and COL.white or COL.ink, COL.bg)
+  end
+  local u = list[M._cur]
+  if u then
+    t.print(ux, 12, string.format("이동 %d  공격 %d", u.move, u.atk), COL.dim, COL.bg)
+    t.print(ux, 13, string.format("위치 (%d,%d)", u.x, u.y), COL.dim, COL.bg)
+  end
+  -- log tail
+  local lg = b.log[#b.log] or ""
+  t.print(2, rows - 2, lg:sub(1, cols - 3), COL.info or COL.gold, COL.bg)
+  t.print(2, rows - 1, "Tab 부대  방향키 이동  Enter 공격  Space 턴 넘김  F 종료", COL.dim, COL.bg)
+end
+
 local function render()
   local t = tui()
   if not t then return end
@@ -161,6 +208,11 @@ local function render()
   if not M._st then return end
 
   draw_header(t, cols)
+  if M._mode == "battle" then
+    draw_battle(t, cols, rows)
+    draw_footer(t, cols, rows)
+    return
+  end
   if M._mode == "help" then
     draw_map(t, cols, rows, 1, 2, cols, rows - 4)
     draw_help(t, cols, rows)
@@ -205,6 +257,10 @@ end
 function M.on_key(ev)
   local key = ev.key or ""
   local text = ev.text or ""
+  if M._mode == "battle" then
+    M.on_battle_key(ev)
+    return
+  end
   if key == "Escape" or text == "q" or text == "Q" then
     M.close()
     return
@@ -224,6 +280,18 @@ function M.on_key(ev)
   elseif text == "c" or text == "C" then do_command("commerce")
   elseif text == "a" or text == "A" then do_command("agri")
   elseif text == "r" or text == "R" then do_command("recruit", 500)
+  elseif text == "b" or text == "B" then
+    local c = cur_city()
+    if c then
+      for _, nid in ipairs(c.neighbors or {}) do
+        local nc = engine.state.get_city(M._st, nid)
+        if nc and nc.faction_id ~= c.faction_id then
+          M.start_battle(c.id, nid, math.floor(c.troops * 0.5))
+          return
+        end
+      end
+      say("인접한 적 도시가 없습니다.", "err")
+    end
   elseif key == "Space" or text == " " then end_turn()
   elseif key == "Left" then
     if #list > 0 then M._sel = ((M._sel - 2) % #list) + 1 end
@@ -231,6 +299,82 @@ function M.on_key(ev)
     if #list > 0 then M._sel = (M._sel % #list) + 1 end
   end
   render()
+end
+
+function M.on_battle_key(ev)
+  local key = ev.key or ""
+  local text = ev.text or ""
+  local b = M._battle
+  if not b then M._mode = "map"; render(); return end
+  if text == "f" or text == "F" then
+    if b.over then
+      engine.tactics.finish(M._st, b)
+      M._battle = nil
+      M._mode = "map"
+      say("전투 종료", "info")
+    else
+      say("전투가 끝나지 않았습니다.", "err")
+    end
+    render()
+    return
+  end
+  if key == "Tab" then
+    local list = side_units(b, b.side)
+    if #list > 0 then M._cur = (M._cur % #list) + 1 end
+    render(); return
+  end
+  local list = side_units(b, b.side)
+  local u = list[M._cur]
+  if key == "Space" then
+    engine.tactics.end_side(b)
+    M._cur = 1
+    render(); return
+  end
+  if not u then render(); return end
+  local dx, dy = 0, 0
+  if key == "Left" then dx = -1 elseif key == "Right" then dx = 1
+  elseif key == "Up" then dy = -1 elseif key == "Down" then dy = 1 end
+  if dx ~= 0 or dy ~= 0 then
+    local nx, ny = u.x + dx, u.y + dy
+    if engine.tactics.can_move(b, u, nx, ny) then
+      engine.tactics.move(b, u.id, nx, ny)
+    else
+      local tgt = engine.tactics.unit_at(b, nx, ny)
+      if tgt and engine.tactics.can_attack(b, u, tgt) then
+        engine.tactics.attack(b, u.id, tgt.id)
+      else
+        say("이동/공격 불가", "err")
+      end
+    end
+  end
+  if key == "Enter" then
+    -- attack the nearest adjacent enemy
+    local best, bd = nil, 99
+    for _, v in ipairs(b.units) do
+      if v.side ~= u.side and v.hp > 0 then
+        local d = math.abs(v.x - u.x) + math.abs(v.y - u.y)
+        if d < bd then best, bd = v, d end
+      end
+    end
+    if best and engine.tactics.can_attack(b, u, best) then
+      engine.tactics.attack(b, u.id, best.id)
+    else
+      say("인접한 적이 없습니다.", "err")
+    end
+  end
+  if b.over then say("전투 종료 — F 로 결과 반영", "ok") end
+  render()
+end
+
+function M.start_battle(from_id, to_id, troops)
+  local ok, b = engine.tactics.start(M._st, from_id, to_id, troops or 2000, nil)
+  if not ok then say(tostring(b), "err"); return false end
+  M._battle = b
+  M._mode = "battle"
+  M._cur = 1
+  say("전투 시작", "ok")
+  render()
+  return true
 end
 
 function M.open(opts)

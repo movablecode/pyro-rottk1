@@ -108,5 +108,104 @@ do
   check("escape closes", draw.opened == nil)
 end
 
+-- ------------------------------------------------------------ M2 tactics
+do
+  local st = engine.new({ player_faction = "shu", seed = 21 })
+  local ok, b = engine.tactics.start(st, "c02", "c08", 5000, nil)
+  check("tactics start", ok == true, tostring(b))
+  check("tactics units", ok and #b.units >= 2, ok and tostring(#b.units))
+  check("tactics grid", engine.tactics.GRID_W == 12 and engine.tactics.GRID_H == 8)
+
+  local att = engine.tactics.side_units(b, "attacker")
+  local def = engine.tactics.side_units(b, "defender")
+  check("both sides have units", #att > 0 and #def > 0)
+
+  local u = att[1]
+  local before_x = u.x
+  local moved = engine.tactics.move(b, u.id, u.x + 1, u.y)
+  check("move ok", moved == true and u.x == before_x + 1, tostring(moved))
+  check("second move blocked", engine.tactics.move(b, u.id, u.x + 1, u.y) == false)
+
+  -- force adjacency and attack
+  local d = def[1]
+  u.x = d.x - 1; u.y = d.y; u.acted = false; u.moved = false
+  local dhp = d.hp
+  local oka, resa = engine.tactics.attack(b, u.id, d.id)
+  check("attack ok", oka == true, tostring(resa))
+  check("damage dealt", d.hp < dhp, tostring(d.hp) .. "/" .. tostring(dhp))
+
+  -- end side switches and resets flags
+  engine.tactics.end_side(b)
+  check("side switched", b.side == "defender", b.side)
+  local dd = engine.tactics.side_units(b, "defender")[1]
+  check("defender flags reset", dd.moved == false and dd.acted == false)
+
+  -- run the battle to completion by auto-fighting
+  local guard = 0
+  while not b.over and guard < 2000 do
+    guard = guard + 1
+    local side = b.side
+    for _, v in ipairs(engine.tactics.side_units(b, side)) do
+      if v.hp > 0 then
+        local enemies = engine.tactics.side_units(b, side == "attacker" and "defender" or "attacker")
+        local tgt = enemies[1]
+        if tgt then
+          local dx = tgt.x - v.x
+          local dy = tgt.y - v.y
+          local steps = math.abs(dx) + math.abs(dy)
+          if steps > 1 then
+            local nx, ny = v.x, v.y
+            if math.abs(dx) > 0 then nx = v.x + (dx > 0 and 1 or -1) else ny = v.y + (dy > 0 and 1 or -1) end
+            engine.tactics.move(b, v.id, nx, ny)
+          end
+          if math.abs(tgt.x - v.x) + math.abs(tgt.y - v.y) <= 1 then
+            engine.tactics.attack(b, v.id, tgt.id)
+          end
+        end
+      end
+    end
+    engine.tactics.end_side(b)
+  end
+  check("battle terminates", b.over == true, "guard=" .. guard)
+  check("winner set", b.winner == "attacker" or b.winner == "defender", tostring(b.winner))
+
+  local okf, resf = engine.tactics.finish(st, b)
+  check("finish ok", okf == true, tostring(resf))
+  check("battle cleared", st.battle == nil)
+end
+
+-- ------------------------------------------------------------ M2 battle UI
+do
+  local st = ui.open({ faction = "shu", seed = 31 })
+  ui._sel = 1
+  -- find a border city: c02 (index 2 in the player's city list order is not guaranteed)
+  local list = ui._player_cities()
+  local idx
+  for i, c in ipairs(list) do
+    for _, nid in ipairs(c.neighbors or {}) do
+      local nc = engine.state.get_city(st, nid)
+      if nc and nc.faction_id ~= c.faction_id then idx = i break end
+    end
+    if idx then break end
+  end
+  check("border city found", idx ~= nil)
+  ui._sel = idx
+  ui.on_key({ text = "b" })
+  check("battle mode entered", ui._mode == "battle", ui._mode)
+  check("battle state", ui._battle ~= nil)
+  check("battle rendered", #draw.cells > 5)
+  ui.on_key({ key = "Tab" })
+  ui.on_key({ key = "Right" })
+  ui.on_key({ key = "Space" })
+  check("battle side switched", ui._battle and ui._battle.side == "defender", ui._battle and ui._battle.side)
+  -- force over and finish
+  ui._battle.over = true
+  ui._battle.winner = "defender"
+  ui.on_key({ text = "f" })
+  check("back to map", ui._mode == "map", ui._mode)
+  check("battle cleared", ui._battle == nil)
+  ui.on_key({ key = "Escape" })
+end
+
 print(string.format("ROTTK-1 tests: %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)
