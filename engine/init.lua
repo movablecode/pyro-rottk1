@@ -17,6 +17,7 @@ local save = require("engine.save")
 local officers = require("engine.officers")
 local growth = require("engine.growth")
 local bonds = require("engine.bonds")
+local trade = require("engine.trade")
 
 local M = {
   version = "0.1.0",
@@ -37,6 +38,7 @@ local M = {
   officers = officers,
   growth = growth,
   bonds = bonds,
+  trade = trade,
 }
 
 function M.new(opts)

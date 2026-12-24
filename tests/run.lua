@@ -776,6 +776,27 @@ do
   end
 end
 
+-- ------------------------------------------------------------ M38 trade
+do
+  local st = engine.new({ player_faction = "shu", seed = 381 })
+  local c = engine.state.get_city(st, "c01")
+  local good = engine.trade.good_of(c)
+  check("city has specialty good", good ~= nil, tostring(good and good.name))
+  local g0 = c.gold
+  local ok, res = engine.trade.trade(st, "c01", "shu")
+  check("trade ok", ok == true and c.gold > g0, tostring(res and res.msg))
+  check("trade uses action", c.acted == true)
+  local ok2 = engine.trade.trade(st, "c01", "shu")
+  check("trade twice blocked", ok2 == false)
+  -- multi-region trade bonus
+  local g_before = 0
+  for _, cc in ipairs(engine.state.faction_cities(st, "shu")) do g_before = g_before + cc.gold end
+  engine.trade.tick(st)
+  local g_after = 0
+  for _, cc in ipairs(engine.state.faction_cities(st, "shu")) do g_after = g_after + cc.gold end
+  check("multi-region bonus", g_after > g_before, tostring(g_after - g_before))
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

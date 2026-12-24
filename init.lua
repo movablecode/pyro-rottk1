@@ -273,6 +273,7 @@ local function draw_help(t, cols, rows)
     " G        외교 (휴전/동맹)",
     " E        인물 등용 (자유 인물)",
     " T        세율 순환 (10/20/30/40%)",
+    " V        교역 (지역 특산품 판매)",
     " Y        식량정책 순환 (normal/hoard/distribute)",
     " U        승상 임명 (정치 최고 장수)",
     " S        저장 (저장 슬롯 1)",
@@ -682,6 +683,12 @@ function M.on_key(ev)
     M._mode = "rank"
     render()
     return
+  elseif text == "v" or text == "V" then
+    local c = cur_city()
+    if c then
+      local ok, res = engine.trade.trade(M._st, c.id, M._st.player_faction)
+      say(ok and (res and res.msg or "교역 완료") or tostring(res), ok and "ok" or "err")
+    end
   elseif text == "t" or text == "T" then
     local c = cur_city()
     if c then

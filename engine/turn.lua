@@ -107,6 +107,8 @@ function M.end_turn(st)
   if okb2 and bd.tick then bd.tick(st) end
   local okm, dom = pcall(require, "engine.domain")
   if okm and dom.tick then dom.tick(st) end
+  local okt, tr = pcall(require, "engine.trade")
+  if okt and tr.tick then tr.tick(st) end
   local oke, ev = pcall(require, "engine.events")
   local fired = {}
   if oke and ev.tick then fired = ev.tick(st) or {} end
