@@ -47,6 +47,13 @@ local function validate_city_actor(st, city_id, general_id, fallback_stat, facti
   return city, gen, nil
 end
 
+-- M30: faction trait bonus (+10% effect on matching stat key)
+local function trait_bonus(st, faction_id, key)
+  local f = state.get_faction(st, faction_id)
+  if f and f.trait_key == key then return 1.10 end
+  return 1.0
+end
+
 local function gen_stat(gen, key)
   if gen and gen.stats and gen.stats[key] then
     return gen.stats[key]
@@ -71,7 +78,7 @@ function M.develop(st, city_id, general_id, faction_id)
 
   local pol = gen_stat(gen, "pol")
   local before = city.dev
-  local gain = 3 + math.floor(pol / 18)
+  local gain = math.floor((3 + math.floor(pol / 18)) * trait_bonus(st, city.faction_id, "pol"))
   city.gold = math.max(0, city.gold - cost)
   city.dev = clamp(city.dev + gain, 0, 100)
   city.defense = clamp(city.defense + math.floor(gain / 2), 0, 100)
@@ -96,7 +103,7 @@ function M.commerce(st, city_id, general_id, faction_id)
 
   local eff = gen_stat(gen, "pol") * 0.6 + gen_stat(gen, "int") * 0.4
   local before = city.commerce
-  local gain = 3 + math.floor(eff / 18)
+  local gain = math.floor((3 + math.floor(eff / 18)) * trait_bonus(st, city.faction_id, "commerce"))
   city.gold = math.max(0, city.gold - cost)
   city.commerce = clamp(city.commerce + gain, 0, 100)
   city.acted = true

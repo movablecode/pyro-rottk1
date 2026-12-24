@@ -4,6 +4,8 @@
 return {
   {
     id = "shu",
+    trait = "정치",
+    trait_key = "pol",
     name = "촉한",
     color_idx = 16,
     ruler_id = "g001",
@@ -12,6 +14,8 @@ return {
   },
   {
     id = "wei",
+    trait = "군사",
+    trait_key = "ldr",
     name = "위국",
     color_idx = 17,
     ruler_id = "g011",
@@ -20,6 +24,8 @@ return {
   },
   {
     id = "wu",
+    trait = "상업",
+    trait_key = "commerce",
     name = "오국",
     color_idx = 18,
     ruler_id = "g021",
@@ -28,6 +34,8 @@ return {
   },
   {
     id = "yuan",
+    trait = "군사",
+    trait_key = "ldr",
     name = "원소군",
     color_idx = 19,
     ruler_id = "g029",
@@ -36,6 +44,8 @@ return {
   },
   {
     id = "dong",
+    trait = "군사",
+    trait_key = "ldr",
     name = "동탁군",
     color_idx = 20,
     ruler_id = "g030",
@@ -44,6 +54,8 @@ return {
   },
   {
     id = "liu",
+    trait = "정치",
+    trait_key = "pol",
     name = "유표군",
     color_idx = 21,
     ruler_id = "g031",
@@ -52,6 +64,8 @@ return {
   },
   {
     id = "ma",
+    trait = "군사",
+    trait_key = "ldr",
     name = "마등군",
     color_idx = 22,
     ruler_id = "g032",

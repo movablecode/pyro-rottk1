@@ -670,6 +670,17 @@ do
   check("shu/wei are not allies", engine.diplomacy.allied(st, "shu", "wei") == false)
 end
 
+-- ------------------------------------------------------------ M30 faction traits
+do
+  local st = engine.new({ player_faction = "shu", seed = 301 })
+  local f = engine.state.get_faction(st, "shu")
+  check("faction has trait", f.trait ~= nil and f.trait_key ~= nil, tostring(f.trait))
+  local c = engine.state.get_city(st, "c01")
+  local dev0 = c.dev
+  engine.command(st, "develop", "c01", nil)
+  check("develop works with trait", c.dev > dev0, tostring(c.dev - dev0))
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
