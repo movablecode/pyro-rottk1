@@ -51,8 +51,9 @@ end
 local function cur_city()
   local list = player_cities()
   if #list == 0 then return nil end
-  local i = ((M._sel - 1) % #list) + 1
-  return list[i]
+  if M._sel > #list then M._sel = #list end
+  if M._sel < 1 then M._sel = 1 end
+  return list[M._sel]
 end
 
 -- ---------------------------------------------------------------- drawing
