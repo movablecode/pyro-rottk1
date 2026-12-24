@@ -268,6 +268,9 @@ end
 
 local function draw_footer(t, cols, rows)
   local keys = " ←→ 도시 D/C/A/R 내정 B 출진 G 외교 E 등용 T 세율 Y 식량 U 임명 N 이동 S 저장 L 불러오기 Space 턴 H 도움 Q 종료"
+  if M._st and M._st.offers and #M._st.offers > 0 then
+    keys = string.format(" [제안 %d] P 수락 / X 거절   %s", #M._st.offers, keys)
+  end
   t.fill(1, rows, cols, 1, COL.panel, COL.bg)
   t.print(1, rows, keys, COL.dim, COL.panel)
   if M._msg ~= "" then
