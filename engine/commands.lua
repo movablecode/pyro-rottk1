@@ -151,7 +151,11 @@ function M.recruit(st, city_id, general_id, amount, faction_id)
   end
 
   -- 인구 상한: 현재 병력과 징병 요청 합이 인구의 60%를 넘지 않음
-  local troop_cap = math.floor(city.pop * 0.6)
+  -- M39: city tier (규모) raises the troop cap: dev>=80 -> x1.15, dev>=60 -> x1.05
+  local tier_mult = 1.0
+  if (city.dev or 0) >= 80 then tier_mult = 1.15
+  elseif (city.dev or 0) >= 60 then tier_mult = 1.05 end
+  local troop_cap = math.floor(city.pop * 0.6 * tier_mult)
   if city.troops >= troop_cap then
     return false, "인구 대비 징병 한도에 도달했습니다."
   end

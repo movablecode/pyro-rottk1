@@ -135,7 +135,8 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
     t.print(x + 2, y + 2, "보유 도시가 없습니다.", COL.warn, COL.panel)
     return
   end
-  t.print(x + 2, y + 1, string.format("%s (%s)", c.name, c.region or "-"), COL.gold, COL.panel)
+  local tier = (c.dev or 0) >= 80 and "대도시" or (c.dev or 0) >= 60 and "중도시" or "소도시"
+  t.print(x + 2, y + 1, string.format("%s (%s) %s", c.name, c.region or "-", tier), COL.gold, COL.panel)
   local f = engine.state.get_faction(st, c.faction_id)
   t.print(x + 2, y + 2, string.format("세력 %s", f and f.name or "-"), COL.dim, COL.panel)
   t.print(x + 2, y + 4, string.format("개발 %3d  상업 %3d  농업 %3d", c.dev, c.commerce, c.agri), COL.ink, COL.panel)
