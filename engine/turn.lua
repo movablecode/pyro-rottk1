@@ -16,7 +16,9 @@ local function settle_city(st, city)
   -- Monthly food harvest: agri factor (higher in autumn months 9..10).
   -- M8 balance: harvest scales with population as well, so a large city
   -- can feed its garrison; upkeep stays proportional but a bit gentler.
-  local season_mult = (st.month == 9 or st.month == 10) and 1.35 or 1.0
+  local season_mult = 1.0
+  if st.month == 9 or st.month == 10 then season_mult = 1.35
+  elseif st.month == 12 or st.month == 1 or st.month == 2 then season_mult = 0.85 end
   local food_in = math.floor((city.agri * 13 + city.pop / 90) * season_mult)
   -- Monthly troop upkeep
   local food_cost = math.floor(city.troops * 0.06)
