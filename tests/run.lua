@@ -965,6 +965,7 @@ do
   local yuan = 0
   for _, c in ipairs(st2.cities) do if c.faction_id == "yuan" then yuan = yuan + 1 end end
   check("220 scenario removes yuan", yuan == 0, tostring(yuan))
+  check("220 scenario has 3 factions", #engine.state.alive_factions(st2) == 3, tostring(#engine.state.alive_factions(st2)))
 end
 
 -- ------------------------------------------------------------ M9 start screen

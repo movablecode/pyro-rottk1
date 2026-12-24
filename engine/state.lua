@@ -137,8 +137,9 @@ function M.new(opts)
     end
   elseif opts.scenario == "late" then
     for _, c in ipairs(st.cities) do
-      if c.faction_id == "yuan" then c.faction_id = "wei" end
+      if c.faction_id == "yuan" or c.faction_id == "dong" then c.faction_id = "wei" end
       if c.faction_id == "liu" then c.faction_id = "wu" end
+      if c.faction_id == "ma" then c.faction_id = "wei" end
     end
   end
 
