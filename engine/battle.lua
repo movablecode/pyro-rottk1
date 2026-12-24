@@ -19,6 +19,21 @@ local function luck_factor(rng)
   return 0.85 + rng:float() * 0.30
 end
 
+-- M90: rough win probability for an attack (0..100) for UI display
+function M.estimate(st, from_city_id, to_city_id, troops, attacker_general_id)
+  local from_c = state.get_city(st, from_city_id)
+  local to_c = state.get_city(st, to_city_id)
+  if not from_c or not to_c then return 50 end
+  local send = math.floor(tonumber(troops) or 0)
+  local att_gen = attacker_general_id and state.get_general(st, attacker_general_id)
+    or state.best_general(st, from_city_id, "ldr")
+  local def_gen = state.best_general(st, to_city_id, "ldr")
+  local ap = send * general_combat_bonus(att_gen)
+  local dp = math.max(1, to_c.troops) * general_combat_bonus(def_gen) * (1.0 + (to_c.defense / 100) * 0.55)
+  local ratio = ap / math.max(1, dp)
+  return math.max(1, math.min(99, math.floor(50 * ratio + 10)))
+end
+
 function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opts)
   opts = opts or {}
   if st.status ~= "playing" then

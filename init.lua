@@ -1003,12 +1003,13 @@ function M.start_battle(from_id, to_id, troops)
       return true
     end
   end
+  local est = engine.battle.estimate(M._st, from_id, to_id, troops or 2000, nil)
   local ok, b = engine.tactics.start(M._st, from_id, to_id, troops or 2000, nil)
   if not ok then say(tostring(b), "err"); return false end
+  say(string.format("전투 시작 — 승산 약 %d%%", est), "ok")
   M._battle = b
   M._mode = "battle"
   M._cur = 1
-  say("전투 시작", "ok")
   render()
   return true
 end
