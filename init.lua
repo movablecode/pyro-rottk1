@@ -343,7 +343,7 @@ local function draw_help(t, cols, rows)
     " O        외교 현황 (관계·동맹)",
     " K        최근 기록 (로그)",
     " 1        내 도시 목록",
-    " B        출진 (인접 적 도시 → 전투 화면)",
+    " B        출진 50% (Shift+B 75%, 인접 적 도시 → 전투)",
     " Enter    도시 상세",
     " H        이 도움말",
     " Q / Esc  종료",
@@ -880,7 +880,8 @@ function M.on_key(ev)
       for _, nid in ipairs(c.neighbors or {}) do
         local nc = engine.state.get_city(M._st, nid)
         if nc and nc.faction_id ~= c.faction_id then
-          M.start_battle(c.id, nid, math.floor(c.troops * 0.5))
+          local ratio = ev.shift and 0.75 or 0.5
+          M.start_battle(c.id, nid, math.floor(c.troops * ratio))
           return
         end
       end
