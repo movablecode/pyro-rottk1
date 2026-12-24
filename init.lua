@@ -384,7 +384,8 @@ local function draw_battle(t, cols, rows)
     local sel = (i == M._cur)
     local bar_n = math.max(0, math.floor((u.hp / math.max(1, u.max_hp)) * 8))
     local bar = string.rep("#", bar_n) .. string.rep("-", 8 - bar_n)
-    t.print(ux, 3 + i, string.format("%s %-10s %s %d", sel and ">" or " ", u.name:sub(1, 12), bar, u.hp), sel and COL.white or COL.ink, COL.bg)
+    local tname = u.type == "inf" and "보" or u.type == "cav" and "기" or "궁"
+    t.print(ux, 3 + i, string.format("%s %s %-10s %s %d", sel and ">" or " ", tname, u.name:sub(1, 12), bar, u.hp), sel and COL.white or COL.ink, COL.bg)
   end
   local u = list[M._cur]
   if u then
