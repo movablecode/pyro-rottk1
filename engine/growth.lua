@@ -28,9 +28,13 @@ function M.gain(st, general_id, amount)
     if key == "war" and g.stats.war < 100 then
       g.stats.war = g.stats.war + 1
       gained[#gained + 1] = "무력"
+      local stt = st
+      if stt and stt.logs then state.log(stt, string.format("%s 성장 — 무력 %d", g.name, g.stats.war)) end
     elseif key == "ldr" and g.stats.ldr < 100 then
       g.stats.ldr = g.stats.ldr + 1
       gained[#gained + 1] = "통솔"
+      local stt = st
+      if stt and stt.logs then state.log(stt, string.format("%s 성장 — 통솔 %d", g.name, g.stats.ldr)) end
     else
       break
     end
