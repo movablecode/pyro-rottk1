@@ -1,5 +1,10 @@
 # CHANGELOG — ROTTK-1
 
+## v0.120.2 — 2026-12-25
+- fix: `tui.fill`/`tui.box` argument counts (`ch` / `title`) — runtime color nil error in `draw_start` (`81cb5c1`).
+- fix: `t.clear` fg/bg order, `pyro.alert` 2-arg signature, battle `Space` key handling.
+- 197 tests passing.
+
 ## v0.120.1 — 2026-12-25
 - `pyro.command("rottk1:play", M.open, "ROTTK-1: Play")` 등록 누락 수정(실행 시 창이 열리지 않던 버그 해결).
 - `M.open` 내 `pyro.tui.open` 호출을 `pcall`로 감싸고 실패 시 `pyro.alert`로 오류 메시지를 표시하도록 보강.

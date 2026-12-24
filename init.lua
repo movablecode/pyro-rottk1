@@ -496,7 +496,7 @@ local function render()
   local t = tui()
   if not t then return end
   local cols, rows = M.COLS, M.ROWS
-  t.clear(COL.bg, COL.ink)
+  t.clear(COL.ink, COL.bg)
   if M._mode == "start" then
     draw_start(t, cols, rows)
     draw_footer(t, cols, rows)
@@ -1063,7 +1063,7 @@ function M.on_battle_key(ev)
   end
   local list = side_units(b, b.side)
   local u = list[M._cur]
-  if key == "Space" then
+  if key == "Space" or text == " " then
     engine.tactics.end_side(b)
     M._cur = 1
     render(); return
@@ -1138,7 +1138,7 @@ function M.open(opts)
   opts = opts or {}
   if not engine then
     local err = "engine 모듈을 불러오지 못했습니다."
-    if pyro and pyro.alert then pyro.alert("ROTTK-1: " .. err) end
+    if pyro and pyro.alert then pyro.alert("ROTTK-1", err) end
     return nil, err
   end
   M._seed = opts.seed or 20261225
@@ -1159,7 +1159,7 @@ function M.open(opts)
   if not ok then
     M._open = false
     local msg = "창 열기 실패: " .. tostring(err)
-    if pyro and pyro.alert then pyro.alert("ROTTK-1: " .. msg) end
+    if pyro and pyro.alert then pyro.alert("ROTTK-1", msg) end
     return nil, msg
   end
   M._open = true

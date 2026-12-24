@@ -50,8 +50,8 @@ _G.pyro = {
   command = function(name, fn, desc)
     registered_commands[name] = { fn = fn, desc = desc }
   end,
-  alert = function(msg)
-    alerts[#alerts + 1] = tostring(msg)
+  alert = function(title, body)
+    alerts[#alerts + 1] = { title = tostring(title), body = tostring(body) }
   end,
 }
 
@@ -69,7 +69,7 @@ do
   local res, err = ui.open({ skip_start = true, seed = 1 })
   mock_tui.open = orig_open
   check("open failure returns nil and err", res == nil and type(err) == "string" and err:find("mock open boom", 1, true) ~= nil, tostring(err))
-  check("open failure triggers alert", #alerts == alerts_before + 1 and alerts[#alerts]:find("mock open boom", 1, true) ~= nil, tostring(alerts[#alerts]))
+  check("open failure triggers alert", #alerts == alerts_before + 1 and alerts[#alerts].title == "ROTTK-1" and alerts[#alerts].body:find("mock open boom", 1, true) ~= nil, tostring(alerts[#alerts] and alerts[#alerts].body))
 end
 
 -- ------------------------------------------------------------ engine tests
