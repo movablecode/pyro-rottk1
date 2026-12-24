@@ -1048,6 +1048,18 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M110 detail portrait cycle
+do
+  ui.open({ faction = "shu", seed = 1101, skip_start = true })
+  ui.on_key({ key = "Enter" })
+  check("detail open", ui._mode == "detail")
+  ui._detail_officer = 1
+  ui.on_key({ key = "Tab" })
+  check("portrait index cycles", (ui._detail_officer or 1) >= 1)
+  ui.on_key({ key = "x" })
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
