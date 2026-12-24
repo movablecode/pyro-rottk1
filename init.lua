@@ -895,6 +895,7 @@ function M.open(opts)
     return nil, "engine 모듈을 불러오지 못했습니다."
   end
   M._seed = opts.seed or 20261225
+  M._office = 1
   M._start_faction = 1
   M._start_diff = opts.difficulty or "normal"
   M._st = nil
