@@ -887,6 +887,26 @@ do
   check("revolt can happen at extreme unrest", revolted == true)
 end
 
+-- ------------------------------------------------------------ M52 unowned city occupation
+do
+  local st = engine.new({ player_faction = "shu", seed = 521 })
+  local to_c = engine.state.get_city(st, "c08")
+  to_c.faction_id = nil
+  to_c.troops = 300
+  local ok, b = engine.tactics.start(st, "c02", "c08", 5000, nil)
+  check("can attack unowned city", ok == true, tostring(b))
+  if ok then
+    engine.tactics.end_side(b)
+    local g = 0
+    while not b.over and g < 300 do g = g + 1; engine.ai_tactics.run_side(b, engine.tactics) end
+    check("unowned battle ends", b.over == true)
+    if b.over then
+      engine.tactics.finish(st, b)
+      check("unowned city occupied", to_c.faction_id == "shu", tostring(to_c.faction_id))
+    end
+  end
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

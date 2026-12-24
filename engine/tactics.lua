@@ -140,6 +140,8 @@ function M.start(st, from_city_id, to_city_id, troops, attacker_general_id, opts
   if from_c.faction_id == to_c.faction_id then
     return false, "같은 세력의 도시는 공격할 수 없습니다."
   end
+  -- M52: an unowned (revolted) city can be occupied by sending troops
+  local unowned = (to_c.faction_id == nil)
   if from_c.acted then
     return false, from_c.name .. "은(는) 이번 달에 이미 행동했습니다."
   end
