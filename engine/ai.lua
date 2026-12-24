@@ -79,11 +79,12 @@ function M.evaluate_city(st, city_id)
   end
 
   -- Domestic candidates
+  local surplus = math.min(20, math.floor((city.gold or 0) / 500))
   if city.gold >= commands.COSTS.develop.gold and city.dev < 100 then
     candidates[#candidates + 1] = {
       kind = "develop",
       city_id = city.id,
-      score = (22 + (100 - city.dev) * 0.45) * policy.economy_mult(st) + noise(st),
+      score = (22 + (100 - city.dev) * 0.45 + surplus) * policy.economy_mult(st) + noise(st),
     }
   end
   if city.gold >= commands.COSTS.commerce.gold and city.commerce < 100 then
