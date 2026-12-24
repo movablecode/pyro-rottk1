@@ -290,7 +290,7 @@ local function draw_help(t, cols, rows)
     " T        세율 순환 (10/20/30/40%)",
     " V        교역 (지역 특산품 판매)",
     " Y        식량정책 순환 (normal/hoard/distribute)",
-    " U        승상 임명 (정치 최고 장수)",
+    " U        직위 임명 순환 (승상→대장군→군사)",
     " S        저장 (현재 슬롯)",
     " L        불러오기 (현재 슬롯)",
     " 0        저장 슬롯 순환 (1/2/3)",
@@ -738,10 +738,14 @@ function M.on_key(ev)
   elseif text == "u" or text == "U" then
     local c = cur_city()
     if c then
-      local g = engine.state.best_general(M._st, c.id, "pol")
+      M._office = M._office or 1
+      local offices = engine.domain.OFFICES
+      local o = offices[((M._office - 1) % #offices) + 1]
+      local g = engine.state.best_general(M._st, c.id, o.stat)
       if g then
-        local ok, res = engine.domain.appoint(M._st, M._st.player_faction, "chancellor", g.id)
+        local ok, res = engine.domain.appoint(M._st, M._st.player_faction, o.key, g.id)
         say(ok and res or tostring(res), ok and "ok" or "err")
+        M._office = M._office + 1
       else
         say("임명할 장수가 없습니다.", "err")
       end

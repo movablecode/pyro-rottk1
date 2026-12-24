@@ -812,6 +812,19 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M45 offices
+do
+  ui.open({ faction = "shu", seed = 451, skip_start = true })
+  ui.on_key({ text = "u" })
+  local court = ui._st.court and ui._st.court["shu"] or {}
+  check("first office appointed", court.chancellor ~= nil)
+  ui.on_key({ text = "u" })
+  check("second office appointed", court.marshal ~= nil)
+  ui.on_key({ text = "u" })
+  check("third office appointed", court.strategist ~= nil)
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
