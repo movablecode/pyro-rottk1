@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.121.0 — 2026-12-25 (G6: `pyro.game` 2D Renderer Rewrite)
+- Replaced the entire `pyro.tui` cell-grid UI with `pyro.game` 640×480 2D pixel rendering (`src/render.lua`, `src/input.lua`, rewritten `init.lua`).
+- Zero `pyro.tui` dependencies remain.
+- Added pixel tilemap world map (`assets/tiles/world_tiles.png`, 64×16 4-tile sheet), roads, faction-colored city nodes, blend/alpha highlight, bitmap Hangul/ASCII labels, right-panel 64×64 portraits (with visible warning box on load failure), clickable command bar, and battle/detail/help/start/gameover screens.
+- Added input/state machine with keyboard + logical-px mouse click support and `Ctrl+0` / `Ctrl+K` (`key_mode`) integration.
+- Preserved all 19 pure-Lua `engine/` modules, `data/`, and 528 portrait PNGs.
+- Added headless G6 test suite (`tests/run_g6.lua`: `22 passed, 0 failed`).
+
 ## v0.120.4 — 2026-12-25
 - fix: remove opaque `px.fill_rect`/`rect` map background (z-order hid cell text).
 - fix: convert map, legend, portraits, and battle tiles from cell coords to logical px (fixes tiny 84x31 map stamp).

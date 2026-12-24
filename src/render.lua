@@ -1,0 +1,1034 @@
+-- src/render.lua — 2D pixel renderer for ROTTK-1 using pyro.game (G6).
+-- Pure Lua (LuaJIT 5.1 compatible). Zero dependency on pyro.tui.
+
+local M = {}
+M.__index = M
+
+M.W = 640
+M.H = 480
+M.MAP_COLS = 27
+M.MAP_ROWS = 22
+M.TILE_SIZE = 16
+M.MAP_RECT = { x = 8, y = 36, w = 432, h = 352 }
+M.PANEL_RECT = { x = 448, y = 36, w = 184, h = 352 }
+M.HUD_RECT = { x = 0, y = 0, w = 640, h = 30 }
+M.CMD_RECT = { x = 0, y = 396, w = 640, h = 84 }
+
+M.BUTTONS = {
+  { id = "develop",  label = "[1]개발",    x = 8,   y = 402, w = 80,  h = 24 },
+  { id = "commerce", label = "[2]상업",    x = 92,  y = 402, w = 80,  h = 24 },
+  { id = "agri",     label = "[3]농업",    x = 176, y = 402, w = 80,  h = 24 },
+  { id = "recruit",  label = "[4]징병",    x = 260, y = 402, w = 80,  h = 24 },
+  { id = "fortify",  label = "[5]축성",    x = 344, y = 402, w = 80,  h = 24 },
+  { id = "attack",   label = "[6]출진",    x = 428, y = 402, w = 80,  h = 24 },
+  { id = "end_turn", label = "[Space]턴",  x = 512, y = 402, w = 120, h = 24 },
+}
+
+-- Color palette
+local COL_BG          = "#0d1117"
+local COL_PANEL       = "#161b22"
+local COL_PANEL_ALT   = "#1c2333"
+local COL_BORDER      = "#30363d"
+local COL_BORDER_HI   = "#58a6ff"
+local COL_GOLD        = "#e5c07b"
+local COL_TEXT        = "#f0f6fc"
+local COL_MUTED       = "#8b949e"
+local COL_ROAD        = "#4f6a82"
+local COL_ROAD_HI     = "#e5c07b"
+local COL_PLAYER      = "#ffd400"
+local COL_ENEMY       = "#f85149"
+local COL_NEUTRAL     = "#8b949e"
+local COL_GREEN       = "#56d364"
+local COL_BLUE        = "#388bfd"
+local COL_WARN_BG     = "#3a1414"
+local COL_BTN_BG      = "#21262d"
+local COL_BTN_TURN    = "#1f3a5f"
+
+-- Fallback tile colors if tileset PNG cannot be loaded
+local TILE_COLORS = {
+  [1] = "#2c4a2e", -- grass
+  [2] = "#1e3a24", -- forest
+  [3] = "#4a4e57", -- mountain
+  [4] = "#1f3b5c", -- river / sea
+}
+
+local FACTION_COLORS = {
+  shu  = "#56d364",
+  wei  = "#58a6ff",
+  wu   = "#ff7b72",
+  yuan = "#e5c07b",
+  dong = "#d2a8ff",
+  liu  = "#79c0ff",
+  ma   = "#ffa657",
+}
+
+local DIFF_LABELS = {
+  easy   = "쉬움",
+  normal = "보통",
+  hard   = "어려움",
+}
+
+-- UTF-8 continuation-byte-safe substring (LuaJIT / Lua 5.1 compatible)
+local function u8sub(s, max_chars)
+  if type(s) ~= "string" then
+    s = tostring(s or "")
+  end
+  if max_chars <= 0 then
+    return ""
+  end
+  local i = 1
+  local len = #s
+  local count = 0
+  while i <= len and count < max_chars do
+    local b = string.byte(s, i)
+    if b < 0x80 then
+      i = i + 1
+    elseif b < 0xE0 then
+      i = i + 2
+    elseif b < 0xF0 then
+      i = i + 3
+    else
+      i = i + 4
+    end
+    count = count + 1
+  end
+  -- Guard against slicing mid-sequence on malformed tail
+  while i <= len do
+    local b = string.byte(s, i)
+    if b and b >= 0x80 and b < 0xC0 then
+      i = i + 1
+    else
+      break
+    end
+  end
+  return string.sub(s, 1, i - 1)
+end
+
+local function trim_slash(path)
+  if type(path) ~= "string" or path == "" then
+    return "."
+  end
+  return (path:gsub("[/\\]+$", ""))
+end
+
+local function join_path(root, rel)
+  if root == "." then
+    return rel
+  end
+  return root .. "/" .. rel
+end
+
+local function short_city_name(name)
+  return u8sub(name or "?", 2)
+end
+
+local function format_num(n)
+  n = math.floor(tonumber(n) or 0)
+  if n >= 10000 then
+    return string.format("%.1fk", n / 1000)
+  end
+  return tostring(n)
+end
+
+local function generate_terrain(cols, rows)
+  local map = {}
+  for r = 0, rows - 1 do
+    for c = 0, cols - 1 do
+      local idx = r * cols + c + 1
+      local nx = c / math.max(1, cols - 1)
+      local ny = r / math.max(1, rows - 1)
+      local h = math.sin(c * 0.43 + r * 0.27) * 0.5 + math.cos(c * 0.19 - r * 0.51) * 0.5
+      local tile = 1 -- grass
+
+      -- Eastern coast & southern sea
+      if nx > 0.90 and ny > 0.30 then
+        tile = 4
+      elseif ny > 0.91 and nx > 0.48 then
+        tile = 4
+      -- Yangtze river band
+      elseif math.abs(ny - (0.64 + math.sin(nx * 5.2) * 0.04)) < 0.032 and nx > 0.34 then
+        tile = 4
+      -- Yellow river band
+      elseif math.abs(ny - (0.31 + math.cos(nx * 6.0) * 0.035)) < 0.028 and nx > 0.24 and nx < 0.86 then
+        tile = 4
+      -- Western & northwestern mountains
+      elseif nx < 0.20 and ny < 0.65 then
+        tile = 3
+      elseif nx < 0.13 and ny < 0.85 then
+        tile = 3
+      elseif (nx > 0.33 and nx < 0.44 and ny > 0.43 and ny < 0.52) then
+        tile = 3 -- Qinling pass
+      elseif h > 0.58 and ny < 0.35 then
+        tile = 3
+      -- Forested hills
+      elseif h > 0.22 then
+        tile = 2
+      end
+
+      map[idx] = tile
+    end
+  end
+  return map
+end
+
+local function list_factions(ctx)
+  if ctx and ctx.st and ctx.st.factions and #ctx.st.factions > 0 then
+    return ctx.st.factions
+  end
+  local ok, f = pcall(require, "data.factions")
+  if ok and type(f) == "table" and #f > 0 then
+    return f
+  end
+  return { { id = "shu", name = "촉한", trait = "정치" } }
+end
+
+local function get_faction(st, faction_id)
+  if not st or not faction_id then return nil end
+  if st._faction_map and st._faction_map[faction_id] then
+    return st._faction_map[faction_id]
+  end
+  if st.factions then
+    for _, f in ipairs(st.factions) do
+      if f.id == faction_id then return f end
+    end
+  end
+  return nil
+end
+
+local function get_city(st, city_id)
+  if not st or not city_id then return nil end
+  if st._city_map and st._city_map[city_id] then
+    return st._city_map[city_id]
+  end
+  if st.cities then
+    for _, c in ipairs(st.cities) do
+      if c.id == city_id then return c end
+    end
+  end
+  return nil
+end
+
+local function is_capital(st, city)
+  if not st or not city then return false end
+  if city.is_capital then return true end
+  local f = get_faction(st, city.faction_id)
+  return f and f.capital_id == city.id or false
+end
+
+local function city_generals(engine, st, city_id, faction_id)
+  if engine and engine.state and type(engine.state.city_generals) == "function" then
+    local ok, list = pcall(engine.state.city_generals, st, city_id, faction_id)
+    if ok and type(list) == "table" then
+      return list
+    end
+  end
+  local out = {}
+  if st and st.generals then
+    for _, g in ipairs(st.generals) do
+      if g.city_id == city_id and (faction_id == nil or g.faction_id == faction_id) then
+        out[#out + 1] = g
+      end
+    end
+  end
+  return out
+end
+
+local function player_cities(engine, st)
+  if not st then return {} end
+  if engine and engine.state and type(engine.state.faction_cities) == "function" then
+    local ok, list = pcall(engine.state.faction_cities, st, st.player_faction)
+    if ok and type(list) == "table" then
+      return list
+    end
+  end
+  local out = {}
+  for _, c in ipairs(st.cities or {}) do
+    if c.faction_id == st.player_faction then
+      out[#out + 1] = c
+    end
+  end
+  return out
+end
+
+local function selected_city(engine, ctx)
+  local st = ctx and ctx.st
+  if not st then return nil end
+  local pcs = player_cities(engine, st)
+  if #pcs == 0 then
+    return st.cities and st.cities[1] or nil
+  end
+  local idx = math.floor(tonumber(ctx.sel) or 1)
+  if idx < 1 then idx = 1 elseif idx > #pcs then idx = #pcs end
+  return pcs[idx]
+end
+
+local function attack_targets(engine, ctx, cur)
+  local st = ctx and ctx.st
+  if not st or not cur then return {} end
+  local out = {}
+  for _, nid in ipairs(cur.neighbors or {}) do
+    local nc = get_city(st, nid)
+    if nc and nc.faction_id ~= st.player_faction then
+      out[#out + 1] = nc
+    end
+  end
+  return out
+end
+
+local function faction_summary(engine, st)
+  local pcs = player_cities(engine, st)
+  local troops, gold, food = 0, 0, 0
+  for _, c in ipairs(pcs) do
+    troops = troops + (c.troops or 0)
+    gold = gold + (c.gold or 0)
+    food = food + (c.food or 0)
+  end
+  return #pcs, troops, gold, food
+end
+
+function M.new(opts)
+  opts = opts or {}
+  local g = opts.game
+  if not g and type(rawget(_G, "pyro")) == "table" then
+    g = _G.pyro.game
+  end
+  local self = setmetatable({
+    game = g,
+    engine = opts.engine,
+    asset_root = trim_slash(opts.asset_root or "."),
+    tileset_handle = nil,
+    tilemap_handle = nil,
+    tiles_err = nil,
+    assets_initialized = false,
+    terrain = nil,
+    portraits = {},
+  }, M)
+  return self
+end
+
+function M:init_assets()
+  if self.assets_initialized then
+    return self.tilemap_handle ~= nil, self.tiles_err
+  end
+  self.assets_initialized = true
+  self.terrain = generate_terrain(M.MAP_COLS, M.MAP_ROWS)
+
+  local g = self.game
+  if not g then
+    self.tiles_err = "no game api"
+    return false, self.tiles_err
+  end
+
+  local tile_path = join_path(self.asset_root, "assets/tiles/world_tiles.png")
+  if type(g.load_sprite) == "function" then
+    local h, w_or_err = g.load_sprite(tile_path)
+    if h then
+      self.tileset_handle = h
+      if type(g.tilemap) == "function" then
+        local ok, tm = pcall(g.tilemap, {
+          tileset = h,
+          tile_w = M.TILE_SIZE,
+          tile_h = M.TILE_SIZE,
+          cols = M.MAP_COLS,
+          rows = M.MAP_ROWS,
+        })
+        if ok and tm then
+          self.tilemap_handle = tm
+          self.tiles_err = nil
+          return true, nil
+        end
+        self.tiles_err = "tilemap init failed"
+      end
+    else
+      self.tiles_err = tostring(w_or_err or "world_tiles.png load failed")
+    end
+  else
+    self.tiles_err = "load_sprite unavailable"
+  end
+
+  return false, self.tiles_err
+end
+
+function M:load_portrait(portrait_id)
+  if not portrait_id or portrait_id == "" then
+    return nil, "missing portrait_id"
+  end
+  local cached = self.portraits[portrait_id]
+  if cached then
+    return cached.handle, cached.err
+  end
+  local g = self.game
+  if not g or type(g.load_sprite) ~= "function" then
+    local err = "load_sprite unavailable"
+    self.portraits[portrait_id] = { handle = nil, err = err }
+    return nil, err
+  end
+  local path = join_path(self.asset_root, "assets/portraits/" .. tostring(portrait_id) .. ".png")
+  local ok, h, w_or_err = pcall(g.load_sprite, path)
+  if ok and h then
+    self.portraits[portrait_id] = { handle = h, err = nil }
+    return h, nil
+  end
+  local err
+  if not ok then
+    err = tostring(h)
+  else
+    err = tostring(w_or_err or "load failed")
+  end
+  self.portraits[portrait_id] = { handle = nil, err = err }
+  return nil, err
+end
+
+function M:city_pos(c)
+  local mr = M.MAP_RECT
+  local pad_x, pad_y = 20, 18
+  local nx = tonumber(c and c.x) or 0.5
+  local ny = tonumber(c and c.y) or 0.5
+  local cx = math.floor(mr.x + pad_x + nx * (mr.w - pad_x * 2) + 0.5)
+  local cy = math.floor(mr.y + pad_y + ny * (mr.h - pad_y * 2) + 0.5)
+  return cx, cy
+end
+
+function M:hit_city(st, mx, my)
+  if not st or not st.cities then return nil end
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local best_city, best_d2 = nil, 14 * 14
+  for _, c in ipairs(st.cities) do
+    local cx, cy = self:city_pos(c)
+    local dx = mx - cx
+    local dy = my - cy
+    local d2 = dx * dx + dy * dy
+    if d2 <= best_d2 then
+      best_d2 = d2
+      best_city = c
+    end
+  end
+  return best_city
+end
+
+function M:hit_button(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  for _, b in ipairs(M.BUTTONS) do
+    if mx >= b.x and mx < b.x + b.w and my >= b.y and my < b.y + b.h then
+      return b.id
+    end
+  end
+  return nil
+end
+
+function M:dispose()
+  local g = self.game
+  if g and type(g.free_sprite) == "function" then
+    for _, entry in pairs(self.portraits) do
+      if entry.handle then
+        pcall(g.free_sprite, entry.handle)
+      end
+    end
+    if self.tileset_handle then
+      pcall(g.free_sprite, self.tileset_handle)
+    end
+  end
+  self.portraits = {}
+  self.tileset_handle = nil
+  self.tilemap_handle = nil
+  self.assets_initialized = false
+end
+
+local function draw_portrait_box(self, g, ctx, portrait_id, x, y, size)
+  g.fill(x - 2, y - 2, size + 4, size + 4, COL_BG)
+  local h, err = self:load_portrait(portrait_id)
+  if h and type(g.sprite) == "function" then
+    g.sprite(h, x, y)
+    g.rect(x - 1, y - 1, size + 2, size + 2, COL_GOLD)
+    if ctx then
+      ctx.portrait_warn = nil
+    end
+  else
+    -- Visual warning: never silently ignore missing/corrupt portraits
+    g.fill(x, y, size, size, COL_WARN_BG)
+    g.rect(x - 1, y - 1, size + 2, size + 2, COL_ENEMY)
+    g.text(x + 8, y + 14, "초상화", COL_ENEMY)
+    g.text(x + 16, y + 34, "없음", COL_ENEMY)
+    if ctx then
+      ctx.portrait_warn = tostring(portrait_id or "?") .. ": " .. tostring(err or "load failed")
+    end
+  end
+end
+
+local function draw_hud(g, engine, ctx)
+  local hr = M.HUD_RECT
+  g.fill(hr.x, hr.y, hr.w, hr.h, COL_PANEL)
+  g.line(0, hr.h - 1, M.W - 1, hr.h - 1, COL_BORDER)
+
+  g.text(8, 7, "ROTTK-1", COL_GOLD)
+
+  local st = ctx and ctx.st
+  if st then
+    local date_str = string.format("%d년%d월", st.year or 190, st.month or 1)
+    g.text(80, 7, date_str, COL_TEXT)
+
+    local cnt, troops, gold, food = faction_summary(engine, st)
+    local summary = string.format("도시:%d 병:%s 금:%s 식:%s",
+      cnt, format_num(troops), format_num(gold), format_num(food))
+    g.text(176, 7, summary, COL_MUTED)
+  else
+    g.text(84, 7, "삼국지 2D 전략", COL_MUTED)
+  end
+
+  local km = false
+  if type(g.key_mode) == "function" then
+    local ok, v = pcall(g.key_mode)
+    if ok then km = v and true or false end
+  end
+  local bx, by, bw, bh = 582, 5, 50, 20
+  g.fill(bx, by, bw, bh, km and COL_BLUE or COL_BTN_BG)
+  g.rect(bx, by, bw, bh, km and COL_TEXT or COL_BORDER)
+  g.text(bx + 5, by + 2, "[KEY]", km and COL_TEXT or COL_MUTED)
+end
+
+local function draw_tilemap_bg(self, g)
+  local mr = M.MAP_RECT
+  g.fill(mr.x, mr.y, mr.w, mr.h, "#112233")
+  g.clip(mr.x, mr.y, mr.w, mr.h)
+
+  if self.tilemap_handle and type(g.tiles) == "function" then
+    g.tiles(self.tilemap_handle, self.terrain, -mr.x, -mr.y)
+  else
+    -- Procedural fallback when PNG tileset cannot be opened
+    local ts = M.TILE_SIZE
+    local map = self.terrain or {}
+    for r = 0, M.MAP_ROWS - 1 do
+      for c = 0, M.MAP_COLS - 1 do
+        local t = map[r * M.MAP_COLS + c + 1] or 1
+        g.fill(mr.x + c * ts, mr.y + r * ts, ts, ts, TILE_COLORS[t] or "#2c4a2e")
+      end
+    end
+  end
+end
+
+local function draw_map_view(self, g, ctx, cur, targets_map, active_target)
+  local st = ctx and ctx.st
+  local mr = M.MAP_RECT
+
+  draw_tilemap_bg(self, g)
+
+  if st and st.cities then
+    -- 1. Road connections
+    local drawn = {}
+    for _, c in ipairs(st.cities) do
+      local x1, y1 = self:city_pos(c)
+      for _, nid in ipairs(c.neighbors or {}) do
+        local key = c.id < nid and (c.id .. "-" .. nid) or (nid .. "-" .. c.id)
+        if not drawn[key] then
+          drawn[key] = true
+          local nc = get_city(st, nid)
+          if nc then
+            local x2, y2 = self:city_pos(nc)
+            local hi = cur and (c.id == cur.id or nc.id == cur.id)
+            g.line(x1, y1, x2, y2, hi and COL_ROAD_HI or COL_ROAD)
+          end
+        end
+      end
+    end
+
+    -- 2. Selected city glow using blend("add") + alpha(0.35), then restore
+    if cur then
+      local cx, cy = self:city_pos(cur)
+      if type(g.blend) == "function" then g.blend("add") end
+      if type(g.alpha) == "function" then g.alpha(0.35) end
+      g.fill_circle(cx, cy, 12, COL_PLAYER)
+      g.circle(cx, cy, 15, COL_TEXT)
+      if type(g.blend) == "function" then g.blend("alpha") end
+      if type(g.alpha) == "function" then g.alpha(1.0) end
+    end
+
+    -- 3. Attack target pulse highlight
+    if targets_map then
+      for tid, _ in pairs(targets_map) do
+        local tc = get_city(st, tid)
+        if tc then
+          local tx, ty = self:city_pos(tc)
+          local is_act = active_target and active_target.id == tid
+          if type(g.blend) == "function" then g.blend("add") end
+          if type(g.alpha) == "function" then g.alpha(is_act and 0.45 or 0.25) end
+          g.fill_circle(tx, ty, is_act and 13 or 10, COL_ENEMY)
+          if type(g.blend) == "function" then g.blend("alpha") end
+          if type(g.alpha) == "function" then g.alpha(1.0) end
+        end
+      end
+    end
+
+    -- 4. City markers
+    for _, c in ipairs(st.cities) do
+      local cx, cy = self:city_pos(c)
+      local color = COL_NEUTRAL
+      if c.faction_id == st.player_faction then
+        color = COL_PLAYER
+      elseif c.faction_id then
+        color = COL_ENEMY
+      end
+      g.fill_circle(cx, cy, 5, color)
+      g.circle(cx, cy, 6, COL_BG)
+      if is_capital(st, c) then
+        g.circle(cx, cy, 8, COL_GOLD)
+      end
+      if cur and c.id == cur.id then
+        g.circle(cx, cy, 9, COL_TEXT)
+      end
+      if active_target and c.id == active_target.id then
+        g.circle(cx, cy, 10, COL_GOLD)
+      end
+    end
+
+    -- 5. City names clipped inside MAP_RECT
+    for _, c in ipairs(st.cities) do
+      local cx, cy = self:city_pos(c)
+      local label = short_city_name(c.name)
+      local lx = cx - 16
+      local ly = cy + 7
+      if lx < mr.x + 2 then lx = mr.x + 2 end
+      if lx + 34 > mr.x + mr.w - 2 then lx = mr.x + mr.w - 36 end
+      if ly + 16 > mr.y + mr.h - 2 then ly = cy - 22 end
+      g.fill(lx - 1, ly + 1, 34, 14, "#0d1117b0")
+      local tcol = (cur and c.id == cur.id) and COL_GOLD or COL_TEXT
+      if active_target and c.id == active_target.id then
+        tcol = COL_ENEMY
+      end
+      g.text(lx, ly, label, tcol)
+    end
+  end
+
+  g.clip()
+  g.rect(mr.x, mr.y, mr.w, mr.h, COL_BORDER)
+end
+
+local function draw_info_panel(self, g, ctx, cur)
+  local pr = M.PANEL_RECT
+  g.fill(pr.x, pr.y, pr.w, pr.h, COL_PANEL)
+  g.rect(pr.x, pr.y, pr.w, pr.h, COL_BORDER)
+
+  if not cur or not ctx or not ctx.st then
+    g.text(pr.x + 12, pr.y + 24, "도시 없음", COL_MUTED)
+    return
+  end
+
+  local st = ctx.st
+  local gens = city_generals(self.engine, st, cur.id, cur.faction_id)
+  local lead = gens[1]
+  local pid = lead and (lead.portrait_id or lead.id) or nil
+
+  -- Portrait slot 64x64 at (460, 48)
+  draw_portrait_box(self, g, ctx, pid, 460, 48, 64)
+
+  -- Right of portrait: city name & faction
+  local fac = get_faction(st, cur.faction_id)
+  local fcol = FACTION_COLORS[cur.faction_id] or COL_MUTED
+  g.text(532, 48, u8sub(cur.name or "?", 5), COL_GOLD)
+  g.text(532, 68, u8sub(fac and fac.name or "중립", 5), fcol)
+  g.text(532, 88, u8sub(cur.region or "", 5), COL_MUTED)
+
+  -- Divider
+  g.line(pr.x + 8, 120, pr.x + pr.w - 8, 120, COL_BORDER)
+
+  -- City stats
+  local sx = pr.x + 10
+  local y = 128
+  local rows = {
+    { "개발", tostring(cur.dev or 0),      "상업", tostring(cur.commerce or 0) },
+    { "농업", tostring(cur.agri or 0),     "방어", tostring(cur.defense or 0) },
+  }
+  for _, row in ipairs(rows) do
+    g.text(sx, y, row[1], COL_MUTED)
+    g.text(sx + 38, y, row[2], COL_TEXT)
+    g.text(sx + 88, y, row[3], COL_MUTED)
+    g.text(sx + 126, y, row[4], COL_TEXT)
+    y = y + 20
+  end
+
+  local res_rows = {
+    { "병력", format_num(cur.troops), COL_PLAYER },
+    { "자금", format_num(cur.gold),   COL_GOLD },
+    { "식량", format_num(cur.food),   COL_GREEN },
+    { "인구", format_num(cur.pop),    COL_TEXT },
+  }
+  for _, r in ipairs(res_rows) do
+    g.text(sx, y, r[1], COL_MUTED)
+    g.text(sx + 56, y, r[2], r[3])
+    y = y + 20
+  end
+
+  -- Lead officer section
+  g.line(pr.x + 8, y + 2, pr.x + pr.w - 8, y + 2, COL_BORDER)
+  y = y + 10
+  if lead then
+    g.text(sx, y, "태수 " .. u8sub(lead.name or "?", 5), COL_GOLD)
+    y = y + 20
+    local st_g = lead.stats or {}
+    g.text(sx, y, string.format("무%d 지%d 정%d", st_g.war or 0, st_g.int or 0, st_g.pol or 0), COL_TEXT)
+    y = y + 18
+    g.text(sx, y, string.format("통%d 매%d 충%d", st_g.ldr or 0, st_g.cha or 0, lead.loyalty or 0), COL_MUTED)
+    y = y + 20
+    g.text(sx, y, string.format("장수 %d명", #gens), COL_MUTED)
+  else
+    g.text(sx, y, "배치 장수 없음", COL_MUTED)
+  end
+
+  if cur.acted then
+    g.fill(pr.x + 10, pr.y + pr.h - 26, 76, 18, COL_BTN_BG)
+    g.rect(pr.x + 10, pr.y + pr.h - 26, 76, 18, COL_BORDER)
+    g.text(pr.x + 16, pr.y + pr.h - 25, "행동완료", COL_MUTED)
+  end
+end
+
+local function draw_command_bar(g, ctx, extra_hint)
+  local cr = M.CMD_RECT
+  g.fill(cr.x, cr.y, cr.w, cr.h, COL_PANEL)
+  g.line(0, cr.y, M.W - 1, cr.y, COL_BORDER)
+
+  for _, b in ipairs(M.BUTTONS) do
+    local bg = b.id == "end_turn" and COL_BTN_TURN or COL_BTN_BG
+    local bd = b.id == "attack" and COL_ENEMY or (b.id == "end_turn" and COL_BORDER_HI or COL_BORDER)
+    g.fill(b.x, b.y, b.w, b.h, bg)
+    g.rect(b.x, b.y, b.w, b.h, bd)
+    g.text(b.x + 8, b.y + 4, b.label, COL_TEXT)
+  end
+
+  -- Last 2 log lines
+  local log1, log2 = "", ""
+  local st = ctx and ctx.st
+  if st and st.logs and #st.logs > 0 then
+    log1 = st.logs[#st.logs] or ""
+    if #st.logs > 1 then
+      log2 = st.logs[#st.logs - 1] or ""
+    end
+  end
+  if ctx and ctx.msg and ctx.msg ~= "" then
+    log2 = log1
+    log1 = ctx.msg
+  end
+  if ctx and ctx.portrait_warn then
+    log2 = "경고: " .. u8sub(ctx.portrait_warn, 32)
+  end
+
+  local mcol = (ctx and ctx.msg_kind == "err") and COL_ENEMY
+    or (ctx and ctx.msg_kind == "ok") and COL_GREEN
+    or COL_TEXT
+  g.text(10, 430, u8sub(log1, 44), mcol)
+  g.text(10, 447, u8sub(log2, 44), COL_MUTED)
+
+  local hint = extra_hint or "←/→ 도시 | 1~6 명령 | Space 턴 | Enter 상세 | ? 도움말 | Q 종료"
+  g.text(10, 464, hint, COL_MUTED)
+end
+
+local function draw_start(g, ctx)
+  g.clear(COL_BG)
+  draw_hud(g, nil, ctx)
+
+  -- Decorative frame
+  g.fill(40, 46, 560, 396, COL_PANEL)
+  g.rect(40, 46, 560, 396, COL_GOLD)
+  g.rect(44, 50, 552, 388, COL_BORDER)
+
+  -- Title
+  g.text(200, 68, "ROTTK-1", COL_GOLD, { scale = 2 })
+  g.text(232, 108, "삼국지 2D 전략", COL_TEXT)
+
+  g.line(70, 134, 570, 134, COL_BORDER)
+
+  -- Faction list
+  g.text(80, 148, "세력 선택 (↑/↓)", COL_GOLD)
+  local factions = list_factions(ctx)
+  local sel = ((tonumber(ctx and ctx.start_faction) or 1) - 1) % #factions + 1
+  local y = 172
+  for i, f in ipairs(factions) do
+    local is_sel = (i == sel)
+    if is_sel then
+      g.fill(78, y - 2, 260, 20, COL_PANEL_ALT)
+      g.rect(78, y - 2, 260, 20, COL_GOLD)
+    end
+    local fc = FACTION_COLORS[f.id] or COL_TEXT
+    local mark = is_sel and "▶ " or "  "
+    g.text(84, y, mark .. u8sub(f.name or f.id, 6), is_sel and COL_GOLD or fc)
+    g.text(220, y, u8sub(f.trait or "", 4), COL_MUTED)
+    y = y + 24
+  end
+
+  -- Difficulty & controls box
+  g.fill(360, 170, 210, 160, COL_PANEL_ALT)
+  g.rect(360, 170, 210, 160, COL_BORDER)
+  local diff = (ctx and ctx.start_diff) or "normal"
+  g.text(378, 186, "난이도 (D 전환)", COL_GOLD)
+  g.text(378, 214, "▶ " .. (DIFF_LABELS[diff] or diff) .. " (" .. diff .. ")", COL_GREEN)
+  g.text(378, 250, "[Enter] 게임 시작", COL_TEXT)
+  g.text(378, 276, "[Q/ESC] 종료", COL_MUTED)
+  g.text(378, 302, "[Ctrl+K] 키모드", COL_MUTED)
+
+  -- Footer
+  g.text(80, 404, (ctx and ctx.msg) or "세력과 난이도를 선택하고 Enter를 누르세요.", COL_MUTED)
+end
+
+local function draw_detail_modal(self, g, ctx, cur)
+  local x, y, w, h = 80, 56, 480, 368
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+
+  if not cur or not ctx or not ctx.st then
+    g.text(x + 20, y + 24, "도시 정보 없음", COL_MUTED)
+    return
+  end
+
+  local st = ctx.st
+  local gens = city_generals(self.engine, st, cur.id, cur.faction_id)
+  local lead = gens[1]
+  local pid = lead and (lead.portrait_id or lead.id) or nil
+
+  draw_portrait_box(self, g, ctx, pid, x + 18, y + 18, 64)
+
+  local fac = get_faction(st, cur.faction_id)
+  g.text(x + 96, y + 18, u8sub(cur.name or "?", 8), COL_GOLD)
+  g.text(x + 96, y + 40, (fac and fac.name or "중립") .. " | " .. (cur.region or ""), FACTION_COLORS[cur.faction_id] or COL_MUTED)
+  g.text(x + 96, y + 62, string.format("병:%d 금:%d 식:%d 인구:%d",
+    cur.troops or 0, cur.gold or 0, cur.food or 0, cur.pop or 0), COL_TEXT)
+
+  g.line(x + 14, y + 96, x + w - 14, y + 96, COL_BORDER)
+  g.text(x + 18, y + 104, string.format("개발 %d   상업 %d   농업 %d   방어 %d",
+    cur.dev or 0, cur.commerce or 0, cur.agri or 0, cur.defense or 0), COL_TEXT)
+
+  g.line(x + 14, y + 128, x + w - 14, y + 128, COL_BORDER)
+  g.text(x + 18, y + 136, string.format("배치 장수 (%d명)", #gens), COL_GOLD)
+
+  local gy = y + 160
+  local max_show = math.min(#gens, 8)
+  for i = 1, max_show do
+    local gen = gens[i]
+    local gs = gen.stats or {}
+    local line = string.format("%-4s  무%2d 지%2d 정%2d 통%2d 매%2d 충%2d",
+      u8sub(gen.name or "?", 4),
+      gs.war or 0, gs.int or 0, gs.pol or 0, gs.ldr or 0, gs.cha or 0, gen.loyalty or 0)
+    if i % 2 == 1 then
+      g.fill(x + 16, gy - 1, w - 32, 18, COL_PANEL_ALT)
+    end
+    g.text(x + 22, gy, line, COL_TEXT)
+    gy = gy + 20
+  end
+  if #gens == 0 then
+    g.text(x + 22, gy, "배치된 장수가 없습니다.", COL_MUTED)
+  end
+
+  g.text(x + 18, y + h - 26, "[ESC/Enter] 닫기   클릭해도 닫힙니다", COL_MUTED)
+end
+
+local function draw_battle_view(g, ctx)
+  g.clear(COL_BG)
+  draw_hud(g, nil, ctx)
+
+  local cols, rows = 12, 8
+  local cw, ch = 36, 36
+  local ox, oy = 18, 48
+  local b = ctx and ctx.battle
+
+  g.fill(ox - 4, oy - 4, cols * cw + 8, rows * ch + 8, COL_PANEL)
+  g.rect(ox - 4, oy - 4, cols * cw + 8, rows * ch + 8, COL_BORDER)
+
+  for r = 0, rows - 1 do
+    for c = 0, cols - 1 do
+      local tx = ox + c * cw
+      local ty = oy + r * ch
+      local t = 1
+      if b and b.grid and b.grid[r + 1] and b.grid[r + 1][c + 1] then
+        t = b.grid[r + 1][c + 1]
+      elseif (c == 5 or c == 6) and (r == 2 or r == 5) then
+        t = 3
+      elseif c == 3 or c == 8 then
+        t = 2
+      end
+      g.fill(tx, ty, cw - 1, ch - 1, TILE_COLORS[t] or "#2c4a2e")
+      g.rect(tx, ty, cw - 1, ch - 1, "#1e2923")
+    end
+  end
+
+  -- Units
+  local units = (b and b.units) or {}
+  local sel_u = tonumber(ctx and ctx.battle_unit) or 1
+  for i, u in ipairs(units) do
+    local ux = math.floor(tonumber(u.x) or (i - 1))
+    local uy = math.floor(tonumber(u.y) or (u.side == "atk" and 2 or 5))
+    if ux < 0 then ux = 0 elseif ux >= cols then ux = cols - 1 end
+    if uy < 0 then uy = 0 elseif uy >= rows then uy = rows - 1 end
+    local cx = ox + ux * cw + math.floor(cw / 2)
+    local cy = oy + uy * ch + math.floor(ch / 2)
+    local col = u.side == "atk" and COL_PLAYER or COL_ENEMY
+    if i == sel_u then
+      if type(g.blend) == "function" then g.blend("add") end
+      if type(g.alpha) == "function" then g.alpha(0.35) end
+      g.fill_circle(cx, cy, 14, COL_GOLD)
+      if type(g.blend) == "function" then g.blend("alpha") end
+      if type(g.alpha) == "function" then g.alpha(1.0) end
+      g.rect(ox + ux * cw, oy + uy * ch, cw - 1, ch - 1, COL_GOLD)
+    end
+    g.fill_circle(cx, cy, 10, col)
+    g.circle(cx, cy, 10, COL_BG)
+    -- HP bar
+    local hp = tonumber(u.hp or u.troops) or 100
+    local max_hp = math.max(1, tonumber(u.max_hp or u.max_troops) or hp)
+    local frac = math.max(0, math.min(1, hp / max_hp))
+    g.fill(ox + ux * cw + 3, oy + uy * ch + ch - 7, cw - 7, 4, COL_BG)
+    g.fill(ox + ux * cw + 3, oy + uy * ch + ch - 7, math.floor((cw - 7) * frac), 4, COL_GREEN)
+  end
+
+  -- Side battle info panel
+  local px, py, pw, ph = 462, 44, 168, 296
+  g.fill(px, py, pw, ph, COL_PANEL)
+  g.rect(px, py, pw, ph, COL_BORDER)
+  g.text(px + 10, py + 10, "전술 전투", COL_GOLD)
+  g.text(px + 10, py + 34, string.format("부대 수: %d", #units), COL_TEXT)
+  local active = units[sel_u]
+  if active then
+    g.text(px + 10, py + 60, u8sub(active.name or "부대", 8), COL_GOLD)
+    g.text(px + 10, py + 84, "병력: " .. tostring(active.hp or active.troops or 0), COL_TEXT)
+    g.text(px + 10, py + 106, "진영: " .. (active.side == "atk" and "공격" or "수비"),
+      active.side == "atk" and COL_PLAYER or COL_ENEMY)
+  end
+  g.text(px + 10, py + 160, "Tab 부대 전환", COL_MUTED)
+  g.text(px + 10, py + 182, "화살표 이동", COL_MUTED)
+  g.text(px + 10, py + 204, "Enter 공격", COL_MUTED)
+  g.text(px + 10, py + 226, "Space 다음턴", COL_MUTED)
+  g.text(px + 10, py + 248, "ESC 복귀", COL_MUTED)
+
+  draw_command_bar(g, ctx, "전술 모드: Tab 전환 | 방향키 이동 | Enter 공격 | Space 턴 | ESC 닫기")
+end
+
+local function draw_help_modal(g)
+  local x, y, w, h = 110, 74, 420, 320
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+
+  g.text(x + 20, y + 16, "조작 안내", COL_GOLD)
+  g.line(x + 16, y + 40, x + w - 16, y + 40, COL_BORDER)
+
+  local lines = {
+    "←/→, h/l, Tab   도시 선택 전환",
+    "1 / d           개발 (정치)",
+    "2 / c           상업 (지력)",
+    "3 / a           농업 (정치)",
+    "4 / r           징병 (매력)",
+    "5 / f           축성 (통솔)",
+    "6 / x           출진 (인접 적 도시)",
+    "Space / n       턴 종료",
+    "Enter / i       도시 상세 (장수/초상화)",
+    "Ctrl+K          게임 키 모드 전환",
+    "Ctrl+0          창 크기 1:1 복구",
+    "Q / ESC         닫기 / 종료",
+  }
+  local ly = y + 52
+  for _, line in ipairs(lines) do
+    g.text(x + 24, ly, line, COL_TEXT)
+    ly = ly + 19
+  end
+  g.text(x + 24, y + h - 28, "아무 키나 클릭하면 닫힙니다.", COL_MUTED)
+end
+
+local function draw_gameover_modal(g, ctx)
+  local x, y, w, h = 140, 120, 360, 220
+  local st = ctx and ctx.st
+  local won = st and st.status == "victory"
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, won and COL_GOLD or COL_ENEMY)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+
+  g.text(x + 100, y + 32, won and "천하 통일" or "세력 멸망", won and COL_GOLD or COL_ENEMY, { scale = 2 })
+  if st then
+    g.text(x + 70, y + 92, string.format("%d년 %d월 종료", st.year or 0, st.month or 0), COL_TEXT)
+    g.text(x + 70, y + 116, string.format("전투:%d회  점령:%d성",
+      (st.stats and st.stats.battles) or 0, (st.stats and st.stats.captures) or 0), COL_MUTED)
+  end
+  g.text(x + 64, y + 168, "[R/Enter] 재시작   [Q] 종료", COL_TEXT)
+end
+
+function M:render(ctx)
+  local g = self.game
+  if not g then return end
+  ctx = ctx or { mode = "start" }
+
+  if not self.assets_initialized then
+    self:init_assets()
+  end
+
+  local mode = ctx.mode or "map"
+
+  if mode == "start" then
+    draw_start(g, ctx)
+    g.clip()
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.present()
+    return
+  end
+
+  if mode == "battle" then
+    draw_battle_view(g, ctx)
+    g.clip()
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.present()
+    return
+  end
+
+  -- Map-backed screens: map, attack_select, detail, help, gameover
+  g.clear(COL_BG)
+  draw_hud(g, self.engine, ctx)
+
+  local cur = selected_city(self.engine, ctx)
+  local targets_map, active_target = nil, nil
+  if mode == "attack_select" and cur then
+    local tlist = attack_targets(self.engine, ctx, cur)
+    if #tlist > 0 then
+      targets_map = {}
+      for _, t in ipairs(tlist) do
+        targets_map[t.id] = true
+      end
+      local tidx = math.floor(tonumber(ctx.target_idx) or 1)
+      if tidx < 1 then tidx = 1 elseif tidx > #tlist then tidx = #tlist end
+      active_target = tlist[tidx]
+    end
+  end
+
+  draw_map_view(self, g, ctx, cur, targets_map, active_target)
+  draw_info_panel(self, g, ctx, cur)
+
+  local hint = nil
+  if mode == "attack_select" and active_target then
+    local f = get_faction(ctx.st, active_target.faction_id)
+    hint = string.format("공격 목표: %s (%s) 병:%d | ←/→ 변경 | Enter 출진 | ESC 취소",
+      u8sub(active_target.name or "?", 6),
+      u8sub(f and f.name or "적", 4),
+      active_target.troops or 0)
+    -- Highlight bar on top of map bottom edge
+    g.fill(M.MAP_RECT.x + 1, M.MAP_RECT.y + M.MAP_RECT.h - 24, M.MAP_RECT.w - 2, 23, COL_WARN_BG)
+    g.rect(M.MAP_RECT.x + 1, M.MAP_RECT.y + M.MAP_RECT.h - 24, M.MAP_RECT.w - 2, 23, COL_ENEMY)
+    g.text(M.MAP_RECT.x + 10, M.MAP_RECT.y + M.MAP_RECT.h - 21,
+      string.format("출진 대상: %s  (병력 %d)", u8sub(active_target.name or "?", 6), active_target.troops or 0),
+      COL_ENEMY)
+  end
+
+  draw_command_bar(g, ctx, hint)
+
+  if mode == "detail" then
+    draw_detail_modal(self, g, ctx, cur)
+  elseif mode == "help" then
+    draw_help_modal(g)
+  elseif mode == "gameover" then
+    draw_gameover_modal(g, ctx)
+  end
+
+  g.clip()
+  if type(g.blend) == "function" then g.blend("alpha") end
+  if type(g.alpha) == "function" then g.alpha(1.0) end
+  g.present()
+end
+
+return M
