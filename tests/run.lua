@@ -1039,6 +1039,15 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M96 auto turn
+do
+  ui.open({ faction = "shu", seed = 961, skip_start = true })
+  local t0 = ui._st.turn_count
+  ui.on_key({ text = "w" })
+  check("auto turn advances", ui._st.turn_count == t0 + 1, tostring(ui._st.turn_count))
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

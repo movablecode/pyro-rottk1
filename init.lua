@@ -327,6 +327,7 @@ local function draw_help(t, cols, rows)
     " A        농업 장려 (Shift+A 전체 도시)",
     " R        징병 500명 (Shift+R 2000명)",
     " Space    턴 종료 (월 정산 + AI 행동)",
+    " W        자동 진행 (AI 가 내 세력을 1턴 운영)",
     " G        외교 (휴전/동맹)",
     " E        인물 등용 (자유 인물)",
     " T        세율 순환 (10/20/30/40%)",
@@ -922,6 +923,16 @@ function M.on_key(ev)
         end
       end
       say("인접한 적 도시가 없습니다.", "err")
+    end
+  elseif text == "w" or text == "W" then
+    -- M96: AI runs the player's faction for one turn (auto play)
+    local st = M._st
+    if st and st.status == "playing" then
+      engine.ai.run_faction(st, st.player_faction)
+      local ok, res = engine.end_turn(st)
+      if ok and res then
+        say(string.format("자동 진행 — %d년 %d월", res.year, res.month), "info")
+      end
     end
   elseif key == "Space" or text == " " then end_turn()
   elseif key == "Left" then
