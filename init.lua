@@ -239,7 +239,8 @@ local function draw_detail(t, cols, rows)
   local gs = engine.state.city_generals(st, c.id, c.faction_id)
   -- M108: portrait of the first officer in the detail screen
   if #gs > 0 and t.px and t.px.image then
-    t.px.image("assets/portraits/" .. gs[1].id .. ".png", x + w - 42, y + 8, 40, 40)
+    local oi = ((M._detail_officer or 1) - 1) % #gs + 1
+    t.px.image("assets/portraits/" .. gs[oi].id .. ".png", x + w - 42, y + 8, 40, 40)
   end
   t.print(x + 2, y + 8, string.format("장수 %d명", #gs), COL.dim, COL.panel)
   for i = 1, math.min(16, #gs) do
@@ -777,6 +778,17 @@ function M.on_key(ev)
       render()
       return
     end
+  end
+  if M._mode == "detail" and key == "Tab" then
+    local c = cur_city()
+    if c then
+      local gs = engine.state.city_generals(M._st, c.id, c.faction_id)
+      if #gs > 0 then
+        M._detail_officer = ((M._detail_officer or 1) % #gs) + 1
+      end
+    end
+    render()
+    return
   end
   if M._mode == "rank" or M._mode == "diplomacy" or M._mode == "detail" or M._mode == "logs" or M._mode == "citylist" then
     M._mode = "map"
