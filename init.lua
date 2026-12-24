@@ -110,6 +110,12 @@ local function draw_map(t, cols, rows, x0, y0, w, h)
       local f = engine.state.get_faction(st, c.faction_id)
       color = f and f.color_idx and (palette()[f.color_idx] or "#8899aa") or "#8899aa"
     end
+    local f = c.faction_id and engine.state.get_faction(st, c.faction_id)
+    local is_cap = f and f.capital_id == c.id
+    if is_cap then
+      px.fill_circle(cx, cy, 5, "#c8b060")
+      px.fill_circle(cx, cy, 3, color)
+    end
     if sel and c.id == sel.id then
       px.fill_circle(cx, cy, 4, "#ffffff")
       px.fill_circle(cx, cy, 3, color)
