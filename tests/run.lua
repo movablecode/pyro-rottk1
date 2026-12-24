@@ -54,8 +54,9 @@ local function is_valid_utf8(s)
   return true
 end
 
+local px_cmds = {}
 local mock_tui = {
-  clear = function(fg, bg) draw.cells = {}; draw.px = 0 end,
+  clear = function(fg, bg) draw.cells = {}; draw.px = 0; px_cmds = {} end,
   fill = function(x, y, w, h, ch, fg, bg)
     if type(ch) ~= "string" then error("fill: 5th arg must be a string fill char (got " .. type(ch) .. ")", 2) end
     color_check(fg, "fill"); color_check(bg, "fill")
@@ -76,7 +77,16 @@ local mock_tui = {
   open = function(opts, cb) draw.opened = { opts = opts, cb = cb } end,
   close = function() draw.opened = nil end,
   set_interval = function() return 1 end,
-  px = setmetatable({}, { __index = function() return function() draw.px = draw.px + 1 end end }),
+  px = setmetatable({
+    size = function() return 120 * 8.4, 36 * 20.0 end,
+  }, {
+    __index = function(_, name)
+      return function(...)
+        draw.px = draw.px + 1
+        px_cmds[#px_cmds + 1] = { op = name, args = { ... } }
+      end
+    end
+  }),
 }
 local registered_commands = {}
 local alerts = {}
@@ -1240,6 +1250,37 @@ do
     local ratio = contrast(p[2], p[3])
     check("contrast " .. p[1], ratio >= 4.5, string.format("%.2f:1", ratio))
   end
+end
+
+-- ------------------------------------------------------------ px z-order & logical px scale regression tests
+do
+  ui.open({ faction = "shu", seed = 77, skip_start = true })
+  local opaque_bg_rects = 0
+  local min_x, max_x = math.huge, -math.huge
+  local min_y, max_y = math.huge, -math.huge
+  local circles = 0
+  for _, cmd in ipairs(px_cmds) do
+    if cmd.op == "fill_rect" then
+      local w, h, col = cmd.args[3], cmd.args[4], tostring(cmd.args[5] or "")
+      -- opaque = #rrggbb (7 chars), non-transparent #rrggbbaa with ff
+      local is_opaque = (#col == 7) or (#col == 9 and col:sub(8, 9):lower() == "ff")
+      if is_opaque and w >= 50 and h >= 20 then
+        opaque_bg_rects = opaque_bg_rects + 1
+      end
+    elseif cmd.op == "fill_circle" then
+      circles = circles + 1
+      local cx, cy = cmd.args[1], cmd.args[2]
+      if cx < min_x then min_x = cx end
+      if cx > max_x then max_x = cx end
+      if cy < min_y then min_y = cy end
+      if cy > max_y then max_y = cy end
+    end
+  end
+  check("no opaque px.fill_rect covering map", opaque_bg_rects == 0, "count=" .. opaque_bg_rects)
+  check("map has city circles", circles >= 20, "circles=" .. circles)
+  check("map logical px span X >= 350", (max_x - min_x) >= 350, string.format("%.1f", max_x - min_x))
+  check("map logical px span Y >= 250", (max_y - min_y) >= 250, string.format("%.1f", max_y - min_y))
+  ui.on_key({ key = "Escape" })
 end
 
 print(string.format("ROTTK-1 tests: %d passed, %d failed", pass, fail))

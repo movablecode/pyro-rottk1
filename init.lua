@@ -98,36 +98,54 @@ local function draw_header(t, cols)
   t.print(math.max(1, cols - #right + 1), 1, right, COL.ink, COL.panel)
 end
 
-local function city_xy(c, x0, y0, w, h)
-  return x0 + math.floor(c.x * (w - 10)) + 5, y0 + math.floor(c.y * (h - 6)) + 3
+local function cell_px(px, cols, rows)
+  if px and px.size then
+    local tw, th = px.size()
+    if tw and th and tw > 0 and th > 0 then
+      return tw / cols, th / rows
+    end
+  end
+  return 8.4, 20.0
+end
+
+local function city_xy(c, px0, py0, pw, ph)
+  return px0 + math.floor(c.x * (pw - 24)) + 12, py0 + math.floor(c.y * (ph - 24)) + 12
 end
 
 local function draw_map(t, cols, rows, x0, y0, w, h)
   local st = M._st
   local px = t.px
-  px.fill_rect(x0, y0, w, h, "#101820")
-  px.rect(x0, y0, w, h, "#23384a")
+  -- Map background & border on cell layer (px layer draws on top of cells)
+  t.fill(x0, y0, w, h, " ", COL.ink, COL.bg)
+  t.box(x0, y0, w, h, nil, COL.line, COL.bg)
+
+  local cw, ch = cell_px(px, cols, rows)
+  local px0 = (x0 - 1) * cw + 12
+  local py0 = (y0 - 1) * ch + 18
+  local pw = w * cw - 24
+  local ph = h * ch - 52 -- leave space for bottom legend line
+
   local sel = cur_city()
   -- links between neighbors (drawn once per pair)
   local drawn = {}
   for _, c in ipairs(st.cities) do
-    local ax, ay = city_xy(c, x0, y0, w, h)
+    local ax, ay = city_xy(c, px0, py0, pw, ph)
     for _, nid in ipairs(c.neighbors or {}) do
       local key = (c.id < nid) and (c.id .. "|" .. nid) or (nid .. "|" .. c.id)
       if not drawn[key] then
         drawn[key] = true
         local nc = engine.state.get_city(st, nid)
         if nc then
-          local bx, by = city_xy(nc, x0, y0, w, h)
+          local bx, by = city_xy(nc, px0, py0, pw, ph)
           local hot = sel and (sel.id == c.id or sel.id == nid)
           px.line(ax, ay, bx, by, hot and "#6a8ab0" or "#2d4a63")
         end
       end
     end
   end
-  -- draw cities and Korean labels via px.text
+  -- draw cities and Korean labels in logical px coordinates
   for _, c in ipairs(st.cities) do
-    local cx, cy = city_xy(c, x0, y0, w, h)
+    local cx, cy = city_xy(c, px0, py0, pw, ph)
     local color = "#6e7681"
     if c.faction_id == st.player_faction then
       color = "#ffd400"
@@ -139,35 +157,25 @@ local function draw_map(t, cols, rows, x0, y0, w, h)
     local is_cap = f and f.capital_id == c.id
     local is_sel = sel and c.id == sel.id
     if is_cap then
-      px.fill_circle(cx, cy, 6, "#e5c07b")
-      px.fill_circle(cx, cy, 4, color)
+      px.fill_circle(cx, cy, 9, "#e5c07b")
+      px.fill_circle(cx, cy, 6, color)
     end
     if is_sel then
-      px.fill_circle(cx, cy, 6, "#f0f6fc")
-      px.fill_circle(cx, cy, 4, color)
-    else
-      px.fill_circle(cx, cy, 3, color)
+      px.fill_circle(cx, cy, 10, "#f0f6fc")
+      px.fill_circle(cx, cy, 7, color)
+    elseif not is_cap then
+      px.fill_circle(cx, cy, 5, color)
     end
     if px.text then
-      local lx = math.max(x0 + 1, math.min(x0 + w - 12, cx - 6))
-      local ly = math.min(y0 + h - 4, cy + 5)
-      px.text(lx, ly, u8sub(c.name, 12), 12, is_sel and "#e5c07b" or "#f0f6fc")
+      local lx = math.max(px0 + 2, math.min(px0 + pw - 54, cx - 12))
+      local ly = math.max(py0 + 2, math.min(py0 + ph - 16, cy + 8))
+      px.text(lx, ly, u8sub(c.name, 12), is_sel and 13 or 11, is_sel and "#e5c07b" or "#f0f6fc")
     end
   end
-  -- highlight selected city name on cell layer too
-  if sel then
-    local cx, cy = city_xy(sel, x0, y0, w, h)
-    t.print(math.max(x0 + 1, math.min(x0 + w - 14, cx - 2)), math.min(y0 + h - 3, cy + 1),
-      u8sub(sel.name, 18), COL.gold, COL.bg)
-  end
-  -- legend: player / enemy / neutral
-  local lx, ly = x0 + 2, y0 + h - 2
-  px.fill_circle(lx, ly, 3, "#ffd400")
-  t.print(x0 + 2, y0 + h - 1, "내 도시", COL.gold, COL.bg)
-  px.fill_circle(lx + 14, ly, 3, "#f85149")
-  t.print(x0 + 16, y0 + h - 1, "적 도시", COL.red, COL.bg)
-  px.fill_circle(lx + 28, ly, 3, "#6e7681")
-  t.print(x0 + 30, y0 + h - 1, "중립", COL.ink, COL.bg)
+  -- legend on bottom row of cell layer (no overlap with px map area)
+  t.print(x0 + 2, y0 + h - 2, "● 내 도시  ", COL.gold, COL.bg)
+  t.print(x0 + 13, y0 + h - 2, "● 적 도시  ", COL.red, COL.bg)
+  t.print(x0 + 24, y0 + h - 2, "● 중립", COL.ink, COL.bg)
 end
 
 local function draw_city_panel(t, cols, rows, x, y, w, h)
@@ -266,7 +274,8 @@ local function draw_detail(t, cols, rows)
   -- M108: portrait of the first officer in the detail screen
   if #gs > 0 and t.px and t.px.image then
     local oi = ((M._detail_officer or 1) - 1) % #gs + 1
-    t.px.image("assets/portraits/" .. gs[oi].id .. ".png", x + w - 42, y + 8, 40, 40)
+    local pxw, pxh = cell_px(t.px, cols, rows)
+    t.px.image("assets/portraits/" .. gs[oi].id .. ".png", (x + w - 10) * pxw, (y + 1) * pxh, 64, 64)
   end
   t.print(x + 2, y + 8, string.format("장수 %d명", #gs), COL.gold, COL.panel)
   for i = 1, math.min(20, #gs) do
@@ -423,14 +432,15 @@ local function draw_battle(t, cols, rows)
   t.print(2, 2, string.format("전투 %d턴 — %s 차례 (%s → %s)", b.turn,
     b.side == "attacker" and "공격측" or "수비측",
     from_c and from_c.name or "?", to_c and to_c.name or "?"), COL.gold, COL.bg)
-  -- terrain tiles (px layer): forest #1e3a1e, hill #4a3a20, river #14324a
+  -- terrain tiles (semi-transparent px layer so cell unit glyphs remain legible)
+  local pxw, pxh = cell_px(t.px, cols, rows)
   if t.px and t.px.fill_rect then
-    local terra_col = { [1] = "#1e3a1e", [2] = "#4a3a20", [3] = "#14324a" }
+    local terra_col = { [1] = "#1e3a1e55", [2] = "#4a3a2055", [3] = "#14324a55" }
     for ty = 0, 7 do
       for tx = 0, 11 do
         local terr = engine.tactics.terrain_at(b, tx, ty)
         if terra_col[terr] then
-          t.px.fill_rect(gx + tx * cw * 8 - 2, gy + ty * ch * 20 - 2, cw * 8, ch * 20, terra_col[terr])
+          t.px.fill_rect((gx + tx * cw - 1) * pxw, (gy + ty * ch - 1) * pxh, cw * pxw, ch * pxh, terra_col[terr])
         end
       end
     end
@@ -462,7 +472,7 @@ local function draw_battle(t, cols, rows)
   local su = slist[M._cur]
   if su and su.general_id and t.px and t.px.image then
     local path = "assets/portraits/" .. su.general_id .. ".png"
-    t.px.image(path, 46, 4, 40, 40)
+    t.px.image(path, 55 * pxw, 3 * pxh, 64, 64)
   end
   -- unit list
   local list = side_units(b, b.side)

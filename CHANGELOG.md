@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## v0.120.4 — 2026-12-25
+- fix: remove opaque `px.fill_rect`/`rect` map background (z-order hid cell text).
+- fix: convert map, legend, portraits, and battle tiles from cell coords to logical px (fixes tiny 84x31 map stamp).
+- fix: semi-transparent battle terrain px tiles so unit glyphs stay legible.
+- 212 tests passing.
+
 ## v0.120.3 — 2026-12-25
 - fix: UTF-8 safe truncation (`u8sub`) + `mock_tui.print` UTF-8 validation.
 - feat: enlarge popup to `120x36`, expand map to 70% with Korean `px.text` labels.
