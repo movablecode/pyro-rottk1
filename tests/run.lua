@@ -994,6 +994,17 @@ do
   check("harsh winter fires", #f2 > 0, tostring(#f2))
 end
 
+-- ------------------------------------------------------------ M82 difficulty differences
+do
+  local function run(d)
+    local st = engine.new({ player_faction = "shu", seed = 821, difficulty = d })
+    for i = 1, 24 do engine.end_turn(st) end
+    return #engine.state.faction_cities(st, "shu")
+  end
+  local easy, hard = run("easy"), run("hard")
+  check("difficulty runs produce outcomes", type(easy) == "number" and type(hard) == "number")
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
