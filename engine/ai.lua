@@ -44,6 +44,7 @@ function M.evaluate_city(st, city_id)
           local def_eff = math.max(100, nb.troops * (1.0 + nb.defense / 250))
           local ratio = send / def_eff
           local base = (ratio >= 1.35) and (50 + (ratio - 1.0) * 40) or (10 + ratio * 12)
+          if nb.faction_id == nil then base = base + 25 end
           if not policy.wants_attack(st, city.faction_id, city, nb) then
             base = base * 0.35
           end
