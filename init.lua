@@ -158,7 +158,7 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
 end
 
 local function draw_footer(t, cols, rows)
-  local keys = " ←→ 도시 D/C/A/R 내정 B 출진 G 외교 E 등용 T 세율 Y 식량 U 임명 S 저장 L 불러오기 Space 턴 H 도움 Q 종료"
+  local keys = " ←→ 도시 D/C/A/R 내정 B 출진 G 외교 E 등용 T 세율 Y 식량 U 임명 N 이동 S 저장 L 불러오기 Space 턴 H 도움 Q 종료"
   t.fill(1, rows, cols, 1, COL.panel, COL.bg)
   t.print(1, rows, keys, COL.dim, COL.panel)
   if M._msg ~= "" then
@@ -184,6 +184,7 @@ local function draw_help(t, cols, rows)
     " U        승상 임명 (정치 최고 장수)",
     " S        저장 (저장 슬롯 1)",
     " L        불러오기 (저장 슬롯 1)",
+    " N        인접 아군 도시로 장수 이동",
     " Enter    도시 상세",
     " H        이 도움말",
     " Q / Esc  종료",
@@ -364,6 +365,24 @@ local function save_path()
   return fs.join(dir, "rottk1_save.lua")
 end
 
+local function do_transfer()
+  local st = M._st
+  if not st then return end
+  local c = cur_city()
+  if not c then say("도시가 없습니다.", "err"); return end
+  local gs = engine.state.city_generals(st, c.id, st.player_faction)
+  if #gs == 0 then say("이동할 장수가 없습니다.", "err"); return end
+  local g = gs[#gs]
+  for _, nb in ipairs(engine.state.neighbors(st, c.id)) do
+    if nb.faction_id == st.player_faction then
+      local ok, res = engine.officers.transfer(st, g.id, nb.id)
+      say(ok and res or tostring(res), ok and "ok" or "err")
+      return
+    end
+  end
+  say("인접 아군 도시가 없습니다.", "err")
+end
+
 local function do_save()
   local st = M._st
   if not st then say("게임이 없습니다.", "err"); return end
@@ -522,6 +541,8 @@ function M.on_key(ev)
         say("임명할 장수가 없습니다.", "err")
       end
     end
+  elseif text == "n" or text == "N" then
+    do_transfer()
   elseif text == "s" or text == "S" then
     do_save()
   elseif text == "l" or text == "L" then

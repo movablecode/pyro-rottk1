@@ -465,6 +465,40 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M12 officer transfer
+do
+  local st = engine.new({ player_faction = "shu", seed = 121 })
+  local gs = engine.state.city_generals(st, "c01", "shu")
+  check("city has officers", #gs > 0, tostring(#gs))
+  local g = gs[#gs]
+  local nb = nil
+  for _, n in ipairs(engine.state.neighbors(st, "c01")) do
+    if n.faction_id == "shu" then nb = n break end
+  end
+  check("friendly neighbor exists", nb ~= nil)
+  if nb then
+    local ok, res = engine.officers.transfer(st, g.id, nb.id)
+    check("officer transfer", ok == true and g.city_id == nb.id, tostring(res))
+    check("origin city acted", engine.state.get_city(st, "c01").acted == true)
+  end
+  -- last officer cannot leave a garrisoned city
+  local st2 = engine.new({ player_faction = "shu", seed = 122 })
+  local c = engine.state.get_city(st2, "c02")
+  local gs2 = engine.state.city_generals(st2, "c02", "shu")
+  -- move all but one away first (use garrison helper)
+  for i = 1, #gs2 - 1 do gs2[i].city_id = "c01" end
+  local left = engine.state.city_generals(st2, "c02", "shu")
+  check("one officer left", #left == 1, tostring(#left))
+  if #left == 1 then
+    local nb2 = nil
+    for _, n in ipairs(engine.state.neighbors(st2, "c02")) do
+      if n.faction_id == "shu" then nb2 = n break end
+    end
+    local ok, res = engine.officers.transfer(st2, left[1].id, nb2.id)
+    check("last officer blocked", ok == false, tostring(res))
+  end
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
