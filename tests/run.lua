@@ -907,6 +907,18 @@ do
   end
 end
 
+-- ------------------------------------------------------------ M61 AI accepts proposals
+do
+  local st = engine.new({ player_faction = "shu", seed = 611 })
+  local ok0 = engine.diplomacy.propose_truce(st, "shu", "wei")
+  check("AI refuses cold truce", ok0 == false)
+  engine.diplomacy.add_relation(st, "shu", "wei", 50)
+  local ok1 = engine.diplomacy.propose_truce(st, "shu", "wei")
+  check("AI accepts warm truce", ok1 == true)
+  local ok2 = engine.diplomacy.propose_alliance(st, "shu", "wei")
+  check("AI accepts warm alliance", ok2 == true)
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

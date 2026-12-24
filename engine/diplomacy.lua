@@ -65,8 +65,23 @@ function M.truced(st, a, b)
   return (d.truce_until or 0) >= (st.turn_count or 0)
 end
 
+-- M61: the AI decides whether to accept the player's proposal.
+-- Accept if relation is high enough, or the AI is threatened (truce).
+function M.ai_accepts(st, a, b, kind)
+  local rel = M.get_relation(st, a, b)
+  if kind == "alliance" then return rel >= 45 end
+  if kind == "truce" then return rel >= 15 end
+  return true
+end
+
 function M.propose_alliance(st, a, b)
   if a == b then return false, "자기 세력과는 동맹할 수 없습니다." end
+  if (a == st.player_faction or b == st.player_faction) then
+    local other = (a == st.player_faction) and b or a
+    if not M.ai_accepts(st, st.player_faction, other, "alliance") then
+      return false, "상대 세력이 동맹을 거부했습니다."
+    end
+  end
   local rel = M.get_relation(st, a, b)
   local need = 40
   if rel < need then
@@ -99,6 +114,12 @@ end
 
 function M.propose_truce(st, a, b)
   if a == b then return false, "자기 세력과는 휴전할 수 없습니다." end
+  if (a == st.player_faction or b == st.player_faction) then
+    local other = (a == st.player_faction) and b or a
+    if not M.ai_accepts(st, st.player_faction, other, "truce") then
+      return false, "상대 세력이 휴전을 거부했습니다."
+    end
+  end
   if M.truced(st, a, b) then return false, "이미 휴전 중입니다." end
   dip(st)[pair_key(a, b)] = dip(st)[pair_key(a, b)] or {}
   dip(st)[pair_key(a, b)].truce_until = (st.turn_count or 0) + M.TRUCE_TURNS
