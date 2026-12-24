@@ -15,11 +15,27 @@ end
 
 -- ------------------------------------------------------------ mocked pyro
 local draw = { cells = {}, px = 0, opened = nil }
+local function color_check(v, fn)
+  if type(v) == "number" then
+    if v < 0 or v > 15 then error("color must be 0-15: " .. tostring(v), 2) end
+  elseif type(v) == "string" then
+    if not v:match("^#%x%x%x%x%x%x$") then error("bad color: " .. v, 2) end
+  else
+    error(fn .. ": color must be a palette index 0-15 or #rrggbb (got " .. type(v) .. ")", 2)
+  end
+end
+
 local mock_tui = {
-  clear = function() draw.cells = {}; draw.px = 0 end,
-  fill = function() end,
-  box = function() end,
-  print = function(x, y, s) draw.cells[#draw.cells + 1] = { x = x, y = y, s = tostring(s) } end,
+  clear = function(fg, bg) draw.cells = {}; draw.px = 0 end,
+  fill = function(x, y, w, h, ch, fg, bg)
+    if type(ch) ~= "string" then error("fill: 5th arg must be a string fill char (got " .. type(ch) .. ")", 2) end
+    color_check(fg, "fill"); color_check(bg, "fill")
+  end,
+  box = function(x, y, w, h, title, fg, bg, dbl)
+    if title ~= nil and type(title) ~= "string" then error("box: 5th arg must be title string or nil (got " .. type(title) .. ")", 2) end
+    color_check(fg, "box"); color_check(bg, "box")
+  end,
+  print = function(x, y, s, fg, bg) color_check(fg, "print"); color_check(bg, "print"); draw.cells[#draw.cells + 1] = { x = x, y = y, s = tostring(s) } end,
   open = function(opts, cb) draw.opened = { opts = opts, cb = cb } end,
   close = function() draw.opened = nil end,
   set_interval = function() return 1 end,

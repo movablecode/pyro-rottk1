@@ -72,7 +72,7 @@ local function draw_header(t, cols)
   local total = #st.cities
   local pct = total > 0 and math.floor(#engine.state.faction_cities(st, st.player_faction) * 100 / total) or 0
   local title = string.format(" ROTTK-1  %d년 %d월 %s  %s  통일 %d%%", st.year, st.month, season, pf and pf.name or "?", pct)
-  t.fill(1, 1, cols, 1, COL.panel, COL.bg)
+  t.fill(1, 1, cols, 1, " ", COL.panel, COL.bg)
   t.print(1, 1, title, COL.gold, COL.panel)
   if M._mode ~= "start" and M._mode ~= "battle" then
     local n = math.floor(pct / 5)
@@ -147,8 +147,8 @@ end
 local function draw_city_panel(t, cols, rows, x, y, w, h)
   local st = M._st
   local c = cur_city()
-  t.fill(x, y, w, h, COL.panel, COL.bg)
-  t.box(x, y, w, h, COL.line, COL.panel)
+  t.fill(x, y, w, h, " ", COL.panel, COL.bg)
+  t.box(x, y, w, h, nil, COL.line, COL.panel)
   if not c then
     t.print(x + 2, y + 2, "보유 도시가 없습니다.", COL.warn, COL.panel)
     return
@@ -193,8 +193,8 @@ local function draw_gameover(t, cols, rows)
   local w, h = 44, 9
   local x = math.floor((cols - w) / 2) + 1
   local y = math.floor((rows - h) / 2)
-  t.fill(x, y, w, h, COL.panel, COL.bg)
-  t.box(x, y, w, h, st.status == "victory" and COL.gold or COL.red, COL.panel)
+  t.fill(x, y, w, h, " ", COL.panel, COL.bg)
+  t.box(x, y, w, h, nil, st.status == "victory" and COL.gold or COL.red, COL.panel)
   local title = st.status == "victory" and "천하 통일 — 승리!" or "패배"
   t.print(x + 2, y + 2, title, st.status == "victory" and COL.gold or COL.red, COL.panel)
   local s2 = engine.summary(st)
@@ -211,8 +211,8 @@ local function draw_logs(t, cols, rows)
   local st = M._st
   local logs = st.logs or {}
   local x, y = 4, 3
-  t.fill(x - 1, y - 1, cols - 4, rows - 5, COL.panel, COL.bg)
-  t.box(x - 1, y - 1, cols - 4, rows - 5, COL.gold, COL.panel)
+  t.fill(x - 1, y - 1, cols - 4, rows - 5, " ", COL.panel, COL.bg)
+  t.box(x - 1, y - 1, cols - 4, rows - 5, nil, COL.gold, COL.panel)
   t.print(x + 1, y, string.format("최근 기록 — %d건", #logs), COL.gold, COL.panel)
   local start = math.max(1, #logs - (rows - 8))
   for i = start, #logs do
@@ -228,8 +228,8 @@ local function draw_detail(t, cols, rows)
   local w, h = 56, 18
   local x = math.floor((cols - w) / 2) + 1
   local y = 3
-  t.fill(x, y, w, h, COL.panel, COL.bg)
-  t.box(x, y, w, h, COL.gold, COL.panel)
+  t.fill(x, y, w, h, " ", COL.panel, COL.bg)
+  t.box(x, y, w, h, nil, COL.gold, COL.panel)
   local f = engine.state.get_faction(st, c.faction_id)
   t.print(x + 2, y + 1, string.format("%s — %s", c.name, f and f.name or "-"), COL.gold, COL.panel)
   t.print(x + 2, y + 3, string.format("개발 %3d  상업 %3d  농업 %3d  성 %3d", c.dev, c.commerce, c.agri, c.defense), COL.ink, COL.panel)
@@ -264,8 +264,8 @@ local function draw_diplomacy(t, cols, rows)
     if f.id ~= pf and #engine.state.faction_cities(st, f.id) > 0 then fs[#fs + 1] = f end
   end
   local x, y = 10, 5
-  t.fill(x - 2, y - 2, 58, #fs + 8, COL.panel, COL.bg)
-  t.box(x - 2, y - 2, 58, #fs + 8, COL.gold, COL.panel)
+  t.fill(x - 2, y - 2, 58, #fs + 8, " ", COL.panel, COL.bg)
+  t.box(x - 2, y - 2, 58, #fs + 8, nil, COL.gold, COL.panel)
   t.print(x, y - 1, string.format("외교 현황 — %s", (engine.state.get_faction(st, pf) or {}).name or pf), COL.gold, COL.panel)
   for i, f in ipairs(fs) do
     local rel = engine.diplomacy.get_relation(st, pf, f.id)
@@ -281,8 +281,8 @@ local function draw_citylist(t, cols, rows)
   local st = M._st
   local cities = engine.state.faction_cities(st, st.player_faction)
   local x, y = 6, 4
-  t.fill(x - 2, y - 2, 66, #cities + 8, COL.panel, COL.bg)
-  t.box(x - 2, y - 2, 66, #cities + 8, COL.gold, COL.panel)
+  t.fill(x - 2, y - 2, 66, #cities + 8, " ", COL.panel, COL.bg)
+  t.box(x - 2, y - 2, 66, #cities + 8, nil, COL.gold, COL.panel)
   t.print(x, y - 1, string.format("내 도시 %d — %d년 %d월", #cities, st.year, st.month), COL.gold, COL.panel)
   for i, c in ipairs(cities) do
     local mark = (i == M._sel) and ">" or " "
@@ -306,8 +306,8 @@ local function draw_rank(t, cols, rows)
   end
   table.sort(rowsd, function(a, b) return a.cities > b.cities end)
   local x, y = 8, 5
-  t.fill(x - 2, y - 2, 60, #rowsd + 6, COL.panel, COL.bg)
-  t.box(x - 2, y - 2, 60, #rowsd + 6, COL.gold, COL.panel)
+  t.fill(x - 2, y - 2, 60, #rowsd + 6, " ", COL.panel, COL.bg)
+  t.box(x - 2, y - 2, 60, #rowsd + 6, nil, COL.gold, COL.panel)
   t.print(x, y - 1, string.format("세력 순위 — %d년 %d월", st.year, st.month), COL.gold, COL.panel)
   for i, r in ipairs(rowsd) do
     t.print(x, y + i, string.format("%d. %-8s 도시 %2d  병력 %7d  금 %7d", i, r.name, r.cities, r.troops, r.gold),
@@ -324,7 +324,7 @@ local function draw_footer(t, cols, rows)
   if M._st and M._st.offers and #M._st.offers > 0 then
     keys = string.format(" [제안 %d] P 수락 / X 거절   %s", #M._st.offers, keys)
   end
-  t.fill(1, rows, cols, 1, COL.panel, COL.bg)
+  t.fill(1, rows, cols, 1, " ", COL.panel, COL.bg)
   t.print(1, rows, keys, COL.dim, COL.panel)
   if M._msg ~= "" then
     local col = (M._msg_kind == "err") and COL.red or (M._msg_kind == "ok" and COL.green or COL.gold)
@@ -372,8 +372,8 @@ local function draw_help(t, cols, rows)
   local w = 44
   local x = math.floor((cols - w) / 2) + 1
   local y = 4
-  t.fill(x, y, w, #lines + 2, COL.panel, COL.bg)
-  t.box(x, y, w, #lines + 2, COL.gold, COL.panel)
+  t.fill(x, y, w, #lines + 2, " ", COL.panel, COL.bg)
+  t.box(x, y, w, #lines + 2, nil, COL.gold, COL.panel)
   for i, ln in ipairs(lines) do
     t.print(x + 1, y + i, ln, i == 1 and COL.gold or COL.ink, COL.panel)
   end
@@ -472,8 +472,8 @@ local function draw_start(t, cols, rows)
   local w = 46
   local x = math.floor((cols - w) / 2) + 1
   local y = 4
-  t.fill(x, y, w, #fs + 8, COL.panel, COL.bg)
-  t.box(x, y, w, #fs + 8, COL.gold, COL.panel)
+  t.fill(x, y, w, #fs + 8, " ", COL.panel, COL.bg)
+  t.box(x, y, w, #fs + 8, nil, COL.gold, COL.panel)
   t.print(x + 2, y + 1, "ROTTK-1 — 새 게임", COL.gold, COL.panel)
   t.print(x + 2, y + 2, "세력을 선택하세요", COL.dim, COL.panel)
   for i, f in ipairs(fs) do
@@ -558,8 +558,8 @@ local function draw_event_modal(t, cols, rows, p)
   local x = math.floor((cols - w) / 2) + 1
   local y = 6
   local h = 4 + #p.choices * 2
-  t.fill(x, y, w, h, COL.panel, COL.bg)
-  t.box(x, y, w, h, COL.gold, COL.panel)
+  t.fill(x, y, w, h, " ", COL.panel, COL.bg)
+  t.box(x, y, w, h, nil, COL.gold, COL.panel)
   t.print(x + 2, y + 1, "[이벤트] " .. p.title, COL.gold, COL.panel)
   t.print(x + 2, y + 2, p.text:sub(1, w - 4), COL.ink, COL.panel)
   for i, ch in ipairs(p.choices) do
