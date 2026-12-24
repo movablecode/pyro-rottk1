@@ -600,6 +600,8 @@ local function end_turn()
     end
   end
   if ok and res then
+    local list = player_cities()
+    if M._sel > #list then M._sel = math.max(1, #list) end
     if res.events and #res.events > 0 then
       local ev = res.events[1]
       if ev.pending then
