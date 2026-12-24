@@ -319,7 +319,7 @@ local function draw_battle(t, cols, rows)
       local mark = ({ [0] = ".", [1] = "T", [2] = "^", [3] = "~" })[terr] or "."
       local ch2, col = mark, COL.dim
       if u then
-        ch2 = u.side == "attacker" and "A" or "D"
+        ch2 = u.type == "inf" and "I" or u.type == "cav" and "C" or u.type == "arc" and "A" or "?"
         col = u.side == "attacker" and COL.gold or COL.red
         local list = side_units(b, b.side)
         if list[M._cur] and list[M._cur].id == u.id then ch2 = "@" col = COL.white end
