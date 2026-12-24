@@ -268,7 +268,7 @@ local function draw_help(t, cols, rows)
     " D        개발 (금 100, 정치력 비례)",
     " C        상업 투자 (금 120)",
     " A        농업 장려 (금 100)",
-    " R        징병 500명 (금·식량 소모)",
+    " R        징병 500명 (Shift+R 2000명)",
     " Space    턴 종료 (월 정산 + AI 행동)",
     " G        외교 (휴전/동맹)",
     " E        인물 등용 (자유 인물)",
@@ -672,7 +672,8 @@ function M.on_key(ev)
   if text == "d" or text == "D" then do_command("develop")
   elseif text == "c" or text == "C" then do_command("commerce")
   elseif text == "a" or text == "A" then do_command("agri")
-  elseif text == "r" or text == "R" then do_command("recruit", 500)
+  elseif text == "r" or text == "R" then
+    if ev.shift then do_command("recruit", 2000) else do_command("recruit", 500) end
   elseif key == "Enter" then
     M._mode = "detail"
     render()
