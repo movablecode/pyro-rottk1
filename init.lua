@@ -312,7 +312,7 @@ local function draw_battle(t, cols, rows)
   -- log tail
   local lg = b.log[#b.log] or ""
   t.print(2, rows - 2, lg:sub(1, cols - 3), COL.info or COL.gold, COL.bg)
-  t.print(2, rows - 1, "Tab 부대  방향키 이동  Enter 공격  Space 턴 넘김  Z 자동  F 종료", COL.dim, COL.bg)
+  t.print(2, rows - 1, "Tab 부대 방향키 이동 Enter 공격 Space 턴넘김 Z 이번측 자동 X 전체 자동 F 종료", COL.dim, COL.bg)
 end
 
 local function start_factions()
@@ -700,6 +700,18 @@ function M.on_battle_key(ev)
     else
       say("전투가 끝나지 않았습니다.", "err")
     end
+    render()
+    return
+  end
+  if text == "x" or text == "X" then
+    -- auto battle: both sides AI until finished (bounded)
+    local guard = 0
+    while not b.over and guard < 400 do
+      guard = guard + 1
+      engine.ai_tactics.run_side(b, engine.tactics)
+    end
+    M._cur = 1
+    say(b.over and "전투 종료 — F 로 결과 반영" or "자동 전투 중단", "ok")
     render()
     return
   end

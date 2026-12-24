@@ -603,6 +603,28 @@ do
   check("all events resolved", st.event_pending == nil)
 end
 
+-- ------------------------------------------------------------ M22 auto battle
+do
+  local st = ui.open({ faction = "shu", seed = 221, skip_start = true })
+  local list = ui._player_cities()
+  local idx
+  for i, c in ipairs(list) do
+    for _, nid in ipairs(c.neighbors or {}) do
+      local nc = engine.state.get_city(st, nid)
+      if nc and nc.faction_id ~= c.faction_id then idx = i break end
+    end
+    if idx then break end
+  end
+  ui._sel = idx
+  ui.on_key({ text = "b" })
+  check("battle started", ui._mode == "battle")
+  ui.on_key({ text = "x" })
+  check("auto battle finishes", ui._battle and ui._battle.over == true)
+  ui.on_key({ text = "f" })
+  check("returns to map", ui._mode == "map")
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
