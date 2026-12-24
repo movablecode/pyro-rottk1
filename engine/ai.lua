@@ -70,6 +70,8 @@ function M.evaluate_city(st, city_id)
   if city.gold >= 150 and city.food >= 120 and city.troops + 100 < troop_cap then
     local need = math.max(0, 6000 - city.troops) / 100
     local base = 28 + math.min(45, need)
+    -- M69: low garrison relative to cap -> higher priority
+    if city.troops < troop_cap * 0.6 then base = base + 15 end
     candidates[#candidates + 1] = {
       kind = "recruit",
       city_id = city.id,
