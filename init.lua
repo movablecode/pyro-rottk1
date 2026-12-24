@@ -178,7 +178,9 @@ local function draw_battle(t, cols, rows)
   for y = 0, 7 do
     for x = 0, 11 do
       local u = engine.tactics.unit_at(b, x, y)
-      local ch2, col = ".", COL.dim
+      local terr = engine.tactics.terrain_at(b, x, y)
+      local mark = ({ [0] = ".", [1] = "T", [2] = "^", [3] = "~" })[terr] or "."
+      local ch2, col = mark, COL.dim
       if u then
         ch2 = u.side == "attacker" and "A" or "D"
         col = u.side == "attacker" and COL.gold or COL.red
@@ -196,13 +198,13 @@ local function draw_battle(t, cols, rows)
   end
   local u = list[M._cur]
   if u then
-    t.print(ux, 12, string.format("이동 %d  공격 %d", u.move, u.atk), COL.dim, COL.bg)
-    t.print(ux, 13, string.format("위치 (%d,%d)", u.x, u.y), COL.dim, COL.bg)
+    t.print(ux, 12, string.format("이동 %d  공격 %d  사기 %d", u.move, u.atk, u.morale or 100), COL.dim, COL.bg)
+    t.print(ux, 13, string.format("위치 (%d,%d) 지형 %d", u.x, u.y, engine.tactics.terrain_at(b, u.x, u.y)), COL.dim, COL.bg)
   end
   -- log tail
   local lg = b.log[#b.log] or ""
   t.print(2, rows - 2, lg:sub(1, cols - 3), COL.info or COL.gold, COL.bg)
-  t.print(2, rows - 1, "Tab 부대  방향키 이동  Enter 공격  Space 턴 넘김  F 종료", COL.dim, COL.bg)
+  t.print(2, rows - 1, "Tab 부대  방향키 이동  Enter 공격  Space 턴 넘김  Z 자동  F 종료", COL.dim, COL.bg)
 end
 
 local function render()
@@ -412,6 +414,15 @@ function M.on_battle_key(ev)
     else
       say("전투가 끝나지 않았습니다.", "err")
     end
+    render()
+    return
+  end
+  if text == "z" or text == "Z" then
+    -- AI plays the current side
+    local ok, err = pcall(engine.ai_tactics.run_side, b, engine.tactics)
+    if not ok then say(tostring(err), "err") end
+    M._cur = 1
+    if b.over then say("전투 종료 — F 로 결과 반영", "ok") end
     render()
     return
   end

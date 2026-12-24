@@ -13,11 +13,13 @@ local function settle_city(st, city)
 
   -- Monthly gold income: commerce + population factor
   local gold_in = math.floor(city.commerce * 4 + (city.pop / 200))
-  -- Monthly food harvest: agri factor (higher in autumn months 9..10)
+  -- Monthly food harvest: agri factor (higher in autumn months 9..10).
+  -- M8 balance: harvest scales with population as well, so a large city
+  -- can feed its garrison; upkeep stays proportional but a bit gentler.
   local season_mult = (st.month == 9 or st.month == 10) and 1.35 or 1.0
-  local food_in = math.floor(city.agri * 12 * season_mult)
+  local food_in = math.floor((city.agri * 13 + city.pop / 90) * season_mult)
   -- Monthly troop upkeep
-  local food_cost = math.floor(city.troops * 0.15)
+  local food_cost = math.floor(city.troops * 0.12)
   local gold_cost = math.floor(city.troops * 0.02)
 
   city.gold = math.max(0, city.gold + gold_in - gold_cost)
@@ -26,7 +28,7 @@ local function settle_city(st, city)
   -- Desertion if food runs out
   if city.food < 0 then
     local deficit = -city.food
-    local desert = math.min(city.troops, math.max(50, math.floor(deficit * 0.4)))
+    local desert = math.min(math.floor(city.troops * 0.15), math.max(50, math.floor(deficit * 0.4)))
     city.food = 0
     city.troops = math.max(0, city.troops - desert)
     if desert > 0 and city.faction_id == st.player_faction then
