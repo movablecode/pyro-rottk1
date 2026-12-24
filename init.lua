@@ -112,6 +112,7 @@ local function draw_map(t, cols, rows, x0, y0, w, h)
     if sel and c.id == sel.id then
       px.fill_circle(cx, cy, 4, "#ffffff")
       px.fill_circle(cx, cy, 3, color)
+      t.print(math.max(x0 + 1, cx - 2), math.min(y0 + h - 3, cy + 2), c.name, COL.gold, COL.bg)
     else
       px.fill_circle(cx, cy, 2, color)
     end
