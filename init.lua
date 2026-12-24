@@ -846,10 +846,15 @@ function M.on_battle_key(ev)
   if not b then M._mode = "map"; render(); return end
   if text == "f" or text == "F" then
     if b.over then
-      engine.tactics.finish(M._st, b)
+      local okf, resf = engine.tactics.finish(M._st, b)
       M._battle = nil
       M._mode = "map"
-      say("전투 종료", "info")
+      if resf then
+        say(string.format("전투 종료 — %s (공격측 잔존 %d)", resf.captured and "도시 점령!" or "격퇴", resf.att_remain or 0),
+          resf.captured and "ok" or "info")
+      else
+        say("전투 종료", "info")
+      end
     else
       say("전투가 끝나지 않았습니다.", "err")
     end
