@@ -861,6 +861,11 @@ function M.on_battle_key(ev)
     render()
     return
   end
+  if text == "h" or text == "H" then
+    say("전투: Tab 부대 | 방향키 이동/공격 | Enter 최근접 공격 | Space 턴 | Z/X 자동 | F 종료", "info")
+    render()
+    return
+  end
   if text == "x" or text == "X" then
     -- auto battle: both sides AI until finished (bounded)
     local guard = 0
