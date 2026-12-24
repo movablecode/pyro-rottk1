@@ -550,6 +550,21 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M15 diplomacy overview
+do
+  ui.open({ faction = "shu", seed = 151, skip_start = true })
+  ui.on_key({ text = "o" })
+  check("diplomacy screen opens", ui._mode == "diplomacy")
+  local has_heading = false
+  for _, c in ipairs(draw.cells) do
+    if c.s:find("외교 현황", 1, true) then has_heading = true break end
+  end
+  check("diplomacy screen drawn", has_heading)
+  ui.on_key({ key = "x" })
+  check("diplomacy screen closes", ui._mode == "map")
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

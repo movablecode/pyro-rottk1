@@ -171,6 +171,27 @@ local function draw_gameover(t, cols, rows)
   t.print(x + 2, y + 6, "Q 종료   N 새 게임", COL.dim, COL.panel)
 end
 
+local function draw_diplomacy(t, cols, rows)
+  local st = M._st
+  local pf = st.player_faction
+  local fs = {}
+  for _, f in ipairs(st.factions) do
+    if f.id ~= pf and #engine.state.faction_cities(st, f.id) > 0 then fs[#fs + 1] = f end
+  end
+  local x, y = 10, 5
+  t.fill(x - 2, y - 2, 58, #fs + 8, COL.panel, COL.bg)
+  t.box(x - 2, y - 2, 58, #fs + 8, COL.gold, COL.panel)
+  t.print(x, y - 1, string.format("외교 현황 — %s", (engine.state.get_faction(st, pf) or {}).name or pf), COL.gold, COL.panel)
+  for i, f in ipairs(fs) do
+    local rel = engine.diplomacy.get_relation(st, pf, f.id)
+    local stt = engine.diplomacy.allied(st, pf, f.id) and "동맹"
+      or (engine.diplomacy.truced(st, pf, f.id) and "휴전" or "평화")
+    local n = #engine.state.faction_cities(st, f.id)
+    t.print(x, y + i, string.format("%-8s 도시 %2d  관계 %4d  %s", f.name, n, rel, stt), COL.ink, COL.panel)
+  end
+  t.print(x, y + #fs + 3, "아무 키나 누르면 돌아갑니다", COL.dim, COL.panel)
+end
+
 local function draw_rank(t, cols, rows)
   local st = M._st
   local rowsd = {}
@@ -223,6 +244,7 @@ local function draw_help(t, cols, rows)
     " L        불러오기 (저장 슬롯 1)",
     " N        인접 아군 도시로 장수 이동",
     " I        세력 순위 (통계)",
+    " O        외교 현황 (관계·동맹)",
     " Enter    도시 상세",
     " H        이 도움말",
     " Q / Esc  종료",
@@ -329,6 +351,10 @@ local function render()
   end
   if M._mode == "rank" then
     draw_rank(t, cols, rows)
+    return
+  end
+  if M._mode == "diplomacy" then
+    draw_diplomacy(t, cols, rows)
     return
   end
   if M._mode == "help" then
@@ -537,7 +563,7 @@ function M.on_key(ev)
       return
     end
   end
-  if M._mode == "rank" then
+  if M._mode == "rank" or M._mode == "diplomacy" then
     M._mode = "map"
     render()
     return
@@ -612,6 +638,10 @@ function M.on_key(ev)
     do_save()
   elseif text == "l" or text == "L" then
     do_load()
+  elseif text == "o" or text == "O" then
+    M._mode = "diplomacy"
+    render()
+    return
   elseif text == "g" or text == "G" then
     do_diplomacy()
   elseif text == "e" or text == "E" then
