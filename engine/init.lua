@@ -1,0 +1,70 @@
+-- engine/init.lua — Public facade for ROTTK-1 pure Lua engine
+
+local rng = require("engine.rng")
+local state = require("engine.state")
+local commands = require("engine.commands")
+local battle = require("engine.battle")
+local ai = require("engine.ai")
+local turn = require("engine.turn")
+
+local M = {
+  version = "0.1.0",
+  rng = rng,
+  state = state,
+  commands = commands,
+  battle = battle,
+  ai = ai,
+  turn = turn,
+}
+
+function M.new(opts)
+  return state.new(opts)
+end
+
+function M.command(st, cmd_name, city_id, general_id, amount)
+  if cmd_name == "develop" then
+    return commands.develop(st, city_id, general_id)
+  elseif cmd_name == "commerce" then
+    return commands.commerce(st, city_id, general_id)
+  elseif cmd_name == "agri" then
+    return commands.agri(st, city_id, general_id)
+  elseif cmd_name == "recruit" then
+    return commands.recruit(st, city_id, general_id, amount)
+  end
+  return false, "알 수 없는 명령입니다: " .. tostring(cmd_name)
+end
+
+function M.attack(st, from_id, to_id, troops, general_id, opts)
+  return battle.attack(st, from_id, to_id, troops, general_id, opts)
+end
+
+function M.end_turn(st)
+  return turn.end_turn(st)
+end
+
+function M.summary(st)
+  local cities = state.faction_cities(st, st.player_faction)
+  local total_troops, total_gold, total_food = 0, 0, 0
+  for _, c in ipairs(cities) do
+    total_troops = total_troops + c.troops
+    total_gold = total_gold + c.gold
+    total_food = total_food + c.food
+  end
+  local pf = state.get_faction(st, st.player_faction)
+  return {
+    year = st.year,
+    month = st.month,
+    turn_count = st.turn_count,
+    status = st.status,
+    winner = st.winner,
+    player_faction = st.player_faction,
+    player_name = pf and pf.name or tostring(st.player_faction),
+    cities = #cities,
+    troops = total_troops,
+    gold = total_gold,
+    food = total_food,
+    alive_factions = #state.alive_factions(st),
+  }
+end
+
+return M

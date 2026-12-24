@@ -1,0 +1,181 @@
+-- engine/battle.lua — Deterministic numeric battle resolution with seeded luck (±15%)
+
+local state = require("engine.state")
+
+local M = {}
+
+local function general_combat_bonus(gen)
+  if not gen or not gen.stats then
+    return 1.0
+  end
+  local ldr = gen.stats.ldr or 50
+  local war = gen.stats.war or 50
+  -- 0.70..1.45 range
+  return 0.70 + ((ldr * 0.65 + war * 0.35) / 100) * 0.75
+end
+
+local function luck_factor(rng)
+  -- [0.85, 1.15]
+  return 0.85 + rng:float() * 0.30
+end
+
+function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opts)
+  opts = opts or {}
+  if st.status ~= "playing" then
+    return false, "게임이 이미 종료되었습니다."
+  end
+
+  local from_c = state.get_city(st, from_city_id)
+  local to_c = state.get_city(st, to_city_id)
+  if not from_c or not to_c then
+    return false, "존재하지 않는 도시입니다."
+  end
+  if from_c.faction_id == nil then
+    return false, "무주지에서는 출진할 수 없습니다."
+  end
+  if from_c.faction_id == to_c.faction_id then
+    return false, "같은 세력의 도시는 공격할 수 없습니다."
+  end
+  if opts.faction_id and from_c.faction_id ~= opts.faction_id then
+    return false, "소유하지 않은 도시에서 출진할 수 없습니다."
+  end
+  if from_c.acted then
+    return false, from_c.name .. "은(는) 이번 달에 이미 행동했습니다."
+  end
+  if not state.is_neighbor(st, from_city_id, to_city_id) then
+    return false, "인접한 도시만 공격할 수 있습니다."
+  end
+
+  local send_troops = math.floor(tonumber(troops) or 0)
+  if send_troops < 100 then
+    return false, "최소 100명 이상의 병력으로 출진해야 합니다."
+  end
+  local min_garrison = opts.allow_all and 0 or 100
+  if from_c.troops - send_troops < min_garrison then
+    return false, string.format("출진 병력이 부족합니다. (보유 %d, 최소 수비 %d)", from_c.troops, min_garrison)
+  end
+
+  local att_gen = nil
+  if attacker_general_id then
+    att_gen = state.get_general(st, attacker_general_id)
+    if not att_gen or att_gen.city_id ~= from_city_id or att_gen.faction_id ~= from_c.faction_id then
+      return false, "출진 도시에 소속된 장수가 아닙니다."
+    end
+  else
+    att_gen = state.best_general(st, from_city_id, "ldr")
+  end
+
+  local def_gen = state.best_general(st, to_city_id, "ldr")
+  local def_troops = to_c.troops
+
+  -- Deduct marching troops from origin
+  from_c.troops = math.max(0, from_c.troops - send_troops)
+  from_c.acted = true
+
+  -- Seeded luck factor in [0.85, 1.15]
+  local luck_att = luck_factor(st.rng)
+  local luck_def = luck_factor(st.rng)
+
+  local att_bonus = general_combat_bonus(att_gen)
+  local def_bonus = general_combat_bonus(def_gen)
+  local fort_bonus = 1.0 + (to_c.defense / 100) * 0.40 -- 1.00..1.40
+
+  local att_power = send_troops * att_bonus * luck_att
+  local def_power = math.max(1, def_troops) * def_bonus * fort_bonus * luck_def
+
+  local att_loss, def_loss
+  if def_troops <= 0 then
+    att_loss = 0
+    def_loss = 0
+  else
+    local ratio = att_power / math.max(1, def_power)
+    -- Defender takes heavier loss when attacker power ratio is higher
+    def_loss = math.floor(def_troops * math.min(1.0, 0.30 + ratio * 0.45))
+    -- Attacker takes heavier loss when defender power ratio is higher
+    att_loss = math.floor(send_troops * math.min(0.95, 0.25 + (1.0 / math.max(0.25, ratio)) * 0.35))
+    if att_power > def_power and def_loss == def_troops and att_loss >= send_troops then
+      att_loss = send_troops - 1
+    end
+  end
+
+  local att_remain = math.max(0, send_troops - att_loss)
+  local def_remain = math.max(0, def_troops - def_loss)
+
+  -- Capture if defender reaches 0 and attacker has survivors (or undefended city)
+  local captured = false
+  local winner = "defender"
+  local old_defender = to_c.faction_id
+  local att_name = att_gen and att_gen.name or "선봉장"
+  local def_name = def_gen and def_gen.name or "수비장"
+
+  if def_remain <= 0 and att_remain > 0 then
+    captured = true
+    winner = "attacker"
+    to_c.faction_id = from_c.faction_id
+    to_c.troops = att_remain
+    to_c.defense = math.max(10, to_c.defense - 10)
+    to_c.acted = true
+
+    -- Transfer attacking general into captured city
+    if att_gen then
+      att_gen.city_id = to_c.id
+    end
+
+    -- Capture or disperse defending generals
+    if old_defender then
+      local fallback_city = state.faction_cities(st, old_defender)[1]
+      for _, g in ipairs(st.generals) do
+        if g.city_id == to_c.id and g.faction_id == old_defender then
+          if fallback_city and st.rng:float() < 0.70 then
+            g.city_id = fallback_city.id
+          else
+            -- Become free officer or switch loyalty if very low
+            g.faction_id = nil
+            g.loyalty = math.max(30, g.loyalty - 20)
+          end
+        end
+      end
+    end
+  else
+    -- Repelled: surviving attackers return to origin
+    to_c.troops = def_remain
+    from_c.troops = from_c.troops + att_remain
+    if att_power > def_power then
+      winner = "attacker"
+    else
+      winner = "defender"
+    end
+  end
+
+  local msg
+  if captured then
+    msg = string.format("[점령] %s(%s) → %s(%s) 함락! 아군 손실 %d / 적 손실 %d",
+      from_c.name, att_name, to_c.name, def_name, att_loss, def_loss)
+  else
+    msg = string.format("[전투] %s(%s) → %s(%s) 교전 (%s 우세) 아군 손실 %d / 적 손실 %d",
+      from_c.name, att_name, to_c.name, def_name,
+      winner == "attacker" and "공격측" or "수비측",
+      att_loss, def_loss)
+  end
+  state.log(st, msg)
+
+  return true, {
+    from_city_id = from_c.id,
+    to_city_id = to_c.id,
+    attacker_general_id = att_gen and att_gen.id,
+    defender_general_id = def_gen and def_gen.id,
+    winner = winner,
+    captured = captured,
+    att_sent = send_troops,
+    att_loss = att_loss,
+    att_remain = att_remain,
+    def_before = def_troops,
+    def_loss = def_loss,
+    def_remain = def_remain,
+    luck_att = math.floor(luck_att * 1000) / 1000,
+    luck_def = math.floor(luck_def * 1000) / 1000,
+    msg = msg,
+  }
+end
+
+return M

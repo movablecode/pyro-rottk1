@@ -1,0 +1,123 @@
+-- engine/turn.lua — Monthly economy settlement, AI execution, win/loss check
+
+local state = require("engine.state")
+local ai = require("engine.ai")
+
+local M = {}
+
+local function settle_city(st, city)
+  if not city.faction_id then
+    city.acted = false
+    return
+  end
+
+  -- Monthly gold income: commerce + population factor
+  local gold_in = math.floor(city.commerce * 4 + (city.pop / 200))
+  -- Monthly food harvest: agri factor (higher in autumn months 9..10)
+  local season_mult = (st.month == 9 or st.month == 10) and 1.35 or 1.0
+  local food_in = math.floor(city.agri * 12 * season_mult)
+  -- Monthly troop upkeep
+  local food_cost = math.floor(city.troops * 0.15)
+  local gold_cost = math.floor(city.troops * 0.02)
+
+  city.gold = math.max(0, city.gold + gold_in - gold_cost)
+  city.food = city.food + food_in - food_cost
+
+  -- Desertion if food runs out
+  if city.food < 0 then
+    local deficit = -city.food
+    local desert = math.min(city.troops, math.max(50, math.floor(deficit * 0.4)))
+    city.food = 0
+    city.troops = math.max(0, city.troops - desert)
+    if desert > 0 and city.faction_id == st.player_faction then
+      state.log(st, string.format("%s: 식량 부족으로 병사 %d명이 이탈했습니다.", city.name, desert))
+    end
+  end
+
+  -- Gentle population growth when well-fed
+  if city.food > 500 then
+    city.pop = city.pop + math.floor(100 + city.dev * 3)
+  end
+
+  city.acted = false
+end
+
+local function check_end_condition(st)
+  local alive = state.alive_factions(st)
+  local player_cities = state.faction_cities(st, st.player_faction)
+
+  if #player_cities == 0 then
+    st.status = "defeat"
+    st.winner = alive[1] and alive[1].id or nil
+    state.log(st, "모든 도시를 잃었습니다. 패배!")
+    return true
+  end
+
+  if #alive == 1 and alive[1].id == st.player_faction then
+    st.status = "victory"
+    st.winner = st.player_faction
+    state.log(st, "천하를 통일했습니다! 승리!")
+    return true
+  end
+
+  if st.turn_count >= st.max_turns then
+    -- Tie-breaker: most cities
+    local best_f, best_n = nil, -1
+    for _, f in ipairs(alive) do
+      local n = #state.faction_cities(st, f.id)
+      if n > best_n then
+        best_f = f
+        best_n = n
+      end
+    end
+    st.winner = best_f and best_f.id or nil
+    st.status = (st.winner == st.player_faction) and "victory" or "defeat"
+    state.log(st, string.format("최대 턴(%d) 도달 — 최종 판정: %s", st.max_turns, st.status))
+    return true
+  end
+
+  return false
+end
+
+function M.end_turn(st)
+  if st.status ~= "playing" then
+    return false, "게임이 이미 종료되었습니다."
+  end
+
+  -- 1. AI factions act (skip player)
+  local ai_actions = 0
+  for _, f in ipairs(state.alive_factions(st)) do
+    if f.id ~= st.player_faction then
+      local acts = ai.run_faction(st, f.id)
+      ai_actions = ai_actions + #acts
+    end
+  end
+
+  -- 2. Monthly settlement and reset acted flags
+  for _, city in ipairs(st.cities) do
+    settle_city(st, city)
+  end
+
+  -- 3. Advance calendar
+  st.month = st.month + 1
+  if st.month > 12 then
+    st.month = 1
+    st.year = st.year + 1
+  end
+  st.turn_count = st.turn_count + 1
+
+  -- 4. Check victory / defeat
+  check_end_condition(st)
+
+  state.log(st, string.format("%d년 %d월 시작 (AI 행동 %d건)", st.year, st.month, ai_actions))
+  return true, {
+    year = st.year,
+    month = st.month,
+    turn_count = st.turn_count,
+    ai_actions = ai_actions,
+    status = st.status,
+    winner = st.winner,
+  }
+end
+
+return M
