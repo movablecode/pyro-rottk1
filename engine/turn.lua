@@ -63,18 +63,19 @@ local function check_end_condition(st)
   end
 
   if st.turn_count >= st.max_turns then
-    -- Tie-breaker: most cities
-    local best_f, best_n = nil, -1
+    -- M26: score-based tie-breaker: cities*100 + troops/100 + gold/1000
+    local best_f, best_score = nil, -1
     for _, f in ipairs(alive) do
-      local n = #state.faction_cities(st, f.id)
-      if n > best_n then
-        best_f = f
-        best_n = n
+      local score = 0
+      for _, c in ipairs(state.faction_cities(st, f.id)) do
+        score = score + 100 + math.floor(c.troops / 100) + math.floor(c.gold / 1000)
       end
+      if score > best_score then best_f, best_score = f, score end
     end
     st.winner = best_f and best_f.id or nil
+    st.final_score = best_score
     st.status = (st.winner == st.player_faction) and "victory" or "defeat"
-    state.log(st, string.format("최대 턴(%d) 도달 — 최종 판정: %s", st.max_turns, st.status))
+    state.log(st, string.format("최대 턴(%d) 도달 — 최종 판정: %s (점수 %d)", st.max_turns, st.status, best_score))
     return true
   end
 

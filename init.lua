@@ -169,6 +169,9 @@ local function draw_gameover(t, cols, rows)
   t.print(x + 2, y + 2, title, st.status == "victory" and COL.gold or COL.red, COL.panel)
   local s2 = engine.summary(st)
   t.print(x + 2, y + 4, string.format("%d년 %d월 · 도시 %d · 병력 %d", st.year, st.month, s2.cities, s2.troops), COL.ink, COL.panel)
+  if st.final_score then
+    t.print(x + 2, y + 5, string.format("최종 점수 %d", st.final_score), COL.gold, COL.panel)
+  end
   t.print(x + 2, y + 6, "Q 종료   N 새 게임", COL.dim, COL.panel)
 end
 

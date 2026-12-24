@@ -651,6 +651,15 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M26 final score
+do
+  local st = engine.new({ player_faction = "shu", seed = 261, max_turns = 2 })
+  engine.end_turn(st)
+  engine.end_turn(st)
+  check("max turns ends game", st.status ~= "playing", st.status)
+  check("final score set", st.final_score ~= nil, tostring(st.final_score))
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
