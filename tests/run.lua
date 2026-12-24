@@ -919,6 +919,17 @@ do
   check("AI accepts warm alliance", ok2 == true)
 end
 
+-- ------------------------------------------------------------ M64 nil-faction safety
+do
+  local st = engine.new({ player_faction = "shu", seed = 641 })
+  local c = engine.state.get_city(st, "c08")
+  c.faction_id = nil
+  local ok, err = pcall(function()
+    for i = 1, 12 do engine.end_turn(st) end
+  end)
+  check("turns survive unowned cities", ok == true, tostring(err))
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

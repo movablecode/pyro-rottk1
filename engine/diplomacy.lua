@@ -19,6 +19,8 @@ local function clamp(v, lo, hi)
 end
 
 local function pair_key(a, b)
+  a = tostring(a or "?")
+  b = tostring(b or "?")
   if a < b then return a .. "|" .. b end
   return b .. "|" .. a
 end
@@ -139,6 +141,7 @@ function M.break_alliance(st, a, b)
 end
 
 function M.can_attack(st, a, b)
+  if not a or not b then return true end
   if M.allied(st, a, b) then return false, "동맹 중인 세력은 공격할 수 없습니다." end
   if M.truced(st, a, b) then return false, "휴전 중인 세력은 공격할 수 없습니다." end
   return true
