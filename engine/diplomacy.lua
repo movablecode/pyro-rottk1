@@ -81,6 +81,22 @@ function M.propose_alliance(st, a, b)
   return true, "동맹을 체결했습니다."
 end
 
+-- M48: send a gift (gold) to raise relations. Cost comes from the capital.
+function M.send_gift(st, a, b, amount)
+  if a == b then return false, "자기 세력에게 선물할 수 없습니다." end
+  amount = math.floor(tonumber(amount) or 200)
+  if amount < 50 then return false, "최소 50 금 이상 선물해야 합니다." end
+  local cap = nil
+  for _, c in ipairs(state.faction_cities(st, a)) do cap = c break end
+  if not cap then return false, "선물할 금을 가진 도시가 없습니다." end
+  if cap.gold < amount then return false, string.format("금이 부족합니다. (필요 %d)", amount) end
+  cap.gold = cap.gold - amount
+  local gain = math.min(30, math.floor(amount / 40))
+  M.add_relation(st, a, b, gain)
+  state.log(st, string.format("선물: %s → %s (금 -%d, 관계 +%d)", a, b, amount, gain))
+  return true, string.format("선물 — 관계 +%d", gain)
+end
+
 function M.propose_truce(st, a, b)
   if a == b then return false, "자기 세력과는 휴전할 수 없습니다." end
   if M.truced(st, a, b) then return false, "이미 휴전 중입니다." end

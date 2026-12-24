@@ -852,6 +852,18 @@ do
   check("pacify twice blocked", ok2 == false)
 end
 
+-- ------------------------------------------------------------ M48 gift
+do
+  local st = engine.new({ player_faction = "shu", seed = 481 })
+  local r0 = engine.diplomacy.get_relation(st, "shu", "wei")
+  local ok, res = engine.diplomacy.send_gift(st, "shu", "wei", 200)
+  check("gift ok", ok == true, tostring(res))
+  local r1 = engine.diplomacy.get_relation(st, "shu", "wei")
+  check("gift raises relation", r1 > r0, tostring(r0) .. "->" .. tostring(r1))
+  local ok2 = engine.diplomacy.send_gift(st, "shu", "wei", 10)
+  check("tiny gift rejected", ok2 == false)
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

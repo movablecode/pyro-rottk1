@@ -290,6 +290,7 @@ local function draw_help(t, cols, rows)
     " T        세율 순환 (10/20/30/40%)",
     " V        교역 (지역 특산품 판매)",
     " P        치안 강화 (금 80, 민심 하락)",
+    " J        선물 (인접 외국과 관계 +)",
     " Y        식량정책 순환 (normal/hoard/distribute)",
     " U        직위 임명 순환 (승상→대장군→군사)",
     " S        저장 (현재 슬롯)",
@@ -605,6 +606,21 @@ local function do_diplomacy()
   say("인접한 외국 도시가 없습니다.", "err")
 end
 
+local function do_gift()
+  local st = M._st
+  if not st then return end
+  local c = cur_city()
+  if not c then say("도시가 없습니다.", "err"); return end
+  for _, nb in ipairs(engine.state.neighbors(st, c.id)) do
+    if nb.faction_id and nb.faction_id ~= st.player_faction then
+      local ok, res = engine.diplomacy.send_gift(st, st.player_faction, nb.faction_id, 200)
+      say(ok and res or tostring(res), ok and "ok" or "err")
+      return
+    end
+  end
+  say("인접한 외국 도시가 없습니다.", "err")
+end
+
 local function do_recruit_officer()
   local st = M._st
   if not st then return end
@@ -776,6 +792,8 @@ function M.on_key(ev)
     return
   elseif text == "g" or text == "G" then
     do_diplomacy()
+  elseif text == "j" or text == "J" then
+    do_gift()
   elseif text == "e" or text == "E" then
     do_recruit_officer()
   elseif text == "b" or text == "B" then
