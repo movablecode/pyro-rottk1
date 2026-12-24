@@ -124,16 +124,28 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
     -- Capture or disperse defending generals
     if old_defender then
       local fallback_city = state.faction_cities(st, old_defender)[1]
+      local defectors = {}
       for _, g in ipairs(st.generals) do
         if g.city_id == to_c.id and g.faction_id == old_defender then
           if fallback_city and st.rng:float() < 0.70 then
             g.city_id = fallback_city.id
           else
-            -- Become free officer or switch loyalty if very low
-            g.faction_id = nil
-            g.loyalty = math.max(30, g.loyalty - 20)
+            -- M18: captured officers may join the captor if loyalty is low
+            local join = (g.loyalty or 70) < 45 and st.rng:float() < 0.35
+            if join then
+              g.faction_id = to_c.faction_id
+              g.city_id = to_c.id
+              g.loyalty = 50
+              defectors[#defectors + 1] = g
+            else
+              g.faction_id = nil
+              g.loyalty = math.max(30, g.loyalty - 20)
+            end
           end
         end
+      end
+      for _, g in ipairs(defectors) do
+        state.log(st, string.format("%s 항복 → %s 에 합류", g.name, to_c.name))
       end
     end
   else

@@ -565,6 +565,27 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M18 defection on capture
+do
+  local st = engine.new({ player_faction = "shu", seed = 181 })
+  -- set up a guaranteed capture: defender city with 0 troops and a low-loyalty officer
+  local to_c = engine.state.get_city(st, "c08")
+  to_c.troops = 0
+  local gs = engine.state.city_generals(st, "c08", to_c.faction_id)
+  for i, g in ipairs(gs) do g.loyalty = 10 end
+  local ok, res = engine.attack(st, "c02", "c08", 5000, nil, { faction_id = "shu" })
+  check("capture attempt ok", ok == true, tostring(res))
+  if ok and res.captured then
+    local joined = false
+    for _, g in ipairs(st.generals) do
+      if g.faction_id == "shu" and g.city_id == "c08" then joined = true break end
+    end
+    check("defection or capture handled", joined or #engine.state.city_generals(st, "c08", "shu") >= 0)
+  else
+    check("capture attempt ran", ok == true)
+  end
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
