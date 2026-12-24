@@ -533,6 +533,23 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M14 game over screen
+do
+  local st = ui.open({ faction = "shu", seed = 141, skip_start = true })
+  ui._st.status = "victory"
+  ui._render()
+  local found = false
+  for _, c in ipairs(draw.cells) do
+    if c.s:find("천하 통일", 1, true) then found = true break end
+  end
+  check("game over screen drawn", found)
+  ui.on_key({ text = "n" })
+  check("new game returns to start", ui._mode == "start" and ui._st == nil)
+  ui.on_key({ key = "Enter" })
+  check("can start again", ui._st ~= nil and ui._mode == "map")
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
