@@ -1070,6 +1070,15 @@ do
   check("defense raised", c.defense > d0, tostring(c.defense))
 end
 
+-- ------------------------------------------------------------ M119 city list jump
+do
+  ui.open({ faction = "shu", seed = 1191, skip_start = true })
+  ui.on_key({ text = "1" })
+  ui.on_key({ text = "2" })
+  check("city list number selects", ui._sel == 2 and ui._mode == "map", tostring(ui._sel))
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
