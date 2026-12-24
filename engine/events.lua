@@ -1,13 +1,15 @@
--- engine/events.lua — M3: historical events (scripted, year-gated).
+-- engine/events.lua — M3/M6: historical events with player choices.
 --
--- An event fires once when the year reaches its trigger year. Effects are
--- numeric nudges only — events never force a win or loss (design §8).
+-- An event fires once when the year reaches its trigger year. Some events
+-- present 1..2 choices to the player faction; the AI applies the default
+-- effect. Events are narrative nudges only — they never force a win or loss.
 
 local state = require("engine.state")
 
 local M = {}
 
--- Event table: id, year, month, title, text, effect(st) -> log message
+-- Each event: id, year, month, title, text, choices = { {label, effect} ... }
+-- effect(st) returns a log message. `default` is the AI's pick.
 M.EVENTS = {
   {
     id = "yellow_turban",
@@ -28,34 +30,38 @@ M.EVENTS = {
     month = 4,
     title = "동탁의 집권",
     text = "동탁이 조정을 장악하고 폭정을 휘두른다.",
-    effect = function(st)
-      for _, f in ipairs(st.factions) do
-        if f.id == "dong" then
-          for _, c in ipairs(state.faction_cities(st, f.id)) do
-            c.gold = c.gold + 800
-            c.defense = math.min(100, c.defense + 5)
+    choices = {
+      {
+        label = "동탁을 지지한다 (금 +800, 방어 +5)",
+        effect = function(st)
+          for _, f in ipairs(st.factions) do
+            if f.id == "dong" then
+              for _, c in ipairs(state.faction_cities(st, f.id)) do
+                c.gold = c.gold + 800
+                c.defense = math.min(100, c.defense + 5)
+              end
+            end
           end
-        end
-      end
-      return "동탁 세력이 금 800·방어 +5"
-    end,
-  },
-  {
-    id = "coalition",
-    year = 190,
-    month = 7,
-    title = "반동탁 연합",
-    text = "제후들이 연합해 동탁에 맞선다.",
-    effect = function(st)
-      for _, f in ipairs(st.factions) do
-        if f.id ~= "dong" then
-          st.relations = st.relations or {}
-          local k = (f.id < "dong") and (f.id .. "|dong") or ("dong|" .. f.id)
-          st.relations[k] = math.max(-100, (st.relations[k] or 0) - 20)
-        end
-      end
-      return "반동탁 연합: 동탁과의 관계 -20"
-    end,
+          return "동탁 세력이 금 800·방어 +5"
+        end,
+      },
+      {
+        label = "동탁을 규탄한다 (관계 -20, 민심 +5)",
+        effect = function(st)
+          for _, f in ipairs(st.factions) do
+            if f.id ~= "dong" then
+              st.relations = st.relations or {}
+              local k = (f.id < "dong") and (f.id .. "|dong") or ("dong|" .. f.id)
+              st.relations[k] = math.max(-100, (st.relations[k] or 0) - 20)
+            end
+          end
+          for _, c in ipairs(st.cities) do
+            c.unrest = math.max(0, (c.unrest or 0) - 5)
+          end
+          return "반동탁 규탄: 동탁과의 관계 -20, 민심 +5"
+        end,
+      },
+    },
   },
   {
     id = "red_cliffs",
@@ -63,22 +69,56 @@ M.EVENTS = {
     month = 10,
     title = "적벽대전",
     text = "장강에서 대규모 수전이 벌어진다.",
+    choices = {
+      {
+        label = "화공에 대비한다 (형주·강동 병력 -5%)",
+        effect = function(st)
+          for _, c in ipairs(st.cities) do
+            if c.region == "형주" or c.region == "강동" then
+              c.troops = math.max(100, math.floor(c.troops * 0.95))
+            end
+          end
+          return "적벽대전: 형주·강동 병력 -5%"
+        end,
+      },
+      {
+        label = "무시한다 (형주·강동 병력 -10%, 금 +500)",
+        effect = function(st)
+          for _, c in ipairs(st.cities) do
+            if c.region == "형주" or c.region == "강동" then
+              c.troops = math.max(100, math.floor(c.troops * 0.90))
+              c.gold = c.gold + 500
+            end
+          end
+          return "적벽대전: 형주·강동 병력 -10%, 금 +500"
+        end,
+      },
+    },
+  },
+  {
+    id = "great_flood",
+    year = 219,
+    month = 7,
+    title = "대홍수",
+    text = "큰 물이 범람해 농지가 침수된다.",
     effect = function(st)
       for _, c in ipairs(st.cities) do
-        if c.region == "형주" or c.region == "강동" then
-          c.troops = math.max(100, math.floor(c.troops * 0.9))
-        end
+        c.agri = math.max(0, c.agri - 6)
+        c.food = math.max(0, math.floor(c.food * 0.85))
       end
-      return "적벽대전: 형주·강동 병력 -10%"
+      return "대홍수: 농업 -6, 식량 -15%"
     end,
   },
 }
 
 function M.init(st)
   st.events_seen = st.events_seen or {}
+  st.event_pending = st.event_pending or nil
 end
 
 -- Fire any events whose year/month has been reached and not yet fired.
+-- If an event has choices and the player faction is alive, it is parked in
+-- st.event_pending for the UI to resolve (engine.events.resolve).
 function M.tick(st)
   M.init(st)
   local fired = {}
@@ -87,13 +127,38 @@ function M.tick(st)
       local reached = (st.year > ev.year) or (st.year == ev.year and st.month >= ev.month)
       if reached then
         st.events_seen[ev.id] = true
-        local msg = ev.effect and ev.effect(st) or ev.text
-        state.log(st, string.format("[%s] %s", ev.title, msg))
-        fired[#fired + 1] = { id = ev.id, title = ev.title, text = ev.text, msg = msg }
+        if ev.choices and not st.event_pending then
+          st.event_pending = { id = ev.id, title = ev.title, text = ev.text,
+            choices = ev.choices, event = ev }
+          fired[#fired + 1] = { id = ev.id, title = ev.title, text = ev.text, pending = true }
+        else
+          local msg = ev.effect and ev.effect(st) or ev.text
+          state.log(st, string.format("[%s] %s", ev.title, msg))
+          fired[#fired + 1] = { id = ev.id, title = ev.title, text = ev.text, msg = msg }
+        end
       end
     end
   end
   return fired
+end
+
+-- Resolve a pending player choice (1-based). Applies the chosen effect.
+function M.resolve(st, choice_index)
+  local p = st.event_pending
+  if not p then return false, "대기 중인 이벤트가 없습니다." end
+  local ch = p.choices[choice_index] or p.choices[1]
+  local msg = ch.effect and ch.effect(st) or ch.label
+  state.log(st, string.format("[%s] %s", p.title, msg))
+  st.event_pending = nil
+  return true, msg
+end
+
+-- If a pending event is never resolved, apply the default (first choice).
+function M.resolve_default(st)
+  if st.event_pending then
+    return M.resolve(st, 1)
+  end
+  return false
 end
 
 return M

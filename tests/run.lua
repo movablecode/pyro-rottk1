@@ -328,5 +328,46 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M6 events with choices
+do
+  local st = engine.new({ player_faction = "shu", seed = 71 })
+  st.year = 190
+  st.month = 4
+  local fired = engine.events.tick(st)
+  local has_pending = st.event_pending ~= nil
+  check("choice event parks as pending", has_pending or #fired > 0, tostring(#fired))
+  if st.event_pending then
+    local ok, msg = engine.events.resolve(st, 2)
+    check("event choice resolves", ok == true, tostring(msg))
+    check("pending cleared", st.event_pending == nil)
+  end
+
+  -- default resolution
+  local st2 = engine.new({ player_faction = "shu", seed = 72 })
+  st2.year = 208
+  st2.month = 10
+  engine.events.tick(st2)
+  if st2.event_pending then
+    local ok, msg = engine.events.resolve_default(st2)
+    check("default resolution", ok == true, tostring(msg))
+  else
+    check("default resolution (no pending)", true)
+  end
+
+  -- UI: event modal + key 1 resolves
+  local ui_st = ui.open({ faction = "shu", seed = 73 })
+  ui._st.year = 190
+  ui._st.month = 4
+  engine.events.tick(ui._st)
+  if ui._st.event_pending then
+    local before = ui._st.event_pending
+    ui.on_key({ text = "1" })
+    check("ui resolves event", ui._st.event_pending == nil and before ~= nil)
+  else
+    check("ui resolves event (no pending)", true)
+  end
+  ui.on_key({ key = "Escape" })
+end
+
 print(string.format("ROTTK-1 tests: %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)

@@ -226,7 +226,25 @@ local function render()
     draw_map(t, cols, rows, 1, 2, map_w, rows - 4)
     draw_city_panel(t, cols, rows, map_w + 1, 2, cols - map_w, rows - 4)
   end
+  if M._st and M._st.event_pending then
+    draw_event_modal(t, cols, rows, M._st.event_pending)
+  end
   draw_footer(t, cols, rows)
+end
+
+local function draw_event_modal(t, cols, rows, p)
+  local w = 56
+  local x = math.floor((cols - w) / 2) + 1
+  local y = 6
+  local h = 4 + #p.choices * 2
+  t.fill(x, y, w, h, COL.panel, COL.bg)
+  t.box(x, y, w, h, COL.gold, COL.panel)
+  t.print(x + 2, y + 1, "[이벤트] " .. p.title, COL.gold, COL.panel)
+  t.print(x + 2, y + 2, p.text:sub(1, w - 4), COL.ink, COL.panel)
+  for i, ch in ipairs(p.choices) do
+    t.print(x + 2, y + 3 + i * 2, string.format("%d) %s", i, ch.label:sub(1, w - 6)), COL.white, COL.panel)
+  end
+  t.print(x + 2, y + h - 1, "1/2 로 선택", COL.dim, COL.panel)
 end
 
 -- ---------------------------------------------------------------- actions
@@ -298,6 +316,14 @@ end
 function M.on_key(ev)
   local key = ev.key or ""
   local text = ev.text or ""
+  if M._st and M._st.event_pending then
+    if text == "1" or text == "2" then
+      local ok, msg = engine.events.resolve(M._st, tonumber(text))
+      if ok then say(msg, "ok") else say(tostring(msg), "err") end
+      render()
+      return
+    end
+  end
   if M._mode == "battle" then
     M.on_battle_key(ev)
     return
