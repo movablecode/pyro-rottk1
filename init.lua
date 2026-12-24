@@ -123,7 +123,7 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
 end
 
 local function draw_footer(t, cols, rows)
-  local keys = " ←→ 도시 D/C/A/R 내정 B 출진 G 외교 E 등용 Space 턴 H 도움 Q 종료"
+  local keys = " ←→ 도시 D/C/A/R 내정 B 출진 G 외교 E 등용 T 세율 Y 식량 U 임명 Space 턴 H 도움 Q 종료"
   t.fill(1, rows, cols, 1, COL.panel, COL.bg)
   t.print(1, rows, keys, COL.dim, COL.panel)
   if M._msg ~= "" then
@@ -144,6 +144,9 @@ local function draw_help(t, cols, rows)
     " Space    턴 종료 (월 정산 + AI 행동)",
     " G        외교 (휴전/동맹)",
     " E        인물 등용 (자유 인물)",
+    " T        세율 순환 (10/20/30/40%)",
+    " Y        식량정책 순환 (normal/hoard/distribute)",
+    " U        승상 임명 (정치 최고 장수)",
     " Enter    도시 상세",
     " H        이 도움말",
     " Q / Esc  종료",
@@ -318,6 +321,32 @@ function M.on_key(ev)
   elseif text == "c" or text == "C" then do_command("commerce")
   elseif text == "a" or text == "A" then do_command("agri")
   elseif text == "r" or text == "R" then do_command("recruit", 500)
+  elseif text == "t" or text == "T" then
+    local c = cur_city()
+    if c then
+      local next_tax = ({ [10] = 20, [20] = 30, [30] = 40, [40] = 10 })[c.tax or 20] or 20
+      local ok, res = engine.domain.set_tax(M._st, c.id, next_tax)
+      say(ok and res or tostring(res), ok and "ok" or "err")
+    end
+  elseif text == "y" or text == "Y" then
+    local c = cur_city()
+    if c then
+      local order = { normal = "hoard", hoard = "distribute", distribute = "normal" }
+      local nextp = order[c.food_policy or "normal"] or "normal"
+      local ok, res = engine.domain.set_food_policy(M._st, c.id, nextp)
+      say(ok and res or tostring(res), ok and "ok" or "err")
+    end
+  elseif text == "u" or text == "U" then
+    local c = cur_city()
+    if c then
+      local g = engine.state.best_general(M._st, c.id, "pol")
+      if g then
+        local ok, res = engine.domain.appoint(M._st, M._st.player_faction, "chancellor", g.id)
+        say(ok and res or tostring(res), ok and "ok" or "err")
+      else
+        say("임명할 장수가 없습니다.", "err")
+      end
+    end
   elseif text == "g" or text == "G" then
     do_diplomacy()
   elseif text == "e" or text == "E" then

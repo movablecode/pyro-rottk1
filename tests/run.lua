@@ -292,5 +292,41 @@ do
   check("easy vs hard run", run("easy") ~= nil and run("hard") ~= nil)
 end
 
+-- ------------------------------------------------------------ M5 domain
+do
+  local st = engine.new({ player_faction = "shu", seed = 61 })
+  local c = engine.state.get_city(st, "c01")
+  check("tax default", c.tax == 20, tostring(c.tax))
+  local okt, rest = engine.domain.set_tax(st, "c01", 35)
+  check("set tax", okt == true and c.tax == 35, tostring(rest))
+  check("tax clamped", engine.domain.set_tax(st, "c01", 999) == true and c.tax == 50)
+
+  local okf, resf = engine.domain.set_food_policy(st, "c01", "hoard")
+  check("food policy", okf == true and c.food_policy == "hoard", tostring(resf))
+  check("bad policy rejected", engine.domain.set_food_policy(st, "c01", "nope") == false)
+
+  local g = engine.state.best_general(st, "c01", "pol")
+  local oka, resa = engine.domain.appoint(st, "shu", "chancellor", g.id)
+  check("appoint ok", oka == true, tostring(resa))
+  check("office bonus", engine.domain.office_bonus(st, "shu", "pol") > 0)
+  check("office bonus other faction 0", engine.domain.office_bonus(st, "wei", "pol") == 0)
+
+  -- high tax raises unrest over time
+  engine.domain.set_tax(st, "c01", 50)
+  for i = 1, 6 do engine.end_turn(st) end
+  check("unrest rises with high tax", c.unrest > 0, tostring(c.unrest))
+
+  -- UI: T cycles tax, Y cycles food policy
+  ui.open({ faction = "shu", seed = 62 })
+  local before = ui._cur_city().tax
+  ui.on_key({ text = "t" })
+  check("ui tax cycle", ui._cur_city().tax ~= before, tostring(ui._cur_city().tax))
+  ui.on_key({ text = "y" })
+  check("ui food policy cycle", ui._cur_city().food_policy ~= "normal", tostring(ui._cur_city().food_policy))
+  ui.on_key({ text = "u" })
+  check("ui appoint", ui._st.court and ui._st.court["shu"] ~= nil)
+  ui.on_key({ key = "Escape" })
+end
+
 print(string.format("ROTTK-1 tests: %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)
