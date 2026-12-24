@@ -341,6 +341,12 @@ local function draw_battle(t, cols, rows)
         col = u.side == "attacker" and COL.gold or COL.red
         local list = side_units(b, b.side)
         if list[M._cur] and list[M._cur].id == u.id then ch2 = "@" col = COL.white end
+      else
+        local list = side_units(b, b.side)
+        local cu = list[M._cur]
+        if cu and engine.tactics.can_move(b, cu, x, y) then
+          ch2 = "+" col = COL.green
+        end
       end
       t.print(gx + x * cw, gy + y * ch, ch2, col, COL.bg)
     end
