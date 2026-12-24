@@ -1,5 +1,10 @@
 # CHANGELOG — ROTTK-1
 
+## v0.120.1 — 2026-12-25
+- `pyro.command("rottk1:play", M.open, "ROTTK-1: Play")` 등록 누락 수정(실행 시 창이 열리지 않던 버그 해결).
+- `M.open` 내 `pyro.tui.open` 호출을 `pcall`로 감싸고 실패 시 `pyro.alert`로 오류 메시지를 표시하도록 보강.
+- 테스트 197 checks.
+
 ## v0.120.0 — 2026-12-25 (M120)
 - 60턴 시뮬레이션 검증(도시 6, 병력 79467, 금 195081, 생존 6세력).
 - 테스트 194 checks.

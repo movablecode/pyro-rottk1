@@ -1137,7 +1137,9 @@ end
 function M.open(opts)
   opts = opts or {}
   if not engine then
-    return nil, "engine 모듈을 불러오지 못했습니다."
+    local err = "engine 모듈을 불러오지 못했습니다."
+    if pyro and pyro.alert then pyro.alert("ROTTK-1: " .. err) end
+    return nil, err
   end
   M._seed = opts.seed or 20261225
   M._office = 1
@@ -1153,7 +1155,13 @@ function M.open(opts)
   M._msg_kind = "info"
   local t = tui()
   if not t then return M._st end
-  t.open({ cols = M.COLS, rows = M.ROWS, title = "ROTTK-1", window = true }, M.on_key)
+  local ok, err = pcall(t.open, { cols = M.COLS, rows = M.ROWS, title = "ROTTK-1", window = true }, M.on_key)
+  if not ok then
+    M._open = false
+    local msg = "창 열기 실패: " .. tostring(err)
+    if pyro and pyro.alert then pyro.alert("ROTTK-1: " .. msg) end
+    return nil, msg
+  end
   M._open = true
   render()
   return M._st
@@ -1170,5 +1178,11 @@ M._render = render
 M._player_cities = player_cities
 M._cur_city = cur_city
 M._engine = engine
+
+-- register the play command matching pyro-plugin.moon ("rottk1:play")
+-- Use the explicit qualified name because plugin name is "rottk-1" while command id is "rottk1:play".
+if pyro and pyro.command then
+  pyro.command("rottk1:play", M.open, "ROTTK-1: Play")
+end
 
 return M

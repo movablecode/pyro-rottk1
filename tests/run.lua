@@ -25,10 +25,36 @@ local mock_tui = {
   set_interval = function() return 1 end,
   px = setmetatable({}, { __index = function() return function() draw.px = draw.px + 1 end end }),
 }
-_G.pyro = { tui = mock_tui }
+local registered_commands = {}
+local alerts = {}
+_G.pyro = {
+  tui = mock_tui,
+  registered_commands = registered_commands,
+  alerts = alerts,
+  command = function(name, fn, desc)
+    registered_commands[name] = { fn = fn, desc = desc }
+  end,
+  alert = function(msg)
+    alerts[#alerts + 1] = tostring(msg)
+  end,
+}
 
 local engine = require("engine")
 local ui = require("init")
+
+-- ------------------------------------------------------------ command registration & open error handling
+do
+  local cmd = registered_commands["rottk1:play"]
+  check("rottk1:play command registered", cmd ~= nil and cmd.fn == ui.open, tostring(cmd))
+
+  local orig_open = mock_tui.open
+  local alerts_before = #alerts
+  mock_tui.open = function() error("mock open boom") end
+  local res, err = ui.open({ skip_start = true, seed = 1 })
+  mock_tui.open = orig_open
+  check("open failure returns nil and err", res == nil and type(err) == "string" and err:find("mock open boom", 1, true) ~= nil, tostring(err))
+  check("open failure triggers alert", #alerts == alerts_before + 1 and alerts[#alerts]:find("mock open boom", 1, true) ~= nil, tostring(alerts[#alerts]))
+end
 
 -- ------------------------------------------------------------ engine tests
 do
