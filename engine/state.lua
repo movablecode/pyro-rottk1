@@ -117,6 +117,12 @@ function M.new(opts)
     logs = {},
   }
 
+  -- M3 subsystems init
+  local okd, dip = pcall(require, "engine.diplomacy")
+  if okd and dip.init then dip.init(st) end
+  local oke, ev = pcall(require, "engine.events")
+  if oke and ev.init then ev.init(st) end
+
   local pf = M.get_faction(st, player_faction)
   M.log(st, string.format("%d년 %d월 — %s 세력으로 시작합니다.", st.year, st.month, pf and pf.name or tostring(player_faction)))
 

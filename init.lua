@@ -123,7 +123,7 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
 end
 
 local function draw_footer(t, cols, rows)
-  local keys = " ←→ 도시  D/C/A/R 내정  B 출진  Space 턴  H 도움  Q 종료"
+  local keys = " ←→ 도시 D/C/A/R 내정 B 출진 G 외교 E 등용 Space 턴 H 도움 Q 종료"
   t.fill(1, rows, cols, 1, COL.panel, COL.bg)
   t.print(1, rows, keys, COL.dim, COL.panel)
   if M._msg ~= "" then
@@ -142,6 +142,8 @@ local function draw_help(t, cols, rows)
     " A        농업 장려 (금 100)",
     " R        징병 500명 (금·식량 소모)",
     " Space    턴 종료 (월 정산 + AI 행동)",
+    " G        외교 (휴전/동맹)",
+    " E        인물 등용 (자유 인물)",
     " Enter    도시 상세",
     " H        이 도움말",
     " Q / Esc  종료",
@@ -248,10 +250,46 @@ local function end_turn()
   if st.status ~= "playing" then say("게임이 종료되었습니다.", "err"); return end
   local ok, res = engine.end_turn(st)
   if ok and res then
-    say(string.format("%d년 %d월 시작 (AI 행동 %d건)", res.year, res.month, res.ai_actions or 0), "info")
+    if res.events and #res.events > 0 then
+      say(string.format("[%s] %s", res.events[1].title, res.events[1].msg), "info")
+    else
+      say(string.format("%d년 %d월 시작 (AI 행동 %d건)", res.year, res.month, res.ai_actions or 0), "info")
+    end
   end
   if st.status == "victory" then say("천하 통일! 승리!", "ok")
   elseif st.status == "defeat" then say("패배...", "err") end
+end
+
+local function do_diplomacy()
+  local st = M._st
+  if not st then return end
+  local c = cur_city()
+  if not c then say("도시가 없습니다.", "err"); return end
+  local pf = st.player_faction
+  for _, nb in ipairs(engine.state.neighbors(st, c.id)) do
+    if nb.faction_id and nb.faction_id ~= pf then
+      local rel = engine.diplomacy.get_relation(st, pf, nb.faction_id)
+      local ok, res = engine.diplomacy.propose_truce(st, pf, nb.faction_id)
+      if ok then
+        say(string.format("%s 휴전 체결 (관계 %d)", nb.name, rel), "ok")
+      else
+        say(string.format("%s: %s", nb.name, tostring(res)), "err")
+      end
+      return
+    end
+  end
+  say("인접한 외국 도시가 없습니다.", "err")
+end
+
+local function do_recruit_officer()
+  local st = M._st
+  if not st then return end
+  local c = cur_city()
+  if not c then say("도시가 없습니다.", "err"); return end
+  local free = engine.personnel.free_officers(st, c.id)
+  if #free == 0 then say(c.name .. ": 등용할 자유 인물이 없습니다.", "info"); return end
+  local ok, res = engine.personnel.recruit(st, free[1].id, st.player_faction)
+  if ok then say(res and res.msg or "등용 시도", "ok") else say(tostring(res), "err") end
 end
 
 function M.on_key(ev)
@@ -280,6 +318,10 @@ function M.on_key(ev)
   elseif text == "c" or text == "C" then do_command("commerce")
   elseif text == "a" or text == "A" then do_command("agri")
   elseif text == "r" or text == "R" then do_command("recruit", 500)
+  elseif text == "g" or text == "G" then
+    do_diplomacy()
+  elseif text == "e" or text == "E" then
+    do_recruit_officer()
   elseif text == "b" or text == "B" then
     local c = cur_city()
     if c then

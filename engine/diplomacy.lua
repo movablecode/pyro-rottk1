@@ -1,0 +1,124 @@
+-- engine/diplomacy.lua — M3: relations, alliances, non-aggression, tribute.
+--
+-- Relations are stored per faction pair in st.relations[fa][fb] = -100..100.
+-- Alliances and truces are stored in st.diplomacy with expiry turns.
+
+local state = require("engine.state")
+
+local M = {}
+
+M.REL_MIN = -100
+M.REL_MAX = 100
+M.ALLIANCE_TURNS = 24
+M.TRUCE_TURNS = 12
+
+local function clamp(v, lo, hi)
+  if v < lo then return lo end
+  if v > hi then return hi end
+  return v
+end
+
+local function pair_key(a, b)
+  if a < b then return a .. "|" .. b end
+  return b .. "|" .. a
+end
+
+function M.init(st)
+  st.relations = st.relations or {}
+  st.diplomacy = st.diplomacy or {}
+  for _, a in ipairs(st.factions) do
+    for _, b in ipairs(st.factions) do
+      if a.id ~= b.id then
+        st.relations[pair_key(a.id, b.id)] = st.relations[pair_key(a.id, b.id)] or 0
+      end
+    end
+  end
+end
+
+function M.get_relation(st, a, b)
+  st.relations = st.relations or {}
+  return st.relations[pair_key(a, b)] or 0
+end
+
+function M.add_relation(st, a, b, delta)
+  st.relations = st.relations or {}
+  local k = pair_key(a, b)
+  st.relations[k] = clamp((st.relations[k] or 0) + delta, M.REL_MIN, M.REL_MAX)
+  return st.relations[k]
+end
+
+local function dip(st)
+  st.diplomacy = st.diplomacy or {}
+  return st.diplomacy
+end
+
+function M.allied(st, a, b)
+  local d = dip(st)[pair_key(a, b)]
+  if not d then return false end
+  if d.alliance and (d.alliance_until or 0) >= (st.turn_count or 0) then return true end
+  return false
+end
+
+function M.truced(st, a, b)
+  local d = dip(st)[pair_key(a, b)]
+  if not d then return false end
+  return (d.truce_until or 0) >= (st.turn_count or 0)
+end
+
+function M.propose_alliance(st, a, b)
+  if a == b then return false, "자기 세력과는 동맹할 수 없습니다." end
+  local rel = M.get_relation(st, a, b)
+  local need = 40
+  if rel < need then
+    return false, string.format("관계가 우호적이지 않습니다. (관계 %d, 필요 %d)", rel, need)
+  end
+  if M.allied(st, a, b) then return false, "이미 동맹 중입니다." end
+  dip(st)[pair_key(a, b)] = dip(st)[pair_key(a, b)] or {}
+  dip(st)[pair_key(a, b)].alliance = true
+  dip(st)[pair_key(a, b)].alliance_until = (st.turn_count or 0) + M.ALLIANCE_TURNS
+  M.add_relation(st, a, b, 10)
+  state.log(st, string.format("동맹 체결: %s ↔ %s (%d턴)", a, b, M.ALLIANCE_TURNS))
+  return true, "동맹을 체결했습니다."
+end
+
+function M.propose_truce(st, a, b)
+  if a == b then return false, "자기 세력과는 휴전할 수 없습니다." end
+  if M.truced(st, a, b) then return false, "이미 휴전 중입니다." end
+  dip(st)[pair_key(a, b)] = dip(st)[pair_key(a, b)] or {}
+  dip(st)[pair_key(a, b)].truce_until = (st.turn_count or 0) + M.TRUCE_TURNS
+  M.add_relation(st, a, b, 5)
+  state.log(st, string.format("휴전 협정: %s ↔ %s (%d턴)", a, b, M.TRUCE_TURNS))
+  return true, "휴전을 체결했습니다."
+end
+
+function M.break_alliance(st, a, b)
+  local d = dip(st)[pair_key(a, b)]
+  if not d or not d.alliance then return false, "동맹이 아닙니다." end
+  d.alliance = false
+  d.alliance_until = 0
+  M.add_relation(st, a, b, -30)
+  state.log(st, string.format("동맹 파기: %s ↔ %s", a, b))
+  return true, "동맹을 파기했습니다."
+end
+
+function M.can_attack(st, a, b)
+  if M.allied(st, a, b) then return false, "동맹 중인 세력은 공격할 수 없습니다." end
+  if M.truced(st, a, b) then return false, "휴전 중인 세력은 공격할 수 없습니다." end
+  return true
+end
+
+-- Monthly drift: relations move toward 0 slowly, alliances/truces expire.
+function M.tick(st)
+  st.relations = st.relations or {}
+  for k, v in pairs(st.relations) do
+    if v > 0 then st.relations[k] = math.max(0, v - 1)
+    elseif v < 0 then st.relations[k] = math.min(0, v + 1) end
+  end
+  for _, d in pairs(dip(st)) do
+    if d.alliance and (d.alliance_until or 0) < (st.turn_count or 0) then
+      d.alliance = false
+    end
+  end
+end
+
+return M

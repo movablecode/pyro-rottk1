@@ -93,6 +93,15 @@ function M.end_turn(st)
     end
   end
 
+  -- 1b. M3 subsystems: diplomacy drift, personnel, historical events
+  local okd, dip = pcall(require, "engine.diplomacy")
+  if okd and dip.tick then dip.tick(st) end
+  local okp, per = pcall(require, "engine.personnel")
+  if okp and per.tick then per.tick(st) end
+  local oke, ev = pcall(require, "engine.events")
+  local fired = {}
+  if oke and ev.tick then fired = ev.tick(st) or {} end
+
   -- 2. Monthly settlement and reset acted flags
   for _, city in ipairs(st.cities) do
     settle_city(st, city)
@@ -111,6 +120,7 @@ function M.end_turn(st)
 
   state.log(st, string.format("%d년 %d월 시작 (AI 행동 %d건)", st.year, st.month, ai_actions))
   return true, {
+    events = fired,
     year = st.year,
     month = st.month,
     turn_count = st.turn_count,

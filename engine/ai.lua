@@ -25,12 +25,19 @@ function M.evaluate_city(st, city_id)
   end
 
   local candidates = {}
+  local okd, dip = pcall(require, "engine.diplomacy")
 
   -- Attack candidates (neighbor enemy cities)
   local avail = city.troops - 500
   if avail >= 600 then
     for _, nb in ipairs(state.neighbors(st, city.id)) do
       if nb.faction_id ~= city.faction_id then
+        local allowed = true
+        if okd and dip.can_attack then
+          local okc = dip.can_attack(st, city.faction_id, nb.faction_id)
+          allowed = okc
+        end
+        if not allowed then goto continue_attack end
         local send = math.min(math.floor(city.troops * 0.65), city.troops - 300)
         if send >= 400 then
           local def_eff = math.max(100, nb.troops * (1.0 + nb.defense / 250))
@@ -44,6 +51,7 @@ function M.evaluate_city(st, city_id)
             score = base + noise(st),
           }
         end
+        ::continue_attack::
       end
     end
   end
