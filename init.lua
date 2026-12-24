@@ -286,6 +286,13 @@ local function draw_battle(t, cols, rows)
       t.print(gx + x * cw, gy + y * ch, ch2, col, COL.bg)
     end
   end
+  -- selected unit portrait (px.image; sandboxed to the plugin dir)
+  local slist = side_units(b, b.side)
+  local su = slist[M._cur]
+  if su and su.general_id and t.px and t.px.image then
+    local path = "assets/portraits/" .. su.general_id .. ".png"
+    t.px.image(path, 46, 4, 40, 40)
+  end
   -- unit list
   local list = side_units(b, b.side)
   local ux = 52
