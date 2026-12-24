@@ -31,7 +31,7 @@ local function tui() return pyro.tui end
 
 M._st = nil
 M._sel = 1          -- selected city index in player's city list
-M._mode = "map"     -- "start" | "map" | "city" | "help" | "battle"
+M._mode = "map"     -- "start" | "map" | "city" | "help" | "battle" | "detail"
 M._start_faction = 1
 M._start_diff = "normal"
 M._battle = nil
@@ -169,6 +169,34 @@ local function draw_gameover(t, cols, rows)
   local s2 = engine.summary(st)
   t.print(x + 2, y + 4, string.format("%d년 %d월 · 도시 %d · 병력 %d", st.year, st.month, s2.cities, s2.troops), COL.ink, COL.panel)
   t.print(x + 2, y + 6, "Q 종료   N 새 게임", COL.dim, COL.panel)
+end
+
+local function draw_detail(t, cols, rows)
+  local st = M._st
+  local c = cur_city()
+  if not c then return end
+  local w, h = 56, 18
+  local x = math.floor((cols - w) / 2) + 1
+  local y = 3
+  t.fill(x, y, w, h, COL.panel, COL.bg)
+  t.box(x, y, w, h, COL.gold, COL.panel)
+  local f = engine.state.get_faction(st, c.faction_id)
+  t.print(x + 2, y + 1, string.format("%s — %s", c.name, f and f.name or "-"), COL.gold, COL.panel)
+  t.print(x + 2, y + 3, string.format("개발 %3d  상업 %3d  농업 %3d  성 %3d", c.dev, c.commerce, c.agri, c.defense), COL.ink, COL.panel)
+  t.print(x + 2, y + 4, string.format("병력 %6d  인구 %6d", c.troops, c.pop), COL.ink, COL.panel)
+  t.print(x + 2, y + 5, string.format("금 %6d  식량 %6d", c.gold, c.food), COL.ink, COL.panel)
+  t.print(x + 2, y + 6, string.format("세율 %d%%  식량정책 %s  민심 %d", c.tax or 20, c.food_policy or "normal", c.unrest or 0), COL.dim, COL.panel)
+  local gs = engine.state.city_generals(st, c.id, c.faction_id)
+  t.print(x + 2, y + 8, string.format("장수 %d명", #gs), COL.dim, COL.panel)
+  for i = 1, math.min(8, #gs) do
+    local g = gs[i]
+    t.print(x + 2, y + 8 + i, string.format(" %s  무%3d 지%3d 정%3d 통%3d 매%3d  충%3d",
+      g.name, g.stats.war, g.stats.int, g.stats.pol, g.stats.ldr, g.stats.cha, g.loyalty or 70), COL.ink, COL.panel)
+  end
+  local nbs = engine.state.neighbors(st, c.id)
+  local nb = {}
+  for i = 1, math.min(6, #nbs) do nb[#nb + 1] = nbs[i].name end
+  t.print(x + 2, y + 17, "이웃: " .. table.concat(nb, ", "), COL.dim, COL.panel)
 end
 
 local function draw_diplomacy(t, cols, rows)
@@ -373,6 +401,10 @@ local function render()
   end
   if M._mode == "diplomacy" then
     draw_diplomacy(t, cols, rows)
+    return
+  end
+  if M._mode == "detail" then
+    draw_detail(t, cols, rows)
     return
   end
   if M._mode == "help" then
@@ -590,7 +622,7 @@ function M.on_key(ev)
       return
     end
   end
-  if M._mode == "rank" or M._mode == "diplomacy" then
+  if M._mode == "rank" or M._mode == "diplomacy" or M._mode == "detail" then
     M._mode = "map"
     render()
     return
@@ -629,6 +661,10 @@ function M.on_key(ev)
   elseif text == "c" or text == "C" then do_command("commerce")
   elseif text == "a" or text == "A" then do_command("agri")
   elseif text == "r" or text == "R" then do_command("recruit", 500)
+  elseif key == "Enter" then
+    M._mode = "detail"
+    render()
+    return
   elseif text == "i" or text == "I" then
     M._mode = "rank"
     render()

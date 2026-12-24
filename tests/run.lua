@@ -625,6 +625,21 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M24 city detail
+do
+  ui.open({ faction = "shu", seed = 241, skip_start = true })
+  ui.on_key({ key = "Enter" })
+  check("detail opens", ui._mode == "detail")
+  local has_name = false
+  for _, c in ipairs(draw.cells) do
+    if c.s:find("장수", 1, true) then has_name = true break end
+  end
+  check("detail drawn", has_name)
+  ui.on_key({ key = "x" })
+  check("detail closes", ui._mode == "map")
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
