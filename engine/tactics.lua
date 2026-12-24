@@ -254,7 +254,9 @@ function M.can_attack(b, u, target)
   if u.acted or u.hp <= 0 then return false end
   if not target or target.hp <= 0 then return false end
   if target.side == u.side then return false end
-  return dist(u, target) <= M.ATTACK_RANGE
+  local rng = M.ATTACK_RANGE
+  if u.type == "arc" then rng = 2 end   -- M31: archers shoot 2 tiles
+  return dist(u, target) <= rng
 end
 
 function M.attack(b, unit_id, target_id)

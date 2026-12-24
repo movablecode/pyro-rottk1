@@ -14,7 +14,8 @@ function M.pick_target(b, u)
   local best, best_hp = nil, math.huge
   for _, v in ipairs(b.units) do
     if v.side ~= u.side and v.hp > 0 then
-      if dist(u, v) <= 1 then
+      local range = (u.type == "arc") and 2 or 1
+      if dist(u, v) <= range then
         if v.hp < best_hp then best, best_hp = v, v.hp end
       end
     end

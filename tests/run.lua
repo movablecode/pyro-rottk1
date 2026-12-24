@@ -681,6 +681,39 @@ do
   check("develop works with trait", c.dev > dev0, tostring(c.dev - dev0))
 end
 
+-- ------------------------------------------------------------ M31 archer range
+do
+  local st = engine.new({ player_faction = "shu", seed = 311 })
+  local ok, b = engine.tactics.start(st, "c02", "c08", 5000, nil)
+  if ok then
+    local arc, enemy
+    for _, u in ipairs(b.units) do
+      if u.type == "arc" and u.side == "attacker" then arc = u end
+    end
+    for _, u in ipairs(b.units) do
+      if u.side == "defender" then enemy = u break end
+    end
+    if arc and enemy then
+      arc.x, arc.y = enemy.x - 2, enemy.y
+      arc.acted = false
+      check("archer range 2", engine.tactics.can_attack(b, arc, enemy) == true)
+      local inf
+      for _, u in ipairs(b.units) do
+        if u.type == "inf" and u.side == "attacker" then inf = u end
+      end
+      if inf then
+        inf.x, inf.y = enemy.x - 2, enemy.y
+        inf.acted = false
+        check("infantry range 1 only", engine.tactics.can_attack(b, inf, enemy) == false)
+      end
+    else
+      check("archer found", false)
+    end
+  else
+    check("battle start for archer test", false)
+  end
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
