@@ -94,11 +94,14 @@ function M.wants_attack(st, faction_id, city, target)
   local prof = M.profile(st)
   local threat = M.threat_of(st, faction_id)
   if threat > 1.6 then
-    -- too exposed: only attack when clearly stronger
     local ratio = city.troops / math.max(1, target.troops)
     if ratio < 1.8 then return false end
   end
-  if prof.aggression < 1 and city.troops < 3000 then return false end
+  -- M16: never attack with a tiny garrison; keep a reserve
+  if city.troops < 4000 then return false end
+  local ratio = city.troops / math.max(1, target.troops)
+  if ratio < 1.25 then return false end
+  if prof.aggression < 1 and city.troops < 6000 then return false end
   return true
 end
 

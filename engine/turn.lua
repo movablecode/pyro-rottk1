@@ -12,7 +12,7 @@ local function settle_city(st, city)
   end
 
   -- Monthly gold income: commerce + population factor
-  local gold_in = math.floor(city.commerce * 4 + (city.pop / 200))
+  local gold_in = math.floor(city.commerce * 5 + (city.pop / 160))
   -- Monthly food harvest: agri factor (higher in autumn months 9..10).
   -- M8 balance: harvest scales with population as well, so a large city
   -- can feed its garrison; upkeep stays proportional but a bit gentler.

@@ -78,7 +78,7 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
 
   local att_bonus = general_combat_bonus(att_gen)
   local def_bonus = general_combat_bonus(def_gen)
-  local fort_bonus = 1.0 + (to_c.defense / 100) * 0.40 -- 1.00..1.40
+  local fort_bonus = 1.0 + (to_c.defense / 100) * 0.55 -- 1.00..1.55
 
   local att_power = send_troops * att_bonus * luck_att
   local def_power = math.max(1, def_troops) * def_bonus * fort_bonus * luck_def

@@ -39,11 +39,11 @@ function M.evaluate_city(st, city_id)
           allowed = okc
         end
         if not allowed then goto continue_attack end
-        local send = math.min(math.floor(city.troops * 0.65), city.troops - 300)
+        local send = math.min(math.floor(city.troops * 0.55), city.troops - 500)
         if send >= 400 then
           local def_eff = math.max(100, nb.troops * (1.0 + nb.defense / 250))
           local ratio = send / def_eff
-          local base = (ratio >= 1.15) and (50 + (ratio - 1.0) * 40) or (15 + ratio * 20)
+          local base = (ratio >= 1.35) and (50 + (ratio - 1.0) * 40) or (10 + ratio * 12)
           if not policy.wants_attack(st, city.faction_id, city, nb) then
             base = base * 0.35
           end

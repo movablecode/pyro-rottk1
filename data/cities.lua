@@ -4,8 +4,8 @@
 
 return {
   -- Shu-Han (서남 분지 / 5 cities)
-  { id = "c01", name = "성도분지", region = "익주", x = 0.22, y = 0.68, neighbors = { "c02", "c03", "c04", "c05" }, faction_id = "shu", dev = 62, commerce = 58, agri = 68, gold = 2400, food = 3600, troops = 12000, defense = 55, pop = 48000 },
-  { id = "c02", name = "한중관문", region = "익주", x = 0.30, y = 0.50, neighbors = { "c01", "c03", "c07", "c08", "c09" }, faction_id = "shu", dev = 46, commerce = 40, agri = 48, gold = 1400, food = 2200, troops = 9500, defense = 68, pop = 29000 },
+  { id = "c01", name = "성도분지", region = "익주", x = 0.22, y = 0.68, neighbors = { "c02", "c03", "c04", "c05" }, faction_id = "shu", dev = 62, commerce = 58, agri = 68, gold = 2400, food = 3600, troops = 12000, defense = 70, pop = 48000 },
+  { id = "c02", name = "한중관문", region = "익주", x = 0.30, y = 0.50, neighbors = { "c01", "c03", "c07", "c08", "c09" }, faction_id = "shu", dev = 46, commerce = 40, agri = 48, gold = 1400, food = 2200, troops = 9500, defense = 80, pop = 29000 },
   { id = "c03", name = "면양능선", region = "익주", x = 0.24, y = 0.58, neighbors = { "c01", "c02", "c06" }, faction_id = "shu", dev = 44, commerce = 38, agri = 46, gold = 1200, food = 2000, troops = 7500, defense = 58, pop = 26000 },
   { id = "c04", name = "강양나루", region = "익주", x = 0.33, y = 0.76, neighbors = { "c01", "c05", "c26" }, faction_id = "shu", dev = 48, commerce = 52, agri = 50, gold = 1600, food = 2400, troops = 8000, defense = 46, pop = 31000 },
   { id = "c05", name = "영안협곡", region = "익주", x = 0.42, y = 0.70, neighbors = { "c01", "c04", "c23", "c25" }, faction_id = "shu", dev = 42, commerce = 39, agri = 44, gold = 1300, food = 2100, troops = 8500, defense = 62, pop = 27000 },
