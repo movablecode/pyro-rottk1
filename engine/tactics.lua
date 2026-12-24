@@ -39,6 +39,41 @@ local function unit_type(key)
   return UNIT_TYPES[1]
 end
 
+-- Terrain grid: 0 plain, 1 forest (def +20%, move -1), 2 hill (def +35%),
+-- 3 river (atk -20%). Generated deterministically from the RNG.
+function M.make_terrain(st)
+  local t = {}
+  for y = 0, M.GRID_H - 1 do
+    t[y] = {}
+    for x = 0, M.GRID_W - 1 do
+      local r = st.rng:float()
+      local v = 0
+      if r > 0.90 then v = 3
+      elseif r > 0.75 then v = 2
+      elseif r > 0.60 then v = 1 end
+      t[y][x] = v
+    end
+  end
+  return t
+end
+
+function M.terrain_at(b, x, y)
+  local row = b.terrain and b.terrain[y]
+  if not row then return 0 end
+  return row[x] or 0
+end
+
+function M.terrain_def_mod(b, x, y)
+  local t = M.terrain_at(b, x, y)
+  if t == 1 then return 1.20 elseif t == 2 then return 1.35 elseif t == 3 then return 1.0 end
+  return 1.0
+end
+
+function M.terrain_atk_mod(b, x, y)
+  if M.terrain_at(b, x, y) == 3 then return 0.80 end
+  return 1.0
+end
+
 local function make_unit(side, idx, key, general, troops)
   local t = unit_type(key)
   local ldr = general and general.stats and general.stats.ldr or 50
@@ -59,6 +94,7 @@ local function make_unit(side, idx, key, general, troops)
     move = t.move,
     moved = false,
     acted = false,
+    morale = 100,
   }
 end
 
@@ -136,6 +172,7 @@ function M.start(st, from_city_id, to_city_id, troops, attacker_general_id, opts
     att_sent = send,
     att_loss = 0,
     def_loss = 0,
+    terrain = M.make_terrain(st),
   }
 
   local att_per = math.floor(send / math.max(1, #att_gs))
@@ -192,7 +229,9 @@ end
 function M.can_move(b, u, x, y)
   if u.moved or u.hp <= 0 then return false end
   if x < 0 or y < 0 or x >= M.GRID_W or y >= M.GRID_H then return false end
-  if dist(u, { x = x, y = y }) > u.move then return false end
+  local cost = dist(u, { x = x, y = y })
+  if M.terrain_at(b, x, y) == 1 then cost = cost + 1 end -- forest slows
+  if cost > u.move then return false end
   if M.unit_at(b, x, y) then return false end
   return true
 end
@@ -229,8 +268,12 @@ function M.attack(b, unit_id, target_id)
   if u.side ~= b.side then return false, "지금은 아군 차례가 아닙니다." end
   if not M.can_attack(b, u, t) then return false, "공격할 수 없습니다." end
 
-  local dmg = math.max(1, u.atk - math.floor(t.def * 0.5))
+  local atk = u.atk * M.terrain_atk_mod(b, u.x, u.y) * (0.75 + (u.morale or 100) / 400)
+  local def = t.def * M.terrain_def_mod(b, t.x, t.y)
+  local dmg = math.max(1, math.floor(atk - def * 0.5))
   t.hp = math.max(0, t.hp - dmg)
+  t.morale = math.max(0, (t.morale or 100) - 8)
+  u.morale = math.min(100, (u.morale or 100) + 2)
   u.acted = true
   b.log[#b.log + 1] = string.format("%s → %s %d 피해", u.name, t.name, dmg)
   if t.hp <= 0 then

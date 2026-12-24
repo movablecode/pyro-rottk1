@@ -369,5 +369,35 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M7 terrain/morale/tactical AI
+do
+  local st = engine.new({ player_faction = "shu", seed = 81 })
+  local ok, b = engine.tactics.start(st, "c02", "c08", 5000, nil)
+  check("battle with terrain", ok == true and b.terrain ~= nil)
+  local tdef = engine.tactics.terrain_def_mod(b, 0, 0)
+  check("terrain def mod >= 1", tdef >= 1.0, tostring(tdef))
+
+  local att = engine.tactics.side_units(b, "attacker")[1]
+  check("unit has morale", att.morale == 100, tostring(att.morale))
+
+  -- terrain slows movement: a forest on the destination adds +1 cost
+  local step = att.move -- moving `move` tiles into forest becomes `move+1` -> blocked
+  b.terrain[att.y][att.x + step] = 1
+  local forest_block = engine.tactics.can_move(b, att, att.x + step, att.y) == false
+  check("forest slows move", forest_block == true, tostring(att.move))
+
+  -- AI finishes a battle on its own
+  local ok2, b2 = engine.tactics.start(st, "c02", "c08", 5000, nil)
+  if ok2 then
+    engine.tactics.end_side(b2)
+    local g = 0
+    while not b2.over and g < 300 do
+      g = g + 1
+      engine.ai_tactics.run_side(b2, engine.tactics)
+    end
+    check("tactical AI finishes", b2.over == true, "guard=" .. g)
+  end
+end
+
 print(string.format("ROTTK-1 tests: %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)
