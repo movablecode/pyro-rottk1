@@ -660,6 +660,16 @@ do
   check("final score set", st.final_score ~= nil, tostring(st.final_score))
 end
 
+-- ------------------------------------------------------------ M28 ally targets
+do
+  local st = engine.new({ player_faction = "shu", seed = 281 })
+  engine.diplomacy.add_relation(st, "shu", "wu", 60)
+  engine.diplomacy.propose_alliance(st, "shu", "wu")
+  local targets = engine.ai_policy.ally_targets(st, "shu")
+  check("ally_targets returns table", type(targets) == "table")
+  check("shu/wei are not allies", engine.diplomacy.allied(st, "shu", "wei") == false)
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

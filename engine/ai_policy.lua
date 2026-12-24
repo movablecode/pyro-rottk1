@@ -89,6 +89,23 @@ function M.diplomacy_turn(st, faction_id)
   return nil
 end
 
+-- M28: if an ally is attacking a faction, that faction is a preferred target.
+function M.ally_targets(st, faction_id)
+  local okd, dip = pcall(require, "engine.diplomacy")
+  if not okd then return {} end
+  local targets = {}
+  for _, f in ipairs(st.factions) do
+    if f.id ~= faction_id and dip.allied(st, faction_id, f.id) then
+      for _, c in ipairs(st.cities) do
+        if c.faction_id and c.faction_id ~= faction_id and not dip.allied(st, faction_id, c.faction_id) then
+          targets[c.faction_id] = (targets[c.faction_id] or 0) + 1
+        end
+      end
+    end
+  end
+  return targets
+end
+
 -- Defensive posture: a threatened city keeps a higher garrison (no attack).
 function M.wants_attack(st, faction_id, city, target)
   local prof = M.profile(st)

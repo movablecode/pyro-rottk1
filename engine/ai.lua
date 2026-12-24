@@ -48,6 +48,9 @@ function M.evaluate_city(st, city_id)
             base = base * 0.35
           end
           base = base * policy.profile(st).aggression
+          -- M28: prefer attacking factions that threaten our allies
+          local at = policy.ally_targets and policy.ally_targets(st, city.faction_id) or {}
+          if at[nb.faction_id] then base = base * 1.15 end
           candidates[#candidates + 1] = {
             kind = "attack",
             city_id = city.id,
