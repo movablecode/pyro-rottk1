@@ -221,10 +221,12 @@ local function draw_detail(t, cols, rows)
   t.print(x + 2, y + 6, string.format("세율 %d%%  식량정책 %s  민심 %d", c.tax or 20, c.food_policy or "normal", c.unrest or 0), COL.dim, COL.panel)
   local gs = engine.state.city_generals(st, c.id, c.faction_id)
   t.print(x + 2, y + 8, string.format("장수 %d명", #gs), COL.dim, COL.panel)
-  for i = 1, math.min(8, #gs) do
+  for i = 1, math.min(16, #gs) do
     local g = gs[i]
-    t.print(x + 2, y + 8 + i, string.format(" %s  무%3d 지%3d 정%3d 통%3d 매%3d  충%3d",
-      g.name, g.stats.war, g.stats.int, g.stats.pol, g.stats.ldr, g.stats.cha, g.loyalty or 70), COL.ink, COL.panel)
+    local col_off = (i > 8) and 28 or 0
+    local row = (i > 8) and (i - 8) or i
+    t.print(x + 2 + col_off, y + 8 + row, string.format(" %s 무%2d 지%2d 정%2d 통%2d 매%2d 충%3d",
+      g.name:sub(1, 4), g.stats.war, g.stats.int, g.stats.pol, g.stats.ldr, g.stats.cha, g.loyalty or 70), COL.ink, COL.panel)
   end
   local nbs = engine.state.neighbors(st, c.id)
   local nb = {}
