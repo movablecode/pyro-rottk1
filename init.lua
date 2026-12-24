@@ -73,6 +73,11 @@ local function draw_header(t, cols)
   local title = string.format(" ROTTK-1  %d년 %d월 %s  %s  통일 %d%%", st.year, st.month, season, pf and pf.name or "?", pct)
   t.fill(1, 1, cols, 1, COL.panel, COL.bg)
   t.print(1, 1, title, COL.gold, COL.panel)
+  if M._mode ~= "start" and M._mode ~= "battle" then
+    local n = math.floor(pct / 5)
+    t.print(2, 2, string.format("[%s%s] %d/%d 도시", string.rep("#", n), string.rep(".", 20 - n),
+      #engine.state.faction_cities(st, st.player_faction), total), COL.dim, COL.bg)
+  end
   local right = string.format("도시 %d  병력 %d  금 %d  식량 %d ", sum.cities, sum.troops, sum.gold, sum.food)
   t.print(math.max(1, cols - #right + 1), 1, right, COL.dim, COL.panel)
 end
