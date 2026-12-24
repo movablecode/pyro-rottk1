@@ -56,12 +56,12 @@ function M.offer_to_player(st, faction_id)
   local okd, dip = pcall(require, "engine.diplomacy")
   if not okd then return nil end
   local rel = dip.get_relation(st, faction_id, st.player_faction)
-  if rel >= 40 and not dip.allied(st, faction_id, st.player_faction)
+  if rel >= 30 and not dip.allied(st, faction_id, st.player_faction)
      and not dip.truced(st, faction_id, st.player_faction) then
     if dip.offer(st, faction_id, st.player_faction, "alliance") then
       return "동맹 제안"
     end
-  elseif rel >= 20 and not dip.truced(st, faction_id, st.player_faction) then
+  elseif rel >= 10 and not dip.truced(st, faction_id, st.player_faction) then
     if dip.offer(st, faction_id, st.player_faction, "truce") then
       return "휴전 제안"
     end
