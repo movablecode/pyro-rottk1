@@ -527,8 +527,8 @@ local function render()
     draw_help(t, cols, rows)
   else
     local map_w = math.floor(cols * 0.58)
-    draw_map(t, cols, rows, 1, 2, map_w, rows - 4)
-    draw_city_panel(t, cols, rows, map_w + 1, 2, cols - map_w, rows - 4)
+    draw_map(t, cols, rows, 1, 3, map_w, rows - 5)
+    draw_city_panel(t, cols, rows, map_w + 1, 3, cols - map_w, rows - 5)
   end
   if M._st and M._st.event_pending then
     draw_event_modal(t, cols, rows, M._st.event_pending)
