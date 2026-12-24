@@ -212,7 +212,10 @@ local function draw_rank(t, cols, rows)
     t.print(x, y + i, string.format("%d. %-8s 도시 %2d  병력 %7d  금 %7d", i, r.name, r.cities, r.troops, r.gold),
       r.me and COL.white or COL.ink, COL.panel)
   end
-  t.print(x, y + #rowsd + 2, "아무 키나 누르면 돌아갑니다", COL.dim, COL.panel)
+  local stt = st.stats or {}
+  t.print(x, y + #rowsd + 1, string.format("내 전과: 점령 %d · 전투 %d · 수성 %d",
+    stt.captures or 0, stt.battles or 0, stt.losses or 0), COL.gold, COL.panel)
+  t.print(x, y + #rowsd + 3, "아무 키나 누르면 돌아갑니다", COL.dim, COL.panel)
 end
 
 local function draw_footer(t, cols, rows)
@@ -425,6 +428,15 @@ local function end_turn()
   if not st then return end
   if st.status ~= "playing" then say("게임이 종료되었습니다.", "err"); return end
   local ok, res = engine.end_turn(st)
+  M._autosave = M._autosave or 0
+  M._autosave = M._autosave + 1
+  if M._autosave % 5 == 0 then
+    local fs = pyro.fs
+    if fs then
+      local p = save_path and save_path() or nil
+      if p then pcall(fs.write_text, p, engine.save.dumps(st)) end
+    end
+  end
   if ok and res then
     if res.events and #res.events > 0 then
       say(string.format("[%s] %s", res.events[1].title, res.events[1].msg), "info")

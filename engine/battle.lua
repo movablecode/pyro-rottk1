@@ -159,6 +159,17 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
     end
   end
 
+  st.stats = st.stats or { captures = 0, battles = 0, losses = 0 }
+  st.stats.battles = (st.stats.battles or 0) + 1
+  if captured then
+    if from_c.faction_id == st.player_faction then
+      st.stats.captures = (st.stats.captures or 0) + 1
+    end
+  else
+    if to_c.faction_id == st.player_faction then
+      st.stats.losses = (st.stats.losses or 0) + 1
+    end
+  end
   local msg
   if captured then
     msg = string.format("[점령] %s(%s) → %s(%s) 함락! 아군 손실 %d / 적 손실 %d",

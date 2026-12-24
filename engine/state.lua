@@ -115,6 +115,7 @@ function M.new(opts)
     _city_map = index_by_id(cities),
     _general_map = index_by_id(generals),
     logs = {},
+    stats = { captures = 0, battles = 0, losses = 0 },
   }
 
   -- M3 subsystems init
