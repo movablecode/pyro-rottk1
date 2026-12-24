@@ -8,9 +8,9 @@ local state = require("engine.state")
 local M = {}
 
 M.PROFILES = {
-  easy =   { aggression = 0.75, economy = 1.10, diplomacy = 0.80, noise = 25 },
-  normal = { aggression = 1.00, economy = 1.00, diplomacy = 1.00, noise = 12 },
-  hard =   { aggression = 1.25, economy = 0.95, diplomacy = 1.20, noise = 4 },
+  easy =   { aggression = 0.60, economy = 1.15, diplomacy = 0.80, noise = 25, attack_ratio = 1.60, min_troops = 7000 },
+  normal = { aggression = 0.90, economy = 1.00, diplomacy = 1.00, noise = 12, attack_ratio = 1.30, min_troops = 5000 },
+  hard =   { aggression = 1.25, economy = 0.95, diplomacy = 1.20, noise = 4,  attack_ratio = 1.05, min_troops = 3500 },
 }
 
 function M.profile(st)
@@ -97,11 +97,10 @@ function M.wants_attack(st, faction_id, city, target)
     local ratio = city.troops / math.max(1, target.troops)
     if ratio < 1.8 then return false end
   end
-  -- M16: never attack with a tiny garrison; keep a reserve
-  if city.troops < 4000 then return false end
+  -- M16/M17: keep a reserve and require a difficulty-dependent edge
+  if city.troops < (prof.min_troops or 4000) then return false end
   local ratio = city.troops / math.max(1, target.troops)
-  if ratio < 1.25 then return false end
-  if prof.aggression < 1 and city.troops < 6000 then return false end
+  if ratio < (prof.attack_ratio or 1.25) then return false end
   return true
 end
 

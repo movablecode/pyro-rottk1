@@ -19,7 +19,7 @@ local function settle_city(st, city)
   local season_mult = (st.month == 9 or st.month == 10) and 1.35 or 1.0
   local food_in = math.floor((city.agri * 13 + city.pop / 90) * season_mult)
   -- Monthly troop upkeep
-  local food_cost = math.floor(city.troops * 0.12)
+  local food_cost = math.floor(city.troops * 0.06)
   local gold_cost = math.floor(city.troops * 0.02)
 
   city.gold = math.max(0, city.gold + gold_in - gold_cost)
