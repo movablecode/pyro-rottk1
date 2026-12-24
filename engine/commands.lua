@@ -8,6 +8,7 @@ local COSTS = {
   develop = { gold = 100 },
   commerce = { gold = 120 },
   agri = { gold = 100 },
+  fortify = { gold = 150 },
   recruit = { gold_per_100 = 25, food_per_100 = 20 },
 }
 
@@ -203,6 +204,26 @@ function M.recruit(st, city_id, general_id, amount, faction_id)
     cost_food = cost_food,
     msg = msg,
   }
+end
+
+-- M115: fortify — spend gold to raise city defense (max 100).
+function M.fortify(st, city_id, general_id, faction_id)
+  local city, gen, err = validate_city_actor(st, city_id, general_id, "ldr", faction_id)
+  if not city then return false, err end
+  local cost = COSTS.fortify.gold
+  if city.gold < cost then
+    return false, string.format("금이 부족합니다. (필요 %d, 보유 %d)", cost, city.gold)
+  end
+  local ldr = gen_stat(gen, "ldr")
+  local gain = 2 + math.floor(ldr / 25)
+  local before = city.defense
+  city.gold = city.gold - cost
+  city.defense = clamp(city.defense + gain, 0, 100)
+  city.acted = true
+  local msg = string.format("%s: %s 성 보수 (성 %d→%d, 금 -%d)", city.name, gen_label(gen), before, city.defense, cost)
+  state.log(st, msg)
+  return true, { cmd = "fortify", city_id = city.id, before = before, after = city.defense,
+    delta = city.defense - before, cost_gold = cost, msg = msg }
 end
 
 return M

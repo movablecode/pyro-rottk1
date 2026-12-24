@@ -52,6 +52,8 @@ function M.command(st, cmd_name, city_id, general_id, amount)
     return commands.commerce(st, city_id, general_id)
   elseif cmd_name == "agri" then
     return commands.agri(st, city_id, general_id)
+  elseif cmd_name == "fortify" then
+    return commands.fortify(st, city_id, general_id)
   elseif cmd_name == "recruit" then
     return commands.recruit(st, city_id, general_id, amount)
   end

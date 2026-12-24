@@ -348,6 +348,7 @@ local function draw_help(t, cols, rows)
     " T        세율 순환 (10/20/30/40%)",
     " V        교역 (지역 특산품 판매)",
     " P        치안 강화 (금 80, 민심 하락)",
+    " F        성 보수 (금 150, 방어 상승)",
     " J        선물 (인접 외국과 관계 +)",
     " Y        식량정책 순환 (normal/hoard/distribute)",
     " U        직위 임명 순환 (승상→대장군→군사)",
@@ -876,6 +877,12 @@ function M.on_key(ev)
     M._mode = "rank"
     render()
     return
+  elseif text == "f" or text == "F" then
+    local c = cur_city()
+    if c then
+      local ok, res = engine.command(M._st, "fortify", c.id, nil)
+      say(ok and (res and res.msg or "성 보수 완료") or tostring(res), ok and "ok" or "err")
+    end
   elseif text == "p" or text == "P" then
     local c = cur_city()
     if c then

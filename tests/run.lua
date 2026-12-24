@@ -1060,6 +1060,16 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M115 fortify
+do
+  local st = engine.new({ player_faction = "shu", seed = 1151 })
+  local c = engine.state.get_city(st, "c01")
+  local d0 = c.defense
+  local ok, res = engine.command(st, "fortify", "c01", nil)
+  check("fortify ok", ok == true, tostring(res))
+  check("defense raised", c.defense > d0, tostring(c.defense))
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
