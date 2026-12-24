@@ -752,6 +752,30 @@ do
   check("coalition lowers relation", after <= before, tostring(before) .. "->" .. tostring(after))
 end
 
+-- ------------------------------------------------------------ M35 bonds
+do
+  local st = engine.new({ player_faction = "shu", seed = 351 })
+  local bs = engine.bonds.of(st, "g001")
+  check("bonds exist for Liu Bei", #bs > 0, tostring(#bs))
+  local sworn = false
+  for _, b in ipairs(bs) do if b.kind == "sworn" then sworn = true end end
+  check("sworn bond present", sworn)
+  -- sworn friends in the same city raise loyalty
+  local a = engine.state.get_general(st, "g001")
+  local b = engine.state.get_general(st, "g002")
+  b.city_id = a.city_id
+  a.loyalty = 80
+  engine.bonds.tick(st)
+  check("sworn loyalty +1", a.loyalty == 81, tostring(a.loyalty))
+  -- combat multiplier when the sworn friend is in the battle
+  local ok, bt = engine.tactics.start(st, "c02", "c08", 5000, nil)
+  if ok then
+    local found = false
+    for _, u in ipairs(bt.units) do if u.general_id == "g001" then found = true end end
+    check("battle mult is a number", type(engine.bonds.combat_mult(st, "g001", bt)) == "number")
+  end
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

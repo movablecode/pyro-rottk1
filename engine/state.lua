@@ -127,6 +127,8 @@ function M.new(opts)
   if okm and dom.init then dom.init(st) end
   local okg, gr = pcall(require, "engine.growth")
   if okg and gr.init then gr.init(st) end
+  local okb, bd = pcall(require, "engine.bonds")
+  if okb and bd.init then bd.init(st) end
 
   local pf = M.get_faction(st, player_faction)
   M.log(st, string.format("%d년 %d월 — %s 세력으로 시작합니다.", st.year, st.month, pf and pf.name or tostring(player_faction)))

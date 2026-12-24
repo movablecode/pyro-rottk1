@@ -103,6 +103,8 @@ function M.end_turn(st)
   if okd and dip.tick then dip.tick(st) end
   local okp, per = pcall(require, "engine.personnel")
   if okp and per.tick then per.tick(st) end
+  local okb2, bd = pcall(require, "engine.bonds")
+  if okb2 and bd.tick then bd.tick(st) end
   local okm, dom = pcall(require, "engine.domain")
   if okm and dom.tick then dom.tick(st) end
   local oke, ev = pcall(require, "engine.events")

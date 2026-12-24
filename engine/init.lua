@@ -16,6 +16,7 @@ local ai_tactics = require("engine.ai_tactics")
 local save = require("engine.save")
 local officers = require("engine.officers")
 local growth = require("engine.growth")
+local bonds = require("engine.bonds")
 
 local M = {
   version = "0.1.0",
@@ -35,6 +36,7 @@ local M = {
   save = save,
   officers = officers,
   growth = growth,
+  bonds = bonds,
 }
 
 function M.new(opts)
