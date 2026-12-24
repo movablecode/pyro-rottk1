@@ -955,6 +955,18 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M73 scenario setup
+do
+  local st = engine.new({ player_faction = "shu", seed = 731, scenario = "middle" })
+  local dong = 0
+  for _, c in ipairs(st.cities) do if c.faction_id == "dong" then dong = dong + 1 end end
+  check("208 scenario removes dong", dong == 0, tostring(dong))
+  local st2 = engine.new({ player_faction = "shu", seed = 732, scenario = "late" })
+  local yuan = 0
+  for _, c in ipairs(st2.cities) do if c.faction_id == "yuan" then yuan = yuan + 1 end end
+  check("220 scenario removes yuan", yuan == 0, tostring(yuan))
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
