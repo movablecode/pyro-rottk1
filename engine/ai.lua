@@ -3,6 +3,7 @@
 local state = require("engine.state")
 local commands = require("engine.commands")
 local battle = require("engine.battle")
+local policy = require("engine.ai_policy")
 
 local M = {}
 
@@ -43,6 +44,10 @@ function M.evaluate_city(st, city_id)
           local def_eff = math.max(100, nb.troops * (1.0 + nb.defense / 250))
           local ratio = send / def_eff
           local base = (ratio >= 1.15) and (50 + (ratio - 1.0) * 40) or (15 + ratio * 20)
+          if not policy.wants_attack(st, city.faction_id, city, nb) then
+            base = base * 0.35
+          end
+          base = base * policy.profile(st).aggression
           candidates[#candidates + 1] = {
             kind = "attack",
             city_id = city.id,
@@ -74,14 +79,14 @@ function M.evaluate_city(st, city_id)
     candidates[#candidates + 1] = {
       kind = "develop",
       city_id = city.id,
-      score = 22 + (100 - city.dev) * 0.45 + noise(st),
+      score = (22 + (100 - city.dev) * 0.45) * policy.economy_mult(st) + noise(st),
     }
   end
   if city.gold >= commands.COSTS.commerce.gold and city.commerce < 100 then
     candidates[#candidates + 1] = {
       kind = "commerce",
       city_id = city.id,
-      score = 24 + (100 - city.commerce) * 0.45 + noise(st),
+      score = (24 + (100 - city.commerce) * 0.45) * policy.economy_mult(st) + noise(st),
     }
   end
   if city.gold >= commands.COSTS.agri.gold and city.agri < 100 then
@@ -89,7 +94,7 @@ function M.evaluate_city(st, city_id)
     candidates[#candidates + 1] = {
       kind = "agri",
       city_id = city.id,
-      score = 20 + (100 - city.agri) * 0.40 + food_pressure + noise(st),
+      score = (20 + (100 - city.agri) * 0.40 + food_pressure) * policy.economy_mult(st) + noise(st),
     }
   end
 
@@ -105,6 +110,7 @@ function M.run_faction(st, faction_id)
     return {}
   end
 
+  policy.diplomacy_turn(st, faction_id)
   local cities = state.faction_cities(st, faction_id)
   local actions = {}
   local limit = #cities -- explicit loop guard

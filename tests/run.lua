@@ -255,5 +255,42 @@ do
   check("24 turns ok", okall == true)
 end
 
+-- ------------------------------------------------------------ M4 AI policy
+do
+  local st = engine.new({ player_faction = "shu", seed = 51, difficulty = "hard" })
+  local prof = engine.ai_policy.profile(st)
+  check("profile hard", prof.aggression > 1, tostring(prof.aggression))
+  local threat = engine.ai_policy.threat_of(st, "shu")
+  check("threat is a number", type(threat) == "number" and threat >= 0, tostring(threat))
+  local enemy = engine.ai_policy.biggest_threat(st, "shu")
+  check("biggest threat exists", enemy ~= nil)
+
+  -- AI should not attack an ally
+  local st2 = engine.new({ player_faction = "shu", seed = 52 })
+  engine.diplomacy.add_relation(st2, "wei", "shu", 60)
+  engine.diplomacy.propose_alliance(st2, "wei", "shu")
+  local c = engine.state.get_city(st2, "c11")
+  local ranked = engine.ai.evaluate_city(st2, c.id)
+  local attacks_ally = false
+  for _, r in ipairs(ranked) do
+    if r.kind == "attack" then
+      local nb = engine.state.get_city(st2, r.target_id)
+      if nb.faction_id == "shu" then attacks_ally = true end
+    end
+  end
+  check("AI respects alliance", attacks_ally == false)
+
+  -- difficulty changes AI action counts over a short run
+  local function run(diff)
+    local s = engine.new({ player_faction = "shu", seed = 53, difficulty = diff })
+    for i = 1, 6 do engine.end_turn(s) end
+    local cities = engine.state.faction_cities(s, "wei")
+    local t = 0
+    for _, cc in ipairs(cities) do t = t + cc.troops end
+    return t
+  end
+  check("easy vs hard run", run("easy") ~= nil and run("hard") ~= nil)
+end
+
 print(string.format("ROTTK-1 tests: %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)

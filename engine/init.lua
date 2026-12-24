@@ -10,6 +10,7 @@ local tactics = require("engine.tactics")
 local diplomacy = require("engine.diplomacy")
 local personnel = require("engine.personnel")
 local events = require("engine.events")
+local ai_policy = require("engine.ai_policy")
 
 local M = {
   version = "0.1.0",
@@ -23,6 +24,7 @@ local M = {
   diplomacy = diplomacy,
   personnel = personnel,
   events = events,
+  ai_policy = ai_policy,
 }
 
 function M.new(opts)
