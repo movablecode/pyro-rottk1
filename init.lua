@@ -157,6 +157,29 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
   end
 end
 
+local function draw_rank(t, cols, rows)
+  local st = M._st
+  local rowsd = {}
+  for _, f in ipairs(st.factions) do
+    local cs = engine.state.faction_cities(st, f.id)
+    if #cs > 0 then
+      local troops, gold = 0, 0
+      for _, c in ipairs(cs) do troops = troops + c.troops; gold = gold + c.gold end
+      rowsd[#rowsd + 1] = { name = f.name, cities = #cs, troops = troops, gold = gold, me = (f.id == st.player_faction) }
+    end
+  end
+  table.sort(rowsd, function(a, b) return a.cities > b.cities end)
+  local x, y = 8, 5
+  t.fill(x - 2, y - 2, 60, #rowsd + 6, COL.panel, COL.bg)
+  t.box(x - 2, y - 2, 60, #rowsd + 6, COL.gold, COL.panel)
+  t.print(x, y - 1, string.format("세력 순위 — %d년 %d월", st.year, st.month), COL.gold, COL.panel)
+  for i, r in ipairs(rowsd) do
+    t.print(x, y + i, string.format("%d. %-8s 도시 %2d  병력 %7d  금 %7d", i, r.name, r.cities, r.troops, r.gold),
+      r.me and COL.white or COL.ink, COL.panel)
+  end
+  t.print(x, y + #rowsd + 2, "아무 키나 누르면 돌아갑니다", COL.dim, COL.panel)
+end
+
 local function draw_footer(t, cols, rows)
   local keys = " ←→ 도시 D/C/A/R 내정 B 출진 G 외교 E 등용 T 세율 Y 식량 U 임명 N 이동 S 저장 L 불러오기 Space 턴 H 도움 Q 종료"
   t.fill(1, rows, cols, 1, COL.panel, COL.bg)
@@ -185,6 +208,7 @@ local function draw_help(t, cols, rows)
     " S        저장 (저장 슬롯 1)",
     " L        불러오기 (저장 슬롯 1)",
     " N        인접 아군 도시로 장수 이동",
+    " I        세력 순위 (통계)",
     " Enter    도시 상세",
     " H        이 도움말",
     " Q / Esc  종료",
@@ -287,6 +311,10 @@ local function render()
   if M._mode == "battle" then
     draw_battle(t, cols, rows)
     draw_footer(t, cols, rows)
+    return
+  end
+  if M._mode == "rank" then
+    draw_rank(t, cols, rows)
     return
   end
   if M._mode == "help" then
@@ -492,6 +520,11 @@ function M.on_key(ev)
       return
     end
   end
+  if M._mode == "rank" then
+    M._mode = "map"
+    render()
+    return
+  end
   if M._mode == "battle" then
     M.on_battle_key(ev)
     return
@@ -515,6 +548,10 @@ function M.on_key(ev)
   elseif text == "c" or text == "C" then do_command("commerce")
   elseif text == "a" or text == "A" then do_command("agri")
   elseif text == "r" or text == "R" then do_command("recruit", 500)
+  elseif text == "i" or text == "I" then
+    M._mode = "rank"
+    render()
+    return
   elseif text == "t" or text == "T" then
     local c = cur_city()
     if c then

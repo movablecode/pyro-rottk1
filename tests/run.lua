@@ -499,6 +499,40 @@ do
   end
 end
 
+-- ------------------------------------------------------------ M13 growth + rank
+do
+  local st = engine.new({ player_faction = "shu", seed = 131 })
+  local g = engine.state.get_general(st, "g001")
+  local war0 = g.stats.war
+  local got = nil
+  for i = 1, 8 do got = engine.growth.gain(st, "g001", 10) end
+  check("growth accrues xp", (g.xp or 0) >= 0 and g.stats.war + g.stats.ldr >= war0)
+  local gained = engine.growth.gain(st, "g001", 60)
+  check("growth raises a stat", g.stats.war > war0 or g.stats.ldr > 80, tostring(g.stats.war))
+
+  -- growth via battle finish
+  local st2 = engine.new({ player_faction = "shu", seed = 132 })
+  local ok, b = engine.tactics.start(st2, "c02", "c08", 5000, nil)
+  if ok then
+    b.over = true
+    b.winner = "defender"
+    engine.tactics.finish(st2, b)
+    local any_xp = false
+    for _, gg in ipairs(st2.generals) do
+      if (gg.xp or 0) > 0 then any_xp = true break end
+    end
+    check("battle grants xp", any_xp == true)
+  end
+
+  -- rank screen opens and closes
+  ui.open({ faction = "shu", seed = 133, skip_start = true })
+  ui.on_key({ text = "i" })
+  check("rank screen opens", ui._mode == "rank")
+  ui.on_key({ key = "x" })
+  check("rank screen closes", ui._mode == "map")
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

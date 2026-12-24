@@ -359,6 +359,9 @@ function M.finish(st, b)
     from_c.troops = from_c.troops + att_remain
     state.log(st, string.format("[전투] %s 공격 격퇴 (공격측 잔존 %d)", to_c.name, att_remain))
   end
+  -- M13: officers who fought gain experience
+  local okg, growth = pcall(require, "engine.growth")
+  if okg and growth.apply_battle then growth.apply_battle(st, b) end
   st.battle = nil
   return true, { captured = b.captured, winner = b.winner, att_remain = att_remain }
 end
