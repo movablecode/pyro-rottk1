@@ -291,8 +291,9 @@ local function draw_help(t, cols, rows)
     " V        교역 (지역 특산품 판매)",
     " Y        식량정책 순환 (normal/hoard/distribute)",
     " U        승상 임명 (정치 최고 장수)",
-    " S        저장 (저장 슬롯 1)",
-    " L        불러오기 (저장 슬롯 1)",
+    " S        저장 (현재 슬롯)",
+    " L        불러오기 (현재 슬롯)",
+    " 0        저장 슬롯 순환 (1/2/3)",
     " N        인접 아군 도시로 장수 이동",
     " I        세력 순위 (통계)",
     " O        외교 현황 (관계·동맹)",
@@ -518,11 +519,13 @@ local function end_turn()
   elseif st.status == "defeat" then say("패배...", "err") end
 end
 
-local function save_path()
+M._slot = 1
+
+local function save_path(slot)
   local fs = pyro.fs
   if not fs then return nil end
   local dir = fs.config_dir and fs.config_dir() or fs.cwd()
-  return fs.join(dir, "rottk1_save.lua")
+  return fs.join(dir, string.format("rottk1_save_%d.lua", slot or M._slot or 1))
 end
 
 local function do_transfer()
@@ -548,7 +551,7 @@ local function do_save()
   if not st then say("게임이 없습니다.", "err"); return end
   local fs = pyro.fs
   if not fs then say("저장 기능을 사용할 수 없습니다.", "err"); return end
-  local path = save_path()
+  local path = save_path(M._slot)
   local ok, res = pcall(fs.write_text, path, engine.save.dumps(st))
   if ok and res ~= false then
     say(string.format("%d년 %d월 저장 완료", st.year, st.month), "ok")
@@ -560,7 +563,7 @@ end
 local function do_load()
   local fs = pyro.fs
   if not fs then say("불러오기 기능을 사용할 수 없습니다.", "err"); return end
-  local path = save_path()
+  local path = save_path(M._slot)
   local ok, text = pcall(fs.read_text, path)
   if not ok or type(text) ~= "string" or text == "" then
     say("저장 파일이 없습니다.", "err"); return
@@ -737,6 +740,9 @@ function M.on_key(ev)
     end
   elseif text == "n" or text == "N" then
     do_transfer()
+  elseif text == "0" then
+    M._slot = ((M._slot or 1) % 3) + 1
+    say(string.format("저장 슬롯 %d", M._slot), "info")
   elseif text == "s" or text == "S" then
     do_save()
   elseif text == "l" or text == "L" then

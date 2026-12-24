@@ -430,7 +430,7 @@ do
   }
   ui.open({ faction = "shu", seed = 103, skip_start = true })
   ui.on_key({ text = "s" })
-  check("ui save writes", mem["/mem/rottk1_save.lua"] ~= nil)
+  check("ui save writes", mem["/mem/rottk1_save_1.lua"] ~= nil)
   ui.on_key({ key = "Space" })
   local t_after = ui._st.turn_count
   ui.on_key({ text = "l" })
