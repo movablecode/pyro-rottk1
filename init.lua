@@ -354,6 +354,7 @@ local function draw_help(t, cols, rows)
     " O        외교 현황 (관계·동맹)",
     " K        최근 기록 (로그)",
     " 1        내 도시 목록",
+    " 9        인접 동맹 파기",
     " B        출진 50% (Shift+B 75%, 인접 적 도시 → 전투)",
     " Enter    도시 상세",
     " H        이 도움말",
@@ -908,6 +909,20 @@ function M.on_key(ev)
     do_save()
   elseif text == "l" or text == "L" then
     do_load()
+  elseif text == "9" then
+    local st = M._st
+    local c = cur_city()
+    if st and c then
+      for _, nb in ipairs(engine.state.neighbors(st, c.id)) do
+        if nb.faction_id and engine.diplomacy.allied(st, st.player_faction, nb.faction_id) then
+          local ok, res = engine.diplomacy.break_alliance(st, st.player_faction, nb.faction_id)
+          say(ok and res or tostring(res), ok and "ok" or "err")
+          render()
+          return
+        end
+      end
+      say("동맹 중인 인접 세력이 없습니다.", "info")
+    end
   elseif text == "1" and M._st then
     M._mode = "citylist"
     render()
