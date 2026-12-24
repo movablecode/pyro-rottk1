@@ -94,7 +94,8 @@ local function draw_map(t, cols, rows, x0, y0, w, h)
         local nc = engine.state.get_city(st, nid)
         if nc then
           local bx, by = city_xy(nc, x0, y0, w, h)
-          px.line(ax, ay, bx, by, "#23384a")
+          local hot = sel and (sel.id == c.id or sel.id == nid)
+          px.line(ax, ay, bx, by, hot and "#6a8ab0" or "#23384a")
         end
       end
     end
