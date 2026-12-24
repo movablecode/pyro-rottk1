@@ -286,8 +286,8 @@ local function draw_citylist(t, cols, rows)
   t.print(x, y - 1, string.format("내 도시 %d — %d년 %d월", #cities, st.year, st.month), COL.gold, COL.panel)
   for i, c in ipairs(cities) do
     local mark = (i == M._sel) and ">" or " "
-    t.print(x, y + i, string.format("%s%-10s 병력 %6d  금 %6d  식량 %6d  민심 %3d %s",
-      mark, c.name, c.troops, c.gold, c.food, c.unrest or 0, c.acted and "(행동완료)" or ""),
+    t.print(x, y + i, string.format("%s%-10s 병력 %6d  성 %3d  금 %6d  식량 %6d  민심 %3d %s",
+      mark, c.name, c.troops, c.defense, c.gold, c.food, c.unrest or 0, c.acted and "(행동완료)" or ""),
       i == M._sel and COL.white or COL.ink, COL.panel)
   end
   t.print(x, y + #cities + 2, "아무 키나 누르면 돌아갑니다", COL.dim, COL.panel)
