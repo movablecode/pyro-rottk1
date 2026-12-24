@@ -270,7 +270,9 @@ function M.attack(b, unit_id, target_id)
   if u.side ~= b.side then return false, "지금은 아군 차례가 아닙니다." end
   if not M.can_attack(b, u, t) then return false, "공격할 수 없습니다." end
 
-  local atk = u.atk * M.terrain_atk_mod(b, u.x, u.y) * (0.75 + (u.morale or 100) / 400)
+  -- M32: rock-paper-scissors unit advantage
+  local advantage = ({ inf = "cav", cav = "arc", arc = "inf" })[u.type] == t.type and 1.20 or 1.0
+  local atk = u.atk * M.terrain_atk_mod(b, u.x, u.y) * (0.75 + (u.morale or 100) / 400) * advantage
   local def = t.def * M.terrain_def_mod(b, t.x, t.y)
   local dmg = math.max(1, math.floor(atk - def * 0.5))
   t.hp = math.max(0, t.hp - dmg)

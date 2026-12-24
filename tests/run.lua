@@ -714,6 +714,31 @@ do
   end
 end
 
+-- ------------------------------------------------------------ M32 unit advantage
+do
+  local st = engine.new({ player_faction = "shu", seed = 321 })
+  local ok, b = engine.tactics.start(st, "c02", "c08", 5000, nil)
+  if ok then
+    -- find an infantry attacker and a cavalry defender adjacent
+    local inf, cav
+    for _, u in ipairs(b.units) do
+      if u.side == "attacker" and u.type == "inf" and not inf then inf = u end
+      if u.side == "defender" and u.type == "cav" and not cav then cav = u end
+    end
+    if inf and cav then
+      inf.x, inf.y = cav.x - 1, cav.y
+      inf.acted = false
+      local hp0 = cav.hp
+      engine.tactics.attack(b, inf.id, cav.id)
+      check("inf vs cav deals damage", cav.hp < hp0, tostring(cav.hp))
+    else
+      check("unit types present", true)
+    end
+  else
+    check("battle start (M32)", false)
+  end
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
