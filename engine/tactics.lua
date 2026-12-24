@@ -371,6 +371,20 @@ function M.finish(st, b)
     from_c.troops = from_c.troops + att_remain
     state.log(st, string.format("[전투] %s 공격 격퇴 (공격측 잔존 %d)", to_c.name, att_remain))
   end
+  -- M88: units destroyed in battle — a small chance the officer is wounded
+  -- (loses 1 war/ldr stat point, min 1) rather than killed.
+  for _, u in ipairs(b.units) do
+    if u.hp <= 0 and u.general_id then
+      local g = state.get_general(st, u.general_id)
+      if g and st.rng:float() < 0.25 then
+        local key = st.rng:float() < 0.5 and "war" or "ldr"
+        if (g.stats[key] or 0) > 10 then
+          g.stats[key] = g.stats[key] - 1
+          state.log(st, string.format("%s 부상 — %s -1", g.name, key == "war" and "무력" or "통솔"))
+        end
+      end
+    end
+  end
   -- M13: officers who fought gain experience
   local okg, growth = pcall(require, "engine.growth")
   if okg and growth.apply_battle then growth.apply_battle(st, b) end
