@@ -825,6 +825,20 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M46 capture unrest
+do
+  local st = engine.new({ player_faction = "shu", seed = 461 })
+  local to_c = engine.state.get_city(st, "c08")
+  to_c.troops = 0
+  to_c.unrest = 0
+  local ok, res = engine.attack(st, "c02", "c08", 5000, nil, { faction_id = "shu" })
+  if ok and res and res.captured then
+    check("capture adds unrest", (to_c.unrest or 0) >= 15, tostring(to_c.unrest))
+  else
+    check("capture attempt (M46)", ok == true)
+  end
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

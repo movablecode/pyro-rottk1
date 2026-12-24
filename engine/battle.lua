@@ -115,6 +115,8 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
     to_c.troops = att_remain
     to_c.defense = math.max(10, to_c.defense - 10)
     to_c.acted = true
+    -- M46: capture unrest — a freshly captured city is restless
+    to_c.unrest = math.min(100, (to_c.unrest or 0) + 15)
 
     -- Transfer attacking general into captured city
     if att_gen then
