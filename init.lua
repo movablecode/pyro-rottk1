@@ -322,7 +322,7 @@ local function draw_help(t, cols, rows)
     " ROTTK-1 — 조작",
     "",
     " ←→      도시 선택",
-    " D        개발 (금 100, 정치력 비례)",
+    " D        개발 (Shift+D 전체 도시)",
     " C        상업 투자 (금 120)",
     " A        농업 장려 (Shift+A 전체 도시)",
     " R        징병 500명 (Shift+R 2000명)",
@@ -792,7 +792,19 @@ function M.on_key(ev)
     return
   end
   local list = player_cities()
-  if text == "d" or text == "D" then do_command("develop")
+  if text == "d" or text == "D" then
+    if ev.shift then
+      local n = 0
+      for _, c in ipairs(player_cities()) do
+        if not c.acted then
+          local ok = engine.command(M._st, "develop", c.id, nil)
+          if ok then n = n + 1 end
+        end
+      end
+      say(string.format("전체 개발 %d개 도시", n), "ok")
+    else
+      do_command("develop")
+    end
   elseif text == "c" or text == "C" then do_command("commerce")
   elseif text == "a" or text == "A" then
     if ev.shift then
