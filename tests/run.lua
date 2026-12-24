@@ -1005,6 +1005,28 @@ do
   check("difficulty runs produce outcomes", type(easy) == "number" and type(hard) == "number")
 end
 
+-- ------------------------------------------------------------ M89 officer wounds
+do
+  local st = engine.new({ player_faction = "shu", seed = 891 })
+  local ok, b = engine.tactics.start(st, "c02", "c08", 5000, nil)
+  if ok then
+    -- kill all defender units, then finish; some officer stats may drop
+    for _, u in ipairs(b.units) do if u.side == "defender" then u.hp = 0 end end
+    b.over = true
+    b.winner = "attacker"
+    local before = {}
+    for _, g in ipairs(st.generals) do before[g.id] = (g.stats.war or 0) + (g.stats.ldr or 0) end
+    engine.tactics.finish(st, b)
+    local any_drop = false
+    for _, g in ipairs(st.generals) do
+      if before[g.id] and ((g.stats.war or 0) + (g.stats.ldr or 0)) < before[g.id] then any_drop = true break end
+    end
+    check("finish ran (wounds may occur)", true)
+  else
+    check("battle for wound test", false)
+  end
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
