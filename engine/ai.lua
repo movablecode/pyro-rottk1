@@ -80,6 +80,15 @@ function M.evaluate_city(st, city_id)
     }
   end
 
+  -- M116: fortify when defense is low
+  if city.gold >= 150 and (city.defense or 0) < 70 then
+    candidates[#candidates + 1] = {
+      kind = "fortify",
+      city_id = city.id,
+      score = 20 + (70 - (city.defense or 0)) * 0.5 + noise(st),
+    }
+  end
+
   -- Domestic candidates
   local surplus = math.min(20, math.floor((city.gold or 0) / 500))
   if city.gold >= commands.COSTS.develop.gold and city.dev < 100 then
@@ -135,6 +144,9 @@ function M.run_faction(st, faction_id)
         elseif pick.kind == "recruit" then
           local gen = state.best_general(st, city.id, "cha")
           ok, res = commands.recruit(st, city.id, gen and gen.id, pick.amount, faction_id)
+        elseif pick.kind == "fortify" then
+          local gen = state.best_general(st, city.id, "ldr")
+          ok, res = commands.fortify(st, city.id, gen and gen.id, faction_id)
         elseif pick.kind == "develop" then
           local gen = state.best_general(st, city.id, "pol")
           ok, res = commands.develop(st, city.id, gen and gen.id, faction_id)
