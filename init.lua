@@ -31,7 +31,9 @@ local function tui() return pyro.tui end
 
 M._st = nil
 M._sel = 1          -- selected city index in player's city list
-M._mode = "map"     -- "map" | "city" | "help" | "battle"
+M._mode = "map"     -- "start" | "map" | "city" | "help" | "battle"
+M._start_faction = 1
+M._start_diff = "normal"
 M._battle = nil
 M._cur = 1          -- selected unit index within the current side's units
 M._battle_target = nil
@@ -207,11 +209,42 @@ local function draw_battle(t, cols, rows)
   t.print(2, rows - 1, "Tab 부대  방향키 이동  Enter 공격  Space 턴 넘김  Z 자동  F 종료", COL.dim, COL.bg)
 end
 
+local function start_factions()
+  local ok, f = pcall(require, "data.factions")
+  if ok and type(f) == "table" then return f end
+  return {}
+end
+
+local DIFFS = { "easy", "normal", "hard" }
+
+local function draw_start(t, cols, rows)
+  local fs = start_factions()
+  local w = 46
+  local x = math.floor((cols - w) / 2) + 1
+  local y = 4
+  t.fill(x, y, w, #fs + 8, COL.panel, COL.bg)
+  t.box(x, y, w, #fs + 8, COL.gold, COL.panel)
+  t.print(x + 2, y + 1, "ROTTK-1 — 새 게임", COL.gold, COL.panel)
+  t.print(x + 2, y + 2, "세력을 선택하세요", COL.dim, COL.panel)
+  for i, f in ipairs(fs) do
+    local sel = (i == M._start_faction)
+    t.print(x + 2, y + 2 + i, string.format("%s %s", sel and ">" or " ", f.name), sel and COL.white or COL.ink, COL.panel)
+  end
+  local dsel = (M._start_diff == "easy") and 1 or (M._start_diff == "normal") and 2 or 3
+  t.print(x + 2, y + 5 + #fs, string.format("난이도: %s  (D 로 변경)", M._start_diff), COL.gold, COL.panel)
+  t.print(x + 2, y + 7 + #fs, "Enter 시작   D 난이도", COL.dim, COL.panel)
+end
+
 local function render()
   local t = tui()
   if not t then return end
   local cols, rows = M.COLS, M.ROWS
   t.clear(COL.bg, COL.ink)
+  if M._mode == "start" then
+    draw_start(t, cols, rows)
+    draw_footer(t, cols, rows)
+    return
+  end
   if not M._st then return end
 
   draw_header(t, cols)
@@ -318,6 +351,32 @@ end
 function M.on_key(ev)
   local key = ev.key or ""
   local text = ev.text or ""
+  if M._mode == "start" then
+    local fs = start_factions()
+    if key == "Up" then
+      M._start_faction = ((M._start_faction - 2) % #fs) + 1
+    elseif key == "Down" then
+      M._start_faction = (M._start_faction % #fs) + 1
+    elseif text == "d" or text == "D" then
+      for i, d in ipairs(DIFFS) do
+        if d == M._start_diff then
+          M._start_diff = DIFFS[(i % #DIFFS) + 1]
+          break
+        end
+      end
+    elseif key == "Enter" then
+      local f = fs[M._start_faction]
+      M._st = engine.new({ player_faction = f and f.id or "shu", difficulty = M._start_diff, seed = M._seed or 20261225 })
+      M._mode = "map"
+      M._msg = "게임 시작 — ←→ 도시 선택, D/C/A/R 명령, Space 턴"
+      M._msg_kind = "info"
+    elseif key == "Escape" or text == "q" or text == "Q" then
+      M.close()
+      return
+    end
+    render()
+    return
+  end
   if M._st and M._st.event_pending then
     if text == "1" or text == "2" then
       local ok, msg = engine.events.resolve(M._st, tonumber(text))
@@ -490,9 +549,15 @@ function M.open(opts)
   if not engine then
     return nil, "engine 모듈을 불러오지 못했습니다."
   end
-  M._st = engine.new({ player_faction = opts.faction or "shu", seed = opts.seed or 20261225 })
+  M._seed = opts.seed or 20261225
+  M._start_faction = 1
+  M._start_diff = opts.difficulty or "normal"
+  M._st = nil
+  M._mode = opts.skip_start and "map" or "start"
+  if opts.skip_start then
+    M._st = engine.new({ player_faction = opts.faction or "shu", difficulty = M._start_diff, seed = M._seed })
+  end
   M._sel = 1
-  M._mode = "map"
   M._msg = "←→ 도시 선택, D/C/A/R 명령, Space 턴, H 도움말"
   M._msg_kind = "info"
   local t = tui()

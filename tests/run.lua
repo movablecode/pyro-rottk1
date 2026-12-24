@@ -78,7 +78,7 @@ end
 
 -- ------------------------------------------------------------ UI tests
 do
-  local st = ui.open({ faction = "shu", seed = 11 })
+  local st = ui.open({ faction = "shu", seed = 11, skip_start = true })
   check("ui.open returns state", st ~= nil)
   check("popup opened", draw.opened ~= nil and draw.opened.opts.window == true)
   check("popup size", draw.opened and draw.opened.opts.cols == 80 and draw.opened.opts.rows == 26)
@@ -176,7 +176,7 @@ end
 
 -- ------------------------------------------------------------ M2 battle UI
 do
-  local st = ui.open({ faction = "shu", seed = 31 })
+  local st = ui.open({ faction = "shu", seed = 31, skip_start = true })
   ui._sel = 1
   -- find a border city: c02 (index 2 in the player's city list order is not guaranteed)
   local list = ui._player_cities()
@@ -317,7 +317,7 @@ do
   check("unrest rises with high tax", c.unrest > 0, tostring(c.unrest))
 
   -- UI: T cycles tax, Y cycles food policy
-  ui.open({ faction = "shu", seed = 62 })
+  ui.open({ faction = "shu", seed = 62, skip_start = true })
   local before = ui._cur_city().tax
   ui.on_key({ text = "t" })
   check("ui tax cycle", ui._cur_city().tax ~= before, tostring(ui._cur_city().tax))
@@ -355,7 +355,7 @@ do
   end
 
   -- UI: event modal + key 1 resolves
-  local ui_st = ui.open({ faction = "shu", seed = 73 })
+  local ui_st = ui.open({ faction = "shu", seed = 73, skip_start = true })
   ui._st.year = 190
   ui._st.month = 4
   engine.events.tick(ui._st)
@@ -397,6 +397,23 @@ do
     end
     check("tactical AI finishes", b2.over == true, "guard=" .. g)
   end
+end
+
+-- ------------------------------------------------------------ M9 start screen
+do
+  local st = ui.open({ seed = 91 })
+  check("start screen shown", ui._mode == "start" and ui._st == nil)
+  check("start screen rendered", #draw.cells > 2)
+  local first = ui._start_faction
+  ui.on_key({ key = "Down" })
+  check("faction cursor moves", ui._start_faction ~= first)
+  local d0 = ui._start_diff
+  ui.on_key({ text = "d" })
+  check("difficulty cycles", ui._start_diff ~= d0, ui._start_diff)
+  ui.on_key({ key = "Enter" })
+  check("game starts", ui._mode == "map" and ui._st ~= nil)
+  check("chosen difficulty applied", ui._st.difficulty == ui._start_diff, ui._st.difficulty)
+  ui.on_key({ key = "Escape" })
 end
 
 print(string.format("ROTTK-1 tests: %d passed, %d failed", pass, fail))

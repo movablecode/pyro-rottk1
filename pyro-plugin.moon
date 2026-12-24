@@ -1,6 +1,6 @@
 {
   name: "rottk-1"
-  version: "0.7.0"
+  version: "0.9.0"
   description: "ROTTK-1: Three Kingdoms retro grand strategy game (Popup TUI, 64-color pixel art)"
   author: "movablecode"
   min_pyro: "0.6.0"
