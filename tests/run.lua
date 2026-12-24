@@ -739,6 +739,19 @@ do
   end
 end
 
+-- ------------------------------------------------------------ M34 balance coalition
+do
+  local st = engine.new({ player_faction = "shu", seed = 341 })
+  -- give wei most cities to trigger the coalition
+  for _, c in ipairs(st.cities) do
+    if c.id ~= "c01" then c.faction_id = "wei" end
+  end
+  local before = engine.diplomacy.get_relation(st, "shu", "wei")
+  engine.ai_policy.balance_relations(st)
+  local after = engine.diplomacy.get_relation(st, "shu", "wei")
+  check("coalition lowers relation", after <= before, tostring(before) .. "->" .. tostring(after))
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

@@ -97,6 +97,8 @@ function M.end_turn(st)
   end
 
   -- 1b. M3 subsystems: diplomacy drift, personnel, historical events
+  local okb, bal = pcall(require, "engine.ai_policy")
+  if okb and bal.balance_relations then bal.balance_relations(st) end
   local okd, dip = pcall(require, "engine.diplomacy")
   if okd and dip.tick then dip.tick(st) end
   local okp, per = pcall(require, "engine.personnel")

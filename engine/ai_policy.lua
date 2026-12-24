@@ -89,6 +89,34 @@ function M.diplomacy_turn(st, faction_id)
   return nil
 end
 
+-- M34: balancing — every faction dislikes the biggest faction (capped relation drop)
+function M.balance_relations(st)
+  local okd, dip = pcall(require, "engine.diplomacy")
+  if not okd then return end
+  local counts = {}
+  for _, c in ipairs(st.cities) do
+    if c.faction_id then counts[c.faction_id] = (counts[c.faction_id] or 0) + 1 end
+  end
+  local top, top_n = nil, 0
+  for fid, n in pairs(counts) do
+    if n > top_n then top, top_n = fid, n end
+  end
+  if not top then return end
+  -- if the leader is far ahead, others cool toward it
+  local second = 0
+  for fid, n in pairs(counts) do
+    if fid ~= top and n > second then second = n end
+  end
+  if top_n >= second * 2 + 2 then
+    for fid in pairs(counts) do
+      if fid ~= top then
+        local rel = dip.get_relation(st, fid, top)
+        if rel > -30 then dip.add_relation(st, fid, top, -2) end
+      end
+    end
+  end
+end
+
 -- M28: if an ally is attacking a faction, that faction is a preferred target.
 function M.ally_targets(st, faction_id)
   local okd, dip = pcall(require, "engine.diplomacy")
