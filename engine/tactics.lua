@@ -354,6 +354,19 @@ function M.finish(st, b)
         if g then g.city_id = to_c.id end
       end
     end
+    -- M114: guarantee an officer in the captured city
+    local has_officer = false
+    for _, g in ipairs(st.generals) do
+      if g.city_id == to_c.id and g.faction_id == to_c.faction_id then has_officer = true break end
+    end
+    if not has_officer then
+      for _, u in ipairs(b.units) do
+        if u.side == "attacker" and u.general_id then
+          local g = state.get_general(st, u.general_id)
+          if g then g.city_id = to_c.id has_officer = true break end
+        end
+      end
+    end
     local old = b.defender_faction
     local fallback = state.faction_cities(st, old)[1]
     for _, g in ipairs(st.generals) do
