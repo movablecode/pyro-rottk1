@@ -9,8 +9,8 @@ end
 
 local M = {}
 
-M.COLS = 80
-M.ROWS = 26
+M.COLS = 120
+M.ROWS = 36
 M.TICK_MS = 120
 
 -- 64-color palette (index -> "#rrggbb"), from data/palette.lua
@@ -21,9 +21,24 @@ local function palette()
 end
 
 local COL = {
-  bg = 0, ink = 1, dim = 2, gold = 3, red = 4, green = 5, blue = 6, white = 7,
-  panel = 8, line = 9, sel = 10, warn = 11, city = 12, enemy = 13, neutral = 14,
+  bg = 0, ink = 7, dim = 8, gold = 14, red = 12, green = 10, blue = 11, white = 15,
+  panel = 1, line = 3, sel = 3, warn = 6, city = 14, enemy = 12, neutral = 8,
+  info = 11,
 }
+
+
+-- UTF-8 safe truncate: take up to n bytes, dropping a trailing partial char
+local function u8sub(sv, n)
+  sv = tostring(sv or "")
+  if #sv <= n then return sv end
+  local cut = n
+  -- back up while the next byte is a continuation (10xxxxxx)
+  while cut > 0 do
+    local b = sv:byte(cut + 1)
+    if b and b >= 128 and b <= 191 then cut = cut - 1 else break end
+  end
+  return sv:sub(1, cut)
+end
 
 local function tui() return pyro.tui end
 
@@ -72,26 +87,26 @@ local function draw_header(t, cols)
   local total = #st.cities
   local pct = total > 0 and math.floor(#engine.state.faction_cities(st, st.player_faction) * 100 / total) or 0
   local title = string.format(" ROTTK-1  %d년 %d월 %s  %s  통일 %d%%", st.year, st.month, season, pf and pf.name or "?", pct)
-  t.fill(1, 1, cols, 1, " ", COL.panel, COL.bg)
+  t.fill(1, 1, cols, 1, " ", COL.ink, COL.panel)
   t.print(1, 1, title, COL.gold, COL.panel)
   if M._mode ~= "start" and M._mode ~= "battle" then
     local n = math.floor(pct / 5)
     t.print(2, 2, string.format("[%s%s] %d/%d 도시", string.rep("#", n), string.rep(".", 20 - n),
-      #engine.state.faction_cities(st, st.player_faction), total), COL.dim, COL.bg)
+      #engine.state.faction_cities(st, st.player_faction), total), COL.ink, COL.bg)
   end
   local right = string.format("도시 %d  병력 %d  금 %d  식량 %d ", sum.cities, sum.troops, sum.gold, sum.food)
-  t.print(math.max(1, cols - #right + 1), 1, right, COL.dim, COL.panel)
+  t.print(math.max(1, cols - #right + 1), 1, right, COL.ink, COL.panel)
 end
 
 local function city_xy(c, x0, y0, w, h)
-  return x0 + math.floor(c.x * (w - 8)) + 4, y0 + math.floor(c.y * (h - 4)) + 2
+  return x0 + math.floor(c.x * (w - 10)) + 5, y0 + math.floor(c.y * (h - 6)) + 3
 end
 
 local function draw_map(t, cols, rows, x0, y0, w, h)
   local st = M._st
   local px = t.px
   px.fill_rect(x0, y0, w, h, "#101820")
-  px.rect(x0, y0, w, h, "#2a3a4a")
+  px.rect(x0, y0, w, h, "#23384a")
   local sel = cur_city()
   -- links between neighbors (drawn once per pair)
   local drawn = {}
@@ -105,49 +120,60 @@ local function draw_map(t, cols, rows, x0, y0, w, h)
         if nc then
           local bx, by = city_xy(nc, x0, y0, w, h)
           local hot = sel and (sel.id == c.id or sel.id == nid)
-          px.line(ax, ay, bx, by, hot and "#6a8ab0" or "#23384a")
+          px.line(ax, ay, bx, by, hot and "#6a8ab0" or "#2d4a63")
         end
       end
     end
   end
+  -- draw cities and Korean labels via px.text
   for _, c in ipairs(st.cities) do
-    local cx = x0 + math.floor(c.x * (w - 8)) + 4
-    local cy = y0 + math.floor(c.y * (h - 4)) + 2
-    local color = "#5a6a7a"
+    local cx, cy = city_xy(c, x0, y0, w, h)
+    local color = "#6e7681"
     if c.faction_id == st.player_faction then
       color = "#ffd400"
     elseif c.faction_id then
       local f = engine.state.get_faction(st, c.faction_id)
-      color = f and f.color_idx and (palette()[f.color_idx] or "#8899aa") or "#8899aa"
+      color = f and f.color_idx and (palette()[f.color_idx] or "#f85149") or "#f85149"
     end
     local f = c.faction_id and engine.state.get_faction(st, c.faction_id)
     local is_cap = f and f.capital_id == c.id
+    local is_sel = sel and c.id == sel.id
     if is_cap then
-      px.fill_circle(cx, cy, 5, "#c8b060")
-      px.fill_circle(cx, cy, 3, color)
+      px.fill_circle(cx, cy, 6, "#e5c07b")
+      px.fill_circle(cx, cy, 4, color)
     end
-    if sel and c.id == sel.id then
-      px.fill_circle(cx, cy, 4, "#ffffff")
-      px.fill_circle(cx, cy, 3, color)
-      t.print(math.max(x0 + 1, cx - 2), math.min(y0 + h - 3, cy + 2), c.name, COL.gold, COL.bg)
+    if is_sel then
+      px.fill_circle(cx, cy, 6, "#f0f6fc")
+      px.fill_circle(cx, cy, 4, color)
     else
-      px.fill_circle(cx, cy, 2, color)
+      px.fill_circle(cx, cy, 3, color)
     end
+    if px.text then
+      local lx = math.max(x0 + 1, math.min(x0 + w - 12, cx - 6))
+      local ly = math.min(y0 + h - 4, cy + 5)
+      px.text(lx, ly, u8sub(c.name, 12), 12, is_sel and "#e5c07b" or "#f0f6fc")
+    end
+  end
+  -- highlight selected city name on cell layer too
+  if sel then
+    local cx, cy = city_xy(sel, x0, y0, w, h)
+    t.print(math.max(x0 + 1, math.min(x0 + w - 14, cx - 2)), math.min(y0 + h - 3, cy + 1),
+      u8sub(sel.name, 18), COL.gold, COL.bg)
   end
   -- legend: player / enemy / neutral
   local lx, ly = x0 + 2, y0 + h - 2
-  px.fill_circle(lx, ly, 2, "#ffd400")
+  px.fill_circle(lx, ly, 3, "#ffd400")
   t.print(x0 + 2, y0 + h - 1, "내 도시", COL.gold, COL.bg)
-  px.fill_circle(lx + 12, ly, 2, "#a83848")
-  t.print(x0 + 14, y0 + h - 1, "적 도시", COL.red, COL.bg)
-  px.fill_circle(lx + 24, ly, 2, "#5a6a7a")
-  t.print(x0 + 26, y0 + h - 1, "중립", COL.dim, COL.bg)
+  px.fill_circle(lx + 14, ly, 3, "#f85149")
+  t.print(x0 + 16, y0 + h - 1, "적 도시", COL.red, COL.bg)
+  px.fill_circle(lx + 28, ly, 3, "#6e7681")
+  t.print(x0 + 30, y0 + h - 1, "중립", COL.ink, COL.bg)
 end
 
 local function draw_city_panel(t, cols, rows, x, y, w, h)
   local st = M._st
   local c = cur_city()
-  t.fill(x, y, w, h, " ", COL.panel, COL.bg)
+  t.fill(x, y, w, h, " ", COL.ink, COL.panel)
   t.box(x, y, w, h, nil, COL.line, COL.panel)
   if not c then
     t.print(x + 2, y + 2, "보유 도시가 없습니다.", COL.warn, COL.panel)
@@ -159,7 +185,7 @@ local function draw_city_panel(t, cols, rows, x, y, w, h)
   t.print(x + 2, y + 2, string.format("세력 %s", f and f.name or "-"), COL.dim, COL.panel)
   t.print(x + 2, y + 4, string.format("개발 %3d  상업 %3d  농업 %3d", c.dev, c.commerce, c.agri), COL.ink, COL.panel)
   local function bar(v) local n = math.floor((v or 0) / 10) return string.rep("=", n) .. string.rep(".", 10 - n) end
-  t.print(x + 2, y + 3, string.format("발 %s 상 %s 농 %s", bar(c.dev):sub(1,6), bar(c.commerce):sub(1,6), bar(c.agri):sub(1,6)), COL.dim, COL.panel)
+  t.print(x + 2, y + 3, string.format("발 %s 상 %s 농 %s", u8sub(bar(c.dev), 6), u8sub(bar(c.commerce), 6), u8sub(bar(c.agri), 6)), COL.dim, COL.panel)
   t.print(x + 2, y + 5, string.format("병력 %6d  성 %3d (+%d%%)", c.troops, c.defense, math.floor(c.defense * 0.55)), COL.ink, COL.panel)
   t.print(x + 2, y + 6, string.format("금 %6d  식량 %6d", c.gold, c.food), COL.ink, COL.panel)
   t.print(x + 2, y + 7, string.format("인구 %6d", c.pop), COL.dim, COL.panel)
@@ -190,10 +216,10 @@ end
 
 local function draw_gameover(t, cols, rows)
   local st = M._st
-  local w, h = 44, 9
+  local w, h = 52, 10
   local x = math.floor((cols - w) / 2) + 1
   local y = math.floor((rows - h) / 2)
-  t.fill(x, y, w, h, " ", COL.panel, COL.bg)
+  t.fill(x, y, w, h, " ", COL.ink, COL.panel)
   t.box(x, y, w, h, nil, st.status == "victory" and COL.gold or COL.red, COL.panel)
   local title = st.status == "victory" and "천하 통일 — 승리!" or "패배"
   t.print(x + 2, y + 2, title, st.status == "victory" and COL.gold or COL.red, COL.panel)
@@ -211,12 +237,12 @@ local function draw_logs(t, cols, rows)
   local st = M._st
   local logs = st.logs or {}
   local x, y = 4, 3
-  t.fill(x - 1, y - 1, cols - 4, rows - 5, " ", COL.panel, COL.bg)
+  t.fill(x - 1, y - 1, cols - 4, rows - 5, " ", COL.ink, COL.panel)
   t.box(x - 1, y - 1, cols - 4, rows - 5, nil, COL.gold, COL.panel)
   t.print(x + 1, y, string.format("최근 기록 — %d건", #logs), COL.gold, COL.panel)
   local start = math.max(1, #logs - (rows - 8))
   for i = start, #logs do
-    t.print(x + 1, y + (i - start) + 2, logs[i]:sub(1, cols - 8), COL.ink, COL.panel)
+    t.print(x + 1, y + (i - start) + 2, u8sub(logs[i], cols - 8), COL.ink, COL.panel)
   end
   t.print(x + 1, y + (rows - 6), "아무 키나 누르면 돌아갑니다", COL.dim, COL.panel)
 end
@@ -225,35 +251,35 @@ local function draw_detail(t, cols, rows)
   local st = M._st
   local c = cur_city()
   if not c then return end
-  local w, h = 56, 18
+  local w, h = 88, 26
   local x = math.floor((cols - w) / 2) + 1
-  local y = 3
-  t.fill(x, y, w, h, " ", COL.panel, COL.bg)
+  local y = 4
+  t.fill(x, y, w, h, " ", COL.ink, COL.panel)
   t.box(x, y, w, h, nil, COL.gold, COL.panel)
   local f = engine.state.get_faction(st, c.faction_id)
   t.print(x + 2, y + 1, string.format("%s — %s", c.name, f and f.name or "-"), COL.gold, COL.panel)
   t.print(x + 2, y + 3, string.format("개발 %3d  상업 %3d  농업 %3d  성 %3d", c.dev, c.commerce, c.agri, c.defense), COL.ink, COL.panel)
   t.print(x + 2, y + 4, string.format("병력 %6d  인구 %6d", c.troops, c.pop), COL.ink, COL.panel)
   t.print(x + 2, y + 5, string.format("금 %6d  식량 %6d", c.gold, c.food), COL.ink, COL.panel)
-  t.print(x + 2, y + 6, string.format("세율 %d%%  식량정책 %s  민심 %d", c.tax or 20, c.food_policy or "normal", c.unrest or 0), COL.dim, COL.panel)
+  t.print(x + 2, y + 6, string.format("세율 %d%%  식량정책 %s  민심 %d", c.tax or 20, c.food_policy or "normal", c.unrest or 0), COL.ink, COL.panel)
   local gs = engine.state.city_generals(st, c.id, c.faction_id)
   -- M108: portrait of the first officer in the detail screen
   if #gs > 0 and t.px and t.px.image then
     local oi = ((M._detail_officer or 1) - 1) % #gs + 1
     t.px.image("assets/portraits/" .. gs[oi].id .. ".png", x + w - 42, y + 8, 40, 40)
   end
-  t.print(x + 2, y + 8, string.format("장수 %d명", #gs), COL.dim, COL.panel)
-  for i = 1, math.min(16, #gs) do
+  t.print(x + 2, y + 8, string.format("장수 %d명", #gs), COL.gold, COL.panel)
+  for i = 1, math.min(20, #gs) do
     local g = gs[i]
-    local col_off = (i > 8) and 28 or 0
-    local row = (i > 8) and (i - 8) or i
+    local col_off = (i > 10) and 40 or 0
+    local row = (i > 10) and (i - 10) or i
     t.print(x + 2 + col_off, y + 8 + row, string.format(" %s 무%2d 지%2d 정%2d 통%2d 매%2d 충%3d",
-      g.name:sub(1, 4), g.stats.war, g.stats.int, g.stats.pol, g.stats.ldr, g.stats.cha, g.loyalty or 70), COL.ink, COL.panel)
+      u8sub(g.name, 12), g.stats.war, g.stats.int, g.stats.pol, g.stats.ldr, g.stats.cha, g.loyalty or 70), COL.ink, COL.panel)
   end
   local nbs = engine.state.neighbors(st, c.id)
   local nb = {}
-  for i = 1, math.min(6, #nbs) do nb[#nb + 1] = nbs[i].name end
-  t.print(x + 2, y + 17, "이웃: " .. table.concat(nb, ", "), COL.dim, COL.panel)
+  for i = 1, math.min(8, #nbs) do nb[#nb + 1] = nbs[i].name end
+  t.print(x + 2, y + h - 2, "이웃: " .. table.concat(nb, ", "), COL.ink, COL.panel)
 end
 
 local function draw_diplomacy(t, cols, rows)
@@ -263,9 +289,9 @@ local function draw_diplomacy(t, cols, rows)
   for _, f in ipairs(st.factions) do
     if f.id ~= pf and #engine.state.faction_cities(st, f.id) > 0 then fs[#fs + 1] = f end
   end
-  local x, y = 10, 5
-  t.fill(x - 2, y - 2, 58, #fs + 8, " ", COL.panel, COL.bg)
-  t.box(x - 2, y - 2, 58, #fs + 8, nil, COL.gold, COL.panel)
+  local x, y = math.floor((cols - 64) / 2) + 1, 5
+  t.fill(x - 2, y - 2, 64, #fs + 8, " ", COL.ink, COL.panel)
+  t.box(x - 2, y - 2, 64, #fs + 8, nil, COL.gold, COL.panel)
   t.print(x, y - 1, string.format("외교 현황 — %s", (engine.state.get_faction(st, pf) or {}).name or pf), COL.gold, COL.panel)
   for i, f in ipairs(fs) do
     local rel = engine.diplomacy.get_relation(st, pf, f.id)
@@ -280,9 +306,10 @@ end
 local function draw_citylist(t, cols, rows)
   local st = M._st
   local cities = engine.state.faction_cities(st, st.player_faction)
-  local x, y = 6, 4
-  t.fill(x - 2, y - 2, 66, #cities + 8, " ", COL.panel, COL.bg)
-  t.box(x - 2, y - 2, 66, #cities + 8, nil, COL.gold, COL.panel)
+  local x, y = math.floor((cols - 80) / 2) + 1, 4
+  local box_h = math.min(rows - 6, #cities + 8)
+  t.fill(x - 2, y - 2, 80, box_h, " ", COL.ink, COL.panel)
+  t.box(x - 2, y - 2, 80, box_h, nil, COL.gold, COL.panel)
   t.print(x, y - 1, string.format("내 도시 %d — %d년 %d월", #cities, st.year, st.month), COL.gold, COL.panel)
   for i, c in ipairs(cities) do
     local mark = (i == M._sel) and ">" or " "
@@ -305,9 +332,9 @@ local function draw_rank(t, cols, rows)
     end
   end
   table.sort(rowsd, function(a, b) return a.cities > b.cities end)
-  local x, y = 8, 5
-  t.fill(x - 2, y - 2, 60, #rowsd + 6, " ", COL.panel, COL.bg)
-  t.box(x - 2, y - 2, 60, #rowsd + 6, nil, COL.gold, COL.panel)
+  local x, y = math.floor((cols - 68) / 2) + 1, 5
+  t.fill(x - 2, y - 2, 68, #rowsd + 6, " ", COL.ink, COL.panel)
+  t.box(x - 2, y - 2, 68, #rowsd + 6, nil, COL.gold, COL.panel)
   t.print(x, y - 1, string.format("세력 순위 — %d년 %d월", st.year, st.month), COL.gold, COL.panel)
   for i, r in ipairs(rowsd) do
     t.print(x, y + i, string.format("%d. %-8s 도시 %2d  병력 %7d  금 %7d", i, r.name, r.cities, r.troops, r.gold),
@@ -324,11 +351,11 @@ local function draw_footer(t, cols, rows)
   if M._st and M._st.offers and #M._st.offers > 0 then
     keys = string.format(" [제안 %d] P 수락 / X 거절   %s", #M._st.offers, keys)
   end
-  t.fill(1, rows, cols, 1, " ", COL.panel, COL.bg)
-  t.print(1, rows, keys, COL.dim, COL.panel)
+  t.fill(1, rows, cols, 1, " ", COL.ink, COL.panel)
+  t.print(1, rows, u8sub(keys, cols - 1), COL.ink, COL.panel)
   if M._msg ~= "" then
     local col = (M._msg_kind == "err") and COL.red or (M._msg_kind == "ok" and COL.green or COL.gold)
-    t.print(1, rows - 1, M._msg:sub(1, cols - 2), col, COL.bg)
+    t.print(1, rows - 1, u8sub(M._msg, cols - 2), col, COL.bg)
   end
 end
 
@@ -369,10 +396,10 @@ local function draw_help(t, cols, rows)
     " 전투: Tab 부대, 방향키 이동, Enter 공격, Space 턴, Z/X 자동, F 종료",
     " 외교 제안이 오면 P 수락 / X 거절, 이벤트 선택지는 1/2",
   }
-  local w = 44
+  local w = 52
   local x = math.floor((cols - w) / 2) + 1
-  local y = 4
-  t.fill(x, y, w, #lines + 2, " ", COL.panel, COL.bg)
+  local y = math.max(2, math.floor((rows - (#lines + 2)) / 2))
+  t.fill(x, y, w, #lines + 2, " ", COL.ink, COL.panel)
   t.box(x, y, w, #lines + 2, nil, COL.gold, COL.panel)
   for i, ln in ipairs(lines) do
     t.print(x + 1, y + i, ln, i == 1 and COL.gold or COL.ink, COL.panel)
@@ -439,23 +466,23 @@ local function draw_battle(t, cols, rows)
   end
   -- unit list
   local list = side_units(b, b.side)
-  local ux = 52
+  local ux = 68
   t.print(ux, 3, "부대", COL.gold, COL.bg)
   for i, u in ipairs(list) do
     local sel = (i == M._cur)
     local bar_n = math.max(0, math.floor((u.hp / math.max(1, u.max_hp)) * 8))
     local bar = string.rep("#", bar_n) .. string.rep("-", 8 - bar_n)
     local tname = u.type == "inf" and "보" or u.type == "cav" and "기" or "궁"
-    t.print(ux, 3 + i, string.format("%s %s %-10s %s %d", sel and ">" or " ", tname, u.name:sub(1, 12), bar, u.hp), sel and COL.white or COL.ink, COL.bg)
+    t.print(ux, 3 + i, string.format("%s %s %-12s %s %d", sel and ">" or " ", tname, u8sub(u.name, 18), bar, u.hp), sel and COL.white or COL.ink, COL.bg)
   end
   local u = list[M._cur]
   if u then
-    t.print(ux, 12, string.format("이동 %d  공격 %d  사기 %d", u.move, u.atk, u.morale or 100), COL.dim, COL.bg)
-    t.print(ux, 13, string.format("위치 (%d,%d) 지형 %d", u.x, u.y, engine.tactics.terrain_at(b, u.x, u.y)), COL.dim, COL.bg)
+    t.print(ux, 14, string.format("이동 %d  공격 %d  사기 %d", u.move, u.atk, u.morale or 100), COL.ink, COL.bg)
+    t.print(ux, 15, string.format("위치 (%d,%d) 지형 %d", u.x, u.y, engine.tactics.terrain_at(b, u.x, u.y)), COL.ink, COL.bg)
   end
   -- log tail
   local lg = b.log[#b.log] or ""
-  t.print(2, rows - 2, lg:sub(1, cols - 3), COL.info or COL.gold, COL.bg)
+  t.print(2, rows - 2, u8sub(lg, cols - 3), COL.info or COL.gold, COL.bg)
   t.print(2, rows - 1, "Tab 부대 방향키 이동 Enter 공격 Space 턴넘김 Z 이번측 자동 X 전체 자동 F 종료", COL.dim, COL.bg)
 end
 
@@ -469,10 +496,10 @@ local DIFFS = { "easy", "normal", "hard" }
 
 local function draw_start(t, cols, rows)
   local fs = start_factions()
-  local w = 46
+  local w = 54
   local x = math.floor((cols - w) / 2) + 1
-  local y = 4
-  t.fill(x, y, w, #fs + 8, " ", COL.panel, COL.bg)
+  local y = math.max(3, math.floor((rows - (#fs + 9)) / 2))
+  t.fill(x, y, w, #fs + 8, " ", COL.ink, COL.panel)
   t.box(x, y, w, #fs + 8, nil, COL.gold, COL.panel)
   t.print(x + 2, y + 1, "ROTTK-1 — 새 게임", COL.gold, COL.panel)
   t.print(x + 2, y + 2, "세력을 선택하세요", COL.dim, COL.panel)
@@ -534,7 +561,7 @@ local function render()
     draw_map(t, cols, rows, 1, 2, cols, rows - 4)
     draw_help(t, cols, rows)
   else
-    local map_w = math.floor(cols * 0.58)
+    local map_w = math.floor(cols * 0.70)
     draw_map(t, cols, rows, 1, 3, map_w, rows - 5)
     draw_city_panel(t, cols, rows, map_w + 1, 3, cols - map_w, rows - 5)
   end
@@ -554,16 +581,16 @@ local function render()
 end
 
 local function draw_event_modal(t, cols, rows, p)
-  local w = 56
+  local w = 64
   local x = math.floor((cols - w) / 2) + 1
-  local y = 6
+  local y = math.floor((rows - (4 + #p.choices * 2)) / 2)
   local h = 4 + #p.choices * 2
-  t.fill(x, y, w, h, " ", COL.panel, COL.bg)
+  t.fill(x, y, w, h, " ", COL.ink, COL.panel)
   t.box(x, y, w, h, nil, COL.gold, COL.panel)
   t.print(x + 2, y + 1, "[이벤트] " .. p.title, COL.gold, COL.panel)
-  t.print(x + 2, y + 2, p.text:sub(1, w - 4), COL.ink, COL.panel)
+  t.print(x + 2, y + 2, u8sub(p.text, w - 4), COL.ink, COL.panel)
   for i, ch in ipairs(p.choices) do
-    t.print(x + 2, y + 3 + i * 2, string.format("%d) %s", i, ch.label:sub(1, w - 6)), COL.white, COL.panel)
+    t.print(x + 2, y + 3 + i * 2, string.format("%d) %s", i, u8sub(ch.label, w - 6)), COL.white, COL.panel)
   end
   t.print(x + 2, y + h - 1, "1/2 로 선택", COL.dim, COL.panel)
 end

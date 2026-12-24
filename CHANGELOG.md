@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## v0.120.3 — 2026-12-25
+- fix: UTF-8 safe truncation (`u8sub`) + `mock_tui.print` UTF-8 validation.
+- feat: enlarge popup to `120x36`, expand map to 70% with Korean `px.text` labels.
+- fix: redesign `COL` palette for pyro `dos_color` contrast (WCAG >= 4.5:1 across 9 pairs) & fix panel `t.fill` fg/bg.
+- 208 tests passing.
+
 ## v0.120.2 — 2026-12-25
 - fix: `tui.fill`/`tui.box` argument counts (`ch` / `title`) — runtime color nil error in `draw_start` (`81cb5c1`).
 - fix: `t.clear` fg/bg order, `pyro.alert` 2-arg signature, battle `Space` key handling.

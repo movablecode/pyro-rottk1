@@ -25,6 +25,35 @@ local function color_check(v, fn)
   end
 end
 
+local function is_valid_utf8(s)
+  local i, len = 1, #s
+  while i <= len do
+    local c = s:byte(i)
+    if c < 0x80 then
+      i = i + 1
+    elseif c >= 0xC2 and c <= 0xDF then
+      local c2 = s:byte(i + 1)
+      if not c2 or c2 < 0x80 or c2 > 0xBF then return false, i end
+      i = i + 2
+    elseif c >= 0xE0 and c <= 0xEF then
+      local c2, c3 = s:byte(i + 1), s:byte(i + 2)
+      if not c2 or not c3 or c2 < 0x80 or c2 > 0xBF or c3 < 0x80 or c3 > 0xBF then return false, i end
+      if c == 0xE0 and c2 < 0xA0 then return false, i end
+      if c == 0xED and c2 > 0x9F then return false, i end
+      i = i + 3
+    elseif c >= 0xF0 and c <= 0xF4 then
+      local c2, c3, c4 = s:byte(i + 1), s:byte(i + 2), s:byte(i + 3)
+      if not c2 or not c3 or not c4 or c2 < 0x80 or c2 > 0xBF or c3 < 0x80 or c3 > 0xBF or c4 < 0x80 or c4 > 0xBF then return false, i end
+      if c == 0xF0 and c2 < 0x90 then return false, i end
+      if c == 0xF4 and c2 > 0x8F then return false, i end
+      i = i + 4
+    else
+      return false, i
+    end
+  end
+  return true
+end
+
 local mock_tui = {
   clear = function(fg, bg) draw.cells = {}; draw.px = 0 end,
   fill = function(x, y, w, h, ch, fg, bg)
@@ -35,7 +64,15 @@ local mock_tui = {
     if title ~= nil and type(title) ~= "string" then error("box: 5th arg must be title string or nil (got " .. type(title) .. ")", 2) end
     color_check(fg, "box"); color_check(bg, "box")
   end,
-  print = function(x, y, s, fg, bg) color_check(fg, "print"); color_check(bg, "print"); draw.cells[#draw.cells + 1] = { x = x, y = y, s = tostring(s) } end,
+  print = function(x, y, s, fg, bg)
+    color_check(fg, "print"); color_check(bg, "print")
+    local str = tostring(s)
+    local ok, idx = is_valid_utf8(str)
+    if not ok then
+      error(string.format("invalid utf-8 passed to t.print at byte %d: %q", idx or 0, str), 2)
+    end
+    draw.cells[#draw.cells + 1] = { x = x, y = y, s = str }
+  end,
   open = function(opts, cb) draw.opened = { opts = opts, cb = cb } end,
   close = function() draw.opened = nil end,
   set_interval = function() return 1 end,
@@ -123,7 +160,7 @@ do
   local st = ui.open({ faction = "shu", seed = 11, skip_start = true })
   check("ui.open returns state", st ~= nil)
   check("popup opened", draw.opened ~= nil and draw.opened.opts.window == true)
-  check("popup size", draw.opened and draw.opened.opts.cols == 80 and draw.opened.opts.rows == 26)
+  check("popup size", draw.opened and draw.opened.opts.cols == 120 and draw.opened.opts.rows == 36)
   check("render printed cells", #draw.cells > 5, "cells=" .. #draw.cells)
   check("pixel layer used", draw.px > 0, "px=" .. draw.px)
 
@@ -1121,6 +1158,34 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ UTF-8 truncation safety
+do
+  local ui_mod = ui
+  -- simulate an officer name truncated at a byte boundary (Korean is 3 bytes/char)
+  local function valid_utf8(s)
+    local i = 1
+    while i <= #s do
+      local b = s:byte(i)
+      if b < 128 then i = i + 1
+      elseif b >= 194 and b <= 223 then i = i + 2
+      elseif b >= 224 and b <= 239 then i = i + 3
+      elseif b >= 240 and b <= 244 then i = i + 4
+      else return false end
+    end
+    return i == #s + 1
+  end
+  local name = "유비비비비비비비비"  -- 9 chars = 27 bytes
+  local cut = name:sub(1, 4)        -- naive byte cut -> invalid UTF-8
+  check("naive byte cut is invalid", valid_utf8(cut) == false)
+  -- the u8sub helper must never produce invalid utf8: verify through the plugin render path
+  ui.open({ faction = "shu", seed = 1203, skip_start = true })
+  ui._st._detail_officer = nil
+  ui.on_key({ key = "Enter" })
+  check("detail renders with utf8 names", ui._mode == "detail")
+  ui.on_key({ key = "x" })
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
@@ -1136,6 +1201,45 @@ do
   check("game starts", ui._mode == "map" and ui._st ~= nil)
   check("chosen difficulty applied", ui._st.difficulty == ui._start_diff, ui._st.difficulty)
   ui.on_key({ key = "Escape" })
+end
+
+-- ------------------------------------------------------------ WCAG contrast checks (dos_color 16-color palette)
+do
+  local dos = {
+    [0] = "#0b0f16", [1] = "#0f141d", [2] = "#3fb950", [3] = "#1e3a5f",
+    [4] = "#da3633", [5] = "#bc8cff", [6] = "#d29922", [7] = "#c9d1d9",
+    [8] = "#6e7681", [9] = "#388bfd", [10] = "#56d364", [11] = "#7dd3fc",
+    [12] = "#f85149", [13] = "#d2a8ff", [14] = "#e5c07b", [15] = "#f0f6fc",
+  }
+  local function rel_lum(hex)
+    local r = tonumber(hex:sub(2, 3), 16) / 255
+    local g = tonumber(hex:sub(4, 5), 16) / 255
+    local b = tonumber(hex:sub(6, 7), 16) / 255
+    local function lin(v)
+      return v <= 0.03928 and (v / 12.92) or ((v + 0.055) / 1.055) ^ 2.4
+    end
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+  end
+  local function contrast(fg_idx, bg_idx)
+    local l1, l2 = rel_lum(dos[fg_idx]), rel_lum(dos[bg_idx])
+    if l1 < l2 then l1, l2 = l2, l1 end
+    return (l1 + 0.05) / (l2 + 0.05)
+  end
+  local pairs_to_check = {
+    { "ink on bg", 7, 0 },
+    { "ink on panel", 7, 1 },
+    { "white on panel", 15, 1 },
+    { "gold on panel", 14, 1 },
+    { "green on panel", 10, 1 },
+    { "red on panel", 12, 1 },
+    { "blue on panel", 11, 1 },
+    { "gold on bg", 14, 0 },
+    { "white on sel", 15, 3 },
+  }
+  for _, p in ipairs(pairs_to_check) do
+    local ratio = contrast(p[2], p[3])
+    check("contrast " .. p[1], ratio >= 4.5, string.format("%.2f:1", ratio))
+  end
 end
 
 print(string.format("ROTTK-1 tests: %d passed, %d failed", pass, fail))
