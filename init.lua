@@ -68,7 +68,9 @@ local function draw_header(t, cols)
   local sum = engine.summary(st)
   local season = ({ [1] = "봄", [2] = "봄", [3] = "봄", [4] = "여름", [5] = "여름", [6] = "여름",
     [7] = "가을", [8] = "가을", [9] = "가을", [10] = "겨울", [11] = "겨울", [12] = "겨울" })[st.month] or ""
-  local title = string.format(" ROTTK-1  %d년 %d월 %s  %s", st.year, st.month, season, pf and pf.name or "?")
+  local total = #st.cities
+  local pct = total > 0 and math.floor(#engine.state.faction_cities(st, st.player_faction) * 100 / total) or 0
+  local title = string.format(" ROTTK-1  %d년 %d월 %s  %s  통일 %d%%", st.year, st.month, season, pf and pf.name or "?", pct)
   t.fill(1, 1, cols, 1, COL.panel, COL.bg)
   t.print(1, 1, title, COL.gold, COL.panel)
   local right = string.format("도시 %d  병력 %d  금 %d  식량 %d ", sum.cities, sum.troops, sum.gold, sum.food)
