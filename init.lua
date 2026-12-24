@@ -331,6 +331,18 @@ local function draw_battle(t, cols, rows)
   if not b then return end
   local gx, gy, cw, ch = 2, 3, 4, 2
   t.print(2, 2, string.format("전투 %d턴 — %s 차례", b.turn, b.side == "attacker" and "공격측" or "수비측"), COL.gold, COL.bg)
+  -- terrain tiles (px layer): forest #1e3a1e, hill #4a3a20, river #14324a
+  if t.px and t.px.fill_rect then
+    local terra_col = { [1] = "#1e3a1e", [2] = "#4a3a20", [3] = "#14324a" }
+    for ty = 0, 7 do
+      for tx = 0, 11 do
+        local terr = engine.tactics.terrain_at(b, tx, ty)
+        if terra_col[terr] then
+          t.px.fill_rect(gx + tx * cw * 8 - 2, gy + ty * ch * 20 - 2, cw * 8, ch * 20, terra_col[terr])
+        end
+      end
+    end
+  end
   -- grid cells
   for y = 0, 7 do
     for x = 0, 11 do
