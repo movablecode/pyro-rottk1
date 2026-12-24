@@ -96,6 +96,34 @@ M.EVENTS = {
     },
   },
   {
+    id = "spring_festival",
+    year = 196,
+    month = 3,
+    title = "봄 축제",
+    text = "각 도시에서 봄 축제가 열린다.",
+    effect = function(st)
+      for _, c in ipairs(st.cities) do
+        c.unrest = math.max(0, (c.unrest or 0) - 8)
+        c.pop = c.pop + 500
+      end
+      return "봄 축제: 민심 -8, 인구 +500"
+    end,
+  },
+  {
+    id = "harsh_winter",
+    year = 201,
+    month = 1,
+    title = "혹한",
+    text = "혹독한 겨울이 덮친다.",
+    effect = function(st)
+      for _, c in ipairs(st.cities) do
+        c.food = math.max(0, math.floor(c.food * 0.90))
+        c.troops = math.max(0, math.floor(c.troops * 0.98))
+      end
+      return "혹한: 식량 -10%, 병력 -2%"
+    end,
+  },
+  {
     id = "great_flood",
     year = 219,
     month = 7,

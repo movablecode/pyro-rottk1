@@ -983,6 +983,17 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M80 seasonal events
+do
+  local st = engine.new({ player_faction = "shu", seed = 801 })
+  st.year = 196; st.month = 3
+  local f1 = engine.events.tick(st)
+  check("spring festival fires", #f1 > 0, tostring(#f1))
+  st.year = 201; st.month = 1
+  local f2 = engine.events.tick(st)
+  check("harsh winter fires", #f2 > 0, tostring(#f2))
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
