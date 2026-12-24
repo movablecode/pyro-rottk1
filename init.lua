@@ -539,7 +539,12 @@ local function end_turn()
   end
   if ok and res then
     if res.events and #res.events > 0 then
-      say(string.format("[%s] %s", res.events[1].title, res.events[1].msg), "info")
+      local ev = res.events[1]
+      if ev.pending then
+        say(string.format("[%s] %s — 1/2 로 선택하세요", ev.title, ev.text or ""), "info")
+      else
+        say(string.format("[%s] %s", ev.title, ev.msg or ev.text or ""), "info")
+      end
     else
       local s2 = engine.summary(st)
       say(string.format("%d년 %d월 — 내 도시 %d · 병력 %d · 금 %d (AI 행동 %d건)",
