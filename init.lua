@@ -618,12 +618,17 @@ local function do_transfer()
   local gs = engine.state.city_generals(st, c.id, st.player_faction)
   if #gs == 0 then say("이동할 장수가 없습니다.", "err"); return end
   local g = gs[#gs]
+  local best, best_n = nil, math.huge
   for _, nb in ipairs(engine.state.neighbors(st, c.id)) do
     if nb.faction_id == st.player_faction then
-      local ok, res = engine.officers.transfer(st, g.id, nb.id)
-      say(ok and res or tostring(res), ok and "ok" or "err")
-      return
+      local n = #engine.state.city_generals(st, nb.id, st.player_faction)
+      if n < best_n then best, best_n = nb, n end
     end
+  end
+  if best then
+    local ok, res = engine.officers.transfer(st, g.id, best.id)
+    say(ok and res or tostring(res), ok and "ok" or "err")
+    return
   end
   say("인접 아군 도시가 없습니다.", "err")
 end
