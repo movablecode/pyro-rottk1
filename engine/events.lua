@@ -109,6 +109,83 @@ M.EVENTS = {
       return "대홍수: 농업 -6, 식량 -15%"
     end,
   },
+  {
+    id = "three_visits",
+    year = 207,
+    month = 3,
+    title = "삼고초려",
+    text = "현명한 선비를 세 번 찾아가 모셔온다는 소문이 돈다.",
+    choices = {
+      {
+        label = "초빙한다 (지력 높은 장수 1명 충성 +10)",
+        effect = function(st)
+          local best, bv = nil, -1
+          for _, g in ipairs(st.generals) do
+            if g.faction_id == st.player_faction and (g.stats.int or 0) > bv then best, bv = g, g.stats.int end
+          end
+          if best then
+            best.loyalty = math.min(100, (best.loyalty or 70) + 10)
+            return string.format("삼고초려: %s 충성 +10", best.name)
+          end
+          return "삼고초려: 초빙할 인재 없음"
+        end,
+      },
+      {
+        label = "무시한다 (금 +300)",
+        effect = function(st)
+          for _, c in ipairs(state.faction_cities(st, st.player_faction)) do c.gold = c.gold + 300 end
+          return "삼고초려 무시: 금 +300"
+        end,
+      },
+    },
+  },
+  {
+    id = "guandu",
+    year = 200,
+    month = 10,
+    title = "관도대전",
+    text = "원소와 조조가 관도에서 결전을 벌인다.",
+    effect = function(st)
+      for _, c in ipairs(st.cities) do
+        if c.region == "기주" or c.region == "예주" then
+          c.troops = math.max(100, math.floor(c.troops * 0.92))
+        end
+      end
+      return "관도대전: 기주·예주 병력 -8%"
+    end,
+  },
+  {
+    id = "wuzhangyuan",
+    year = 234,
+    month = 8,
+    title = "오장원",
+    text = "서쪽 전선에서 큰 별이 떨어진다.",
+    choices = {
+      {
+        label = "군을 물린다 (병력 보존)",
+        effect = function(st)
+          for _, c in ipairs(st.cities) do
+            if c.region == "익주" or c.region == "관중" then
+              c.troops = math.max(100, math.floor(c.troops * 0.98))
+            end
+          end
+          return "오장원: 서쪽 병력 -2%"
+        end,
+      },
+      {
+        label = "계속 진군한다 (병력 -12%, 금 +800)",
+        effect = function(st)
+          for _, c in ipairs(st.cities) do
+            if c.region == "익주" or c.region == "관중" then
+              c.troops = math.max(100, math.floor(c.troops * 0.88))
+              c.gold = c.gold + 400
+            end
+          end
+          return "오장원: 서쪽 병력 -12%, 금 +400"
+        end,
+      },
+    },
+  },
 }
 
 function M.init(st)

@@ -586,6 +586,23 @@ do
   end
 end
 
+-- ------------------------------------------------------------ M19 more events
+do
+  local st = engine.new({ player_faction = "shu", seed = 191 })
+  st.year = 200; st.month = 10
+  local f1 = engine.events.tick(st)
+  check("guandu fires", #f1 > 0, tostring(#f1))
+  st.year = 207; st.month = 3
+  local f2 = engine.events.tick(st)
+  check("three_visits fires", #f2 > 0 or st.event_pending ~= nil, tostring(#f2))
+  if st.event_pending then engine.events.resolve(st, 1) end
+  st.year = 234; st.month = 8
+  local f3 = engine.events.tick(st)
+  check("wuzhangyuan fires", #f3 > 0 or st.event_pending ~= nil, tostring(#f3))
+  if st.event_pending then engine.events.resolve(st, 2) end
+  check("all events resolved", st.event_pending == nil)
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })
