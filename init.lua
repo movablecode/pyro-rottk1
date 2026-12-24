@@ -34,6 +34,7 @@ M._sel = 1          -- selected city index in player's city list
 M._mode = "map"     -- "start" | "map" | "city" | "help" | "battle" | "detail"
 M._start_faction = 1
 M._start_diff = "normal"
+M._start_scenario = "early"
 M._battle = nil
 M._cur = 1          -- selected unit index within the current side's units
 M._battle_target = nil
@@ -373,7 +374,8 @@ local function draw_start(t, cols, rows)
     t.print(x + 2, y + 2 + i, string.format("%s %-8s 도시 %2d", sel and ">" or " ", f.name, cities), sel and COL.white or COL.ink, COL.panel)
   end
   local dsel = (M._start_diff == "easy") and 1 or (M._start_diff == "normal") and 2 or 3
-  t.print(x + 2, y + 5 + #fs, string.format("난이도: %s  (D 로 변경)", M._start_diff), COL.gold, COL.panel)
+  local scen_name = ({ early = "190년 군웅할거", middle = "208년 적벽", late = "220년 삼국" })[M._start_scenario]
+  t.print(x + 2, y + 5 + #fs, string.format("난이도: %s (D)   시나리오: %s (S)", M._start_diff, scen_name), COL.gold, COL.panel)
   t.print(x + 2, y + 7 + #fs, "Enter 시작   D 난이도", COL.dim, COL.panel)
 end
 
@@ -590,9 +592,12 @@ function M.on_key(ev)
           break
         end
       end
+    elseif text == "s" or text == "S" then
+      local order = { early = "middle", middle = "late", late = "early" }
+      M._start_scenario = order[M._start_scenario] or "early"
     elseif key == "Enter" then
       local f = fs[M._start_faction]
-      M._st = engine.new({ player_faction = f and f.id or "shu", difficulty = M._start_diff, seed = M._seed or 20261225 })
+      M._st = engine.new({ player_faction = f and f.id or "shu", difficulty = M._start_diff, scenario = M._start_scenario, seed = M._seed or 20261225 })
       M._mode = "map"
       M._msg = "게임 시작 — ←→ 도시 선택, D/C/A/R 명령, Space 턴"
       M._msg_kind = "info"

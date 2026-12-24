@@ -640,6 +640,17 @@ do
   ui.on_key({ key = "Escape" })
 end
 
+-- ------------------------------------------------------------ M25 scenario
+do
+  local st = ui.open({ seed = 251 })
+  check("scenario default early", ui._start_scenario == "early")
+  ui.on_key({ text = "s" })
+  check("scenario cycles", ui._start_scenario == "middle", ui._start_scenario)
+  ui.on_key({ key = "Enter" })
+  check("scenario applied", ui._st and ui._st.year == 208, ui._st and tostring(ui._st.year))
+  ui.on_key({ key = "Escape" })
+end
+
 -- ------------------------------------------------------------ M9 start screen
 do
   local st = ui.open({ seed = 91 })

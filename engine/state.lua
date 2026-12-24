@@ -100,7 +100,7 @@ function M.new(opts)
   local st = {
     seed = tonumber(opts.seed) or 20261225,
     rng = rng_mod.new(opts.seed or 20261225),
-    year = math.floor(tonumber(opts.year) or 190),
+    year = math.floor(tonumber(opts.year) or (opts.scenario == "middle" and 208 or opts.scenario == "late" and 220 or 190)),
     month = math.floor(tonumber(opts.month) or 1),
     turn_count = 1,
     max_turns = math.floor(tonumber(opts.max_turns) or 600),
