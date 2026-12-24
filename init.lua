@@ -174,7 +174,9 @@ local function draw_gameover(t, cols, rows)
   if st.final_score then
     t.print(x + 2, y + 5, string.format("최종 점수 %d", st.final_score), COL.gold, COL.panel)
   end
-  t.print(x + 2, y + 6, "Q 종료   N 새 게임", COL.dim, COL.panel)
+  local stt = st.stats or {}
+  t.print(x + 2, y + 6, string.format("점령 %d · 전투 %d · 수성 %d", stt.captures or 0, stt.battles or 0, stt.losses or 0), COL.ink, COL.panel)
+  t.print(x + 2, y + 7, "Q 종료   N 새 게임", COL.dim, COL.panel)
 end
 
 local function draw_logs(t, cols, rows)
