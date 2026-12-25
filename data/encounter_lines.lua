@@ -632,6 +632,71 @@ M.PAIRS = {
       { speaker = "곽회", text = "강유의 기동에도 빈틈없이 대비해 두겠습니다." },
     },
   },
+  [pair_key("유비", "방통")] = {
+    title = "봉추의 출사",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "오랜 기다림 끝에 봉추를 얻었으니 천하가 머지않았소." },
+      { speaker = "방통", text = "지휘봉을 쥐는 날까지 숨은 계책을 다 바치겠습니다." },
+    },
+  },
+  [pair_key("관우", "조운")] = {
+    title = "의리와 충직",
+    kind = "spar",
+    lines = {
+      { speaker = "관우", text = "자룡의 창끝은 맑은 바람처럼 빈틈이 없구려." },
+      { speaker = "조운", text = "운장 장군의 위엄이야말로 삼군의 기둥입니다." },
+    },
+  },
+  [pair_key("주유", "여몽")] = {
+    title = "선배와 후배",
+    kind = "spar",
+    lines = {
+      { speaker = "주유", text = "자명, 무예뿐 아니라 병서도 가까이하면 대성할 것이오." },
+      { speaker = "여몽", text = "도독의 가르침을 하루도 거르지 않고 새기겠습니다." },
+    },
+  },
+  [pair_key("사마의", "장합")] = {
+    title = "진영의 호흡",
+    kind = "power_clash",
+    lines = {
+      { speaker = "사마의", text = "서촉의 험로에서도 그대의 기동력이 큰 힘이 되었소." },
+      { speaker = "장합", text = "태위의 큰 판 아래 제 몫을 다할 뿐입니다." },
+    },
+  },
+  [pair_key("조운", "황충")] = {
+    title = "백마와 백발",
+    kind = "spar",
+    lines = {
+      { speaker = "조운", text = "노장군의 활솜씨 덕분에 한중의 승기를 잡았소." },
+      { speaker = "황충", text = "자룡과 함께 싸우니 이 늙은 몸도 젊어지는구나!" },
+    },
+  },
+  [pair_key("동탁", "이유")] = {
+    title = "권모의 밀담",
+    kind = "power_clash",
+    lines = {
+      { speaker = "동탁", text = "천자를 움직이는 한 제후들은 모두 손바닥 안이다." },
+      { speaker = "이유", text = "민심을 잃지 않도록 한 수 더 살피셔야 합니다." },
+    },
+  },
+  [pair_key("강유", "종회")] = {
+    title = "촉의 마지막 불꽃",
+    kind = "power_clash",
+    lines = {
+      { speaker = "강유", text = "그대의 야심이 촉을 되살릴 마지막 불씨가 되길 바라오." },
+      { speaker = "종회", text = "강유의 기개가 사그라들지 않은 줄 잘 알았소." },
+    },
+  },
+  [pair_key("제갈량", "비의")] = {
+    title = "부드러운 보좌",
+    kind = "banquet",
+    lines = {
+      { speaker = "제갈량", text = "안팎의 균형을 잡는 일은 자네의 큰 도량이 필요하네." },
+      { speaker = "비의", text = "승상의 뜻이 끊기지 않도록 온힘을 다하겠습니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

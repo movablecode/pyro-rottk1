@@ -1033,6 +1033,26 @@ local function handle_policy_key(ctx, key)
   elseif key == "q" then
     M.exec_action(ctx, "quit")
     return
+  elseif key == "c" or key == "C" then
+    local imp = ctx.engine and ctx.engine.imperial
+    if not imp then
+      local ok, mod = pcall(require, "engine.imperial")
+      if ok and type(mod) == "table" then imp = mod end
+    end
+    if imp and type(imp.claim) == "function" and ctx.st then
+      local fid = ctx.st.player_faction
+      local ok, ok_c, res = pcall(imp.claim, ctx.st, fid)
+      if ok and ok_c then
+        set_msg(ctx, "칭제 선포! 황제로 등극했습니다.", "ok")
+      else
+        local reason = (not ok and ok_c) or res or "칭제 조건 미달"
+        set_msg(ctx, "칭제 불가: " .. tostring(reason), "err")
+      end
+    else
+      set_msg(ctx, "칭제 모듈을 사용할 수 없습니다.", "err")
+    end
+    ctx.dirty = true
+    return
   end
   local items = build_policy_items(ctx)
   local n = #items

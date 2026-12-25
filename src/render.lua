@@ -1186,14 +1186,19 @@ local function draw_detail_modal(self, g, ctx, cur)
     end
   end
 
-  -- P7: Victoria specialty/infra summary
+  -- P7/P25: Victoria specialty/infra + strata summary
   if cur.specialty and cur.infra then
     local gname = cur.specialty
     if self.engine and self.engine.goods and self.engine.goods.GOODS and self.engine.goods.GOODS[cur.specialty] then
       gname = self.engine.goods.GOODS[cur.specialty].name or gname
     end
-    g.text(x + 18, y + 206 - 20, string.format("특산:%s 도로Lv%d 시장Lv%d 세율%d%%",
-      gname, cur.infra.road or 1, cur.infra.market or 1, math.floor((cur.tax_rate or 0.1) * 100 + 0.5)), COL_MUTED)
+    local st_e = cur.estates or cur.strata or {}
+    local g_pct = math.floor(tonumber(st_e.gentry or st_e.scholar or 20) + 0.5)
+    local m_pct = math.floor(tonumber(st_e.merchant or 25) + 0.5)
+    local p_pct = math.floor(tonumber(st_e.peasant or (100 - g_pct - m_pct)) + 0.5)
+    g.text(x + 18, y + 206 - 38, string.format("특산:%s 도로Lv%d 시장Lv%d 수리Lv%d 세율%d%%",
+      gname, cur.infra.road or 1, cur.infra.market or 1, cur.infra.irrigation or 1, math.floor((cur.tax_rate or 0.1) * 100 + 0.5)), COL_MUTED)
+    g.text(x + 18, y + 206 - 20, string.format("계층 사족%d%% · 상인%d%% · 농민%d%%", g_pct, m_pct, p_pct), COL_PLAYER)
   end
 
   g.text(x + 18, y + h - 26, "[W] 자동 배정   [ESC/Enter] 닫기", COL_MUTED)
@@ -2167,33 +2172,96 @@ local function draw_policy_view(self, g, ctx, cur)
     local spec_id = cur.specialty or "rice"
     local spec_name = (goods_data and goods_data.GOODS and goods_data.GOODS[spec_id] and goods_data.GOODS[spec_id].name) or spec_id
     local infra = cur.infra or {}
-    local ey = ry + 42
+    local ey = ry + 38
     g.text(rx + 12, ey, u8sub(cur.name or "?", 8) .. "  특산: " .. u8sub(spec_name, 4), COL_TEXT)
-    ey = ey + 22
+    ey = ey + 18
     g.text(rx + 12, ey, string.format("도로 Lv.%d   시장 Lv.%d", infra.road or 1, infra.market or 1), COL_MUTED)
-    ey = ey + 20
+    ey = ey + 18
     g.text(rx + 12, ey, string.format("수리 Lv.%d   학당 Lv.%d", infra.irrigation or 1, infra.academy or 1), COL_MUTED)
-    ey = ey + 22
+    ey = ey + 18
     g.text(rx + 12, ey, string.format("세율: %d%%   인구: %s", math.floor((cur.tax_rate or 0.10) * 100 + 0.5), format_num(cur.pop)), COL_PLAYER)
-    ey = ey + 22
+    ey = ey + 18
     g.text(rx + 12, ey, string.format("자금: %s   식량: %s", format_num(cur.gold), format_num(cur.food)), COL_GREEN)
-    ey = ey + 28
+    ey = ey + 18
+    local st_e = cur.estates or cur.strata or {}
+    local g_pct = math.floor(tonumber(st_e.gentry or st_e.scholar or 20) + 0.5)
+    local m_pct = math.floor(tonumber(st_e.merchant or 25) + 0.5)
+    local p_pct = math.floor(tonumber(st_e.peasant or (100 - g_pct - m_pct)) + 0.5)
+    g.text(rx + 12, ey, string.format("계층: 사%d 상%d 농%d%%", g_pct, m_pct, p_pct), COL_MUTED)
   else
     g.text(rx + 12, ry + 46, "선택된 도시 없음", COL_MUTED)
   end
 
-  -- Market prices snapshot
-  g.line(rx + 8, ry + 188, rx + rw - 8, ry + 188, COL_BORDER)
-  g.text(rx + 12, ry + 196, "시장 시세", COL_GOLD)
-  local prices = st and st.market_prices
-  local py = ry + 218
-  if type(prices) == "table" then
-    for _, gid in ipairs({ "rice", "salt", "silk", "iron", "horse" }) do
-      local gname = (goods_data and goods_data.GOODS and goods_data.GOODS[gid] and goods_data.GOODS[gid].name) or gid
-      local pr = prices[gid] or 0
-      g.text(rx + 12, py, string.format("%s: %d", gname, math.floor(pr)), COL_TEXT)
-      py = py + 20
+  -- P25: Foreign policy archetype from read-only leader traits (nil-safe pcall)
+  local fp_arch = nil
+  local fp_mod = self.engine and self.engine.foreign_policy
+  if not fp_mod then
+    local okm, m = pcall(require, "engine.foreign_policy")
+    if okm and type(m) == "table" then fp_mod = m end
+  end
+  if st and fp_mod and type(fp_mod.profile) == "function" then
+    local ok, prof = pcall(fp_mod.profile, st, fid)
+    if ok and type(prof) == "table" and prof.archetype then
+      fp_arch = prof.archetype
     end
+  end
+  g.text(rx + 12, ry + 150, "외교성향: " .. u8sub(fp_arch or "균형형", 6), COL_PLAYER)
+
+  -- P25: Faction Ideas section (unlocked / locked, effect summary, nil-safe)
+  g.line(rx + 8, ry + 170, rx + rw - 8, ry + 170, COL_BORDER)
+  g.text(rx + 12, ry + 176, "세력 아이디어", COL_GOLD)
+  local idea_list = {}
+  local idea_mod = self.engine and self.engine.ideas
+  if not idea_mod then
+    local okm, m = pcall(require, "engine.ideas")
+    if okm and type(m) == "table" then idea_mod = m end
+  end
+  if st and idea_mod and type(idea_mod.list) == "function" then
+    local ok, res = pcall(idea_mod.list, st, fid)
+    if ok and type(res) == "table" then idea_list = res end
+  elseif st and type(st.ideas) == "table" and type(st.ideas[fid]) == "table" then
+    idea_list = st.ideas[fid]
+  elseif fac and type(fac.ideas) == "table" then
+    idea_list = fac.ideas
+  end
+  if #idea_list == 0 then
+    idea_list = {
+      { name = "둔전 제법", effect = "식량+10%", unlocked = true },
+      { name = "군기 정비", effect = "전투+5%", unlocked = (stab >= 60) },
+      { name = "역참 확충", effect = "수입+8%", unlocked = false },
+    }
+  end
+  local iy = ry + 194
+  for i = 1, math.min(#idea_list, 3) do
+    local id_it = idea_list[i]
+    if type(id_it) == "table" then
+      local is_open = (id_it.unlocked == true or id_it.active == true)
+      local tag = is_open and "개방" or "미개"
+      local tcol = is_open and COL_GREEN or COL_MUTED
+      g.text(rx + 12, iy, string.format("[%s] %s", tag, u8sub(id_it.name or id_it.id or "?", 6)), tcol)
+      g.text(rx + 148, iy, u8sub(id_it.effect or id_it.desc or "-", 10), is_open and COL_TEXT or COL_MUTED)
+      iy = iy + 18
+    end
+  end
+
+  -- Market prices snapshot
+  g.line(rx + 8, ry + 250, rx + rw - 8, ry + 250, COL_BORDER)
+  g.text(rx + 12, ry + 256, "시장 시세", COL_GOLD)
+  local prices = st and st.market_prices
+  local py = ry + 274
+  if type(prices) == "table" then
+    local g1 = { "rice", "salt", "silk" }
+    local g2 = { "iron", "horse" }
+    local function fmt_pair(list)
+      local parts = {}
+      for _, gid in ipairs(list) do
+        local gname = (goods_data and goods_data.GOODS and goods_data.GOODS[gid] and goods_data.GOODS[gid].name) or gid
+        parts[#parts + 1] = string.format("%s:%d", u8sub(gname, 2), math.floor(prices[gid] or 0))
+      end
+      return table.concat(parts, "  ")
+    end
+    g.text(rx + 12, py, fmt_pair(g1), COL_TEXT)
+    g.text(rx + 12, py + 18, fmt_pair(g2), COL_TEXT)
   else
     g.text(rx + 12, py, "시세 정보 없음", COL_MUTED)
   end
@@ -2205,7 +2273,7 @@ local function draw_policy_view(self, g, ctx, cur)
     local mc = (ctx.msg_kind == "err") and COL_ENEMY or ((ctx.msg_kind == "ok") and COL_GREEN or COL_TEXT)
     g.text(14, 428, u8sub(ctx.msg, 44), mc)
   end
-  g.text(14, 452, "[↑/↓] 선택   [Enter] 정책 채택/디시전 발동   [Esc/P] 지도", COL_MUTED)
+  g.text(14, 452, "[↑/↓] 선택   [Enter] 정책/디시전   [C] 칭제   [Esc/P] 지도", COL_MUTED)
 end
 
 -- P18: Chronicle / Event Log Viewer screen (640x480)

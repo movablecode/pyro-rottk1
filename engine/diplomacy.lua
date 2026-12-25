@@ -71,8 +71,17 @@ end
 -- Accept if relation is high enough, or the AI is threatened (truce).
 function M.ai_accepts(st, a, b, kind)
   local rel = M.get_relation(st, a, b)
-  if kind == "alliance" then return rel >= 45 end
-  if kind == "truce" then return rel >= 15 end
+  local mod = 0
+  local okfp, fp = pcall(require, "engine.foreign_policy")
+  if okfp and type(fp) == "table" and type(fp.acceptance_mod) == "function" then
+    local okm, v = pcall(fp.acceptance_mod, st, a, b, kind)
+    if okm and type(v) == "number" and v == v then
+      mod = clamp(math.floor(v), -25, 25)
+    end
+  end
+  local eff = rel + mod
+  if kind == "alliance" then return eff >= 45 end
+  if kind == "truce" then return eff >= 15 end
   return true
 end
 

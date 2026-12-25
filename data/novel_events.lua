@@ -964,4 +964,100 @@ return {
       { label = "교역로를 열어 국고를 채운다", effect = { gold = 700, food = 600 } },
     },
   },
+  {
+    id = "nov_lu_bu_yuan_shoot",
+    title = "원문사극",
+    min_year = 195, max_year = 200,
+    required_generals = { "여포", "유비" },
+    speaker = "여포",
+    listener = "유비",
+    lines = {
+      { speaker = "여포", text = "저 화극 끝을 맞히면 모두 창을 거두고 돌아가라!" },
+      { speaker = "유비", text = "신기한 솜씨요! 소패성의 백성들을 살렸소." },
+    },
+    choices = {
+      { label = "화친을 맺고 병력을 아낀다", effect = { food = 600, order = 5 } },
+      { label = "위세를 떨쳐 사기를 높인다", effect = { troops = 700, loyalty = 3 } },
+    },
+  },
+  {
+    id = "nov_guanyu_flood",
+    title = "수엄칠군",
+    min_year = 218, max_year = 221,
+    required_generals = { "관우", "우금" },
+    speaker = "관우",
+    listener = "우금",
+    lines = {
+      { speaker = "관우", text = "하늘이 도운 큰비로다! 한수의 둑을 열어 적진을 휩쓸어라!" },
+      { speaker = "우금", text = "물이 차오르니 버틸 수 없다. 기치를 내려라." },
+    },
+    choices = {
+      { label = "추격을 이어 전과를 넓힌다", effect = { troops = 900, gold = 500 } },
+      { label = "포로를 거두어 민심을 얻는다", effect = { order = 6, loyalty = 4 } },
+    },
+  },
+  {
+    id = "nov_xunyu_empty_box",
+    title = "빈 찬합의 뜻",
+    min_year = 212, max_year = 216,
+    required_generals = { "조조", "순욱" },
+    speaker = "조조",
+    listener = "순욱",
+    lines = {
+      { speaker = "조조", text = "오래된 벗에게 빈 찬합을 보내는 내 마음을 아시겠소." },
+      { speaker = "순욱", text = "뜻을 알았으니 조용히 제 길을 가겠습니다." },
+    },
+    choices = {
+      { label = "조정의 법도와 기강을 다진다", effect = { order = 5, gold = 500 } },
+      { label = "옛 공신의 뜻을 기린다", effect = { loyalty = 4, food = 500 } },
+    },
+  },
+  {
+    id = "nov_lumeng_white_robe",
+    title = "백의도강",
+    min_year = 218, max_year = 222,
+    required_generals = { "여몽", "손권" },
+    speaker = "여몽",
+    listener = "손권",
+    lines = {
+      { speaker = "여몽", text = "상인으로 변장한 수군으로 형주의 봉화대를 조용히 제압했습니다." },
+      { speaker = "손권", text = "강동의 오랜 염원을 피 한 방울 적게 흘려 이루었구나!" },
+    },
+    choices = {
+      { label = "형주 백성을 너그러이 어루만진다", effect = { order = 6, food = 700 } },
+      { label = "수군 방비와 요새를 강화한다", effect = { defense = 9, troops = 700 } },
+    },
+  },
+  {
+    id = "nov_zhuge_wooden_ox",
+    title = "목우유마",
+    min_year = 230, max_year = 235,
+    required_generals = { "제갈량", "강유" },
+    speaker = "제갈량",
+    listener = "강유",
+    lines = {
+      { speaker = "제갈량", text = "험한 촉도에서도 군량을 실어 나를 수 있는 목우유마를 완성했소." },
+      { speaker = "강유", text = "승상의 지혜 덕분에 북벌의 보급이 한결 든든해졌습니다!" },
+    },
+    choices = {
+      { label = "보급량을 대폭 늘린다", effect = { food = 1000, gold = 300 } },
+      { label = "전선 병력을 증강한다", effect = { troops = 800, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_dengai_yinping",
+    title = "음평의 기습",
+    min_year = 262, max_year = 265,
+    required_generals = { "등애", "종회" },
+    speaker = "등애",
+    listener = "종회",
+    lines = {
+      { speaker = "등애", text = "험준한 산길을 넘어 담요에 몸을 말고라도 성도로 들어가리라!" },
+      { speaker = "종회", text = "무모한 길이나 성공한다면 천하의 판도가 바뀔 것이오." },
+    },
+    choices = {
+      { label = "결사의 기습을 감행한다", effect = { troops = 900, gold = 600 } },
+      { label = "보급로와 퇴로를 확보한다", effect = { food = 600, defense = 8 } },
+    },
+  },
 }

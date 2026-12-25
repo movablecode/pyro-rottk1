@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.27 — 2026-12-25 (P25: Imperial/Foreign Policy Live Wiring, Ideas/Estates UI & Narrative 84/66/104)
+- Wired `engine/foreign_policy.lua` (`acceptance_mod`, clamped `-25..+25`) into `engine/diplomacy.lua` `M.ai_accepts`.
+- Wired `engine/imperial.lua` (`on_capture`, `+4` legitimacy) into `engine/battle.lua` on city capture.
+- Bound `c`/`C` in `src/input.lua` (`mode == "policy"`) to call `engine.imperial.claim` safely with Korean status feedback.
+- Updated `src/render.lua`: added `외교성향: <archetype>` & `[C] 칭제` hint, nil-safe **세력 아이디어** section, and city **계층 비중 (사/상/농%)** in `draw_policy_view` / `draw_city_view` (tightened layout, zero overlap).
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 76 → **84** iconic pairs.
+  - `data/novel_events.lua`: 60 → **66** scenes (`원문사극`, `수엄칠군`, `빈 찬합의 뜻`, `백의도강`, `목우유마`, `음평의 기습`).
+  - `data/dialogues.lua`: 96 → **104** dialogues.
+- Added `tests/run_p25_imperial_wire.lua` (`15 passed, 0 failed`); all **31 test suites green** (`10,540+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.26 — 2026-12-25 (P24: Imperial Legitimacy, Trait-Driven Foreign Policy & Narrative 76/60/96)
 - Added `engine/imperial.lua`: imperial claim/emperor system (`can_claim`, `claim`, `compute_authority`, `get_legitimacy`, `adjust_legitimacy`, `rebel_risk_mod`, `diplomacy_mod`, `on_capture`, `tick_turn`), one-shot historical events (`yuanshu_emperor` 197+, `caocao_king_wei` 216+), save backward-compat.
 - Added `engine/foreign_policy.lua`: deterministic leader 6-axis trait-driven diplomacy profile (`aggression`, `betrayal_risk`, `honor`, `opportunism`), `acceptance_mod`, `break_chance`, `should_break_alliance`, `should_demand_alliance`, `tick_turn`. Wired into `engine/init.lua`, `engine/turn.lua`, `engine/save.lua`.
