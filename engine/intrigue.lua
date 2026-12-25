@@ -39,6 +39,7 @@ end
 
 local function clamp(v, lo, hi)
   v = tonumber(v) or 0
+  if v ~= v then return 0 end
   if v < lo then return lo end
   if v > hi then return hi end
   return v

@@ -13,6 +13,8 @@ M.ALLIANCE_TURNS = 24
 M.TRUCE_TURNS = 12
 
 local function clamp(v, lo, hi)
+  v = tonumber(v) or lo
+  if v ~= v then return lo end
   if v < lo then return lo end
   if v > hi then return hi end
   return v

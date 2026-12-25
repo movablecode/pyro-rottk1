@@ -12,6 +12,8 @@ M.TAX_MAX = 50          -- percent
 M.FOOD_POLICY = { "normal", "hoard", "distribute" }
 
 local function clamp(v, lo, hi)
+  v = tonumber(v) or lo
+  if v ~= v then return lo end
   if v < lo then return lo end
   if v > hi then return hi end
   return v

@@ -27,6 +27,8 @@ local UNIT_TYPES = {
 M.UNIT_TYPES = UNIT_TYPES
 
 local function clamp(v, lo, hi)
+  v = tonumber(v) or lo
+  if v ~= v then return lo end
   if v < lo then return lo end
   if v > hi then return hi end
   return v

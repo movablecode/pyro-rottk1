@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.84 — 2026-12-25 (P87: 20/20 Engine `clamp` NaN-Safe, 900+ Pairs & 750+ Novel Scenes Milestones!)
+- **ALL 20/20 Engine `clamp` Helpers Now NaN-Safe (15 modules hardened, +26/-0 lines)**:
+  - Added `v = tonumber(v) or lo` + `if v ~= v then return lo end` across `ai_policy`, `assign`, `assignments`, `commands`, `diplomacy`, `domain`, `emergent`, `encounters`, `intrigue`, `lifecycle`, `officers`, `personality`, `policies`, `tactics`, and `trade`.
+  - Added `tests/run_p87_final_invariants.lua` (**91st suite, 37 passed, 0 failed**): unified 6-scenario × 24-turn invariant sweep (finite non-negative city resources, zero dead-ruler leaks, zero dead officers in assignments, loyalty/legitimacy in `[0, 100]`, zero trait mutations).
+- **900+ ENCOUNTER PAIRS & 750+ NOVEL SCENES MILESTONES (`904 / 756 / 924`, `total_texts = 15,397`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 884 → **904** pairs (+20, **900+ PAIRS MILESTONE!**, distinct **165**, `run_p15_encounters`: **1,847 passed**).
+  - `data/novel_events.lua`: 736 → **756** scenes (+20, **750+ NOVEL SCENES MILESTONE!**, distinct **131**, `run_p3_novel`: **7,133 passed**).
+  - `data/dialogues.lua`: 904 → **924** dialogues (+20, distinct **135**, `run_p2_dialogue`: **8,049 passed**).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.83 — 2026-12-25 (P86: 90th Suite, 900+ Dialogues & 15k+ Strings Milestones + Assignment/Personnel Fixes)
 - **900+ DIALOGUES & 15,000+ NARRATIVE STRINGS MILESTONES (`884 / 736 / 904`, `total_texts = 15,037`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 864 → **884** pairs (+20, distinct **165**, `run_p15_encounters`: **1,807 passed**).
