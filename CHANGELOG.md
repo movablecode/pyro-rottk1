@@ -1,5 +1,10 @@
 # CHANGELOG — ROTTK-1
 
+## Unreleased (S15 Scene Art Audit Fix)
+- **Scene Art Usage Audit Fix (S15)**:
+  - Updated `tools/audit_scenes.py` (`5c1a668`) to parse `data/scene_art.lua` table sections separately (`M.SCENES`, `M.PAIR_SCENES`, `M.DOMESTIC_SCENES`, `M.EMERGENT_SCENES`, `M.TITLES`) and exclude Korean `M.TITLES` caption strings from asset-existence checks.
+  - Verified **`0` unused illustrations** (`100 / 100` mapped across `254` mappings: `novel=174, pair=46, dom=18, emg=16, titles=100`; `run_s1_scene_art`: **364 passed, 0 failed**).
+
 ## v0.122.119 — 2026-12-25 (P137: `1,398 / 1,174 / 1,406` — `1,400+` Dialogues & S14 Smoke Harness)
 - **P137 Content Expansion (`total_texts = 23,533`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,388 → **1,398** unique pairs (+10, `run_p15_encounters`: **2,835 passed**).

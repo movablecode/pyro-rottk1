@@ -66,11 +66,14 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
   - **미해금 항목**: 어두운 실루엣 프레임과 연도/인물 기반 해금 힌트를 표시하며, PNG는 로드하지 않습니다.
   - **경량 지연 로딩**: 도감 전용 캐시(`gallery_cache`)는 현재 선택된 해금 삽화 1장만 유지하며, 도감을 닫으면 즉시 해제합니다.
 - **세이브 해금 영속화 (`seen_scenes`)**: 연의 이벤트·조우 페어·내정/돌발 대화에서 삽화가 렌더링될 때 `st.seen_scenes[scene_key] = true`로 기록되어 저장/불러오기를 거쳐 유지됩니다(`engine/save.lua`). 기존 세이브 파일은 로드 시 빈 테이블(`{}`)로 자동 초기화됩니다.
-- **적용 범위 (`data/scene_art.lua`)**: 연의 이벤트 `174`건(`M.SCENES`), 조우 페어 `46`건(`M.PAIR_SCENES`), 내정 업무 `18`건(`M.DOMESTIC_SCENES`), 돌발 이벤트 `16`건(`M.EMERGENT_SCENES`)이 연결되어 있습니다.
+- **적용 범위 (`data/scene_art.lua`)**: 연의 이벤트 `174`건(`M.SCENES`), 조우 페어 `46`건(`M.PAIR_SCENES`), 내정 업무 `18`건(`M.DOMESTIC_SCENES`), 돌발 이벤트 `16`건(`M.EMERGENT_SCENES`)이 연결되어 있습니다(미사용 삽화 `0`건).
+- **캡션 바·1px 프레임 (S12)**: 100종 전 키에 한국어 제목(`M.TITLES`)을 매핑하고, 대화 모달의 `256×144` 삽화 주위에 1px 내부 테두리와 하단 한 줄 캡션 바를 표시합니다.
+- **대화면 이벤트 연출 (S13)**: `dlg.stage = true` 또는 `ctx.event_stage = true`일 때 `M:render_event_stage`로 전환하여 전체 화면(`640×480`)에 상단 제목 바·중앙 `2×`(`512×288`) 삽화·하단 대사 패널·키 힌트(`[Enter/Space] 다음`, `[ESC] 건너뛰기`)를 표시합니다.
 - **초상화 폴백**: 매핑이 없거나 해당 PNG 파일이 없으면 경고나 오류 없이 기존 **2인 초상화 대화 레이아웃**으로 조용히 폴백합니다.
+- **스모크 검증 (S14)**: `luajit tests/run_s14_smoke_stage.lua`가 새 게임 진입 후 연의·조우·내정·돌발·도감·모달/대화면 전환을 40회 반복 점검하고 `seen_scenes` 해금·저장 복원을 검증합니다.
 - **관련 도구**:
   - `python3 tools/gen_scenes.py` — 원본 PNG를 `256×144`·64색 인덱스 PNG(`assets/scenes/<key>.png`)로 일괄 변환
-  - `python3 tools/audit_scenes.py` — 프롬프트·원본·생성 PNG·`data/scene_art.lua` 매핑 커버리지 점검
+  - `python3 tools/audit_scenes.py` — 프롬프트·원본·생성 PNG·`data/scene_art.lua` 테이블별(`SCENES`/`PAIR_SCENES`/`DOMESTIC_SCENES`/`EMERGENT_SCENES`/`TITLES`) 커버리지 점검 (S15)
   - `python3 tools/audit_scene_quality.py` — 해상도·모드·색상 수·파일 크기·휘도 평균/표준편차·단일색 비중 품질 감사 (`docs/scene-quality.md`)
 
 ## Structure
