@@ -161,6 +161,10 @@ function M.build_encounter(st, ga, gb, kind, famous_override)
   end
 
   state.log(st, string.format("[조우] %s — %s × %s (%+d)", title, ga.name, gb.name, rel_delta))
+  local okeq, eq = pcall(require, "engine.event_queue")
+  if okeq and type(eq.push) == "function" then
+    eq.push(st, dlg)
+  end
   return ev
 end
 

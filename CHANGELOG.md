@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.18 — 2026-12-25 (P16: Unified Event Queue, Policy & Economy UI, 20 Pairs / 30 Novel / 56 Dialogues / 44 Domestic)
+- Added `engine/event_queue.lua`: FIFO queue (`MAX_QUEUE=12`, `MAX_PER_TURN=4`) wired into `engine/init.lua`, `engine/turn.lua`, `engine/encounters.lua`, and `engine/novel_events.lua` (`bypass_turn_cap=true`). Overflow/capped events logged to `state.log`.
+- Added interactive **Policy & Economy screen** (`P` key) in `src/input.lua` and `src/render.lua` (`draw_policy_view`: EU4 policies/decisions/stability + Victoria city economy/specialty/infra/market prices) plus recent encounter line in `draw_bio_view`.
+- Expanded narrative content (zero trait mutations, zero orphans vs `data/generals.lua`):
+  - `data/encounter_lines.lua` `PAIRS`: 11 → **20** iconic pairs.
+  - `data/novel_events.lua`: 26 → **30** scenes (`유비의 입촉`, `정군산의 황충`, `출사표`, `강유의 북벌`).
+  - `data/dialogues.lua`: 50 → **56** dialogues.
+  - `data/domestic_lines.lua` `FAMOUS`: 32 → **44** heroes.
+- Added `tests/run_p16_queue.lua` (`26 passed`, 6-scenario soak) and `tests/run_p16_policy_ui.lua` (`12 passed`); all **22 test suites green** (`8,703+` checks, 0 failed).
+
 ## v0.122.17 — 2026-12-25 (P15: Two-Officer Encounters, Iconic Pairs & Narrative Expansion)
 - Added `data/encounter_lines.lua`: 6 encounter types (`sworn_reunion`, `rival_debate`, `impeach`, `power_clash`, `banquet`, `spar`) and **11 iconic famous pairs** (`관우×장비`, `유비×조조`, `제갈량×주유`, `사마의×제갈량`, `여포×장비`, `손책×주유`, `관우×조조`, `조운×유비`, `강유×제갈량`, `육손×유비`, `하후돈×조조`).
 - Added `engine/encounters.lua`: `classify_pair`, `build_encounter` (`P2_DIALOGUE_SCHEMA` output, relation delta + small loyalty/troops nudge, `st.encounter_log` cap 40 + `st.emergent_log` cap 60), and deterministic `tick_turn` (`<= 2` encounters/turn). Wired into `engine/init.lua` and `engine/turn.lua`.

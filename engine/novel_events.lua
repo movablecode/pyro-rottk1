@@ -87,6 +87,10 @@ function M.check(st)
         st.seen_novel_events[entry.id] = true
         st.seen_dialogues[entry.id] = true
         st.active_dialogue = active
+        local okeq, eq = pcall(require, "engine.event_queue")
+        if okeq and type(eq.push) == "function" then
+          eq.push(st, active, { bypass_turn_cap = true })
+        end
         return active
       end
     end

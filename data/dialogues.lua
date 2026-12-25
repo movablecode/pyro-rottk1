@@ -851,4 +851,107 @@ return {
       { label = "수군을 확충한다", effect = { troops = 450 } },
     },
   },
+  -- P16 expanded multi-line hero dialogues (51..56 -> total 56 dialogues)
+  {
+    id = "dlg_taishici_01",
+    speaker = "태사자",
+    listener = nil,
+    context = "battle",
+    min_year = 190, max_year = 215,
+    trait_cond = { axis = "principle", min = 70 },
+    title = "궁장의 신의",
+    lines = {
+      { speaker = "태사자", text = "약속을 지키는 무인에게 두려움이란 없는 법입니다." },
+      { speaker = "태사자", text = "화살 한 발로 적장의 투구를 흔들어 놓겠습니다." },
+    },
+    choices = {
+      { label = "선봉 궁병을 맡긴다", effect = { troops = 450, loyalty = 2 } },
+      { label = "성곽 경계를 부탁한다", effect = { defense = 4 } },
+    },
+  },
+  {
+    id = "dlg_dianwei_01",
+    speaker = "전위",
+    listener = nil,
+    context = "battle",
+    min_year = 190, max_year = 205,
+    trait_cond = { axis = "daring", min = 75 },
+    title = "악래의 호위",
+    lines = {
+      { speaker = "전위", text = "주공께서 주무시는 동안 이 성문은 아무도 못 넘습니다!" },
+      { speaker = "전위", text = "쌍극이 닿는 곳마다 적들이 흩어질 것입니다." },
+    },
+    choices = {
+      { label = "친위대를 보강한다", effect = { troops = 400, loyalty = 3 } },
+      { label = "방비를 한층 굳힌다", effect = { defense = 5 } },
+    },
+  },
+  {
+    id = "dlg_xuchu_01",
+    speaker = "허저",
+    listener = nil,
+    context = "domestic",
+    min_year = 194, max_year = 230,
+    trait_cond = { axis = "principle", min = 70 },
+    title = "우직한 충성",
+    lines = {
+      { speaker = "허저", text = "잔꾀는 모르오만 주공을 지키는 일이라면 누구에게도 안 지오." },
+      { speaker = "허저", text = "오늘도 묵묵히 성곽 둘레를 살피고 오겠소." },
+    },
+    choices = {
+      { label = "군량을 넉넉히 챙겨 준다", effect = { food = 400, loyalty = 2 } },
+      { label = "순찰을 강화한다", effect = { defense = 4 } },
+    },
+  },
+  {
+    id = "dlg_zhanghe_01",
+    speaker = "장합",
+    listener = nil,
+    context = "battle",
+    min_year = 195, max_year = 235,
+    trait_cond = { axis = "cold", min = 65 },
+    title = "변화무쌍한 용병",
+    lines = {
+      { speaker = "장합", text = "지형을 읽고 흐름을 타면 적은 스스로 틈을 내보입니다." },
+      { speaker = "장합", text = "무리한 돌격보다 유연한 기동이 승리를 부릅니다." },
+    },
+    choices = {
+      { label = "유연한 기동전을 편다", effect = { troops = 400, defense = 3 } },
+      { label = "보급선을 정비한다", effect = { food = 450 } },
+    },
+  },
+  {
+    id = "dlg_diaochan_01",
+    speaker = "초선",
+    listener = nil,
+    context = "encounter",
+    min_year = 189, max_year = 205,
+    trait_cond = { axis = "social", min = 70 },
+    title = "달빛의 지혜",
+    lines = {
+      { speaker = "초선", text = "굳센 칼로도 열지 못하는 마음이 부드러운 말 한마디엔 열립니다." },
+      { speaker = "초선", text = "성의 분위기를 다독이는 일이라면 제게 맡겨 주십시오." },
+    },
+    choices = {
+      { label = "외교와 화합을 부탁한다", effect = { relation = 15, loyalty = 2 } },
+      { label = "첩보 수집을 요청한다", effect = { gold = 250 } },
+    },
+  },
+  {
+    id = "dlg_sunce_01",
+    speaker = "손책",
+    listener = nil,
+    context = "battle",
+    min_year = 191, max_year = 205,
+    trait_cond = { axis = "daring", min = 80 },
+    title = "소패왕의 기세",
+    lines = {
+      { speaker = "손책", text = "망설이다간 기회를 놓친다! 강동의 물결처럼 몰아쳐라!" },
+      { speaker = "손책", text = "주유와 함께라면 천하의 어떤 성문도 두렵지 않다." },
+    },
+    choices = {
+      { label = "기세로 돌진한다", effect = { troops = 550, loyalty = 2 } },
+      { label = "수군 보급을 점검한다", effect = { gold = 300 } },
+    },
+  },
 }

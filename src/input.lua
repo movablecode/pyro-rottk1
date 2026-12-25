@@ -241,6 +241,7 @@ function M.new_ctx(opts)
     battle_unit = 1,
     rel_idx = 1,
     bio_idx = 1,
+    policy_idx = 1,
     msg = "NEW GAME / LOAD GAME 을 선택하세요.",
     msg_kind = "info",
     portrait_warn = nil,
@@ -623,6 +624,10 @@ local function handle_map_key(ctx, key)
     ctx.mode = "bio"
     ctx.bio_idx = 1
     set_msg(ctx, "인물 전기 (←/→ 선택, R 관계망, ESC/Enter/B 복귀)", "info")
+  elseif key == "p" or key == "P" then
+    ctx.mode = "policy"
+    ctx.policy_idx = 1
+    set_msg(ctx, "정책 · 경제 (↑/↓ 선택, Enter 발동, ESC 복귀)", "info")
   elseif key == "?" or key == "g" then
     M.exec_action(ctx, "help")
   elseif key == "Escape" or key == "q" then
@@ -802,6 +807,77 @@ local function handle_dialogue_key(ctx, key)
   end
 end
 
+local function build_policy_items(ctx)
+  local items = {}
+  local eng = ctx and ctx.engine
+  local pd = eng and eng.policy_data
+  if not pd then
+    local ok, mod = pcall(require, "data.policies")
+    if ok and type(mod) == "table" then pd = mod end
+  end
+  if pd then
+    for _, p in ipairs(pd.POLICIES or {}) do
+      items[#items + 1] = { kind = "policy", id = p.id, name = p.name }
+    end
+    for _, d in ipairs(pd.DECISIONS or {}) do
+      items[#items + 1] = { kind = "decision", id = d.id, name = d.name }
+    end
+  end
+  return items
+end
+
+local function handle_policy_key(ctx, key)
+  if key == "Escape" or key == "p" or key == "P" then
+    ctx.mode = "map"
+    ctx.dirty = true
+    return
+  elseif key == "q" then
+    M.exec_action(ctx, "quit")
+    return
+  end
+  local items = build_policy_items(ctx)
+  local n = #items
+  if n == 0 then return end
+  if key == "ArrowUp" or key == "k" or key == "w" then
+    local cur = tonumber(ctx.policy_idx) or 1
+    ctx.policy_idx = ((cur - 2) % n) + 1
+    ctx.dirty = true
+  elseif key == "ArrowDown" or key == "j" or key == "s" then
+    local cur = tonumber(ctx.policy_idx) or 1
+    ctx.policy_idx = (cur % n) + 1
+    ctx.dirty = true
+  elseif key == "Enter" or key == "Space" then
+    local idx = ((math.floor(tonumber(ctx.policy_idx) or 1) - 1) % n) + 1
+    local item = items[idx]
+    local pol_mod = ctx.engine and ctx.engine.policies
+    if not pol_mod then
+      local ok, mod = pcall(require, "engine.policies")
+      if ok and type(mod) == "table" then pol_mod = mod end
+    end
+    if item and pol_mod and ctx.st then
+      local fid = ctx.st.player_faction
+      if item.kind == "policy" and type(pol_mod.adopt_policy) == "function" then
+        local ok, res, err = pcall(pol_mod.adopt_policy, ctx.st, fid, item.id)
+        if ok and res then
+          set_msg(ctx, "정책 채택: " .. tostring(item.name), "ok")
+        else
+          set_msg(ctx, tostring((not ok and res) or err or "채택 불가"), "err")
+        end
+      elseif item.kind == "decision" and type(pol_mod.enact_decision) == "function" then
+        local ok, res, err = pcall(pol_mod.enact_decision, ctx.st, fid, item.id)
+        if ok and res then
+          set_msg(ctx, "디시전 시행: " .. tostring(item.name), "ok")
+        else
+          set_msg(ctx, tostring((not ok and res) or err or "시행 불가"), "err")
+        end
+      end
+    else
+      set_msg(ctx, "정책 모듈을 사용할 수 없습니다.", "err")
+    end
+    ctx.dirty = true
+  end
+end
+
 local function handle_gameover_key(ctx, key)
   if key == "r" or key == "Enter" then
     ctx.mode = "start"
@@ -838,6 +914,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_relations_key(ctx, k)
   elseif ctx.mode == "bio" then
     handle_bio_key(ctx, k)
+  elseif ctx.mode == "policy" then
+    handle_policy_key(ctx, k)
   elseif ctx.mode == "battle" then
     handle_battle_key(ctx, k)
   elseif ctx.mode == "help" then

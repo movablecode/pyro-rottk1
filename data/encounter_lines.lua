@@ -87,6 +87,79 @@ M.PAIRS = {
       { speaker = "조조", text = "원양 자네만큼 믿을 수 있는 형제가 또 어디 있겠는가." },
     },
   },
+  -- P16 expanded iconic Romance pairs (12..20 -> total 20 pairs)
+  [pair_key("유비", "관우")] = {
+    title = "큰 형님과 둘째",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "유비", text = "운장, 험난한 길에서도 그대가 곁에 있어 마음을 놓소." },
+      { speaker = "관우", text = "형님께서 가시는 곳이라면 천 리 밖이라도 기꺼이 따르겠습니다." },
+    },
+  },
+  [pair_key("유비", "장비")] = {
+    title = "형제의 다짐",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "장비", text = "형님! 앞길 막는 놈들은 이 장비가 먼저 쓸어버리겠소!" },
+      { speaker = "유비", text = "익덕아, 용맹은 귀하나 백성과 군율도 함께 살펴 주구려." },
+    },
+  },
+  [pair_key("조조", "사마의")] = {
+    title = "늑대의 시선",
+    kind = "power_clash",
+    lines = {
+      { speaker = "조조", text = "중달의 눈빛은 범상치 않구나. 곁에 두되 경계를 늦추지 않겠다." },
+      { speaker = "사마의", text = "신은 오직 승상의 대업을 위해 묵묵히 힘을 보탤 뿐이옵니다." },
+    },
+  },
+  [pair_key("손권", "주유")] = {
+    title = "강동의 기둥",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "공근의 계책이 있어 장강의 물결이 든든하오." },
+      { speaker = "주유", text = "주군께서 결단만 내려 주시면 강동의 함대는 곧장 나아갑니다." },
+    },
+  },
+  [pair_key("손권", "노숙")] = {
+    title = "자경의 큰 그림",
+    kind = "banquet",
+    lines = {
+      { speaker = "노숙", text = "동쪽의 기반을 굳힌 뒤 유비와 손잡으면 천하의 균형이 섭니다." },
+      { speaker = "손권", text = "자경의 안목은 언제나 나를 안심시키는구려." },
+    },
+  },
+  [pair_key("손권", "육손")] = {
+    title = "젊은 도독의 지략",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "백언, 그대의 침착함이 강동을 위기에서 구했소." },
+      { speaker = "육손", text = "과찬이십니다. 신은 그저 때를 기다렸을 뿐입니다." },
+    },
+  },
+  [pair_key("관우", "장료")] = {
+    title = "두 무인의 신의",
+    kind = "spar",
+    lines = {
+      { speaker = "장료", text = "적과 아군으로 마주해도 운장의 의리는 변함이 없군요." },
+      { speaker = "관우", text = "문원 또한 진정한 무장이다. 다음 만남이 기대되는구려." },
+    },
+  },
+  [pair_key("제갈량", "방통")] = {
+    title = "와룡과 봉추",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "방통", text = "공명은 정석을 택하지만, 때론 파격이 더 빠른 법이지요." },
+      { speaker = "제갈량", text = "사원의 날카로운 시선과 내 신중함이 합쳐지면 천하도 움직일 것입니다." },
+    },
+  },
+  [pair_key("조조", "순욱")] = {
+    title = "패도와 명분",
+    kind = "impeach",
+    lines = {
+      { speaker = "순욱", text = "주공, 초심을 잊으시면 천하 선비의 마음이 떠날 것입니다." },
+      { speaker = "조조", text = "문약의 뜻은 잘 아오. 허나 난세엔 결단이 필요할 때가 있소." },
+    },
+  },
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

@@ -90,6 +90,10 @@ function M.end_turn(st)
   end
 
   -- 0. P4: Execute any assigned domestic tasks for player faction (no-op if none)
+  local okeq, eq = pcall(require, "engine.event_queue")
+  if okeq and eq.reset_turn then
+    eq.reset_turn(st)
+  end
   if st.assignments then
     local okas, assign = pcall(require, "engine.assign")
     if okas and assign.run_all then

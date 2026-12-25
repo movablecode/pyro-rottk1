@@ -916,7 +916,7 @@ local function draw_command_bar(g, ctx, extra_hint)
   g.text(10, 430, u8sub(log1, 44), mcol)
   g.text(10, 447, u8sub(log2, 44), COL_MUTED)
 
-  local hint = extra_hint or "←/→ 도시 | 1~6 명령 | W 배정 | S 저장 | Space 턴 | Enter 상세 | ? 도움"
+  local hint = extra_hint or "←/→ 도시 | 1~6 명령 | P 정책 | W 배정 | S 저장 | Space 턴 | ? 도움"
   g.text(10, 464, hint, COL_MUTED)
 end
 
@@ -1905,11 +1905,20 @@ local function draw_bio_view(self, g, ctx, cur)
     end
   end
 
-  -- Recent emergent lines & logs / deeds matching officer
+  -- Recent emergent lines, encounter line & logs / deeds matching officer
   g.line(x + 16, y + 256, x + w - 16, y + 256, COL_BORDER)
   g.text(x + 20, y + 264, "최근 행적 · 발언", COL_GOLD)
   local deeds = {}
-  if st and type(st.emergent_log) == "table" and active.id then
+  if st and type(st.encounter_log) == "table" and active.id then
+    for i = #st.encounter_log, 1, -1 do
+      local ev = st.encounter_log[i]
+      if type(ev) == "table" and (ev.actor_id == active.id or ev.peer_id == active.id) and ev.title then
+        deeds[#deeds + 1] = string.format("[%d.%02d] 조우: %s", ev.year or 0, ev.month or 0, tostring(ev.title))
+        break
+      end
+    end
+  end
+  if #deeds < 3 and st and type(st.emergent_log) == "table" and active.id then
     for i = #st.emergent_log, 1, -1 do
       local ev = st.emergent_log[i]
       if type(ev) == "table" and (ev.general_id == active.id or ev.id == active.id) and ev.line then
@@ -1938,6 +1947,141 @@ local function draw_bio_view(self, g, ctx, cur)
   end
 
   g.text(x + 20, y + h - 26, "[↑/↓] 인물 전환   [R] 관계망   [ESC/Enter/B] 복귀", COL_MUTED)
+end
+
+-- P16: Interactive EU4 Policies/Decisions + Victoria City Economy screen (640x480)
+local function draw_policy_view(self, g, ctx, cur)
+  g.clear(COL_BG)
+  draw_hud(g, self.engine, ctx)
+
+  local st = ctx and ctx.st
+  local fid = st and st.player_faction or "shu"
+  local fac = get_faction(st, fid)
+
+  -- Safe module resolution
+  local pol_mod = self.engine and self.engine.policies
+  if not pol_mod then
+    local ok, m = pcall(require, "engine.policies")
+    if ok and type(m) == "table" then pol_mod = m end
+  end
+  local pol_data = self.engine and self.engine.policy_data
+  if not pol_data then
+    local ok, m = pcall(require, "data.policies")
+    if ok and type(m) == "table" then pol_data = m end
+  end
+  local goods_data = self.engine and self.engine.goods
+  if not goods_data then
+    local ok, m = pcall(require, "data.goods")
+    if ok and type(m) == "table" then goods_data = m end
+  end
+
+  local stab = (pol_mod and pol_mod.get_stability and st) and pol_mod.get_stability(st, fid) or 65
+  local active_set = {}
+  if pol_mod and pol_mod.get_policies and st then
+    for _, pid in ipairs(pol_mod.get_policies(st, fid)) do active_set[pid] = true end
+  end
+
+  -- Top header bar
+  local hx, hy, hw, hh = 12, 36, 616, 28
+  g.fill(hx, hy, hw, hh, COL_PANEL)
+  g.rect(hx, hy, hw, hh, COL_GOLD)
+  g.text(hx + 10, hy + 6, u8sub((fac and fac.name or fid) .. "  ·  국가 정책 / 디시전", 22), COL_GOLD)
+  local stab_col = (stab >= 70) and COL_GREEN or ((stab <= 35) and COL_ENEMY or COL_PLAYER)
+  g.text(hx + 340, hy + 6, string.format("안정도: %d", stab), stab_col)
+  g.text(hx + 454, hy + 6, "[P/Esc] 지도", COL_MUTED)
+
+  -- Left column: Policies & Decisions list
+  local lx, ly, lw, lh = 12, 70, 344, 342
+  g.fill(lx, ly, lw, lh, COL_PANEL)
+  g.rect(lx, ly, lw, lh, COL_BORDER)
+
+  local items = {}
+  if pol_data then
+    for _, p in ipairs(pol_data.POLICIES or {}) do
+      local status = active_set[p.id] and "활성" or "가능"
+      items[#items + 1] = { kind = "정책", id = p.id, name = p.name, status = status, active = active_set[p.id] }
+    end
+    for _, d in ipairs(pol_data.DECISIONS or {}) do
+      local avail, status = false, "대기"
+      if pol_mod and pol_mod.check_decision and st then
+        local ok, res = pcall(pol_mod.check_decision, st, fid, d.id)
+        avail = ok and res == true
+        status = avail and "가능" or "잠김"
+      end
+      items[#items + 1] = { kind = "결정", id = d.id, name = d.name, status = status, avail = avail }
+    end
+  end
+
+  local n = #items
+  local sel = (n > 0) and (((math.floor(tonumber(ctx and ctx.policy_idx) or 1) - 1) % n) + 1) or 0
+  if n == 0 then
+    g.text(lx + 14, ly + 20, "정책/디시전 데이터 없음", COL_MUTED)
+  else
+    local y = ly + 10
+    for i = 1, math.min(n, 14) do
+      local it = items[i]
+      local is_sel = (i == sel)
+      if is_sel then
+        g.fill(lx + 6, y - 2, lw - 12, 20, COL_PANEL_ALT)
+        g.rect(lx + 6, y - 2, lw - 12, 20, COL_GOLD)
+      end
+      local sc = it.active and COL_GREEN or (it.avail and COL_PLAYER or COL_MUTED)
+      g.text(lx + 12, y, string.format("[%s] %s", it.kind, u8sub(it.name or it.id, 10)), is_sel and COL_GOLD or COL_TEXT)
+      g.text(lx + lw - 54, y, it.status, sc)
+      y = y + 23
+    end
+  end
+
+  -- Right column: Victoria city economy snapshot
+  local rx, ry, rw, rh = 364, 70, 264, 342
+  g.fill(rx, ry, rw, rh, COL_PANEL)
+  g.rect(rx, ry, rw, rh, COL_BORDER)
+  g.text(rx + 12, ry + 10, "지방 경제 현황", COL_GOLD)
+  g.line(rx + 8, ry + 32, rx + rw - 8, ry + 32, COL_BORDER)
+
+  if cur then
+    local spec_id = cur.specialty or "rice"
+    local spec_name = (goods_data and goods_data.GOODS and goods_data.GOODS[spec_id] and goods_data.GOODS[spec_id].name) or spec_id
+    local infra = cur.infra or {}
+    local ey = ry + 42
+    g.text(rx + 12, ey, u8sub(cur.name or "?", 8) .. "  특산: " .. u8sub(spec_name, 4), COL_TEXT)
+    ey = ey + 22
+    g.text(rx + 12, ey, string.format("도로 Lv.%d   시장 Lv.%d", infra.road or 1, infra.market or 1), COL_MUTED)
+    ey = ey + 20
+    g.text(rx + 12, ey, string.format("수리 Lv.%d   학당 Lv.%d", infra.irrigation or 1, infra.academy or 1), COL_MUTED)
+    ey = ey + 22
+    g.text(rx + 12, ey, string.format("세율: %d%%   인구: %s", math.floor((cur.tax_rate or 0.10) * 100 + 0.5), format_num(cur.pop)), COL_PLAYER)
+    ey = ey + 22
+    g.text(rx + 12, ey, string.format("자금: %s   식량: %s", format_num(cur.gold), format_num(cur.food)), COL_GREEN)
+    ey = ey + 28
+  else
+    g.text(rx + 12, ry + 46, "선택된 도시 없음", COL_MUTED)
+  end
+
+  -- Market prices snapshot
+  g.line(rx + 8, ry + 188, rx + rw - 8, ry + 188, COL_BORDER)
+  g.text(rx + 12, ry + 196, "시장 시세", COL_GOLD)
+  local prices = st and st.market_prices
+  local py = ry + 218
+  if type(prices) == "table" then
+    for _, gid in ipairs({ "rice", "salt", "silk", "iron", "horse" }) do
+      local gname = (goods_data and goods_data.GOODS and goods_data.GOODS[gid] and goods_data.GOODS[gid].name) or gid
+      local pr = prices[gid] or 0
+      g.text(rx + 12, py, string.format("%s: %d", gname, math.floor(pr)), COL_TEXT)
+      py = py + 20
+    end
+  else
+    g.text(rx + 12, py, "시세 정보 없음", COL_MUTED)
+  end
+
+  -- Footer bar
+  g.fill(0, 420, M.W, 60, COL_PANEL)
+  g.line(0, 420, M.W - 1, 420, COL_BORDER)
+  if ctx and ctx.msg and ctx.msg ~= "" then
+    local mc = (ctx.msg_kind == "err") and COL_ENEMY or ((ctx.msg_kind == "ok") and COL_GREEN or COL_TEXT)
+    g.text(14, 428, u8sub(ctx.msg, 44), mc)
+  end
+  g.text(14, 452, "[↑/↓] 선택   [Enter] 정책 채택/디시전 발동   [Esc/P] 지도", COL_MUTED)
 end
 
 function M:render(ctx)
@@ -1991,6 +2135,16 @@ function M:render(ctx)
   if mode == "bio" then
     local cur = selected_city(self.engine, ctx)
     draw_bio_view(self, g, ctx, cur)
+    g.clip()
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.present()
+    return
+  end
+
+  if mode == "policy" then
+    local cur = selected_city(self.engine, ctx)
+    draw_policy_view(self, g, ctx, cur)
     g.clip()
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(1.0) end

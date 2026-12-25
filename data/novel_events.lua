@@ -419,4 +419,69 @@ return {
       { label = "결사 항전으로 병력을 모은다", effect = { troops = 1000, loyalty = 2 } },
     },
   },
+  -- P16 expanded iconic scenes (27..30 -> total 30 scenes)
+  {
+    id = "nov_liubei_enters_shu",
+    title = "유비의 입촉",
+    min_year = 211, max_year = 218,
+    required_generals = { "유비", "방통" },
+    speaker = "유비",
+    listener = "방통",
+    lines = {
+      { speaker = "방통", text = "천부의 땅 익주를 얻어야 천하삼분의 기틀이 완성됩니다." },
+      { speaker = "유비", text = "백성의 피해를 줄이고 인덕으로 민심을 얻으라." },
+    },
+    choices = {
+      { label = "민심을 얻으며 평정한다", effect = { food = 800, order = 6, loyalty = 3 } },
+      { label = "신속히 성도를 압박한다", effect = { troops = 1000, gold = 300 } },
+    },
+  },
+  {
+    id = "nov_dingjunshan",
+    title = "정군산의 황충",
+    min_year = 216, max_year = 222,
+    required_generals = { "황충" },
+    speaker = "황충",
+    listener = nil,
+    lines = {
+      { speaker = "황충", text = "이 백발의 노장이 정군산 고지를 단숨에 탈취해 보이겠소!" },
+      { speaker = "황충", text = "아래로 굽어치는 기세를 누가 막을 수 있겠느냐!" },
+    },
+    choices = {
+      { label = "고지를 점령하고 총공세한다", effect = { troops = 1000, loyalty = 4 } },
+      { label = "보루를 굳혀 한중을 지킨다", effect = { defense = 10, food = 500 } },
+    },
+  },
+  {
+    id = "nov_chushibiao_v2",
+    title = "출사표",
+    min_year = 225, max_year = 232,
+    required_generals = { "제갈량" },
+    speaker = "제갈량",
+    listener = nil,
+    lines = {
+      { speaker = "제갈량", text = "먼저 떠난 선제의 뜻을 받들어 몸이 다할 때까지 충성을 바치겠습니다." },
+      { speaker = "제갈량", text = "전군, 한실 회복의 대의를 품고 북쪽으로 나아가라!" },
+    },
+    choices = {
+      { label = "결연히 북벌을 출진한다", effect = { troops = 1200, loyalty = 5 } },
+      { label = "군량과 내정을 다진다", effect = { food = 900, gold = 500 } },
+    },
+  },
+  {
+    id = "nov_jiangwei_north",
+    title = "강유의 북벌",
+    min_year = 240, max_year = 264,
+    required_generals = { "강유" },
+    speaker = "강유",
+    listener = nil,
+    lines = {
+      { speaker = "강유", text = "승상의 유지가 아직 내 가슴에 살아 숨 쉬고 있습니다!" },
+      { speaker = "강유", text = "기산의 바람을 가르며 중원 회복의 불씨를 이어 가겠다." },
+    },
+    choices = {
+      { label = "강공으로 전선을 돌파한다", effect = { troops = 1000, loyalty = 3 } },
+      { label = "관문 방어와 보급을 굳힌다", effect = { defense = 8, food = 700 } },
+    },
+  },
 }

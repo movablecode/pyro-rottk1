@@ -41,6 +41,7 @@ local ok_dh, dialogue_hooks = pcall(require, "engine.dialogue_hooks")
 local ok_dhd, dialogue_hook_data = pcall(require, "data.dialogue_hooks")
 local ok_enc, encounters = pcall(require, "engine.encounters")
 local ok_encd, encounter_lines = pcall(require, "data.encounter_lines")
+local ok_eq, event_queue = pcall(require, "engine.event_queue")
 
 local M = {
   version = "0.1.0",
@@ -85,6 +86,7 @@ local M = {
   dialogue_hook_data = (ok_dhd and type(dialogue_hook_data) == "table") and dialogue_hook_data or nil,
   encounters = (ok_enc and type(encounters) == "table") and encounters or nil,
   encounter_lines = (ok_encd and type(encounter_lines) == "table") and encounter_lines or nil,
+  event_queue = (ok_eq and type(event_queue) == "table") and event_queue or nil,
 }
 
 function M.new(opts)
