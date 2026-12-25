@@ -1043,6 +1043,19 @@ local function draw_start(g, ctx, engine)
       g.text(182, y + 20, it.desc, COL_MUTED)
       y = y + 54
     end
+    -- S21: Compact scene art unlock status on main menu (nothing added to map HUD)
+    local seen_cnt, total_cnt = 0, 0
+    local ok_sa_s, sa_s = pcall(require, "data.scene_art")
+    if ok_sa_s and type(sa_s) == "table" and type(sa_s.list_keys) == "function" then
+      local skeys = sa_s.list_keys()
+      total_cnt = #skeys
+      local seen_tbl = (ctx and type(ctx.st) == "table" and type(ctx.st.seen_scenes) == "table") and ctx.st.seen_scenes
+        or (ctx and type(ctx.seen_scenes) == "table" and ctx.seen_scenes or {})
+      for _, k in ipairs(skeys) do
+        if seen_tbl[k] then seen_cnt = seen_cnt + 1 end
+      end
+    end
+    g.text(176, 326, string.format("삽화 해금 현황: 해금 %d/%d (총 %d종)", seen_cnt, total_cnt, total_cnt), COL_PLAYER)
     g.text(160, 356, "[↑/↓] 선택   [Enter] 결정   [Q/ESC] 종료", COL_MUTED)
   elseif step == "scenario" then
     g.text(80, 148, "시나리오 선택 (↑/↓)", COL_GOLD)
