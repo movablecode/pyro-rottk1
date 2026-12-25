@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.96 — 2026-12-25 (P99: 1,200 Pairs, 1,208 Dialogues, 20,329 Strings & 33,185 Checks Verified!)
+- **1,200 PAIRS & 1,200+ DIALOGUES MILESTONES (`1,200 / 1,016 / 1,208`, `total_texts = 20,329`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,180 → **1,200** unique pairs (+20, **1,200 PAIRS!**, `source_dups=0`, `run_p15_encounters`: **2,439 passed**).
+  - `data/novel_events.lua`: 1,000 → **1,016** scenes (+16, distinct **131**, `run_p3_novel`: **9,733 passed**).
+  - `data/dialogues.lua`: 1,188 → **1,208** dialogues (+20, **1,200+ DIALOGUES!**, distinct **135**, `run_p2_dialogue`: **10,889 passed**).
+  - **128/129 curated officers now `>= 20` entries** (sole remaining `<20`: `감택=19`, targeted for P100).
+- **Grand Finale Read-Only Check-Count Tally**:
+  - **102/102 test suites passed, 0 failed** (`33,185` parsed assertions + `run_strict.lua`: `0 failure(s), presents=166, texts=9854, sprites=108, tiles=109, alerts=1`).
+  - `528/528` valid PNG portraits, `0` non-comment `pyro.tui` refs, `data.traits` `FAMOUS=129` read-only.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.95 — 2026-12-25 (P98: ALL 3 POOLS 1,000+, 20,005 STRINGS & 129/129 `>= 19` GRAND MILESTONES!)
 - **ALL 3 CORE NARRATIVE POOLS 1,000+ & 20,000+ TOTAL STRINGS (`1,180 / 1,000 / 1,188`, `total_texts = 20,005`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,152 → **1,180** unique pairs (+28, `source_dups=0`, `run_p15_encounters`: **2,399 passed**).
