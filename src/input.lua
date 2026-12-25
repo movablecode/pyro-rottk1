@@ -228,6 +228,7 @@ function M.new_ctx(opts)
     gallery_idx = 1,     -- 1..N selected scene entry in gallery
     gallery_cat = "all", -- "all" | "novel" | "pair" | "domestic" | "emergent"
     gallery_detail = false, -- S18: true when viewing fullscreen 2x '삽화 감상' detail
+    gallery_celebrate = false, -- S40: true when viewing 100/100 reward celebration screen
     gallery_page_size = 12,
     scenario_idx = 2,    -- default s190 (동탁의 난)
     save_slot_idx = 1,   -- 1..3 manual, 4 autosave
@@ -485,9 +486,44 @@ function M.exec_action(ctx, action)
   return false
 end
 
+local function gallery_all_unlocked(ctx)
+  local ok_sa, sa = pcall(require, "data.scene_art")
+  if not (ok_sa and type(sa) == "table" and type(sa.list_keys) == "function") then
+    return false, 0, 0
+  end
+  local all_keys = sa.list_keys()
+  local seen = (type(ctx.st) == "table" and type(ctx.st.seen_scenes) == "table") and ctx.st.seen_scenes
+    or (type(ctx.seen_scenes) == "table" and ctx.seen_scenes or {})
+  local cnt = 0
+  for _, k in ipairs(all_keys) do
+    if seen[k] == true then cnt = cnt + 1 end
+  end
+  return (#all_keys > 0 and cnt >= #all_keys), cnt, #all_keys
+end
+
 local function handle_gallery_key(ctx, key)
+  -- S40: 100/100 celebration screen returns to gallery on Escape/Enter/Space/q/Backspace/g/r
+  if ctx.gallery_celebrate then
+    if key == "Escape" or key == "Enter" or key == "Space" or key == "q" or key == "Backspace"
+       or key == "g" or key == "G" or key == "r" or key == "R" then
+      ctx.gallery_celebrate = false
+      ctx.dirty = true
+      set_msg(ctx, "삽화 도감으로 돌아왔습니다.", "info")
+    end
+    return
+  end
+
   -- S18: Fullscreen '삽화 감상' detail view returns to gallery on Escape/Enter/Space/q/Backspace
   if ctx.gallery_detail then
+    if key == "g" or key == "G" or key == "r" or key == "R" then
+      local done = gallery_all_unlocked(ctx)
+      if done then
+        ctx.gallery_detail = false
+        ctx.gallery_celebrate = true
+        ctx.dirty = true
+      end
+      return
+    end
     if key == "Escape" or key == "Enter" or key == "Space" or key == "q" or key == "Backspace" then
       ctx.gallery_detail = false
       ctx.dirty = true
@@ -550,6 +586,14 @@ local function handle_gallery_key(ctx, key)
     if idx > total then idx = 1 end
     ctx.gallery_idx = idx
     ctx.dirty = true
+  elseif key == "g" or key == "G" or key == "r" or key == "R" then
+    local done, cnt, tot = gallery_all_unlocked(ctx)
+    if done then
+      ctx.gallery_celebrate = true
+      ctx.dirty = true
+    else
+      set_msg(ctx, string.format("모든 삽화 해금 시 열립니다 (%d/%d).", cnt, tot), "info")
+    end
   elseif key == "Home" then
     ctx.gallery_idx = 1
     ctx.dirty = true
@@ -1328,6 +1372,11 @@ local function handle_gallery_mouse(ctx, x, y, button)
   end
   if btn ~= "left" then
     return false
+  end
+  if ctx.gallery_celebrate then
+    ctx.gallery_celebrate = false
+    ctx.dirty = true
+    return true
   end
   if ctx.gallery_detail then
     ctx.gallery_detail = false

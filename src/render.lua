@@ -3046,6 +3046,36 @@ function M:render_gallery(g, ctx)
 
   local cats = (ok_sa and type(sa.CATEGORIES) == "table") and sa.CATEGORIES or { { id = "all", label = "전체" } }
   local cat_stats = (ok_sa and type(sa.category_stats) == "function") and sa.category_stats(seen) or {}
+  local all_stats = cat_stats.all or { unlocked = unlocked_count, total = total }
+  local all_done = (all_stats.total > 0 and all_stats.unlocked >= all_stats.total)
+
+  -- S40: Special 100/100 celebration reward screen (golden frame, count, congratulation text)
+  if ctx and ctx.gallery_celebrate == true and all_done then
+    g.fill(0, 0, M.W, M.H, "#07090f")
+    -- Outer double golden frame
+    g.fill(40, 48, 560, 384, COL_PANEL)
+    g.rect(40, 48, 560, 384, COL_GOLD)
+    g.rect(44, 52, 552, 376, COL_PLAYER)
+    g.rect(48, 56, 544, 368, COL_GOLD)
+    g.rect(52, 60, 536, 360, COL_BORDER)
+
+    g.text(196, 86, "삽화 도감 완전 제패", COL_GOLD, { scale = 2 })
+    g.line(86, 134, 554, 134, COL_GOLD)
+
+    -- Center golden badge with 100/100 count
+    g.fill(200, 156, 240, 62, COL_PANEL_ALT)
+    g.rect(200, 156, 240, 62, COL_GOLD)
+    g.rect(203, 159, 234, 56, COL_PLAYER)
+    g.text(242, 174, string.format("%d / %d", all_stats.unlocked, all_stats.total), COL_GOLD, { scale = 2 })
+
+    -- Congratulation text
+    g.text(132, 246, "축하합니다! 모든 삽화를 감상했습니다.", COL_TEXT)
+    g.text(112, 274, "삼국지 영웅들의 백 가지 명장면이 도감에 새겨졌습니다.", COL_PLAYER)
+    g.text(138, 304, "소설 174 · 조우 100 · 내정 36 · 창발 30 완전 정복", COL_MUTED)
+    g.line(86, 344, 554, 344, COL_BORDER)
+    g.text(204, 368, "[Enter / ESC / 클릭] 도감으로 복귀", COL_GOLD)
+    return
+  end
 
   -- Outer frame
   g.fill(16, 40, 608, 408, COL_PANEL)
@@ -3207,9 +3237,11 @@ function M:render_gallery(g, ctx)
     end
   end
 
-  -- S17: Next locked hint line
+  -- S17/S40: Next locked hint line (shows [G] celebration cue when all 100/100 are unlocked)
   local next_key = (ok_sa and type(sa.next_locked) == "function") and sa.next_locked(cat_id, seen) or nil
-  if next_key then
+  if all_done then
+    g.text(32, 384, "다음 미해금: 모든 삽화 해금 완료!  [G] 100/100 기념 화면", COL_GOLD)
+  elseif next_key then
     local nmeta = (ok_sa and type(sa.meta) == "function") and sa.meta(next_key) or { hint = "" }
     g.text(32, 384, "다음 미해금: " .. u8sub(nmeta.hint or next_key, 42), COL_PLAYER)
   else
