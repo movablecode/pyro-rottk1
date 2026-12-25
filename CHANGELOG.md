@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.87 — 2026-12-25 (P90: 1,000 HERO DIALOGUES GRAND MILESTONE & 6-Scenario E2E Smoke Benchmark!)
+- **1,000 HERO DIALOGUES GRAND MILESTONE (`972 / 816 / 1,000`, `total_texts = 16,597`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 952 → **972** pairs (+20, distinct **165**, `run_p15_encounters`: **1,983 passed**).
+  - `data/novel_events.lua`: 800 → **816** scenes (+16, distinct **131**, `run_p3_novel`: **7,733 passed**).
+  - `data/dialogues.lua`: 972 → **1,000** dialogues (+28, **1,000 DIALOGUES MILESTONE!**, distinct **135**, `run_p2_dialogue`: **8,809 passed**).
+- **Grand End-to-End Smoke & Campaign Benchmark (`tests/run_p90_grand_smoke.lua`, 94th suite, 55 passed, 0 failed)**:
+  - All 6 scenarios (`s184/s190/s200/s208/s220/s234`): 15 turns → save/load → 15 turns + 6 UI views rendered in `248–349ms` each.
+  - 6/6 natural Emperor (`wu/wei/wu/wei/wu/wei`), loyalty `70.15–76.05`, zero NaN/negative/dead-ruler/assignment leaks, zero trait mutations.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.86 — 2026-12-25 (P89: 800 Novel Scenes & 16k+ Strings Milestones + Commands/Assign Guards)
 - **800 NOVEL SCENES & 16,000+ NARRATIVE STRINGS MILESTONES (`952 / 800 / 972`, `total_texts = 16,225`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 928 → **952** pairs (+24, distinct **165**, `run_p15_encounters`: **1,943 passed**).
