@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.100 — 2026-12-25 (P103: ALL TOP-10 `>= 100` & 129/129 `>= 23` Entries! — `1,232 / 1,042 / 1,240`)
+- **ALL TOP-10 CURATED OFFICERS `>= 100` & 129/129 `>= 23` ENTRIES (`min_cov = 23`, `total_texts = 20,851`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,222 → **1,232** unique pairs (+10, `source_dups=0`, `run_p15_encounters`: **2,503 passed**).
+  - `data/novel_events.lua`: 1,034 → **1,042** scenes (+8, distinct **131**, `run_p3_novel`: **9,993 passed**).
+  - `data/dialogues.lua`: 1,230 → **1,240** dialogues (+10, distinct **135**, `run_p2_dialogue`: **11,209 passed**).
+  - **ALL TOP-10 curated officers now `>= 100` entries** (`조조=200 ... 장료=100`), **129/129 `>= 23` entries**.
+  - Note: P103 `data/*.lua` additions were included in the `7fb8ecf` snapshot and are formally tagged here as `v0.122.100`.
+- **Pre-Closeout Parity Confirmed**:
+  - `RELEASES.md` ↔ `git tag -l 'v0.122.*'`: `100` rows == `100` tags (`PARITY=True`, `DUPS=[]`, `BAD_ROWS=0`, `v0.122.0 → v0.122.99`).
+  - `run_p97_manifest_sync`: 13/13, `run_p100_centennial_seal`: 47/47 (`min_cov=23`).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.99 — 2026-12-25 (P102: 100TH `v0.122.*` Release! — `1,222 / 1,034 / 1,230`, `20,689` Strings, 129/129 `>= 22`)
 - **100TH `v0.122.*` TAGGED RELEASE (`v0.122.0` → `v0.122.99`) & ALL 129/129 `>= 22` ENTRIES!**
   - `data/encounter_lines.lua` `PAIRS`: 1,212 → **1,222** unique pairs (+10, `source_dups=0`, `run_p15_encounters`: **2,483 passed**).
