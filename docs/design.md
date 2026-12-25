@@ -162,3 +162,11 @@
 ## 12. 모듈 경계
 - `engine/` = 순수 Lua. `pyro` 를 참조하지 않는다. 테스트는 `tests/run.lua` 로 mocked `pyro` 를 넣어 UI 셸까지 검증한다.
 - `init.lua` = UI 셸. 상태 변경은 전부 `engine.*` 호출로만 한다.
+
+## 13. 최종 현황 (P100)
+- 렌더러: `pyro.game` 2D 프레임버퍼 (`640×480`, `pyro.tui` 의존성 `0`).
+- 데이터 규모: 도시 `36`, 시나리오 `6`, 인물 `528` (초상화 `528/528` PNG), 큐레이션 영웅 `129` (`dialogue_hooks`/`emergent_lines`/`domestic_lines` `129/129`).
+- 서사 풀: 조우 쌍 `1,200` (`data/encounter_lines.lua`, `source_dups=0`), 연의 이벤트 `1,016` (`data/novel_events.lua`), 인물 대사 `1,208` (`data/dialogues.lua`), 총 서사 문자열 `20,329`.
+- 6축 MBTI 기질: strictly read-only (인게임 변이 `0`).
+- 테스트: `tests/run_*.lua` **102/102 passed, 0 failed**.
+- P100 감사 (`data/*.lua`): `dup_ids=0`, `bad_utf8=0`, `orphans=15` (의도적 `"*"` 공용 대사 `6` + 기존 `저수`/`이유` 참조 `9`).

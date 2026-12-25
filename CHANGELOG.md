@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.97 — 2026-12-25 (P100: Centennial Seal Verification Suite — 103 Suites Green & Final Data Audit)
+- **P100 Centennial Seal Suite (`tests/run_p100_centennial_seal.lua`, 103rd suite, 47 passed, 0 failed, `634.5ms`)**:
+  - Verified all 6 scenarios (`s184~s234`): boot → 10 turns → save/load round-trip → zero NaN/negative city resources, zero dead-ruler leaks, loyalty/legitimacy in `[0, 100]`, zero trait mutations.
+  - Verified `pairs=1,200` (`source_dups=0`), `novel=1,016`, `dialogues=1,208`, `528/528` valid PNG portraits, `129/129` curated officers across all 3 hero-voice pools, `0` non-comment `pyro.tui` refs.
+- **Final Read-Only Data Audit & Documentation (`docs/design.md` §13, `README.md`, `CHANGELOG.md`)**:
+  - `generals=528`, `curated=129`, `dup_ids=0`, `bad_utf8=0`, `orphans=15` (6 intentional `"*"` generic dialogues + 9 legacy refs to absent `저수`/`이유`).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.96 — 2026-12-25 (P99: 1,200 Pairs, 1,208 Dialogues, 20,329 Strings & 33,185 Checks Verified!)
 - **1,200 PAIRS & 1,200+ DIALOGUES MILESTONES (`1,200 / 1,016 / 1,208`, `total_texts = 20,329`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,180 → **1,200** unique pairs (+20, **1,200 PAIRS!**, `source_dups=0`, `run_p15_encounters`: **2,439 passed**).
@@ -10,6 +18,10 @@
   - **102/102 test suites passed, 0 failed** (`33,185` parsed assertions + `run_strict.lua`: `0 failure(s), presents=166, texts=9854, sprites=108, tiles=109, alerts=1`).
   - `528/528` valid PNG portraits, `0` non-comment `pyro.tui` refs, `data.traits` `FAMOUS=129` read-only.
 - **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+- **P100 Final Audit (read-only + docs polish)**:
+  - Full test suite: **`ALL_SUITES total=102 passed=102 failed=0`** (53s).
+  - `data/*.lua` audit: `generals=528`, `curated=129`, `pairs=1,200`, `novel=1,016`, `dialogues=1,208`, `dup_ids=0`, `bad_utf8=0`, `orphans=15` (6 intentional `"*"` generic dialogues + 9 legacy refs to absent `저수`/`이유`).
+  - Synced `README.md` (`102` suites, `20,329` strings) and `docs/design.md` (`§13 최종 현황 (P100)`).
 
 ## v0.122.95 — 2026-12-25 (P98: ALL 3 POOLS 1,000+, 20,005 STRINGS & 129/129 `>= 19` GRAND MILESTONES!)
 - **ALL 3 CORE NARRATIVE POOLS 1,000+ & 20,000+ TOTAL STRINGS (`1,180 / 1,000 / 1,188`, `total_texts = 20,005`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:

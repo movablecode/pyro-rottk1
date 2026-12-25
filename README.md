@@ -66,7 +66,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - `data/` — factions, 36 cities, 528 generals, 6 scenarios, 129 curated traits & voices, goods, policies, dialogues, novel/encounter/emergent/domestic pools
 - `assets/tiles/world_tiles.png` — world map pixel tileset
 - `assets/portraits/` — 528 64×64 PNG portraits
-- `tests/` — **83** headless unit, UI, strict mock, invariants, and soak test suites
+- `tests/` — **102** headless unit, UI, strict mock, invariants, and soak test suites (`102/102` passed, `0` failed; `20,329` narrative strings)
 
 ## Test
 ```bash
