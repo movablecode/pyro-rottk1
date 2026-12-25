@@ -355,4 +355,68 @@ return {
       { label = "중원 회복의 군비를 다진다", effect = { troops = 1100, defense = 5 } },
     },
   },
+  {
+    id = "nov_plum_wine_heroes",
+    title = "청매자주 논영웅",
+    min_year = 195, max_year = 205,
+    required_generals = { "조조", "유비" },
+    speaker = "조조",
+    listener = "유비",
+    lines = {
+      { speaker = "조조", text = "천하의 영웅은 오직 현덕 공과 나 조맹덕뿐이라오." },
+      { speaker = "유비", text = "어이쿠, 천둥 소리에 젓가락을 떨어뜨리고 말았소." },
+    },
+    choices = {
+      { label = "겸손으로 의심을 거둔다", effect = { order = 4, loyalty = 3 } },
+      { label = "기상을 보여 위엄을 세운다", effect = { troops = 800, relation = -10 } },
+    },
+  },
+  {
+    id = "nov_single_blade",
+    title = "단도부회",
+    min_year = 212, max_year = 220,
+    required_generals = { "관우" },
+    speaker = "관우",
+    listener = nil,
+    lines = {
+      { speaker = "관우", text = "칼 한 자루만 들고 건너가 형주의 일을 담판 짓겠다!" },
+      { speaker = "관우", text = "의리와 기백이 서 있다면 천 명의 복병도 두렵지 않소." },
+    },
+    choices = {
+      { label = "기세로 담판을 주도한다", effect = { loyalty = 4, gold = 300 } },
+      { label = "우호적인 경계를 합의한다", effect = { relation = 15, food = 500 } },
+    },
+  },
+  {
+    id = "nov_hefei_800",
+    title = "합비의 팔백 기병",
+    min_year = 212, max_year = 222,
+    required_generals = { "장료" },
+    speaker = "장료",
+    listener = nil,
+    lines = {
+      { speaker = "장료", text = "동트기 전에 적의 본진을 쳐서 십만 대군의 기를 꺾는다!" },
+      { speaker = "장료", text = "정예 팔백이면 합비의 성문을 지키기에 넉넉하다!" },
+    },
+    choices = {
+      { label = "기습 돌파를 감행한다", effect = { troops = 900, loyalty = 4 } },
+      { label = "성곽 방비를 굳건히 한다", effect = { defense = 10 } },
+    },
+  },
+  {
+    id = "nov_yiling_fire",
+    title = "이릉의 화염",
+    min_year = 219, max_year = 226,
+    required_generals = { "육손", "유비" },
+    speaker = "육손",
+    listener = "유비",
+    lines = {
+      { speaker = "육손", text = "숲에 이어 세운 영채는 불길 하나면 족합니다." },
+      { speaker = "유비", text = "분노에 눈이 멀어 지형을 살피지 못했구나..." },
+    },
+    choices = {
+      { label = "냉정히 방어선을 물린다", effect = { defense = 8, food = 600 } },
+      { label = "결사 항전으로 병력을 모은다", effect = { troops = 1000, loyalty = 2 } },
+    },
+  },
 }

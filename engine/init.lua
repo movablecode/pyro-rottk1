@@ -39,6 +39,8 @@ local ok_emgl, emergent_lines = pcall(require, "data.emergent_lines")
 local ok_lc, lifecycle = pcall(require, "engine.lifecycle")
 local ok_dh, dialogue_hooks = pcall(require, "engine.dialogue_hooks")
 local ok_dhd, dialogue_hook_data = pcall(require, "data.dialogue_hooks")
+local ok_enc, encounters = pcall(require, "engine.encounters")
+local ok_encd, encounter_lines = pcall(require, "data.encounter_lines")
 
 local M = {
   version = "0.1.0",
@@ -81,6 +83,8 @@ local M = {
   lifecycle = (ok_lc and type(lifecycle) == "table") and lifecycle or nil,
   dialogue_hooks = (ok_dh and type(dialogue_hooks) == "table") and dialogue_hooks or nil,
   dialogue_hook_data = (ok_dhd and type(dialogue_hook_data) == "table") and dialogue_hook_data or nil,
+  encounters = (ok_enc and type(encounters) == "table") and encounters or nil,
+  encounter_lines = (ok_encd and type(encounter_lines) == "table") and encounter_lines or nil,
 }
 
 function M.new(opts)

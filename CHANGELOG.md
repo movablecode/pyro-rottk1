@@ -1,5 +1,12 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.17 — 2026-12-25 (P15: Two-Officer Encounters, Iconic Pairs & Narrative Expansion)
+- Added `data/encounter_lines.lua`: 6 encounter types (`sworn_reunion`, `rival_debate`, `impeach`, `power_clash`, `banquet`, `spar`) and **11 iconic famous pairs** (`관우×장비`, `유비×조조`, `제갈량×주유`, `사마의×제갈량`, `여포×장비`, `손책×주유`, `관우×조조`, `조운×유비`, `강유×제갈량`, `육손×유비`, `하후돈×조조`).
+- Added `engine/encounters.lua`: `classify_pair`, `build_encounter` (`P2_DIALOGUE_SCHEMA` output, relation delta + small loyalty/troops nudge, `st.encounter_log` cap 40 + `st.emergent_log` cap 60), and deterministic `tick_turn` (`<= 2` encounters/turn). Wired into `engine/init.lua` and `engine/turn.lua`.
+- Expanded `data/dialogues.lua`: 44 → **50** dialogues (+6 pair encounters).
+- Expanded `data/novel_events.lua`: 22 → **26** scenes (+4: `청매자주 논영웅`, `단도부회`, `합비의 팔백 기병`, `이릉의 화염`).
+- Added `tests/run_p15_encounters.lua` (`61 passed, 0 failed`); all **20 test suites green** (`8,510+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.16 — 2026-12-25 (P14: Romance Roster Voice Expansion — 66/68/32 Famous Heroes)
 - Expanded `data/dialogue_hooks.lua` `FAMOUS`: 32 → **66** distinct historical heroes (+102 unique lines, 0 orphans vs `data/generals.lua`).
 - Expanded `data/emergent_lines.lua` `FAMOUS`: 42 → **68** distinct historical heroes (0 orphans vs `data/generals.lua`).

@@ -748,4 +748,107 @@ return {
       { label = "병력을 증강해 대비한다", effect = { troops = 600, defense = 3 } },
     },
   },
+  -- P15 pairwise encounter dialogues (45..50 -> total 50 dialogues)
+  {
+    id = "dlg_pair_guanyu_zhangfei_01",
+    speaker = "관우",
+    listener = "장비",
+    context = "encounter",
+    min_year = 184, max_year = 225,
+    trait_cond = { axis = "principle", min = 65 },
+    title = "도원의 형제",
+    lines = {
+      { speaker = "장비", text = "둘째 형님! 오늘 밤엔 술 한 잔 나누며 몸 좀 풀지요!" },
+      { speaker = "관우", text = "익덕아, 성문을 먼저 살핀 뒤에 한 잔만 기울이자꾸나." },
+    },
+    choices = {
+      { label = "형제의 우애를 다진다", effect = { relation = 15, loyalty = 2 } },
+      { label = "군율을 먼저 점검한다", effect = { defense = 4 } },
+    },
+  },
+  {
+    id = "dlg_pair_liubei_caocao_01",
+    speaker = "조조",
+    listener = "유비",
+    context = "encounter",
+    min_year = 190, max_year = 220,
+    trait_cond = { axis = "dominance", min = 65 },
+    title = "청매론",
+    lines = {
+      { speaker = "조조", text = "천하의 영웅을 꼽자면 오직 그대와 나뿐이오." },
+      { speaker = "유비", text = "과찬이십니다. 천둥 소리에도 놀라는 몸일 뿐이지요." },
+    },
+    choices = {
+      { label = "조용히 발톱을 감춘다", effect = { loyalty = 2, defense = 3 } },
+      { label = "기개를 당당히 드러낸다", effect = { troops = 400 } },
+    },
+  },
+  {
+    id = "dlg_pair_zhuge_zhouyu_01",
+    speaker = "제갈량",
+    listener = "주유",
+    context = "encounter",
+    min_year = 195, max_year = 215,
+    trait_cond = { axis = "cold", min = 70 },
+    title = "장강의 지략 대결",
+    lines = {
+      { speaker = "주유", text = "조조의 백만 수군을 어찌 깨뜨릴 수 있겠소?" },
+      { speaker = "제갈량", text = "동남풍이 부는 밤, 화공 하나면 족하옵니다." },
+    },
+    choices = {
+      { label = "화공을 함께 준비한다", effect = { troops = 500, relation = 10 } },
+      { label = "독자적 방어선을 굳힌다", effect = { defense = 5 } },
+    },
+  },
+  {
+    id = "dlg_pair_simayi_zhuge_01",
+    speaker = "사마의",
+    listener = "제갈량",
+    context = "battle",
+    min_year = 215, max_year = 240,
+    trait_cond = { axis = "suspicion", min = 70 },
+    title = "오장원의 시선",
+    lines = {
+      { speaker = "제갈량", text = "중달은 끝내 성문 밖으로 나오지 않는군요." },
+      { speaker = "사마의", text = "지치지 않고 버티는 자가 마지막에 웃는 법이오." },
+    },
+    choices = {
+      { label = "지구전으로 맞선다", effect = { defense = 5, food = 300 } },
+      { label = "총공세를 준비한다", effect = { troops = 500 } },
+    },
+  },
+  {
+    id = "dlg_pair_lubu_zhangfei_01",
+    speaker = "여포",
+    listener = "장비",
+    context = "battle",
+    min_year = 189, max_year = 205,
+    trait_cond = { axis = "daring", min = 75 },
+    title = "호뢰관의 대결",
+    lines = {
+      { speaker = "장비", text = "여포 네놈! 오늘 내 장팔사모의 맛을 보아라!" },
+      { speaker = "여포", text = "오랜만에 제법 버틸 만한 상대를 만났구나!" },
+    },
+    choices = {
+      { label = "정면으로 기세를 겨룬다", effect = { troops = 500, loyalty = 2 } },
+      { label = "진형을 유지하며 엄호한다", effect = { defense = 4 } },
+    },
+  },
+  {
+    id = "dlg_pair_sunce_zhouyu_01",
+    speaker = "손책",
+    listener = "주유",
+    context = "encounter",
+    min_year = 191, max_year = 205,
+    trait_cond = { axis = "social", min = 65 },
+    title = "강동의 쌍벽",
+    lines = {
+      { speaker = "손책", text = "공근, 우리 둘이 힘을 합치면 강동은 물론 천하도 두렵지 않다!" },
+      { speaker = "주유", text = "형제의 뜻을 따라 끝까지 보좌하겠습니다." },
+    },
+    choices = {
+      { label = "동맹과 우의를 다진다", effect = { relation = 15, loyalty = 2 } },
+      { label = "수군을 확충한다", effect = { troops = 450 } },
+    },
+  },
 }

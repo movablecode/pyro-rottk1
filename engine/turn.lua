@@ -123,6 +123,8 @@ function M.end_turn(st)
   if okpol2 and pol2.tick_turn then pol2.tick_turn(st) end
   local okeco, eco = pcall(require, "engine.economy")
   if okeco and eco.tick_turn then eco.tick_turn(st) end
+  local okenc, enc = pcall(require, "engine.encounters")
+  if okenc and enc.tick_turn then enc.tick_turn(st) end
   local okemg, emg = pcall(require, "engine.emergent")
   if okemg and emg.tick_turn then emg.tick_turn(st) end
   local okb2, bd = pcall(require, "engine.bonds")
