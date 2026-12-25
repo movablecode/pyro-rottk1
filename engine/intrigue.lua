@@ -133,7 +133,7 @@ function M.eval_plots(st)
   local imp_cache = {}
   local plots = {}
   for _, g in ipairs(st.generals) do
-    if g.faction_id and g.city_id then
+    if g.alive ~= false and g.faction_id and g.city_id then
       local f = state.get_faction(st, g.faction_id)
       local is_ruler = f and f.ruler_id == g.id
       if not is_ruler then

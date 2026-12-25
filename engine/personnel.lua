@@ -17,7 +17,7 @@ end
 function M.free_officers(st, city_id)
   local out = {}
   for _, g in ipairs(st.generals) do
-    if g.city_id == city_id and g.faction_id == nil then
+    if g.alive ~= false and g.city_id == city_id and g.faction_id == nil then
       out[#out + 1] = g
     end
   end
@@ -70,7 +70,7 @@ function M.tick(st)
   local leg_cache = {}
 
   for _, g in ipairs(st.generals) do
-    if g.faction_id then
+    if g.alive ~= false and g.faction_id then
       local f = state.get_faction(st, g.faction_id)
       if f and f.ruler_id ~= g.id then
         local leg = leg_cache[g.faction_id]

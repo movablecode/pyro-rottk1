@@ -74,7 +74,7 @@ end
 local function pick_peer(st, g)
   local peers = {}
   for _, other in ipairs(st.generals or {}) do
-    if other.id ~= g.id and other.faction_id == g.faction_id and other.city_id == g.city_id then
+    if other.alive ~= false and other.id ~= g.id and other.faction_id == g.faction_id and other.city_id == g.city_id then
       peers[#peers + 1] = other
     end
   end
@@ -156,7 +156,7 @@ function M.tick_turn(st)
 
   local active_generals = {}
   for _, g in ipairs(st.generals) do
-    if g.faction_id and g.city_id then
+    if g.alive ~= false and g.faction_id and g.city_id then
       active_generals[#active_generals + 1] = g
     end
   end

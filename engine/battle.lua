@@ -157,7 +157,7 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
       local fallback_city = state.faction_cities(st, old_defender)[1]
       local defectors = {}
       for _, g in ipairs(st.generals) do
-        if g.city_id == to_c.id and g.faction_id == old_defender then
+        if g.alive ~= false and g.city_id == to_c.id and g.faction_id == old_defender then
           if fallback_city and st.rng:float() < 0.70 then
             g.city_id = fallback_city.id
           else

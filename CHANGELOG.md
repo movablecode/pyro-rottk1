@@ -1,5 +1,20 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.66 — 2026-12-25 (P67/P68a: Dead-Officer Guards Across 4 Engine Modules & Narrative 564/432/580)
+- **Bug Fixes (`g.alive ~= false` guards across 4 engine modules)**:
+  - `engine/battle.lua`: post-capture defending general dispersion now skips dead officers (previously could disperse/capture/defect dead defenders).
+  - `engine/intrigue.lua`: `eval_plots` now skips dead officers (previously could appear in `st.active_plots`).
+  - `engine/emergent.lua`: `pick_peer` and `tick_turn` now skip dead officers (previously could trigger emergent events & peer scenes).
+  - `engine/personnel.lua`: `free_officers` and `tick` now skip dead officers (previously could be recruited or drift/defect).
+- Added `tests/run_p67_late_era_audit.lua` (**71st suite**, `10 passed, 0 failed`): confirms `s220`/`s234` `ideas=12` is exact (`2 AI factions × 6/6`), verifies dead-officer plot/battle guards.
+- Added `tests/run_p68_alive_audit.lua` (**72nd suite**, `10 passed, 0 failed`): verifies zero dead officers in new assignments, encounters, emergent events, recruitment pools, or active plots over 60 turns on `s208`/`s220`.
+- Expanded authentic historical narrative content (`9,433` strings clean, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 548 → **564** pairs (distinct **160**, `run_p15_encounters`: **1,167 passed**).
+  - `data/novel_events.lua`: 416 → **432** scenes (distinct **118**, `run_p3_novel`: **3,909 passed**).
+  - `data/dialogues.lua`: 564 → **580** dialogues (distinct **131**, `run_p2_dialogue`: **4,649 passed**).
+- Updated `README.md` with **72** test suites and **564 / 432 / 580** narrative counts.
+- All **72 test suites green** (`19,468+` checks, 0 failed). Determinism (`run_p41_determinism`: 21 passed exact match) & strictly read-only traits.
+
 ## v0.122.65 — 2026-12-25 (P63–P65: 70th Test Suite, 400 Novel Scenes Milestone & Dead-Ruler Succession Fix)
 - **Bug Fix (`engine/intrigue.lua`, `engine/lifecycle.lua`)**: Fixed two compounding late-era dead-ruler bugs caught by the 70th test suite (`s220` `shu` `g002`, `s234` `shu` `g002` & `wei` `g014`):
   - `engine/intrigue.lua` (`handle_succession`): added `and g.alive ~= false` so succession can never elect an already-dead officer whose `faction_id` is still set.
