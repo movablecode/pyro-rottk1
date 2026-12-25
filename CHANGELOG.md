@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.44 — 2026-12-25 (P42: Full Tactical Combat E2E & Narrative 224/168/240)
+- Added `tests/run_p42_tactics_e2e.lua` (`20 passed, 0 failed`): full `s190` tactical combat E2E covering manual flow (`6 → Enter → render → 1..5 → Tab → move → attack → Space AI → Escape`), auto-resolve (`6 → A`), `emergent_log` post-battle hook, `stats.battles`, and 100% read-only traits.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 216 → **224** iconic pairs (`run_p15_encounters`: **487 passed**).
+  - `data/novel_events.lua`: 162 → **168** scenes (`run_p3_novel`: **1,533 passed**).
+  - `data/dialogues.lua`: 232 → **240** dialogues (`run_p2_dialogue`: **1,929 passed**).
+- All **48 test suites green** (`13,213+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.43 — 2026-12-25 (P41: Strict Same-Seed Determinism Audit & Narrative 216/162/232)
 - Added `tests/run_p41_determinism.lua` (`21 passed, 0 failed`): two independent 20-turn runs with `seed=20261225` across `s184`, `s190`, `s208` achieve **exact match** on `stats`, every city (`faction_id`/`gold`/`food`/`troops`), log lengths, alive officers & `age` sums, imperial legitimacy, unlocked ideas, and 100% read-only traits.
 - Expanded narrative content (zero orphans, zero trait mutations):

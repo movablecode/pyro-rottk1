@@ -2596,4 +2596,100 @@ return {
       { label = "수군과 방어선을 굳힌다", effect = { defense = 8, order = 5 } },
     },
   },
+  {
+    id = "nov_liubei_jianning_peace",
+    title = "익주 남부의 안정",
+    min_year = 216, max_year = 222,
+    required_generals = { "유비", "조운" },
+    speaker = "조운",
+    listener = "유비",
+    lines = {
+      { speaker = "조운", text = "변방 마을까지 도로와 수로가 닿으니 백성들이 기뻐하고 있습니다." },
+      { speaker = "유비", text = "먼 땅의 백성까지 보살필 때 비로소 큰 나라라 할 수 있소." },
+    },
+    choices = {
+      { label = "민생과 질서를 한층 높인다", effect = { order = 8, food = 700 } },
+      { label = "국방과 도로를 보강한다", effect = { defense = 7, gold = 500 } },
+    },
+  },
+  {
+    id = "nov_caocao_xudu_harvest",
+    title = "허창의 가을 수확",
+    min_year = 202, max_year = 207,
+    required_generals = { "조조", "순욱" },
+    speaker = "순욱",
+    listener = "조조",
+    lines = {
+      { speaker = "순욱", text = "둔전이 자리 잡으니 조정과 백성이 모두 넉넉한 가을을 맞았습니다." },
+      { speaker = "조조", text = "문약의 세심한 행정 덕분에 북방의 뿌리가 단단해졌소." },
+    },
+    choices = {
+      { label = "국고와 식량을 크게 비축한다", effect = { gold = 750, food = 750 } },
+      { label = "병력과 사기를 강화한다", effect = { troops = 750, loyalty = 5 } },
+    },
+  },
+  {
+    id = "nov_sunquan_chaisang_watch",
+    title = "시상의 수군 열병",
+    min_year = 208, max_year = 214,
+    required_generals = { "손권", "주유" },
+    speaker = "주유",
+    listener = "손권",
+    lines = {
+      { speaker = "주유", text = "조류에 맞춘 진형 전환이 이제는 한 몸처럼 매끄럽습니다." },
+      { speaker = "손권", text = "강동의 물길을 지키는 한 천하는 결코 우리를 얕보지 못할 것이오." },
+    },
+    choices = {
+      { label = "수군 정예와 사기를 높인다", effect = { troops = 850, loyalty = 5 } },
+      { label = "화공 물자와 방비를 갖춘다", effect = { gold = 650, defense = 6 } },
+    },
+  },
+  {
+    id = "nov_zhuge_qi_shan_camp",
+    title = "기산의 정갈한 진영",
+    min_year = 229, max_year = 234,
+    required_generals = { "제갈량", "강유" },
+    speaker = "제갈량",
+    listener = "강유",
+    lines = {
+      { speaker = "제갈량", text = "퇴각할 때도 깃발과 진형을 잃지 않는 것이 강군의 증명입니다." },
+      { speaker = "강유", text = "승상의 엄정한 군율을 가슴 깊이 새기고 따르겠습니다." },
+    },
+    choices = {
+      { label = "방어 진영과 보급을 굳힌다", effect = { defense = 8, food = 650 } },
+      { label = "정예 군세를 조련한다", effect = { troops = 800, order = 4 } },
+    },
+  },
+  {
+    id = "nov_sima_luoyang_reform",
+    title = "낙양의 법도 정비",
+    min_year = 242, max_year = 250,
+    required_generals = { "사마의", "사마사" },
+    speaker = "사마사",
+    listener = "사마의",
+    lines = {
+      { speaker = "사마사", text = "지방의 세수와 군량 보고가 이제 한눈에 들어오도록 정돈되었습니다." },
+      { speaker = "사마의", text = "소리 없이 기틀을 굳히는 것이 가장 오래가는 힘이다." },
+    },
+    choices = {
+      { label = "치안과 국고를 크게 확충한다", effect = { order = 8, gold = 750 } },
+      { label = "국경 수비와 병력을 다진다", effect = { defense = 7, troops = 700 } },
+    },
+  },
+  {
+    id = "nov_luxun_jiangling_autumn",
+    title = "형주의 고요한 가을",
+    min_year = 224, max_year = 234,
+    required_generals = { "육손", "여몽" },
+    speaker = "여몽",
+    listener = "육손",
+    lines = {
+      { speaker = "여몽", text = "지키는 일은 빼앗는 일보다 훨씬 더 긴 인내가 필요합니다." },
+      { speaker = "육손", text = "선배님의 당부를 따라 백성과 수군을 함께 돌보겠습니다." },
+    },
+    choices = {
+      { label = "민생과 방비를 함께 굳힌다", effect = { order = 7, defense = 7 } },
+      { label = "교역과 국고를 키운다", effect = { gold = 750, food = 500 } },
+    },
+  },
 }

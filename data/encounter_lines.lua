@@ -1769,6 +1769,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("마초", "서황")] = {
+    title = "기병과 규율",
+    kind = "spar",
+    lines = {
+      { speaker = "마초", text = "철기의 돌격을 막아 낼 진형이 있느냐!" },
+      { speaker = "서황", text = "규율은 어떤 폭풍에도 흔들리지 않습니다." },
+    },
+  },
+  [pair_key("마초", "조인")] = {
+    title = "서량과 번성",
+    kind = "power_clash",
+    lines = {
+      { speaker = "마초", text = "네 성문도 내 창끝을 오래 버티진 못할 것이다." },
+      { speaker = "조인", text = "번성의 깃발은 그리 쉽게 내려오지 않는다." },
+    },
+  },
+  [pair_key("마초", "장합")] = {
+    title = "바람 같은 창술",
+    kind = "spar",
+    lines = {
+      { speaker = "마초", text = "빠른 기동이 누군지 오늘 겨루어 보자!" },
+      { speaker = "장합", text = "지형을 타는 법을 일러 드리겠습니다." },
+    },
+  },
+  [pair_key("마초", "하후돈")] = {
+    title = "거친 기백의 충돌",
+    kind = "spar",
+    lines = {
+      { speaker = "마초", text = "서량의 바람을 정면으로 받아 보아라!" },
+      { speaker = "하후돈", text = "조조의 선봉이 쉽게 물러설 것 같으냐!" },
+    },
+  },
+  [pair_key("마초", "전위")] = {
+    title = "질주와 괴력",
+    kind = "spar",
+    lines = {
+      { speaker = "마초", text = "말 위에서 내려와도 내 창은 빠르다!" },
+      { speaker = "전위", text = "좋아, 어디 한번 힘껏 부딪혀 보자!" },
+    },
+  },
+  [pair_key("마초", "곽가")] = {
+    title = "기병과 속전",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "마초", text = "기동력은 빠르나 보급선까지 살피는 법을 잊지 마시오." },
+      { speaker = "곽가", text = "한 번의 결단이 긴 세월을 아끼는 법이지요." },
+    },
+  },
+  [pair_key("마초", "순욱")] = {
+    title = "서량의 예우",
+    kind = "banquet",
+    lines = {
+      { speaker = "마초", text = "변방에서 자랐으나 대의의 무게만큼은 잘 알고 있소." },
+      { speaker = "순욱", text = "그 곧은 뜻이 난세를 밝힐 큰 힘입니다." },
+    },
+  },
+  [pair_key("마초", "가후")] = {
+    title = "서량의 두 거목",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "마초", text = "가문의 원한과 앞날의 안위를 함께 헤아려야 할 때요." },
+      { speaker = "가후", text = "가장 차분한 수가 결국 가장 먼 길을 엽니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
