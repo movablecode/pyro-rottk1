@@ -1,5 +1,10 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.10 — 2026-12-25 (P9: Trait-Driven Emergent Actions & Spontaneous Lines)
+- Added `data/emergent_lines.lua` (6 MBTI-axis pools + famous character spontaneous lines with `line`/`followup`/`action_label`).
+- Added `engine/emergent.lua` (`action_weight`, `pick_axis`, `tick_turn`, `events_since`) wired into `engine/init.lua` and `engine/turn.lua`. Deterministic seeded RNG, save/load compatible (`emergent_log`), and **strictly read-only traits**.
+- Added `tests/run_p9_emergent.lua` (`35 passed, 0 failed`); all 12 test suites green.
+
 ## v0.122.9 — 2026-12-25 (P8: Relations & Officer Bio Views + Input Wiring)
 - Wired `relations` (`R`) and `bio` (`B`) views in `src/input.lua` with officer wrap navigation, cross-navigation (`Enter`/`R`), and `Escape` return to `map`.
 - Updated `data/traits.lua` and `tests/run_p1_traits.lua` preset refinements; added `tests/run_p8_ui.lua` (`17 passed, 0 failed`) and `tests/run_p7_economy.lua`.

@@ -34,6 +34,8 @@ local ok_pold, policy_data = pcall(require, "data.policies")
 local ok_pol2, policy = pcall(require, "engine.policy")
 local ok_eco, economy = pcall(require, "engine.economy")
 local ok_gds, goods = pcall(require, "data.goods")
+local ok_emg, emergent = pcall(require, "engine.emergent")
+local ok_emgl, emergent_lines = pcall(require, "data.emergent_lines")
 
 local M = {
   version = "0.1.0",
@@ -71,6 +73,8 @@ local M = {
   policy = (ok_pol2 and type(policy) == "table") and policy or nil,
   economy = (ok_eco and type(economy) == "table") and economy or nil,
   goods = (ok_gds and type(goods) == "table") and goods or nil,
+  emergent = (ok_emg and type(emergent) == "table") and emergent or nil,
+  emergent_lines = (ok_emgl and type(emergent_lines) == "table") and emergent_lines or nil,
 }
 
 function M.new(opts)
