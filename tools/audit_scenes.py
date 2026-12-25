@@ -55,6 +55,7 @@ def read_mapped_keys(path):
         "M.DOMESTIC_SCENES": 0,
         "M.EMERGENT_SCENES": 0,
         "M.TITLES": 0,
+        "M.BLURBS": 0,
     }
     if not os.path.isfile(path):
         return mapped, event_count, counts
@@ -80,7 +81,7 @@ def read_mapped_keys(path):
                 continue
             if section in counts:
                 counts[section] += 1
-            if section != "M.TITLES":
+            if section not in ("M.TITLES", "M.BLURBS"):
                 event_count += 1
                 mapped.add(m.group(1))
     return mapped, event_count, counts
