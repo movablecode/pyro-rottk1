@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.74 — 2026-12-25 (P76: 80th Test Suite & 700 Encounter Pairs Milestone — 700/564/716!)
+- **700 Encounter Pairs Milestone!** (**`total_texts = 11,809`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 680 → **700** pairs (**700 PAIRS MILESTONE!**, distinct **160**, `run_p15_encounters`: **1,439 passed**).
+  - `data/novel_events.lua`: 548 → **564** scenes (distinct **119**, `run_p3_novel`: **5,213 passed**).
+  - `data/dialogues.lua`: 700 → **716** dialogues (distinct **131**, `run_p2_dialogue`: **5,969 passed**).
+- Added `tests/run_p76_imperial_audit.lua` (**80th test suite milestone!**, `47 passed, 0 failed`): verifies `compute_authority`, `get_legitimacy`/`adjust_legitimacy` clamping (`0..100`), `diplomacy_mod` (`-15..+15`), `rebel_risk_mod`, `can_claim`/`claim` rejections & double-claim guard, exact save/load round-trip, P47 AI `stab=0` recovery, and 100% read-only traits.
+- Updated `README.md` with **80** test suites and **700 / 564 / 716** narrative counts.
+- All **80 test suites green** (`22,525+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.73 — 2026-12-25 (P75: 700 Dialogues Milestone, EU4 Ideas Audit & 680/548/700)
 - **700 Dialogues Milestone!** (**`total_texts = 11,509`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
   - `data/dialogues.lua`: 680 → **700** dialogues (**700 DIALOGUES MILESTONE!**, distinct **131**, `run_p2_dialogue`: **5,809 passed**).
