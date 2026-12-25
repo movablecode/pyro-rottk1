@@ -1,5 +1,10 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.8 — 2026-12-25 (Expanded Historical Character Roster: 129/129 Presets Active)
+- Mapped all 96 remaining curated historical Romance characters from `data/traits.lua` `FAMOUS` into faction-matched slots in `data/generals.lua` (preserving all `id`, `faction_id`, `city_id`, and 64×64 `portrait_id` mappings; `dups=0`).
+- **129/129** `FAMOUS` 6-axis MBTI personality presets are now live in-game (`unmatched=0`), with 399 procedural officers using seeded fixed traits.
+- Verified all 10 test suites green.
+
 ## v0.122.7 — 2026-12-25 (MBTI 6-Axis Read-Only Personality Traits)
 - Replaced the 6 personality axes in `data/traits.lua` and `engine/personality.lua` with MBTI-style trait axes completely decoupled from abilities: `social`(사교: 외향↔내향), `daring`(대담: 모험↔신중), `cold`(냉철: 이성↔감정), `principle`(원칙: 원칙↔기회주의), `dominance`(지배욕: 권력↔복종), `suspicion`(의심: 의심↔신뢰).
 - **Read-only traits during gameplay**: `drift_turn` is now a no-op, zero `personality.adjust` callers exist in game logic, and dialogue/novel event choices only modify loyalty/resources/relations.
