@@ -1022,6 +1022,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("법정", "가후")] = {
+    title = "날카로운 지략가",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "법정", text = "적의 틈을 보는 눈이 서로 닮았구려." },
+      { speaker = "가후", text = "앞에 나서지 않고 뒤에서 판을 흔드는 법이지요." },
+    },
+  },
+  [pair_key("서서", "순욱")] = {
+    title = "선비의 품격",
+    kind = "banquet",
+    lines = {
+      { speaker = "서서", text = "어지러운 세상에서도 지킬 예의와 양심이 있습니다." },
+      { speaker = "순욱", text = "뜻을 굽히지 않는 선비의 마음이 곧 나라의 뿌리요." },
+    },
+  },
+  [pair_key("강유", "육손")] = {
+    title = "다음 세대의 기둥",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "강유", text = "선대의 큰 뜻을 이어 끝까지 싸울 뿐입니다." },
+      { speaker = "육손", text = "형세를 읽고 참을 줄 아는 자가 끝내 남습니다." },
+    },
+  },
+  [pair_key("마초", "허저")] = {
+    title = "알몸의 격투",
+    kind = "spar",
+    lines = {
+      { speaker = "마초", text = "갑옷까지 벗어던졌으니 이제 순수한 힘과 창술의 승부다!" },
+      { speaker = "허저", text = "호후 허저가 한 발짝이라도 물러설 줄 아느냐!" },
+    },
+  },
+  [pair_key("황충", "장료")] = {
+    title = "백발과 합비의 호랑이",
+    kind = "spar",
+    lines = {
+      { speaker = "황충", text = "시위를 당기는 소리만으로도 적진을 떨게 하겠소." },
+      { speaker = "장료", text = "노장군의 예리한 기운이 대단하구려!" },
+    },
+  },
+  [pair_key("위연", "조인")] = {
+    title = "공격과 수비의 충돌",
+    kind = "power_clash",
+    lines = {
+      { speaker = "위연", text = "아무리 두꺼운 성벽도 정면에서 뚫어 보이겠다!" },
+      { speaker = "조인", text = "번성에서 배운 방패가 그리 쉽게 깨질 줄 아느냐." },
+    },
+  },
+  [pair_key("방통", "순욱")] = {
+    title = "왕좌와 기책",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "방통", text = "난세에는 정석만으로 풀리지 않는 매듭이 있습니다." },
+      { speaker = "순욱", text = "그럼에도 대의의 뿌리만큼은 흔들어선 안 됩니다." },
+    },
+  },
+  [pair_key("서서", "곽가")] = {
+    title = "정면과 기습",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "서서", text = "진법은 사람을 살리는 그물이어야 합니다." },
+      { speaker = "곽가", text = "승부는 결국 적의 계산을 깨뜨리는 순간에 갈립니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

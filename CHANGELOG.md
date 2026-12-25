@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.33 — 2026-12-25 (P31: AI War Pacing Fix & 100+ Novel Scenes Milestone)
+- Fixed AI war pacing deadlock (`battles/turn=0.00` across `s184`/`s190`/`s208`) in `engine/ai_policy.lua` and `engine/ai.lua`:
+  - Relaxed `threat > 1.6` hard veto from `1.8` to `clamp(1.45 + tend.ratio_delta, 1.25, 1.75)` and aligned `attack` utility score with actual `send / def_eff` ratio (`0.60` commitment).
+  - 10-turn `battles/turn`: `s184` `0.00 → 3.09`, `s190` `0.00 → 3.36`, `s208` `0.00 → 2.55` (15-turn: `41 / 50 / 39` battles, all living factions intact).
+- **100+ novel scenes milestone** & narrative expansion (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 124 → **132** iconic pairs.
+  - `data/novel_events.lua`: 96 → **102** scenes.
+  - `data/dialogues.lua`: 144 → **152** dialogues.
+- Added `tests/run_p31_ai_war.lua` (`16 passed, 0 failed`); all **37 test suites green** (`11,448+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.32 — 2026-12-25 (P30: AI Faction Tendencies, 10-Turn Balance Audit & Narrative 124/96/144)
 - Upgraded AI decision-making in `engine/ai_policy.lua` and `engine/ai.lua` with bounded `faction_tendency(st, fid)` reading `foreign_policy.profile` (`aggression`), `imperial.get_legitimacy`, and `ideas.modifiers` (`atk_mult`) to adjust attack ratio thresholds (`ratio_delta`), `attack_mult`, and `domestic_mult` (strictly read-only traits).
 - Added `tests/run_p30_ai_balance.lua` (`18 passed, 0 failed`): leader/legitimacy/idea differentiation + 10-turn balance audit across `s184`/`s190`/`s208`.

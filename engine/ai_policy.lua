@@ -204,12 +204,13 @@ function M.wants_attack(st, faction_id, city, target)
   local threat = M.threat_of(st, faction_id)
   if threat > 1.6 then
     local ratio = city.troops / math.max(1, target.troops)
-    if ratio < 1.8 then return false end
+    local threat_need = clamp(1.45 + tend.ratio_delta, 1.25, 1.75)
+    if ratio < threat_need then return false end
   end
   -- M16/M17: keep a reserve and require a difficulty-dependent edge (adjusted by P30 tendency)
   if city.troops < (prof.min_troops or 4000) then return false end
   local ratio = city.troops / math.max(1, target.troops)
-  local need_ratio = clamp((prof.attack_ratio or 1.25) + tend.ratio_delta, 0.85, 2.00)
+  local need_ratio = clamp((prof.attack_ratio or 1.25) + tend.ratio_delta, 0.95, 1.90)
   if ratio < need_ratio then return false end
   return true
 end

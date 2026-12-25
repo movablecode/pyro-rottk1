@@ -1540,4 +1540,100 @@ return {
       { label = "북방 수비와 군량을 다진다", effect = { defense = 7, food = 600 } },
     },
   },
+  {
+    id = "nov_caocao_guan_du_grain",
+    title = "오소 기습의 결단",
+    min_year = 200, max_year = 202,
+    required_generals = { "조조", "장합" },
+    speaker = "조조",
+    listener = "장합",
+    lines = {
+      { speaker = "조조", text = "허유의 제보로 원소군의 군량 창고가 오소에 있음을 알았소!" },
+      { speaker = "장합", text = "주공께서 기민히 결단하시면 전세는 하룻밤 새 뒤집힐 것입니다!" },
+    },
+    choices = {
+      { label = "오소를 기습해 군량을 불태운다", effect = { gold = 700, troops = 700 } },
+      { label = "본영 방비를 다지며 대비한다", effect = { defense = 8, food = 500 } },
+    },
+  },
+  {
+    id = "nov_liubei_jingzhou_flight",
+    title = "백성과 함께 건넌 강",
+    min_year = 207, max_year = 210,
+    required_generals = { "유비", "조운" },
+    speaker = "유비",
+    listener = "조운",
+    lines = {
+      { speaker = "유비", text = "추격군이 바짝 쫓아와도 나를 따르는 백성을 두고 갈 순 없소!" },
+      { speaker = "조운", text = "신이 후미를 단단히 막아 모두가 무사히 강을 건너게 하겠습니다." },
+    },
+    choices = {
+      { label = "민심을 지켜 천하의 신망을 얻는다", effect = { order = 8, loyalty = 6 } },
+      { label = "신속히 병력을 재집결한다", effect = { troops = 800, food = 400 } },
+    },
+  },
+  {
+    id = "nov_sunquan_hefei_gate",
+    title = "합비의 붉은 밤",
+    min_year = 214, max_year = 218,
+    required_generals = { "손권", "감녕" },
+    speaker = "감녕",
+    listener = "손권",
+    lines = {
+      { speaker = "감녕", text = "정예 백 명으로 조조의 본영을 흔들어 강동의 기개를 보이겠습니다!" },
+      { speaker = "손권", text = "그대들이 무사히 돌아오니 십만 대군보다 더 든든하구려!" },
+    },
+    choices = {
+      { label = "야습 전과로 사기를 드높인다", effect = { troops = 800, loyalty = 5 } },
+      { label = "수군 보급선을 굳건히 한다", effect = { food = 600, defense = 6 } },
+    },
+  },
+  {
+    id = "nov_zhuge_wuzhang_rain",
+    title = "상방곡의 빗줄기",
+    min_year = 233, max_year = 235,
+    required_generals = { "제갈량", "사마의" },
+    speaker = "제갈량",
+    listener = "사마의",
+    lines = {
+      { speaker = "제갈량", text = "계책은 사람이 꾸미되, 이루는 것은 하늘에 달렸구나!" },
+      { speaker = "사마의", text = "폭우가 불길을 껐다! 진영을 수습해 다시 버티어라!" },
+    },
+    choices = {
+      { label = "군비를 정비해 다음 기회를 노린다", effect = { food = 700, defense = 6 } },
+      { label = "신속한 역공으로 압박한다", effect = { troops = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_guanyu_fancheng_siege",
+    title = "번성 수비전의 기세",
+    min_year = 218, max_year = 221,
+    required_generals = { "관우", "조인" },
+    speaker = "관우",
+    listener = "조인",
+    lines = {
+      { speaker = "관우", text = "형주 북상군이 번성을 에워쌌으니 중원의 문턱이 눈앞이다!" },
+      { speaker = "조인", text = "성의 마지막 화살이 떨어질 때까지 깃발은 내려오지 않는다!" },
+    },
+    choices = {
+      { label = "공성 압박을 더욱 높인다", effect = { troops = 850, gold = 400 } },
+      { label = "장기 포위와 보급을 다진다", effect = { food = 700, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_dengai_chengdu_entry",
+    title = "성도 입성의 순간",
+    min_year = 262, max_year = 265,
+    required_generals = { "등애", "강유" },
+    speaker = "등애",
+    listener = "강유",
+    lines = {
+      { speaker = "등애", text = "험난한 음평 산맥을 넘어 마침내 성도 앞까지 도달했다!" },
+      { speaker = "강유", text = "촉의 이름이 여기서 멈추더라도 그 뜻은 역사에 남을 것이다." },
+    },
+    choices = {
+      { label = "항복을 받아 민심을 안정시킨다", effect = { order = 8, food = 600 } },
+      { label = "정예 병력을 정비해 치안을 굳힌다", effect = { troops = 700, defense = 6 } },
+    },
+  },
 }
