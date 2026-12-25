@@ -6318,6 +6318,167 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("유언", "유표")] = {
+    title = "난세에 고른 두 주목",
+    kind = "banquet",
+    lines = {
+      { speaker = "유언", text = "형주와 익주가 산과 강으로 이어지니 평온을 지키기 좋구려." },
+      { speaker = "유표", text = "서로의 강산을 지키는 뜻이 같다면 백성도 안심할 것입니다." },
+    },
+  },
+  [pair_key("유언", "엄안")] = {
+    title = "익주 산길을 맡긴 원로",
+    kind = "banquet",
+    lines = {
+      { speaker = "유언", text = "촉의 험한 관문은 장군처럼 굳센 이에게 맡겨야 안심이 되네." },
+      { speaker = "엄안", text = "이 늙은이의 기개가 다할 때까지 파군의 문을 지키겠습니다." },
+    },
+  },
+  [pair_key("축융", "마초")] = {
+    title = "서량의 창과 남만의 비도",
+    kind = "spar",
+    lines = {
+      { speaker = "축융", text = "거친 바람을 타고 온 사내라더니 창끝이 매섭군!" },
+      { speaker = "마초", text = "남만 여걸의 기세 역시 서량의 호걸 못지않소!" },
+    },
+  },
+  [pair_key("축융", "황충")] = {
+    title = "백발의 활과 남만의 비도",
+    kind = "spar",
+    lines = {
+      { speaker = "축융", text = "어르신의 화살이 내 비도만큼이나 빠르고 정확하군!" },
+      { speaker = "황충", text = "남만 여장군의 호방한 솜씨에 어깨가 절로 펴지오!" },
+    },
+  },
+  [pair_key("유기", "관우")] = {
+    title = "강하를 지켜 준 의리",
+    kind = "banquet",
+    lines = {
+      { speaker = "유기", text = "거친 파도 속에서도 저를 버리지 않아 주셔서 고맙습니다." },
+      { speaker = "관우", text = "공자의 어진 마음을 지키는 것이 아군의 도리이지요." },
+    },
+  },
+  [pair_key("유기", "장비")] = {
+    title = "형주의 따뜻한 위안",
+    kind = "banquet",
+    lines = {
+      { speaker = "유기", text = "호방한 장군의 웃음이 불안하던 마음을 단숨에 풀어 줍니다." },
+      { speaker = "장비", text = "걱정 마시오! 강하의 문은 우리가 단단히 막아 두겠소!" },
+    },
+  },
+  [pair_key("황조", "감녕")] = {
+    title = "강하의 묵은 앙금",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "황조", text = "옛날의 기세는 인정하나 강하의 물길은 호락호락하지 않소." },
+      { speaker = "감녕", text = "그 묵직한 방패를 뚫을 날을 오래도록 기다렸소!" },
+    },
+  },
+  [pair_key("양수", "순욱")] = {
+    title = "예법과 재주를 둔 문답",
+    kind = "banquet",
+    lines = {
+      { speaker = "양수", text = "세상을 너무 빨리 읽어 버리면 마음이 고독해지더군요." },
+      { speaker = "순욱", text = "그래도 바른 길을 고요히 지키는 선비가 있어야 세상이 버팁니다." },
+    },
+  },
+  [pair_key("장제", "곽사")] = {
+    title = "서량 장수들의 거친 연대",
+    kind = "banquet",
+    lines = {
+      { speaker = "장제", text = "싸움이 길어질수록 병사들의 배를 채우는 일이 먼저이지." },
+      { speaker = "곽사", text = "맞소, 곳간과 말먹이가 비면 기병도 날개를 잃는 법이지." },
+    },
+  },
+  [pair_key("한복", "전풍")] = {
+    title = "기주에서 못다 나눈 직언",
+    kind = "banquet",
+    lines = {
+      { speaker = "한복", text = "그대의 곧은 말을 일찍 새겼다면 마음이 한결 가벼웠을 것이오." },
+      { speaker = "전풍", text = "지나간 일보다 백성이 온전히 남은 일을 더 귀하게 여기십시오." },
+    },
+  },
+  [pair_key("도겸", "장비")] = {
+    title = "서주를 지켜 준 호탕한 벗",
+    kind = "banquet",
+    lines = {
+      { speaker = "도겸", text = "성격은 거침없으나 백성을 아끼는 속마음이 따뜻하구려." },
+      { speaker = "장비", text = "어르신이 아끼는 서주 백성들은 우리가 끝까지 지켜 드리리다!" },
+    },
+  },
+  [pair_key("반장", "능통")] = {
+    title = "강동의 두 빠른 손",
+    kind = "spar",
+    lines = {
+      { speaker = "반장", text = "밤안개 속 매복이라면 누구에게도 뒤지지 않소!" },
+      { speaker = "능통", text = "물길 위 추격전으로 한 번 겨루어 보십시다!" },
+    },
+  },
+  [pair_key("문추", "고순")] = {
+    title = "하북과 함진영의 기백",
+    kind = "spar",
+    lines = {
+      { speaker = "문추", text = "단단한 방패진이라도 내 창끝을 오래 버티긴 어렵소!" },
+      { speaker = "고순", text = "그 거센 기세를 줄 세워 막아 내는 게 함진영이지요." },
+    },
+  },
+  [pair_key("장각", "화타")] = {
+    title = "백성의 아픔을 본 두 눈",
+    kind = "banquet",
+    lines = {
+      { speaker = "장각", text = "굶주리고 병든 백성들이 곳곳에서 쓰러지고 있소." },
+      { speaker = "화타", text = "세상을 바꾸기 전에 먼저 눈앞의 숨결 하나를 살려 내야지요." },
+    },
+  },
+  [pair_key("왕랑", "종요")] = {
+    title = "두 원로 서예가의 경세",
+    kind = "banquet",
+    lines = {
+      { speaker = "왕랑", text = "바른 글씨와 바른 법도가 나라의 기틀을 오래 지탱합니다." },
+      { speaker = "종요", text = "어르신의 정갈한 학문이 조정의 등불이 되어 주십니다." },
+    },
+  },
+  [pair_key("이각", "여포")] = {
+    title = "서량의 거친 두 호걸",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "이각", text = "힘이 센 놈이 먼저 밥그릇을 쥐는 게 난세의 법칙이지!" },
+      { speaker = "여포", text = "말만 앞세우다 내 방천화극을 잊지는 않았겠지?" },
+    },
+  },
+  [pair_key("하후패", "마대")] = {
+    title = "서방 산길의 새 동료",
+    kind = "banquet",
+    lines = {
+      { speaker = "하후패", text = "험한 길의 봉화와 수송로를 누구보다 잘 알고 있소." },
+      { speaker = "마대", text = "장군과 호흡을 맞추면 어떤 산맥도 가볍게 넘겠습니다." },
+    },
+  },
+  [pair_key("채모", "감녕")] = {
+    title = "장강 위 엇갈린 두 배",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "채모", text = "진형을 갖추지 않은 기습선은 큰 강에서 오래 버티지 못하오." },
+      { speaker = "감녕", text = "배짱 없이 묶어 둔 배들은 불꽃 하나에 재가 되는 법이지!" },
+    },
+  },
+  [pair_key("한수", "마초")] = {
+    title = "서량의 오래된 인연",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "한수", text = "젊은 혈기만으로 중원의 큰 판을 뒤집긴 어렵다." },
+      { speaker = "마초", text = "망설이며 타협하는 길은 내 창끝과 어울리지 않소!" },
+    },
+  },
+  [pair_key("사섭", "주유")] = {
+    title = "남방과 장강의 맑은 우호",
+    kind = "banquet",
+    lines = {
+      { speaker = "사섭", text = "평화로운 교역이 전쟁보다 훨씬 오래 남는 힘이 됩니다." },
+      { speaker = "주유", text = "교주의 안정 덕분에 강동의 수군도 마음을 놓습니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

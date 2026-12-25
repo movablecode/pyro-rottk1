@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.79 — 2026-12-25 (P82: 800 Encounter Pairs Milestone — 13.6k Strings & 36-Turn Balance Audit)
+- **800 ENCOUNTER PAIRS MILESTONE (`800 / 660 / 820`, `total_texts = 13,597`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 780 → **800** pairs (+20, **800 PAIRS MILESTONE!**, distinct **165**, `run_p15_encounters`: **1,639 passed**).
+  - `data/novel_events.lua`: 640 → **660** scenes (+20, distinct **131**, `run_p3_novel`: **6,173 passed**).
+  - `data/dialogues.lua`: 800 → **820** dialogues (+20, distinct **135**, `run_p2_dialogue`: **7,009 passed**).
+- **36-Turn Balance & AI Competitiveness Audit (`tests/run_p82_balance_audit.lua`, 86th suite, 22 passed, 0 failed)**:
+  - `s190` (`alive12=6`, `bat=120`, `cap=49`, `ally_t=51`, `emp=wei`, `ideas=28`, `loy=73.23`), `s200` (`alive12=6`, `bat=112`, `cap=48`, `emp=wu`, `ideas=25`, `loy=74.33`), `s208` (`alive12=5`, `bat=76`, `cap=30`, `ally_t=9`, `emp=wei`, `ideas=20`, `loy=75.32`), `s220` (`alive12=3`, `bat=58`, `cap=21`, `emp=wei`, `ideas=12`, `loy=75.08`).
+  - Zero NaN/negative resources, zero dead-ruler leaks, zero trait mutations across all 4 scenarios.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.78 — 2026-12-25 (P81: 800 Dialogues Milestone — 13.2k Strings & UI/Input Fuzz Audit)
 - **800 DIALOGUES MILESTONE (`780 / 640 / 800`, `total_texts = 13,237`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 756 → **780** pairs (+24, distinct **165**, `run_p15_encounters`: **1,599 passed**).
