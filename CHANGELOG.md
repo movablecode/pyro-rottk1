@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.65 — 2026-12-25 (P63–P65: 70th Test Suite, 400 Novel Scenes Milestone & Dead-Ruler Succession Fix)
+- **Bug Fix (`engine/intrigue.lua`, `engine/lifecycle.lua`)**: Fixed two compounding late-era dead-ruler bugs caught by the 70th test suite (`s220` `shu` `g002`, `s234` `shu` `g002` & `wei` `g014`):
+  - `engine/intrigue.lua` (`handle_succession`): added `and g.alive ~= false` so succession can never elect an already-dead officer whose `faction_id` is still set.
+  - `engine/lifecycle.lua` (`tick_year`): added deterministic end-of-year safety sweep over all factions so any `ruler_id` that is `nil` or points to a dead officer (e.g., died while captured with `faction_id == nil`) smoothly promotes the highest-scoring **alive** officer.
+- Added `tests/run_p64_endgame_bench.lua` (**70th test suite milestone!**, `33 passed, 0 failed`): full 6-scenario endgame benchmark up to 80 turns (`wall=3,166ms`, `ally_turns=147`, **0 dead rulers across ALL 6/6 scenarios**, **0** headless living factions, **100% read-only traits**).
+- **400 Novel Scenes Milestone** (`500+ / 400+ / 500+`, `9,177` strings clean, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 516 → **548** pairs (distinct **160**, `run_p15_encounters`: **1,135 passed**).
+  - `data/novel_events.lua`: 380 → **416** scenes (**400+ milestone!**, distinct **117**, `run_p3_novel`: **3,765 passed**).
+  - `data/dialogues.lua`: 532 → **564** dialogues (distinct **131**, `run_p2_dialogue`: **4,521 passed**).
+- Updated `README.md` with **70** test suites and **548 / 416 / 564** narrative counts.
+- All **70 test suites green** (`19,144+` checks, 0 failed). Determinism (`run_p41_determinism`: 21 passed exact match) & strictly read-only traits.
+
 ## v0.122.64 — 2026-12-25 (P62/P63a: Voice Pools Runtime Audit & Authentic Historical Narrative 516/380/532)
 - Added `tests/run_p63_voice_pools.lua` (**69th suite**, `18 passed, 0 failed`): verifies all **129/129** `FAMOUS` officers across `dialogue_hooks` (`387` lines), `emergent_lines` (`405` lines), and `domestic_lines` (`387` lines) — **0** orphans/empty/broken UTF-8/placeholders, live APIs (`dh.on_battle`, `em.pick_axis`, `em.pick_combo`) succeed cleanly, 100% read-only traits.
 - Expanded authentic historical narrative content (`8,633` strings scanned, `0` empty / `0` broken UTF-8 / `0` placeholders):

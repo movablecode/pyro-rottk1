@@ -220,7 +220,7 @@ function M.handle_succession(st, faction_id)
 
   local candidates = {}
   for _, g in ipairs(st.generals) do
-    if g.faction_id == faction_id and g.id ~= f.ruler_id then
+    if g.faction_id == faction_id and g.id ~= f.ruler_id and g.alive ~= false then
       local d = pers.derived(g)
       local ldr = (g.stats and g.stats.ldr) or 50
       local score = ldr * 0.45 + (g.loyalty or 70) * 0.30 + d.ambition * 0.25

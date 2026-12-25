@@ -4190,6 +4190,264 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("장포", "조운")] = {
+    title = "호방한 후계자",
+    kind = "spar",
+    lines = {
+      { speaker = "장포", text = "자룡 삼촌! 제 창술도 아버님 못지않은지 봐 주십시오!" },
+      { speaker = "조운", text = "하하, 기백이 넘치는구나! 침착함만 더하면 무적이 되겠다." },
+    },
+  },
+  [pair_key("육항", "서성")] = {
+    title = "서릉과 갈대 성벽",
+    kind = "banquet",
+    lines = {
+      { speaker = "육항", text = "강변을 지킨 선배님의 기지가 제 병법의 거울입니다." },
+      { speaker = "서성", text = "젊은 도독의 침착한 수비야말로 강동의 든든한 방패요." },
+    },
+  },
+  [pair_key("정봉", "감녕")] = {
+    title = "강동의 두 호걸",
+    kind = "spar",
+    lines = {
+      { speaker = "정봉", text = "눈밭의 단도와 밤바다의 금방울이 만났으니 기세가 넘치는군!" },
+      { speaker = "감녕", text = "크하하! 강동 사내끼리 오늘 밤은 시원하게 웃어 봅시다!" },
+    },
+  },
+  [pair_key("능통", "서성")] = {
+    title = "강변의 선봉들",
+    kind = "banquet",
+    lines = {
+      { speaker = "능통", text = "함께 강물을 지킨 전우가 곁에 있어 마음이 든든하오." },
+      { speaker = "서성", text = "다음 전선에서도 서로의 뒤를 굳게 받쳐 줍시다." },
+    },
+  },
+  [pair_key("채옹", "순욱")] = {
+    title = "문치와 기록",
+    kind = "banquet",
+    lines = {
+      { speaker = "채옹", text = "어지러운 조정에서도 글과 예법을 지키는 이가 있어 희망이 있습니다." },
+      { speaker = "순욱", text = "어르신의 기록이 후대 사람들에게 바른 길을 보여 줄 것입니다." },
+    },
+  },
+  [pair_key("왕평", "장완")] = {
+    title = "성도와 한중의 호흡",
+    kind = "banquet",
+    lines = {
+      { speaker = "왕평", text = "산길과 성벽을 굳건히 지키고 있으니 안살림은 맡겨 주십시오." },
+      { speaker = "장완", text = "자네 같은 충직한 장수가 전선에 있어 백성이 웃으며 농사짓소." },
+    },
+  },
+  [pair_key("왕평", "비의")] = {
+    title = "담백한 신뢰",
+    kind = "banquet",
+    lines = {
+      { speaker = "왕평", text = "화려한 말은 서툴러도 묵묵히 제자리를 지키는 데는 자신 있습니다." },
+      { speaker = "비의", text = "그런 정직한 장수야말로 촉한이 가장 아끼는 보배이지요." },
+    },
+  },
+  [pair_key("마대", "왕평")] = {
+    title = "서방의 두 기둥",
+    kind = "banquet",
+    lines = {
+      { speaker = "마대", text = "서량의 기동력과 무당비군의 수비가 만나면 든든하지요." },
+      { speaker = "왕평", text = "서로의 등을 맡길 수 있는 동지가 곁에 있어 힘이 납니다." },
+    },
+  },
+  [pair_key("요화", "장완")] = {
+    title = "노병과 재상",
+    kind = "banquet",
+    lines = {
+      { speaker = "요화", text = "세월이 흘러도 촉을 향한 창끝은 여전히 맑습니다." },
+      { speaker = "장완", text = "장군의 오랜 충절이 모든 젊은 장수의 본보기요." },
+    },
+  },
+  [pair_key("엄안", "왕평")] = {
+    title = "산악의 두 수호자",
+    kind = "banquet",
+    lines = {
+      { speaker = "엄안", text = "촉의 험한 산길은 노장과 성실한 후배가 지키면 끄떡없소!" },
+      { speaker = "왕평", text = "어르신의 굳센 기개를 이어 받아 끝까지 지키겠습니다." },
+    },
+  },
+  [pair_key("곽회", "조인")] = {
+    title = "서변과 번성의 방패",
+    kind = "banquet",
+    lines = {
+      { speaker = "곽회", text = "가장 힘든 관문을 묵묵히 지키는 마음이 서로 같구려." },
+      { speaker = "조인", text = "자효 장군의 불굴의 수비를 평생 본받고 있습니다." },
+    },
+  },
+  [pair_key("곽회", "장합")] = {
+    title = "옹주의 두 날개",
+    kind = "banquet",
+    lines = {
+      { speaker = "곽회", text = "산악의 봉화와 유연한 기동이 맞물릴 때 서변은 흔들리지 않소." },
+      { speaker = "장합", text = "함께 지켜 온 전선이기에 오늘도 마음이 놓이는구려." },
+    },
+  },
+  [pair_key("만총", "장료")] = {
+    title = "합비의 두 성벽",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "만총", text = "문원 장군이 밖에서 호령하고 내가 안에서 법도를 세웠지!" },
+      { speaker = "장료", text = "자네 같은 든든한 동지가 있었기에 합비가 살아남았소." },
+    },
+  },
+  [pair_key("가규", "사마의")] = {
+    title = "회남의 물길",
+    kind = "banquet",
+    lines = {
+      { speaker = "가규", text = "운하의 수위를 높여 군량이 장강까지 막힘없이 흐릅니다." },
+      { speaker = "사마의", text = "양도 공의 치밀한 토목이 중원의 큰 힘이 되고 있구려." },
+    },
+  },
+  [pair_key("종요", "순욱")] = {
+    title = "법도와 예의",
+    kind = "banquet",
+    lines = {
+      { speaker = "종요", text = "관중의 호족과 백성을 다스릴 법도를 정돈해 두었습니다." },
+      { speaker = "순욱", text = "공달의 곧은 품격이 조정의 중심을 잡아 주십니다." },
+    },
+  },
+  [pair_key("진군", "종요")] = {
+    title = "제도의 완성",
+    kind = "banquet",
+    lines = {
+      { speaker = "진군", text = "사람을 뽑는 틀과 법전이 함께 서니 나라가 한결 맑아졌소." },
+      { speaker = "종요", text = "백 년을 내다보는 안목이 바로 문신의 본분이지요." },
+    },
+  },
+
+  [pair_key("화흠", "진군")] = {
+    title = "고요한 승계",
+    kind = "banquet",
+    lines = {
+      { speaker = "화흠", text = "권력이 바뀔 때 백성이 놀라지 않게 하는 것이 가장 중합니다." },
+      { speaker = "진군", text = "어르신의 침착한 조율 덕분에 조정이 평온합니다." },
+    },
+  },
+  [pair_key("악진", "서황")] = {
+    title = "선봉과 진형",
+    kind = "banquet",
+    lines = {
+      { speaker = "악진", text = "가장 먼저 성벽을 오르면 뒤에서 진형을 단단히 받쳐 주시구려." },
+      { speaker = "서황", text = "규율과 용맹이 함께할 때 비로소 무적의 군대가 됩니다." },
+    },
+  },
+  [pair_key("만총", "서황")] = {
+    title = "성벽과 규율",
+    kind = "banquet",
+    lines = {
+      { speaker = "만총", text = "두 사람의 묵직한 원칙이 동남 전선을 지켜 주고 있소." },
+      { speaker = "서황", text = "오늘도 빈틈없는 방비로 중원의 밤을 지켰습니다." },
+    },
+  },
+  [pair_key("가규", "장료")] = {
+    title = "수로와 선봉",
+    kind = "banquet",
+    lines = {
+      { speaker = "가규", text = "물길이 열리니 합비의 기병들도 한결 자유롭게 움직이는구려." },
+      { speaker = "장료", text = "양도 공의 정성이 삼군의 큰 날개가 되었습니다." },
+    },
+  },
+  [pair_key("종요", "가후")] = {
+    title = "노련한 두 문신",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "종요", text = "조정의 기강은 붓과 법전으로 바로잡는 법이지요." },
+      { speaker = "가후", text = "때로는 보이지 않는 침묵이 법전보다 더 큰 질서를 만듭니다." },
+    },
+  },
+  [pair_key("진군", "순욱")] = {
+    title = "제도와 도리",
+    kind = "banquet",
+    lines = {
+      { speaker = "진군", text = "천거의 틀을 바로 세우니 각지의 선비들이 안심하고 모입니다." },
+      { speaker = "순욱", text = "장문 공의 뜻이 위나라 백 년의 기틀이 될 것입니다." },
+    },
+  },
+  [pair_key("하후연", "악진")] = {
+    title = "두 날쌘 선봉",
+    kind = "spar",
+    lines = {
+      { speaker = "하후연", text = "성벽을 먼저 오르는 자와 산맥을 먼저 넘는 자가 만났군!" },
+      { speaker = "악진", text = "누가 더 빠르든 승리는 조조군의 것이 아니겠소!" },
+    },
+  },
+  [pair_key("조홍", "서황")] = {
+    title = "보급과 진형",
+    kind = "banquet",
+    lines = {
+      { speaker = "조홍", text = "군량과 무구를 넉넉히 대어 둘 테니 마음껏 진군하시오." },
+      { speaker = "서황", text = "자렴 장군의 든든한 지원에 삼군이 힘을 얻습니다." },
+    },
+  },
+  [pair_key("조창", "장료")] = {
+    title = "북방과 동남의 맹장",
+    kind = "spar",
+    lines = {
+      { speaker = "조창", text = "초원에서 달린 기병의 기세를 합비의 명장에게 보이고 싶소!" },
+      { speaker = "장료", text = "황수아의 호방한 패기가 과연 소문대로구려!" },
+    },
+  },
+  [pair_key("조식", "진군")] = {
+    title = "문장과 제도",
+    kind = "banquet",
+    lines = {
+      { speaker = "조식", text = "사람의 마음을 울리는 시가 법도의 차가움을 따뜻하게 적셔 줍니다." },
+      { speaker = "진군", text = "재주와 질서가 나란히 설 때 나라의 품격이 높아지지요." },
+    },
+  },
+  [pair_key("조예", "만총")] = {
+    title = "황제와 회남의 방패",
+    kind = "banquet",
+    lines = {
+      { speaker = "조예", text = "동남의 신성을 굳게 지켜 준 공로를 깊이 치하하오." },
+      { speaker = "만총", text = "폐하의 신임에 보답해 한 치의 빈틈도 허락하지 않겠습니다." },
+    },
+  },
+  [pair_key("조예", "곽회")] = {
+    title = "서변의 신뢰",
+    kind = "banquet",
+    lines = {
+      { speaker = "조예", text = "산맥 너머에서 옹주를 지켜 주는 장군이 있어 든든하구려." },
+      { speaker = "곽회", text = "서방의 봉화가 꺼지는 날은 결코 없을 것입니다." },
+    },
+  },
+  [pair_key("사마사", "진군")] = {
+    title = "질서의 승계",
+    kind = "banquet",
+    lines = {
+      { speaker = "사마사", text = "선배께서 세우신 인재 제도를 흔들림 없이 이어 가겠습니다." },
+      { speaker = "진군", text = "제도가 사람을 지키고 사람이 나라를 지키는 법이지요." },
+    },
+  },
+  [pair_key("사마소", "곽회")] = {
+    title = "서방의 두 눈",
+    kind = "banquet",
+    lines = {
+      { speaker = "사마소", text = "오랜 세월 촉군을 막아 낸 경험이 이제 큰 결실을 볼 때입니다." },
+      { speaker = "곽회", text = "어려운 전선일수록 끝까지 침착함을 잃지 않겠습니다." },
+    },
+  },
+  [pair_key("엄안", "마대")] = {
+    title = "노장과 후배",
+    kind = "banquet",
+    lines = {
+      { speaker = "엄안", text = "촉 땅을 지키는 기개는 나이를 가리지 않는 법이오!" },
+      { speaker = "마대", text = "어르신의 꼿꼿한 뜻을 이어 끝까지 북방을 살피겠습니다." },
+    },
+  },
+  [pair_key("요화", "관평")] = {
+    title = "형주의 두 충신",
+    kind = "banquet",
+    lines = {
+      { speaker = "요화", text = "어려운 전선에서도 서로를 믿고 지켜 온 세월이 귀하구려." },
+      { speaker = "관평", text = "선배님의 변치 않는 충절을 영원히 본받겠습니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

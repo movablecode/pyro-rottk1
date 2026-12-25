@@ -293,6 +293,31 @@ function M.tick_year(st)
     end
   end
 
+  -- P65: Safety sweep — ensure no faction's ruler_id points to a dead or missing officer.
+  -- (Guards against succession picking an already-dead officer with faction_id still set,
+  --  or a ruler who died while captured/unaffiliated with faction_id == nil.)
+  for _, f in ipairs(st.factions or {}) do
+    local rg = f.ruler_id and state.get_general(st, f.ruler_id) or nil
+    if not rg or rg.alive == false then
+      local best, best_score = nil, -1
+      for _, g in ipairs(st.generals) do
+        if g.faction_id == f.id and g.alive ~= false then
+          local d = pers.derived(g)
+          local ldr = (g.stats and g.stats.ldr) or 50
+          local score = ldr * 0.45 + (g.loyalty or 70) * 0.30 + d.ambition * 0.25
+          if score > best_score or (score == best_score and (best == nil or tostring(g.id) < tostring(best.id))) then
+            best, best_score = g, score
+          end
+        end
+      end
+      if best then
+        f.ruler_id = best.id
+        best.loyalty = 100
+        state.log(st, string.format("[계승] %s 세력의 새 군주로 %s(이)가 추대되었습니다.", f.name or f.id, best.name))
+      end
+    end
+  end
+
   return retired
 end
 
