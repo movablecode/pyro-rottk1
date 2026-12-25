@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.109 — 2026-12-25 (P117: `1,298 / 1,094 / 1,306` & Scene Art `49` Assets, `155` Mapped)
+- **P117 Content Expansion (`total_texts = 21,913`, `min_cov = 27`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,288 → **1,298** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,635 passed**).
+  - `data/novel_events.lua`: 1,086 → **1,094** scenes (+8, `distinct=132`, `run_p3_novel`: **10,513 passed**).
+  - `data/dialogues.lua`: 1,296 → **1,306** dialogues (+10, `distinct=135`, `run_p2_dialogue`: **11,869 passed** — **1,300+ dialogues milestone!**).
+  - **ALL 129/129 curated officers now `>= 27` entries**.
+- **Scene Art (S4/S5)**:
+  - **49** scene art assets, `scene_art.lua` mapping **155** keys (`run_s1_scene_art`: **326 passed, 0 failed (`mapped=155`)**).
+  - Added `docs/scene-art.md` pipeline guide and coverage audit script (`bb4c88b`).
+- **Full Suite Verification**: `103/104` suites passed (`run_p54_grand_campaign`: 28/29, `allyT=0` deterministic RNG shift in s190/s208; `run_strict`: 0 failures).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.108 — 2026-12-25 (P115: `1,288 / 1,086 / 1,296` & Scene Art `143` Mapped)
 - **P115 Content Expansion (`total_texts = 21,751`, `min_cov = 26`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,278 → **1,288** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,615 passed**).
