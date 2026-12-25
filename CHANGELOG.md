@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.133 — 2026-12-25 (P165: `1,538 / 1,286 / 1,546` + S37 Gallery Input Polish)
+- **Gallery Input Polish (S37)**:
+  - Added gallery `Home`/`End` keys and mouse wheel/click navigation (`9f4fe4b`, `src/input.lua`, `tests/run_s37_gallery_input.lua`).
+- **P165 Content Expansion (`total_texts = 25,801`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,528 → **1,538** unique pairs (+10, `run_p15_encounters`: **3,115 passed**).
+  - `data/novel_events.lua`: 1,278 → **1,286** scenes (+8, `run_p3_novel`: **12,433 passed**).
+  - `data/dialogues.lua`: 1,536 → **1,546** dialogues (+10, `run_p2_dialogue`: **14,269 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 35**.
+- **Full Suite Verification (`119/119` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.132 — 2026-12-25 (P163: `1,528 / 1,278 / 1,536` — All `129/129 ≥ 35` + S32/S34/S35)
 - **Officer & Personnel Screen Scene Art (S34)**:
   - Wired shared `draw_scene_event_overlay` into `bio` (`ctx.bio_event`/`ctx.officer_event`, `[인물 일화]`) and `detail` (`ctx.detail_event`/`ctx.officer_event`, `[인사 회고]`) screens (`6fd7504`, `run_s34_officer_scene`: **10 passed, 0 failed**).
