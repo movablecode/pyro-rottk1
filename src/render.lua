@@ -422,6 +422,7 @@ function M.new(opts)
     assets_initialized = false,
     terrain = nil,
     portraits = {},
+    scenes = {},
   }, M)
   return self
 end
@@ -499,6 +500,31 @@ function M:load_portrait(portrait_id)
   return nil, err
 end
 
+function M:load_scene_art(scene_key)
+  if not scene_key or scene_key == "" then
+    return nil, "missing scene_key"
+  end
+  local cached = self.scenes[scene_key]
+  if cached then
+    return cached.handle, cached.err
+  end
+  local g = self.game
+  if not g or type(g.load_sprite) ~= "function" then
+    local err = "load_sprite unavailable"
+    self.scenes[scene_key] = { handle = nil, err = err }
+    return nil, err
+  end
+  local path = join_path(self.asset_root, "assets/scenes/" .. tostring(scene_key) .. ".png")
+  local ok, h, w_or_err = pcall(g.load_sprite, path)
+  if ok and h then
+    self.scenes[scene_key] = { handle = h, err = nil }
+    return h, nil
+  end
+  local err = (not ok) and tostring(h) or tostring(w_or_err or "load failed")
+  self.scenes[scene_key] = { handle = nil, err = err }
+  return nil, err
+end
+
 function M:city_pos(c)
   local mr = M.MAP_RECT
   local pad_x, pad_y = 20, 18
@@ -546,11 +572,17 @@ function M:dispose()
         pcall(g.free_sprite, entry.handle)
       end
     end
+    for _, entry in pairs(self.scenes) do
+      if entry.handle then
+        pcall(g.free_sprite, entry.handle)
+      end
+    end
     if self.tileset_handle then
       pcall(g.free_sprite, self.tileset_handle)
     end
   end
   self.portraits = {}
+  self.scenes = {}
   self.tileset_handle = nil
   self.tilemap_handle = nil
   self.assets_initialized = false
@@ -1665,9 +1697,42 @@ function M:render_dialogue(g, ctx)
     line_text = entry
   end
 
-  -- Draw left & right 128x128 portraits
-  draw_dialogue_portrait(self, g, ctx, left_actor, x + 44, y + 42, 128, active_side == "left")
-  draw_dialogue_portrait(self, g, ctx, right_actor, x + w - 172, y + 42, 128, active_side == "right")
+  -- S1: Lazy scene illustration (256x144 centered); silent fallback to 2 portraits if absent
+  local scene_handle = nil
+  local scene_key = dlg.scene_key
+  if not scene_key then
+    local ok_sa, sa = pcall(require, "data.scene_art")
+    if ok_sa and type(sa) == "table" and type(sa.lookup) == "function" then
+      scene_key = sa.lookup(dlg.id or dlg.event_id, dlg.pair_key)
+    end
+  end
+  if scene_key then
+    scene_handle = self:load_scene_art(scene_key)
+  end
+
+  if scene_handle and type(g.sprite) == "function" then
+    local sw, sh = 256, 144
+    local sx = x + math.floor((w - sw) / 2)
+    local sy = y + 40
+    g.fill(sx - 2, sy - 2, sw + 4, sh + 4, COL_BG)
+    g.rect(sx - 2, sy - 2, sw + 4, sh + 4, is_novel and COL_PLAYER or COL_GOLD)
+    pcall(g.sprite, scene_handle, sx, sy)
+    -- Compact side actor badges so both participants remain clear
+    local ltag = u8sub(left_actor.name or "화자", 6)
+    local rtag = u8sub(right_actor.name or "청자", 6)
+    g.fill(x + 18, y + 100, 120, 22, COL_PANEL_ALT)
+    g.rect(x + 18, y + 100, 120, 22, active_side == "left" and (is_novel and COL_PLAYER or COL_GOLD) or COL_BORDER)
+    g.text(x + 26, y + 104, ltag, active_side == "left" and COL_GOLD or COL_MUTED)
+    if dlg.listener then
+      g.fill(x + w - 138, y + 100, 120, 22, COL_PANEL_ALT)
+      g.rect(x + w - 138, y + 100, 120, 22, active_side == "right" and (is_novel and COL_PLAYER or COL_GOLD) or COL_BORDER)
+      g.text(x + w - 130, y + 104, rtag, active_side == "right" and COL_GOLD or COL_MUTED)
+    end
+  else
+    -- Draw left & right 128x128 portraits
+    draw_dialogue_portrait(self, g, ctx, left_actor, x + 44, y + 42, 128, active_side == "left")
+    draw_dialogue_portrait(self, g, ctx, right_actor, x + w - 172, y + 42, 128, active_side == "right")
+  end
 
   -- Dialogue box at bottom of modal
   local bx, by, bw, bh = x + 16, y + 198, w - 32, 148
