@@ -1636,4 +1636,100 @@ return {
       { label = "정예 병력을 정비해 치안을 굳힌다", effect = { troops = 700, defense = 6 } },
     },
   },
+  {
+    id = "nov_caocao_xuzhou_aftermath",
+    title = "서주 이후의 반성",
+    min_year = 194, max_year = 198,
+    required_generals = { "조조", "순욱" },
+    speaker = "순욱",
+    listener = "조조",
+    lines = {
+      { speaker = "순욱", text = "거친 보복은 민심을 떠나게 할 뿐입니다. 이제는 법도로 어루만지십시오." },
+      { speaker = "조조", text = "문약의 쓴소리가 옳소. 앞으로는 인재와 백성을 함께 챙기겠소." },
+    },
+    choices = {
+      { label = "민심을 회복하고 질서를 세운다", effect = { order = 7, food = 600 } },
+      { label = "재정과 둔전을 정비한다", effect = { gold = 600, troops = 500 } },
+    },
+  },
+  {
+    id = "nov_liubei_guanyu_zhangfei_banquet",
+    title = "승전의 도원 술자리",
+    min_year = 214, max_year = 219,
+    required_generals = { "유비", "장비" },
+    speaker = "장비",
+    listener = "유비",
+    lines = {
+      { speaker = "장비", text = "형님, 익주까지 얻었으니 오늘은 마음껏 웃고 한잔합시다!" },
+      { speaker = "유비", text = "그래, 탁현 복숭아나무 아래의 초심을 잊지 말고 백성을 돌보자꾸나." },
+    },
+    choices = {
+      { label = "전군 사기와 결속을 다진다", effect = { loyalty = 7, troops = 700 } },
+      { label = "민생과 질서를 크게 높인다", effect = { order = 7, food = 500 } },
+    },
+  },
+  {
+    id = "nov_sunquan_jiangdong_council",
+    title = "건업의 군신 회의",
+    min_year = 221, max_year = 228,
+    required_generals = { "손권", "육손" },
+    speaker = "손권",
+    listener = "육손",
+    lines = {
+      { speaker = "손권", text = "중원의 압박이 거세질수록 강동의 내부 화합이 가장 큰 방패요." },
+      { speaker = "육손", text = "문무가 서로 존중하며 수군과 교역을 키우면 누구도 넘보지 못합니다." },
+    },
+    choices = {
+      { label = "수군과 교역을 확충한다", effect = { gold = 700, troops = 600 } },
+      { label = "성채와 민심을 함께 다진다", effect = { defense = 8, order = 5 } },
+    },
+  },
+  {
+    id = "nov_zhuge_liang_tactics_manual",
+    title = "팔진도의 전수",
+    min_year = 227, max_year = 234,
+    required_generals = { "제갈량", "강유" },
+    speaker = "제갈량",
+    listener = "강유",
+    lines = {
+      { speaker = "제갈량", text = "이 병서와 팔진도의 이치를 그대에게 맡기노라. 흔들리지 말고 익혀라." },
+      { speaker = "강유", text = "승상의 깊은 가르침을 가슴 깊이 새겨 대업을 이어 가겠습니다!" },
+    },
+    choices = {
+      { label = "정예 군세를 조련한다", effect = { troops = 800, defense = 5 } },
+      { label = "장기전 보급 체계를 정비한다", effect = { food = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_simayi_luoyang_night",
+    title = "낙양 야간의 결속",
+    min_year = 247, max_year = 250,
+    required_generals = { "사마의", "장합" },
+    speaker = "사마의",
+    listener = "장합",
+    lines = {
+      { speaker = "사마의", text = "오랜 전장에서 쌓은 신뢰가 오늘의 침착함을 만들어 내는 법이오." },
+      { speaker = "장합", text = "태위의 큰 판이 움직일 때 흔들림 없이 제 자리를 지키겠습니다." },
+    },
+    choices = {
+      { label = "방어 진영과 치안을 굳힌다", effect = { defense = 8, order = 5 } },
+      { label = "군비를 점검해 사기를 높인다", effect = { troops = 750, loyalty = 4 } },
+    },
+  },
+  {
+    id = "nov_zhaoyun_veteran_counsel",
+    title = "노장의 마지막 진언",
+    min_year = 226, max_year = 229,
+    required_generals = { "조운", "제갈량" },
+    speaker = "조운",
+    listener = "제갈량",
+    lines = {
+      { speaker = "조운", text = "승상, 공성도 중요하나 백성의 피로와 국력의 한계를 잊지 마십시오." },
+      { speaker = "제갈량", text = "자룡의 충언이야말로 이 제갈량이 가장 아끼는 나침반이오." },
+    },
+    choices = {
+      { label = "민생과 국고를 먼저 다진다", effect = { food = 700, gold = 500 } },
+      { label = "질서와 충성을 굳건히 한다", effect = { order = 6, loyalty = 6 } },
+    },
+  },
 }

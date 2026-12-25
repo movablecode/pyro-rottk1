@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.34 — 2026-12-25 (P32: `captures` Stats Bug Fix, 25-Turn Audit & Narrative 140/108/160)
+- Fixed `st.stats.captures` bug in `engine/battle.lua`: previously only incremented for player captures while `battles` counted all battles (AI + player). Now increments `captures` for every captured city and tracks player-only captures in `player_captures`.
+  - 25-turn capture pacing: `s184` `27/70` (`4` alive), `s190` `25/57` (`6` alive), `s208` `26/62` (`5` alive).
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 132 → **140** iconic pairs.
+  - `data/novel_events.lua`: 102 → **108** scenes.
+  - `data/dialogues.lua`: 152 → **160** dialogues.
+- Added `tests/run_p32_capture_pacing.lua` (`19 passed, 0 failed`); all **38 test suites green** (`11,601+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.33 — 2026-12-25 (P31: AI War Pacing Fix & 100+ Novel Scenes Milestone)
 - Fixed AI war pacing deadlock (`battles/turn=0.00` across `s184`/`s190`/`s208`) in `engine/ai_policy.lua` and `engine/ai.lua`:
   - Relaxed `threat > 1.6` hard veto from `1.8` to `clamp(1.45 + tend.ratio_delta, 1.25, 1.75)` and aligned `attack` utility score with actual `send / def_eff` ratio (`0.60` commitment).

@@ -193,8 +193,9 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
   st.stats = st.stats or { captures = 0, battles = 0, losses = 0 }
   st.stats.battles = (st.stats.battles or 0) + 1
   if captured then
+    st.stats.captures = (st.stats.captures or 0) + 1
     if from_c.faction_id == st.player_faction then
-      st.stats.captures = (st.stats.captures or 0) + 1
+      st.stats.player_captures = (st.stats.player_captures or 0) + 1
     end
     -- P25: City capture boosts imperial legitimacy safely (read-only on traits)
     local okimp, imp = pcall(require, "engine.imperial")

@@ -1087,6 +1087,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("노숙", "순욱")] = {
+    title = "동맹과 명분",
+    kind = "banquet",
+    lines = {
+      { speaker = "노숙", text = "천하가 평온해지려면 서로 숨을 돌릴 여지가 필요합니다." },
+      { speaker = "순욱", text = "충직한 마음이 있는 곳이라면 대화가 열릴 것입니다." },
+    },
+  },
+  [pair_key("주유", "장료")] = {
+    title = "적벽과 합비",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "주유", text = "강동의 불길을 막아 낼 자가 중원에 몇이나 되겠소." },
+      { speaker = "장료", text = "전장은 끝날 때까지 승부를 알 수 없는 법입니다." },
+    },
+  },
+  [pair_key("여몽", "장합")] = {
+    title = "지모의 격돌",
+    kind = "power_clash",
+    lines = {
+      { speaker = "여몽", text = "방심하는 순간이 바로 형주가 열리던 순간이었소." },
+      { speaker = "장합", text = "변화를 멈추지 않는 진형에는 빈틈이 없습니다." },
+    },
+  },
+  [pair_key("감녕", "장료")] = {
+    title = "합비의 두 폭풍",
+    kind = "spar",
+    lines = {
+      { speaker = "감녕", text = "백 기로 밤을 흔드는 게 누구인지 똑똑히 보여 주지!" },
+      { speaker = "장료", text = "팔백 기로 아침을 가른 문원도 물러서지 않겠다!" },
+    },
+  },
+  [pair_key("주태", "전위")] = {
+    title = "말없는 두 방패",
+    kind = "banquet",
+    lines = {
+      { speaker = "주태", text = "주공 앞에서는 칼보다 몸이 먼저 움직이는 법이지." },
+      { speaker = "전위", text = "크하하, 마음 맞는 사내를 이제야 만났구나!" },
+    },
+  },
+  [pair_key("황개", "하후돈")] = {
+    title = "불굴의 노장들",
+    kind = "spar",
+    lines = {
+      { speaker = "황개", text = "등에 난 상처쯤이야 강동의 영광이지." },
+      { speaker = "하후돈", text = "눈 하나쯤이야 주공을 위한 값진 훈장일 뿐이오." },
+    },
+  },
+  [pair_key("정보", "서황")] = {
+    title = "절제와 연륜",
+    kind = "banquet",
+    lines = {
+      { speaker = "정보", text = "오래된 군대는 규율 하나로도 위기를 버텨 냅니다." },
+      { speaker = "서황", text = "노장군의 깊은 말씀에 고개가 숙여집니다." },
+    },
+  },
+  [pair_key("태사자", "허저")] = {
+    title = "궁술과 괴력",
+    kind = "spar",
+    lines = {
+      { speaker = "태사자", text = "화살 세 발이면 그대의 어깨를 흔들어 놓겠소." },
+      { speaker = "허저", text = "어디 한번 쏘아 보시오! 허저가 피할 것 같소?" },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
