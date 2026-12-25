@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.47 — 2026-12-25 (P45: Edge-Case Hardening Audit & Narrative 248/186/264)
+- Added `tests/run_p45_edge_cases.lua` (**51st suite**, `16 passed, 0 failed`): audits officerless city rendering/turn tick, zero-resource economy & attack safety, malformed/empty save strings, bogus `imperial.claim`/`ideas.unlock` rejection & double-unlock protection, solo-officer `encounters.tick_turn` no self-pairing, and 100% read-only traits.
+- Updated `README.md` with **51** test suites.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 240 → **248** iconic pairs (`run_p15_encounters`: **535 passed**).
+  - `data/novel_events.lua`: 180 → **186** scenes (`run_p3_novel`: **1,695 passed**).
+  - `data/dialogues.lua`: 256 → **264** dialogues (`run_p2_dialogue`: **2,121 passed**).
+- All **51 test suites green** (`13,663+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.46 — 2026-12-25 (P44: 50th Test Suite Milestone — Victory/Defeat End-Game & Narrative 240/180/256)
 - Added `tests/run_p44_victory_check.lua` (**50th suite**, `11 passed, 0 failed`): verifies victory (`winner == player_faction`) & defeat end-game transitions, `gameover` rendering, save/load preservation of `status`/`winner`, and 100% read-only traits.
 - Updated `README.md` with **50** test suites.

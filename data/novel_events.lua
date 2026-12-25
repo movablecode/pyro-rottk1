@@ -2884,4 +2884,100 @@ return {
       { label = "군량과 국고를 비축한다", effect = { food = 750, gold = 650 } },
     },
   },
+  {
+    id = "nov_liubei_hanzhong_spring",
+    title = "한중의 새봄",
+    min_year = 220, max_year = 223,
+    required_generals = { "유비", "조운" },
+    speaker = "유비",
+    listener = "조운",
+    lines = {
+      { speaker = "유비", text = "눈이 녹은 산길마다 백성의 발걸음이 다시 활기를 띠는구려." },
+      { speaker = "조운", text = "평화로운 아침을 지키는 것이 가장 큰 전승이라 믿습니다." },
+    },
+    choices = {
+      { label = "민생과 식량을 키운다", effect = { food = 800, order = 6 } },
+      { label = "방어선과 병력을 다진다", effect = { defense = 7, troops = 650 } },
+    },
+  },
+  {
+    id = "nov_caocao_ye_market",
+    title = "업성의 활기찬 장터",
+    min_year = 209, max_year = 218,
+    required_generals = { "조조", "순욱" },
+    speaker = "순욱",
+    listener = "조조",
+    lines = {
+      { speaker = "순욱", text = "북방 각지에서 상인이 모여들며 저자의 교역이 크게 불어났습니다." },
+      { speaker = "조조", text = "민심이 안정될수록 나라의 힘은 더욱 깊어지는 법이오." },
+    },
+    choices = {
+      { label = "교역과 국고를 확충한다", effect = { gold = 800, order = 6 } },
+      { label = "군량과 치안을 다진다", effect = { food = 750, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_sunquan_wu_shipyard",
+    title = "강동의 조선소",
+    min_year = 215, max_year = 226,
+    required_generals = { "손권", "여몽" },
+    speaker = "여몽",
+    listener = "손권",
+    lines = {
+      { speaker = "여몽", text = "새로 건조한 대형 누선들이 장강 위에서 위용을 드러냈습니다." },
+      { speaker = "손권", text = "자명의 준비가 곧 강동을 지키는 가장 튼튼한 갑옷이로구려." },
+    },
+    choices = {
+      { label = "수군 정예를 대대적으로 키운다", effect = { troops = 850, defense = 6 } },
+      { label = "교역과 국고를 높인다", effect = { gold = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_zhuge_shu_school",
+    title = "성도의 학당",
+    min_year = 225, max_year = 233,
+    required_generals = { "제갈량", "강유" },
+    speaker = "제갈량",
+    listener = "강유",
+    lines = {
+      { speaker = "제갈량", text = "젊은 선비와 장수들이 함께 병서와 경서를 익히는 것이 나라의 희망이오." },
+      { speaker = "강유", text = "지혜와 용기가 어우러진 다음 세대를 길러 내겠습니다." },
+    },
+    choices = {
+      { label = "질서와 충성을 크게 높인다", effect = { order = 8, loyalty = 6 } },
+      { label = "국고와 식량을 비축한다", effect = { gold = 650, food = 700 } },
+    },
+  },
+  {
+    id = "nov_sima_northern_wall",
+    title = "북방의 튼튼한 요새",
+    min_year = 232, max_year = 240,
+    required_generals = { "사마의", "장합" },
+    speaker = "사마의",
+    listener = "장합",
+    lines = {
+      { speaker = "사마의", text = "변방의 망루와 보루를 촘촘히 이어 어떤 기습도 허용하지 않겠소." },
+      { speaker = "장합", text = "태위의 깊은 안목으로 국경이 바위처럼 굳건해졌습니다." },
+    },
+    choices = {
+      { label = "성채 방비를 극대화한다", effect = { defense = 9, food = 600 } },
+      { label = "정예 기병대를 보강한다", effect = { troops = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_zhouyu_chaisang_autumn",
+    title = "시상의 가을 거문고",
+    min_year = 206, max_year = 210,
+    required_generals = { "주유", "노숙" },
+    speaker = "주유",
+    listener = "노숙",
+    lines = {
+      { speaker = "주유", text = "전운이 감도는 강변에서도 거문고 소리만큼은 맑게 울리는구려." },
+      { speaker = "노숙", text = "그 평정심이 강동 삼군을 하나로 묶어 주는 큰 힘입니다." },
+    },
+    choices = {
+      { label = "화합과 사기를 크게 높인다", effect = { loyalty = 7, order = 6 } },
+      { label = "교역과 수군 재정을 채운다", effect = { gold = 700, troops = 600 } },
+    },
+  },
 }

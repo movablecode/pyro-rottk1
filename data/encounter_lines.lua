@@ -1964,6 +1964,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("강유", "서황")] = {
+    title = "계승과 규율",
+    kind = "banquet",
+    lines = {
+      { speaker = "강유", text = "혼란 속에서도 흔들리지 않는 군율을 배우고 싶습니다." },
+      { speaker = "서황", text = "지킬 것을 아는 장수라면 반드시 큰 이름을 남기오." },
+    },
+  },
+  [pair_key("강유", "조인")] = {
+    title = "불꽃과 방패",
+    kind = "power_clash",
+    lines = {
+      { speaker = "강유", text = "아무리 견고한 성벽도 우리의 집념을 막을 순 없소." },
+      { speaker = "조인", text = "지키는 자의 뚝심 또한 공격하는 자 못지않지." },
+    },
+  },
+  [pair_key("강유", "하후돈")] = {
+    title = "묵묵한 헌신",
+    kind = "banquet",
+    lines = {
+      { speaker = "강유", text = "한평생 변치 않고 나라를 지킨 발걸음이 존경스럽소." },
+      { speaker = "하후돈", text = "자네의 그 곧은 뜻도 오래도록 기억될 것이오." },
+    },
+  },
+  [pair_key("강유", "장합")] = {
+    title = "지모의 승계",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "강유", text = "선대의 병법을 이어 유연한 기동으로 맞서겠습니다." },
+      { speaker = "장합", text = "날카로운 젊은이이로군. 다음 수가 기대되오." },
+    },
+  },
+  [pair_key("강유", "전위")] = {
+    title = "충의의 기억",
+    kind = "banquet",
+    lines = {
+      { speaker = "강유", text = "주공을 지킨 충신의 이름은 세대를 넘어 전해집니다." },
+      { speaker = "전위", text = "하하, 부끄럽구먼! 제 몫을 다했을 뿐이지." },
+    },
+  },
+  [pair_key("강유", "허저")] = {
+    title = "산 같은 충직",
+    kind = "banquet",
+    lines = {
+      { speaker = "강유", text = "우직하고 흔들림 없는 충절이야말로 나라의 기둥입니다." },
+      { speaker = "허저", text = "고맙소. 젊은 장수도 끝까지 뜻을 지키시오." },
+    },
+  },
+  [pair_key("강유", "곽가")] = {
+    title = "기책과 결단",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "강유", text = "어려운 전황을 단숨에 가르는 안목을 배우고 싶습니다." },
+      { speaker = "곽가", text = "승부는 결국 과감한 한 수에서 갈리는 법이지요." },
+    },
+  },
+  [pair_key("강유", "순욱")] = {
+    title = "대의의 뿌리",
+    kind = "banquet",
+    lines = {
+      { speaker = "강유", text = "나라가 기울어도 지킬 도리가 있음을 배웠습니다." },
+      { speaker = "순욱", text = "그 믿음 하나면 역사는 결코 그대를 잊지 않습니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
