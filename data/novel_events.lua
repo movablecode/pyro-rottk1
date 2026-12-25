@@ -580,4 +580,100 @@ return {
       { label = "둔전과 보급을 보충한다", effect = { food = 800, defense = 5 } },
     },
   },
+  {
+    id = "nov_baima_duel",
+    title = "백마의 일격",
+    min_year = 198, max_year = 206,
+    required_generals = { "관우", "원소" },
+    speaker = "관우",
+    listener = "원소",
+    lines = {
+      { speaker = "원소", text = "안량의 창을 당해 낼 장수가 있단 말이냐!" },
+      { speaker = "관우", text = "붉은 말 한 필과 언월도 하나면 충분하오." },
+    },
+    choices = {
+      { label = "단숨에 선봉을 돌파한다", effect = { troops = 1000, loyalty = 4 } },
+      { label = "신중히 진형을 굳힌다", effect = { defense = 8, food = 500 } },
+    },
+  },
+  {
+    id = "nov_wuchao_fire",
+    title = "오소의 군량 화공",
+    min_year = 198, max_year = 206,
+    required_generals = { "조조", "장합" },
+    speaker = "조조",
+    listener = "장합",
+    lines = {
+      { speaker = "조조", text = "오소의 군량고가 타오르면 하북의 대군도 무너진다!" },
+      { speaker = "장합", text = "진작 계책을 따랐더라면 이런 패배는 없었을 텐데…" },
+    },
+    choices = {
+      { label = "전리품 군량을 거둔다", effect = { food = 1000, gold = 500 } },
+      { label = "투항한 장수를 포용한다", effect = { loyalty = 4, troops = 700 } },
+    },
+  },
+  {
+    id = "nov_guandu_victory",
+    title = "관도대전의 결말",
+    min_year = 199, max_year = 207,
+    required_generals = { "조조", "원소" },
+    speaker = "조조",
+    listener = "원소",
+    lines = {
+      { speaker = "조조", text = "원소를 꺾었으니 이제 중원의 판도가 바뀌었다!" },
+      { speaker = "원소", text = "명문의 대군이 어찌 이리 허망히 흩어졌단 말이냐…" },
+    },
+    choices = {
+      { label = "서신을 태워 신하들을 포용한다", effect = { loyalty = 5, order = 6 } },
+      { label = "군비를 정비해 북방으로 나아간다", effect = { troops = 1100, gold = 400 } },
+    },
+  },
+  {
+    id = "nov_luocheng_ambush",
+    title = "낙봉파의 별",
+    min_year = 211, max_year = 218,
+    required_generals = { "방통", "유비" },
+    speaker = "방통",
+    listener = "유비",
+    lines = {
+      { speaker = "방통", text = "좁은 길이지만 단번에 성도로 향할 수 있습니다." },
+      { speaker = "유비", text = "조심하시오 봉추, 숲의 기운이 심상치 않소!" },
+    },
+    choices = {
+      { label = "정찰을 강화해 피해를 막는다", effect = { defense = 8, food = 500 } },
+      { label = "기세로 험로를 돌파한다", effect = { troops = 900, loyalty = 3 } },
+    },
+  },
+  {
+    id = "nov_fancheng_siege",
+    title = "번성 공방",
+    min_year = 217, max_year = 223,
+    required_generals = { "관우", "조조" },
+    speaker = "관우",
+    listener = "조조",
+    lines = {
+      { speaker = "관우", text = "가을 장마가 거세니 둑을 터뜨려 칠군을 잠기게 하라!" },
+      { speaker = "조조", text = "관우의 위세가 중원을 뒤흔드는구나!" },
+    },
+    choices = {
+      { label = "수공으로 적군을 압도한다", effect = { troops = 1100, loyalty = 4 } },
+      { label = "민심을 다독여 후방을 굳힌다", effect = { order = 5, food = 700 } },
+    },
+  },
+  {
+    id = "nov_liaodong_campaign",
+    title = "요동 백일 정벌",
+    min_year = 234, max_year = 245,
+    required_generals = { "사마의" },
+    speaker = "사마의",
+    listener = nil,
+    lines = {
+      { speaker = "사마의", text = "백일이면 충분하다. 북방 변경의 근심을 완전히 덜어 내겠다." },
+      { speaker = "사마의", text = "보급과 진군의 박자를 맞춰 단숨에 평정하라." },
+    },
+    choices = {
+      { label = "전격전으로 평정한다", effect = { gold = 600, troops = 900 } },
+      { label = "안정적 보급으로 방비를 다진다", effect = { food = 800, defense = 6 } },
+    },
+  },
 }

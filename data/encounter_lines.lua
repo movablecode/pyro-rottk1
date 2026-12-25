@@ -376,6 +376,70 @@ M.PAIRS = {
       { speaker = "등애", text = "서촉의 국력이 다할 때까지 나는 성문을 지키겠다." },
     },
   },
+  [pair_key("조조", "조비")] = {
+    title = "부자의 제업",
+    kind = "power_clash",
+    lines = {
+      { speaker = "조조", text = "아비의 업적을 잇기엔 아직 시련이 많이 남았느니라." },
+      { speaker = "조비", text = "반드시 부왕보다 더 굳건한 제국을 세우겠습니다." },
+    },
+  },
+  [pair_key("조비", "조식")] = {
+    title = "칠보의 그림자",
+    kind = "impeach",
+    lines = {
+      { speaker = "조비", text = "재주는 귀하나 권력의 자리는 단 한 사람뿐이다." },
+      { speaker = "조식", text = "형님의 뜻을 따르며 조용히 시를 읊겠나이다." },
+    },
+  },
+  [pair_key("손견", "손책")] = {
+    title = "강동의 호랑이 부자",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "손견", text = "아들아, 난세의 파도는 정면으로 가르며 나아가는 것이다!" },
+      { speaker = "손책", text = "아버님의 호방한 기상을 평생 본받겠습니다!" },
+    },
+  },
+  [pair_key("손책", "손권")] = {
+    title = "강동의 유언",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "손책", text = "안의 일은 장소에게, 밖의 일은 주유에게 물어라." },
+      { speaker = "손권", text = "형님의 유지를 받아 강동을 굳건히 지키겠습니다!" },
+    },
+  },
+  [pair_key("육손", "육항")] = {
+    title = "지략의 계승",
+    kind = "banquet",
+    lines = {
+      { speaker = "육손", text = "조급함만 경계하면 어떤 강적도 스스로 무너진다." },
+      { speaker = "육항", text = "아버님의 침착함을 가슴에 새기겠습니다." },
+    },
+  },
+  [pair_key("동탁", "여포")] = {
+    title = "파열의 서막",
+    kind = "power_clash",
+    lines = {
+      { speaker = "동탁", text = "봉선, 너를 거둔 은혜를 잊지 마라!" },
+      { speaker = "여포", text = "내 앞길을 가로막는다면 그 누구라도 용서치 않겠다!" },
+    },
+  },
+  [pair_key("원소", "저수")] = {
+    title = "굽히지 않는 충간",
+    kind = "impeach",
+    lines = {
+      { speaker = "원소", text = "강을 건너는 대신 보급을 다져 지치게 만드십시오." },
+      { speaker = "저수", text = "쓸데없는 소리로 대군의 기세를 꺾지 마라!" },
+    },
+  },
+  [pair_key("황충", "위연")] = {
+    title = "노장과 맹장의 대립",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "황충", text = "공적은 서두른 자가 아니라 끝까지 버틴 자의 것이다!" },
+      { speaker = "위연", text = "앞장서 적진을 가른 건 바로 나 위연이오!" },
+    },
+  },
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

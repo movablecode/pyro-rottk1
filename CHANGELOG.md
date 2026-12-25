@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.22 — 2026-12-25 (P20: Global Invariants Audit, README Refresh, Pairs 52 / Novel 42 / Dialogues 72)
+- Added `tests/run_p20_invariants.lua` (`48 passed, 0 failed`): static audit confirming zero `personality.adjust()` callers outside `engine/personality.lua`, zero direct `g.traits.<axis> =` mutations, and **129/129** `traits.FAMOUS` coverage across `dh`/`em`/`dm`, plus a 6-scenario 10-turn runtime audit (zero errors, zero NaN/inf, 100% trait immutability, bounded logs/queues, `>= 1` alive officer per faction).
+- Refreshed `README.md` with full feature set, controls (`R`, `B`, `P`, `L`, `W`, `S`, `1..6`, `Space`, `Esc`), and architecture/test overview.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 44 → **52** iconic pairs.
+  - `data/novel_events.lua`: 36 → **42** scenes (`백마의 일격`, `오소의 군량 화공`, `관도대전의 결말`, `낙봉파의 별`, `번성 공방`, `요동 백일 정벌`).
+  - `data/dialogues.lua`: 64 → **72** dialogues.
+- All **26 test suites green** (`9,915+` checks, 0 failed).
+
 ## v0.122.21 — 2026-12-25 (P19: 129/129 Domestic Completion, Intrigue Narrative & 10-Year Deep Soak)
 - Wired CK intrigue narratives (`source="intrigue"`, capped at `<= 60`) in `engine/intrigue.lua` on rebellions, ruler successions, and plot rumors (strictly read-only traits).
 - Added `tests/run_p19_deep_soak.lua` (`18 passed, 0 failed`): **120-turn (10-year)** deep soak across `s184` and `s208` verifying zero Lua errors, zero NaN/inf, 100% trait immutability, bounded queues/logs, `>= 1` alive officer per living faction, and save/load round-trip.
