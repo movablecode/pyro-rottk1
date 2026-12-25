@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.122 — 2026-12-25 (P143: `1,428 / 1,198 / 1,436` — `24,000+` Strings + S18 Gallery Detail View)
+- **P143 Content Expansion (`total_texts = 24,019`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,418 → **1,428** unique pairs (+10, `run_p15_encounters`: **2,895 passed**).
+  - `data/novel_events.lua`: 1,190 → **1,198** scenes (+8, `run_p3_novel`: **11,553 passed**).
+  - `data/dialogues.lua`: 1,426 → **1,436** dialogues (+10, `run_p2_dialogue`: **13,169 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 31** (**121/129 ≥ 32**).
+- **Gallery 2× Detail View (S18)**:
+  - Added fullscreen 2× `'삽화 감상'` detail recall view in gallery (`2885362`, `data/scene_art.lua`, `src/input.lua`, `src/render.lua`, `tests/run_s18_gallery_detail.lua`).
+- **Full Suite Verification (`112/112` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.121 — 2026-12-25 (P141: `1,418 / 1,190 / 1,426` + S17 Gallery Category Tabs)
 - **P141 Content Expansion (`total_texts = 23,857`, `empty = 0`, `bad_utf8 = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,408 → **1,418** unique pairs (+10, `run_p15_encounters`: **2,875 passed**).
