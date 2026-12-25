@@ -504,6 +504,70 @@ M.PAIRS = {
       { speaker = "종회", text = "공적을 독차지하려는 오만함은 오래가지 못할 것이다." },
     },
   },
+  [pair_key("조조", "장합")] = {
+    title = "지모의 귀순",
+    kind = "banquet",
+    lines = {
+      { speaker = "조조", text = "준예, 자네가 합류해 준 덕분에 하북의 균형이 무너졌소." },
+      { speaker = "장합", text = "현명한 주군을 만나 재주를 펼치게 되어 영광입니다." },
+    },
+  },
+  [pair_key("손권", "주태")] = {
+    title = "열두 흉터의 방패",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "손권", text = "유표군과 싸우던 날 자네가 내 목숨을 구해 주었지." },
+      { speaker = "주태", text = "주군의 안위를 지키는 것이 신의 본분입니다." },
+    },
+  },
+  [pair_key("유비", "간옹")] = {
+    title = "고향 벗의 웃음",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "헌화, 난세에도 자네 덕분에 한 번씩 웃을 수 있구려." },
+      { speaker = "간옹", text = "주공께서 편히 쉬셔야 백성도 기운을 내는 법입니다." },
+    },
+  },
+  [pair_key("제갈량", "위연")] = {
+    title = "자오곡의 논쟁",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "기습으로 장안을 치자는 뜻은 알겠으나 위험이 너무 큽니다." },
+      { speaker = "위연", text = "안정만 따지다가는 평생 중원의 문을 못 엽니다!" },
+    },
+  },
+  [pair_key("조조", "조홍")] = {
+    title = "말을 내어 준 충의",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "조조", text = "자렴, 그날 자네가 말을 내주지 않았더라면 내가 없었을 걸세." },
+      { speaker = "조홍", text = "주공만 무사하시다면 신은 걸어서라도 따라갑니다." },
+    },
+  },
+  [pair_key("손권", "태사자")] = {
+    title = "강동의 맹장",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "형의 뒤를 이어 자네에게 동쪽 변경을 맡기겠소." },
+      { speaker = "태사자", text = "신명을 다해 강동의 울타리가 되겠습니다." },
+    },
+  },
+  [pair_key("동탁", "이각")] = {
+    title = "서량의 거친 칼",
+    kind = "banquet",
+    lines = {
+      { speaker = "동탁", text = "장안의 성문은 네놈들이 단단히 틀어막아라!" },
+      { speaker = "이각", text = "명령만 내리시면 반항하는 놈들은 모조리 베겠습니다." },
+    },
+  },
+  [pair_key("원소", "안량")] = {
+    title = "하북의 선봉",
+    kind = "banquet",
+    lines = {
+      { speaker = "원소", text = "백마에서 조조의 기를 꺾고 돌아오너라!" },
+      { speaker = "안량", text = "한 합에 적장의 목을 취해 바치겠습니다!" },
+    },
+  },
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

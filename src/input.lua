@@ -725,10 +725,25 @@ local function find_battle_unit(b, unit_id)
   return nil
 end
 
+local function find_side_general(ctx, b, side)
+  if not ctx or not ctx.engine or not ctx.engine.state or not ctx.engine.state.get_general then
+    return nil
+  end
+  if not b or not b.units then return nil end
+  for _, u in ipairs(b.units) do
+    if u.side == side and u.general_id then
+      local ok, g = pcall(ctx.engine.state.get_general, ctx.st, u.general_id)
+      if ok and g then return g end
+    end
+  end
+  return nil
+end
+
 local function finish_tactical_battle(ctx, b, retreated)
   local tactics = ctx.engine and ctx.engine.tactics
   local msg = retreated and "퇴각하여 지도로 복귀했습니다." or "전투를 종료했습니다."
   local kind = "info"
+  local outcome = nil
   if tactics and type(tactics.finish) == "function" and ctx.st and b then
     if not b.over then
       b.over = true
@@ -736,16 +751,31 @@ local function finish_tactical_battle(ctx, b, retreated)
     end
     local ok, ok_fin, res = pcall(tactics.finish, ctx.st, b)
     if ok and ok_fin and type(res) == "table" then
-      if res.captured or res.winner == "attacker" then
+      if res.captured then
+        outcome = "capture"
         msg = string.format("전투 승리! 점령 완료 (잔존 %d명)", res.att_remain or 0)
         kind = "ok"
+      elseif res.winner == "attacker" then
+        outcome = "win"
+        msg = string.format("전투 승리! (잔존 %d명)", res.att_remain or 0)
+        kind = "ok"
       elseif retreated then
+        outcome = "lose"
         msg = string.format("전투 퇴각 (잔존 %d명 복귀)", res.att_remain or 0)
         kind = "info"
       else
+        outcome = "lose"
         msg = string.format("전투 패배 (잔존 %d명 복귀)", res.att_remain or 0)
         kind = "info"
       end
+    end
+  end
+  if outcome and ctx.st then
+    local dh = ctx.engine and ctx.engine.dialogue_hooks
+    if dh and type(dh.on_battle) == "function" then
+      local actor_g = find_side_general(ctx, b, "attacker")
+      local peer_g = find_side_general(ctx, b, "defender")
+      pcall(dh.on_battle, ctx.st, actor_g, peer_g, outcome)
     end
   end
   ctx.battle = nil
@@ -861,7 +891,17 @@ local function handle_battle_key(ctx, key)
     cur_u = att_alive[1]
   end
 
-  if key == "Tab" then
+  if key == "1" or key == "2" or key == "3" or key == "4" or key == "5" then
+    local idx = tonumber(key)
+    local u = att_alive[idx]
+    if u then
+      ctx.battle_unit = u.id
+      set_msg(ctx, string.format("부대 %d 선택: %s", idx, tostring(u.name or u.id)), "info")
+    else
+      set_msg(ctx, string.format("부대 %d 없음", idx), "info")
+    end
+    ctx.dirty = true
+  elseif key == "Tab" then
     local pos = 1
     for i, u in ipairs(att_alive) do
       if u.id == ctx.battle_unit then pos = i; break end

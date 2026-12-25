@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.25 — 2026-12-25 (P23: Tactical Battle 1..5 Select, Post-Battle Hook & Narrative Expansion)
+- Added `1..5` direct unit selection in `src/input.lua` `handle_battle_key` (`engine/tactics.lua` untouched).
+- Fired `engine.dialogue_hooks.on_battle` safely after `tactics.finish` on victory/defeat/retreat so manual tactical battles record commander reaction lines in `st.emergent_log`.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 60 → **68** iconic pairs.
+  - `data/novel_events.lua`: 48 → **54** scenes (`연합군의 균열`, `신정의 일기토`, `서서의 이별`, `고육지계`, `읍참마속`, `동오의 건국`).
+  - `data/dialogues.lua`: 80 → **88** dialogues.
+- Added `tests/run_p23_tactics_ux.lua` (`13 passed, 0 failed`); all **29 test suites green** (`10,219+` checks, 0 failed).
+
 ## v0.122.24 — 2026-12-25 (P22: Manual Tactical Combat Restoration & Battle Renderer Polish)
 - Restored manual turn-based tactical combat in `src/input.lua` (`engine/tactics.lua` untouched):
   - `attack_select`: `Enter` enters manual tactical battle (`tactics.start`, `mode = "battle"`); `a`/`A` retains legacy auto-resolve (`launch_attack`).

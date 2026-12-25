@@ -772,4 +772,100 @@ return {
       { label = "예비대를 두어 우회로에 대비한다", effect = { troops = 900, food = 500 } },
     },
   },
+  {
+    id = "nov_coalition_discord",
+    title = "연합군의 균열",
+    min_year = 190, max_year = 197,
+    required_generals = { "원소", "조조" },
+    speaker = "조조",
+    listener = "원소",
+    lines = {
+      { speaker = "조조", text = "동탁이 낙양을 불태웠는데 어찌 다들 술잔만 기울이고 계십니까!" },
+      { speaker = "원소", text = "지금은 무리하게 쫓기보다 제후들의 뜻을 모아야 할 때다." },
+    },
+    choices = {
+      { label = "단독 추격으로 기세를 세운다", effect = { troops = 900, loyalty = 3 } },
+      { label = "보급과 군비를 먼저 정비한다", effect = { food = 700, gold = 400 } },
+    },
+  },
+  {
+    id = "nov_sunce_taishici",
+    title = "신정의 일기토",
+    min_year = 194, max_year = 202,
+    required_generals = { "손책", "태사자" },
+    speaker = "손책",
+    listener = "태사자",
+    lines = {
+      { speaker = "손책", text = "그대의 창과 활솜씨가 실로 대단하구나! 내 곁에서 함께하지 않겠소?" },
+      { speaker = "태사자", text = "진정한 영웅을 만났으니 기꺼이 충성을 바치겠습니다!" },
+    },
+    choices = {
+      { label = "호걸을 예우해 등용한다", effect = { loyalty = 5, troops = 800 } },
+      { label = "선봉 수군을 강화한다", effect = { troops = 1000 } },
+    },
+  },
+  {
+    id = "nov_xu_shu_farewell",
+    title = "서서의 이별",
+    min_year = 206, max_year = 214,
+    required_generals = { "서서", "유비" },
+    speaker = "서서",
+    listener = "유비",
+    lines = {
+      { speaker = "서서", text = "어머니의 안위 때문에 떠나오나, 와룡 제갈량을 천거하겠습니다." },
+      { speaker = "유비", text = "효심 깊은 그대를 어찌 막겠소. 부디 무사히 지내시오." },
+    },
+    choices = {
+      { label = "천거를 감사히 받아들인다", effect = { loyalty = 4, order = 5 } },
+      { label = "성대히 전송해 신의를 지킨다", effect = { relation = 15, food = 400 } },
+    },
+  },
+  {
+    id = "nov_huanggai_plan",
+    title = "고육지계",
+    min_year = 207, max_year = 213,
+    required_generals = { "황개", "주유" },
+    speaker = "황개",
+    listener = "주유",
+    lines = {
+      { speaker = "황개", text = "조조를 속이기 위해서라면 이 늙은 등에 매를 맞아도 좋습니다!" },
+      { speaker = "주유", text = "노장군의 충의를 강동이 영원히 기억할 것이오!" },
+    },
+    choices = {
+      { label = "화공 계책을 전면 승인한다", effect = { troops = 1000, loyalty = 4 } },
+      { label = "수군 방비선을 굳건히 한다", effect = { defense = 9 } },
+    },
+  },
+  {
+    id = "nov_jieting_loss",
+    title = "읍참마속",
+    min_year = 227, max_year = 234,
+    required_generals = { "제갈량", "마속" },
+    speaker = "제갈량",
+    listener = "마속",
+    lines = {
+      { speaker = "마속", text = "산 위에 진을 친 죄를 달게 받겠습니다." },
+      { speaker = "제갈량", text = "눈물을 머금고 군율을 세우노라. 법이 무너지면 군도 없다." },
+    },
+    choices = {
+      { label = "엄정한 군율로 기강을 세운다", effect = { order = 6, loyalty = 3 } },
+      { label = "후방 보급과 방어를 보강한다", effect = { defense = 8, food = 600 } },
+    },
+  },
+  {
+    id = "nov_wu_foundation",
+    title = "동오의 건국",
+    min_year = 226, max_year = 236,
+    required_generals = { "손권", "육손" },
+    speaker = "손권",
+    listener = "육손",
+    lines = {
+      { speaker = "손권", text = "장강의 깃발 아래 삼국의 한 축을 온전히 세웠소!" },
+      { speaker = "육손", text = "내실을 다지며 백성을 편안히 하는 것이 오래가는 제국의 길입니다." },
+    },
+    choices = {
+      { label = "수군과 교역을 크게 일으킨다", effect = { gold = 700, troops = 800 } },
+      { label = "제국의 민심과 질서를 다진다", effect = { order = 6, food = 700 } },
+    },
+  },
 }
