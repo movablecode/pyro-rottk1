@@ -1,5 +1,18 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.135 — 2026-12-25 (S40 Gallery 100/100 Reward + P169: `1,558 / 1,302 / 1,566` — `1,300+` Novel, `26k+` Texts & All `129/129 ≥ 36`)
+- **Gallery 100/100 Completion Celebration Reward Screen (S40)**:
+  - Added 100/100 gallery completion celebration reward screen (`6a50ca9`, `tests/run_s40_gallery_reward.lua`: **13 passed, 0 failed**).
+- **Plugin Index Catch-up (S41)**:
+  - Updated `movablecode/pyro-plugin-index` to `v0.122.134` (`00754dc`, tag commit `21eff96`, `index.json.minisig` re-signed & live-verified).
+- **P169 Content Expansion (`total_texts = 26,125`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,548 → **1,558** unique pairs (+10, `run_p15_encounters`: **3,155 passed**).
+  - `data/novel_events.lua`: 1,294 → **1,302** scenes (+8, `run_p3_novel`: **12,593 passed** — **1,300+ novel events!**).
+  - `data/dialogues.lua`: 1,556 → **1,566** dialogues (+10, `run_p2_dialogue`: **14,469 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 36**.
+- **Full Suite Verification (`121/121` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.134 — 2026-12-25 (P167: `1,548 / 1,294 / 1,556`)
 - **P167 Content Expansion (`total_texts = 25,963`, `empty = 0`, `bad_utf8 = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,538 → **1,548** unique pairs (+10, `run_p15_encounters`: **3,135 passed**).
