@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.131 — 2026-12-25 (P161: `1,518 / 1,270 / 1,526`)
+- **P161 Content Expansion (`total_texts = 25,477`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,508 → **1,518** unique pairs (+10, `run_p15_encounters`: **3,075 passed**).
+  - `data/novel_events.lua`: 1,262 → **1,270** scenes (+8, `run_p3_novel`: **12,273 passed**).
+  - `data/dialogues.lua`: 1,516 → **1,526** dialogues (+10, `run_p2_dialogue`: **14,069 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 34** (**123/129 ≥ 35**).
+- **Full Suite Verification (`118/118` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.130 — 2026-12-25 (S31 Battle Debrief Scene Art + P159: `1,508 / 1,262 / 1,516` — `1,500+` Pairs & Dialogues)
 - **Battle Debrief Scene Art (S31)**:
   - Shown mapped scene art in battle debrief overlay with unlock tracking (`0cc5904`).
