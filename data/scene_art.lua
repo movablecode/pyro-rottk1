@@ -157,6 +157,14 @@ M.SCENES = {
   ["nov_p62_tianfeng_prison"]         = "guangling_prison",
   ["nov_luxun_merchant_fleet"]        = "penglai_island",
   ["nov_p55_zhouyu_wu_horizon"]       = "penglai_island",
+
+  -- S4 Cycle 2 additions
+  ["nov_p51_guanyu_chibi_moon"]       = "borrow_east_wind",
+  ["nov_p55_guanyu_river_fog"]        = "straw_boat_borrow",
+  ["nov_p57_xu_sheng_fake_wall"]      = "reed_mats",
+  ["nov_zhuge_shu_justice"]           = "seven_reforms",
+  ["nov_liubei_jing_south_pacify"]    = "three_captures",
+  ["nov_caocao_ye_autumn_banquet"]    = "wcc_chu_table",
 }
 
 function M.lookup(event_id, pair_key)
