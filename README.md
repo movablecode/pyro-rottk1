@@ -15,7 +15,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 ## Key Features
 - **6-Axis Read-Only MBTI Personality Traits**: `social` (사교), `daring` (대담), `cold` (냉철), `principle` (원칙), `dominance` (지배욕), `suspicion` (의심) — fixed at character creation; zero in-game mutations.
 - **129/129 Curated Romance Hero Voices**: All 129 curated historical officers have dedicated lines across `dialogue_hooks` (`dh=129`), `emergent_lines` (`em=129`), and `domestic_lines` (`dm=129`).
-- **Two-Officer Encounters & Novel Events**: **2,108** curated same-city encounter pairs (`sworn_reunion`, `rival_debate`, `impeach`, `banquet`, `spar`, `power_clash`), **1,742** Romance novel events (`data/novel_events.lua`), and **2,116** character dialogues (`data/dialogues.lua`).
+- **Two-Officer Encounters & Novel Events**: **2,118** curated same-city encounter pairs (`sworn_reunion`, `rival_debate`, `impeach`, `banquet`, `spar`, `power_clash`), **1,750** Romance novel events (`data/novel_events.lua`), and **2,126** character dialogues (`data/dialogues.lua`).
 - **Character Dialogues & Hooks**: Contextual reaction hooks wired into live battle, diplomacy, and domestic assignments.
 - **Officer Lifecycle**: Historical birth/death ages, annual aging, retirement/farewell narratives, and automatic ruler succession.
 - **CK Intrigue**: Officer relation network (`sworn`/`friend`/`rival`/`grudge`), plot/rebellion evaluation with cooldown, and narrative logging (`source="intrigue"`).
