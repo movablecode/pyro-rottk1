@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.139 — 2026-12-25 (S47 Content Dedup + P177: `1,598 / 1,334 / 1,606` — `1,600+` Dialogues)
+- **Content Dedup & Short-Entry Fix (S47)**:
+  - Eliminated exact duplicate lines and extended 11 `<2-line` entries (`682e202`, `repeated_3plus`: **270 → 248**).
+- **P177 Content Expansion (`total_texts = 26,784`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,588 → **1,598** unique pairs (+10, `run_p15_encounters`: **3,235 passed**).
+  - `data/novel_events.lua`: 1,326 → **1,334** scenes (+8, `run_p3_novel`: **12,914 passed**).
+  - `data/dialogues.lua`: 1,596 → **1,606** dialogues (+10, `run_p2_dialogue`: **14,889 passed** — **1,600+ dialogues!**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 37**.
+- **Full Suite Verification (`122/122` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.138 — 2026-12-25 (P175: `1,588 / 1,326 / 1,596` + S46 Content Quality Audit)
 - **Content Quality Audit Tool & Report (S46)**:
   - Added `tools/audit_content.py` and `docs/content-quality.md` (`da0986b`, 4,510 entries / 10,884 lines).
