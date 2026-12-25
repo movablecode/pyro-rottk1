@@ -53,8 +53,35 @@ function M.close()
   M._open = false
 end
 
+local shown_error = false
+local function safe_call(tag, fn, ...)
+  local ok, res = xpcall(fn, function(e)
+    if debug and debug.traceback then
+      return debug.traceback(tostring(e), 2)
+    end
+    return tostring(e)
+  end, ...)
+  if not ok then
+    local msg = "[" .. tag .. "] " .. tostring(res)
+    if M._ctx then
+      M._ctx.msg = msg
+      M._ctx.msg_kind = "err"
+    end
+    if io and io.stderr then
+      io.stderr:write("[ROTTK-1] " .. msg .. "\n")
+    end
+    if not shown_error then
+      shown_error = true
+      alert("ROTTK-1 Error", msg)
+    end
+    return false, msg
+  end
+  return true, res
+end
+
 function M.open(opts)
-  opts = opts or {}
+  if type(opts) ~= "table" then opts = {} end
+  shown_error = false
   local game = pyro and pyro.game
   if not game then
     local err = "pyro.game API를 사용할 수 없습니다 (pyro G1~G5 이상 필요)."
@@ -67,7 +94,8 @@ function M.open(opts)
     seed = opts.seed,
     faction = opts.faction,
     difficulty = opts.difficulty,
-    skip_start = opts.skip_start,
+    skip_start = (opts.skip_start == true),
+    start_grace = opts.start_grace,
     key_mode_fn = function()
       if game.key_mode then
         local ok, v = pcall(game.key_mode)
@@ -90,36 +118,42 @@ function M.open(opts)
   M._renderer = renderer
 
   local function handle_frame(dt)
-    if not M._open or not M._ctx then return end
-    input.on_frame(M._ctx, dt)
-    if M._ctx.dirty then
-      M._ctx.dirty = false
-      renderer:render(M._ctx)
-    end
+    safe_call("on_frame", function()
+      if not M._open or not M._ctx then return end
+      input.on_frame(M._ctx, dt)
+      if M._ctx.dirty then
+        M._ctx.dirty = false
+        renderer:render(M._ctx)
+      end
+    end)
   end
 
   local function handle_key(key, mods, pressed)
-    if not M._open or not M._ctx then return end
-    input.on_key(M._ctx, key, mods, pressed)
-    if not M._ctx.running then
-      return
-    end
-    if M._ctx.dirty then
-      M._ctx.dirty = false
-      renderer:render(M._ctx)
-    end
+    safe_call("on_key", function()
+      if not M._open or not M._ctx then return end
+      input.on_key(M._ctx, key, mods, pressed)
+      if not M._ctx.running then
+        return
+      end
+      if M._ctx.dirty then
+        M._ctx.dirty = false
+        renderer:render(M._ctx)
+      end
+    end)
   end
 
   local function handle_mouse(x, y, button, pressed)
-    if not M._open or not M._ctx then return end
-    input.on_mouse(M._ctx, x, y, button, pressed, renderer)
-    if not M._ctx.running then
-      return
-    end
-    if M._ctx.dirty then
-      M._ctx.dirty = false
-      renderer:render(M._ctx)
-    end
+    safe_call("on_mouse", function()
+      if not M._open or not M._ctx then return end
+      input.on_mouse(M._ctx, x, y, button, pressed, renderer)
+      if not M._ctx.running then
+        return
+      end
+      if M._ctx.dirty then
+        M._ctx.dirty = false
+        renderer:render(M._ctx)
+      end
+    end)
   end
 
   local start_fn = game.start or game.open
@@ -141,9 +175,9 @@ function M.open(opts)
   end
 
   M._open = true
-  pcall(function() renderer:init_assets() end)
+  safe_call("init_assets", function() renderer:init_assets() end)
   ctx.dirty = false
-  renderer:render(ctx)
+  safe_call("initial_render", function() renderer:render(ctx) end)
   return ctx
 end
 

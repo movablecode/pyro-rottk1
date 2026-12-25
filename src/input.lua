@@ -99,7 +99,8 @@ local function start_new_game(ctx)
 end
 
 function M.new_ctx(opts)
-  opts = opts or {}
+  if type(opts) ~= "table" then opts = {} end
+  local skip_start = (opts.skip_start == true)
   local ctx = {
     mode = "start",
     engine = opts.engine,
@@ -108,6 +109,7 @@ function M.new_ctx(opts)
     target_idx = 1,
     start_faction = 1,
     start_diff = opts.difficulty or "normal",
+    start_grace = skip_start and 0 or ((opts.start_grace ~= nil) and opts.start_grace or 0.35),
     battle = nil,
     battle_unit = 1,
     msg = "세력과 난이도를 선택하고 Enter를 누르세요.",
@@ -281,6 +283,7 @@ function M.exec_action(ctx, action)
   elseif action == "attack" then
     local targets = M.attack_targets(ctx)
     if #targets == 0 then
+      ctx.mode = "map"
       set_msg(ctx, "인접한 적 도시가 없습니다.", "err")
       return false
     end
@@ -328,6 +331,10 @@ local function handle_start_key(ctx, key)
     ctx.start_diff = DIFFICULTIES[(idx % #DIFFICULTIES) + 1]
     set_msg(ctx, "난이도: " .. ctx.start_diff, "info")
   elseif key == "Enter" or key == "Space" then
+    if (ctx.anim_t or 0) < (ctx.start_grace or 0) then
+      set_msg(ctx, "시작 화면 — 잠시 후 Enter로 시작", "info")
+      return
+    end
     start_new_game(ctx)
   elseif key == "Escape" or key == "q" then
     quit_game(ctx)

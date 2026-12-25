@@ -1,5 +1,12 @@
 # CHANGELOG — ROTTK-1
 
+## v0.121.1 — 2026-12-25 (Freeze guard & start screen grace window)
+- `init.lua`: Guard non-table `opts` in `M.open(opts)` (`if type(opts) ~= "table" then opts = {} end`).
+- `init.lua`: Wrap `handle_frame`, `handle_key`, `handle_mouse`, `renderer:init_assets()`, and initial `renderer:render()` in `xpcall` with `debug.traceback`, showing one-shot `pyro.alert("ROTTK-1 Error", ...)` + status bar error + stderr log so exceptions never silently freeze the GUI.
+- `src/input.lua`: Add `0.35s` `start_grace` window on `"start"` screen (`0` when `skip_start == true`) so follow-up/repeat `Enter`/`Space` from Command Palette launch doesn't jump straight into year 190 map.
+- `src/input.lua`: Explicitly keep `"map"` mode with notice when `[6]출진` is invoked with 0 adjacent enemy cities.
+- Added `tests/run_strict.lua` (strict `pyro` `0.8.4` binding validator + callback error / grace window regressions) and extended `tests/run_g6.lua` (`23 passed, 0 failed`; strict `0 failures`).
+
 ## v0.121.0 — 2026-12-25 (G6: `pyro.game` 2D Renderer Rewrite)
 - Replaced the entire `pyro.tui` cell-grid UI with `pyro.game` 640×480 2D pixel rendering (`src/render.lua`, `src/input.lua`, rewritten `init.lua`).
 - Zero `pyro.tui` dependencies remain.

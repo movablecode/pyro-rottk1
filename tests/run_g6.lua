@@ -123,7 +123,11 @@ check("start screen mode", ctx ~= nil and ctx.mode == "start")
 check("start screen rendered & presented", calls.clear >= 1 and calls.text >= 1 and calls.present >= 1)
 check("tilemap initialized", calls.tilemap_created >= 1)
 
--- 2. Enter starts game -> map screen renders tilemap + sprites + text + blend
+-- 2. Start screen grace window protects against leftover Enter/Space
+callbacks.on_frame(0.05)
+callbacks.on_key("Enter", { ctrl = false }, true)
+check("start grace ignores early Enter", ctx.mode == "start" and ctx.st == nil)
+callbacks.on_frame(0.4)
 callbacks.on_key("Enter", { ctrl = false }, true)
 check("transition start -> map", ctx.mode == "map" and ctx.st ~= nil)
 check("map draws tiles", calls.tiles >= 1)
