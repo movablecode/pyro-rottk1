@@ -3255,6 +3255,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("종회", "주유")] = {
+    title = "두 재사의 자부심",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "종회", text = "어린 나이에도 대군을 이끄는 기개는 서로 통하는군요." },
+      { speaker = "주유", text = "재주가 높을수록 겸허한 마음을 잃지 말아야 하는 법이지요." },
+    },
+  },
+  [pair_key("종회", "육손")] = {
+    title = "날카로움과 차분함",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "종회", text = "과감한 승부수가 없으면 천하의 흐름은 움직이지 않습니다." },
+      { speaker = "육손", text = "그 승부수가 지나친 욕심으로 번지지 않도록 경계하십시오." },
+    },
+  },
+  [pair_key("종회", "조조")] = {
+    title = "야심과 패도",
+    kind = "power_clash",
+    lines = {
+      { speaker = "종회", text = "난세를 다스리는 데는 한 치의 머뭇거림도 허용되지 않습니다." },
+      { speaker = "조조", text = "그 기개는 좋으나 먼저 제 발밑의 균형부터 살피어라." },
+    },
+  },
+  [pair_key("종회", "관우")] = {
+    title = "오만과 의리",
+    kind = "power_clash",
+    lines = {
+      { speaker = "종회", text = "과거의 명성만으로 오늘의 승부를 장담할 수는 없소." },
+      { speaker = "관우", text = "의를 버린 재주는 결국 제 꾀에 무너지는 법이다." },
+    },
+  },
+  [pair_key("종회", "장비")] = {
+    title = "계책과 호통",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "종회", text = "복잡한 판을 읽지 못하는 힘은 쉽게 덫에 걸리지요." },
+      { speaker = "장비", text = "크하하! 말만 많은 놈은 창 한 번이면 조용해진다!" },
+    },
+  },
+  [pair_key("종회", "조운")] = {
+    title = "야심과 평정",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "종회", text = "더 큰 자리를 노리는 것은 모든 영웅의 본능 아닙니까?" },
+      { speaker = "조운", text = "맡은 자리를 지키는 것이야말로 가장 높은 경지라 믿습니다." },
+    },
+  },
+  [pair_key("손책", "유비")] = {
+    title = "소패왕과 인덕",
+    kind = "banquet",
+    lines = {
+      { speaker = "손책", text = "형님의 인덕과 내 패기가 만나면 천하도 들썩일 것이오!" },
+      { speaker = "유비", text = "젊은 패기가 강동을 밝히는 빛이 되기를 바라오." },
+    },
+  },
+  [pair_key("손책", "관우")] = {
+    title = "패기와 의리",
+    kind = "spar",
+    lines = {
+      { speaker = "손책", text = "천하의 명장 운장 공과 한번 겨루어 보고 싶었소!" },
+      { speaker = "관우", text = "강동의 패기가 과연 소문대로 호방하구려." },
+    },
+  },
+  [pair_key("손책", "장비")] = {
+    title = "불같은 두 호걸",
+    kind = "spar",
+    lines = {
+      { speaker = "손책", text = "크하하! 네놈과 겨루면 피가 끓어오르겠구나!" },
+      { speaker = "장비", text = "좋아! 누가 더 시원한 사내인지 붙어 보자!" },
+    },
+  },
+  [pair_key("손책", "조운")] = {
+    title = "젊은 두 창끝",
+    kind = "spar",
+    lines = {
+      { speaker = "손책", text = "백마의 기동이 과연 번개처럼 빠르구려!" },
+      { speaker = "조운", text = "소패왕의 기세 또한 한 치의 빈틈이 없습니다." },
+    },
+  },
+  [pair_key("손책", "제갈량")] = {
+    title = "속도와 대국",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "손책", text = "기회를 잡았을 때 단숨에 강을 건너는 게 내 방식이오." },
+      { speaker = "제갈량", text = "큰 뜻일수록 긴 호흡으로 기반을 다져야 오래갑니다." },
+    },
+  },
+  [pair_key("손책", "조조")] = {
+    title = "두 패자의 눈빛",
+    kind = "power_clash",
+    lines = {
+      { speaker = "손책", text = "강동의 젊은 사자를 얕보지 않는 게 좋을 것이오!" },
+      { speaker = "조조", text = "패기는 인정하되, 그 불길이 제 손을 데지 않게 조심해라." },
+    },
+  },
+  [pair_key("손책", "사마의")] = {
+    title = "번개와 구름",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "손책", text = "망설이는 사이에 강동은 벌써 내 손에 들어왔다!" },
+      { speaker = "사마의", text = "빠르게 치솟는 불꽃일수록 바람을 조심해야 하는 법이지." },
+    },
+  },
+  [pair_key("손책", "장료")] = {
+    title = "강동과 중원의 맹장",
+    kind = "spar",
+    lines = {
+      { speaker = "손책", text = "문원 장군, 오늘 밤은 진검 대신 말로도 충분히 뜨겁구려!" },
+      { speaker = "장료", text = "소패왕의 호방한 기상을 직접 뵈니 감회가 깊소." },
+    },
+  },
+  [pair_key("손책", "서황")] = {
+    title = "기세와 진형",
+    kind = "spar",
+    lines = {
+      { speaker = "손책", text = "한 번에 쓸어버릴 수 있는데 왜 그리 차분히 서 있소?" },
+      { speaker = "서황", text = "흔들리지 않는 진형이 결국 마지막 순간에 웃는 법이지요." },
+    },
+  },
+  [pair_key("손책", "하후돈")] = {
+    title = "정면 승부",
+    kind = "spar",
+    lines = {
+      { speaker = "손책", text = "눈빛이 사나운 걸 보니 상대할 맛이 나겠구나!" },
+      { speaker = "하후돈", text = "강동의 소패왕이라 해도 물러설 생각은 없다!" },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

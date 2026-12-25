@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.58 — 2026-12-25 (P56: 300 Novel Scenes Milestone, Narrative Quality Audit & 416/304/432)
+- Added `tests/run_p56_narrative_quality.lua` (**62nd suite**, `9 passed, 0 failed`): scans **7,001** narrative text strings across all 6 data files confirming **0** empty lines, **0** broken UTF-8 sequences, **0** placeholders (`TODO`/`FIXME`/`TBD`/`???`/`lorem`), **0** short strings, **0** duplicate IDs/keys, and 100% read-only traits.
+- Updated `README.md` with **62** test suites and **400+ / 300+ / 400+** narrative pools (**416** pairs / **304** novel scenes / **432** dialogues).
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 400 → **416** iconic pairs (`run_p15_encounters`: **871 passed**).
+  - `data/novel_events.lua`: 292 → **304** scenes — **300 novel scenes milestone** (`run_p3_novel`: **2,757 passed**).
+  - `data/dialogues.lua`: 416 → **432** dialogues (`run_p2_dialogue`: **3,465 passed**).
+- All **62 test suites green** (`16,594+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.57 — 2026-12-25 (P55: 400 Encounter Pairs Milestone & All-6-Scenario Campaign Audit)
 - Added `tests/run_p55_all_campaigns.lua` (**61st suite**, `39 passed, 0 failed`): extends unified 60-turn campaign audit with T30 save/load round-trip to `s184`, `s200`, `s220`, and `s234`.
   - **All 6/6 scenarios** now naturally proclaim an Emperor (`yuan` in `s184`, `wei` in `s190`/`s200`/`s208`/`s220`, `wu` in `s234`) with healthy loyalty spread (`+13.9..+23.4` devoted vs suspicious), active ideas, encounters, emergent narratives, and seasonal rice prices (`8..12`).
