@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.70 — 2026-12-25 (P72: 500 Novel Scenes Milestone — All 3 Pools 500+ & 6/6 Determinism Verified!)
+- **ALL 3 CORE NARRATIVE POOLS NOW 500+ (`632 / 500 / 648`, `total_texts = 10,621`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 616 → **632** pairs (distinct **160**, `run_p15_encounters`: **1,303 passed**).
+  - `data/novel_events.lua`: 484 → **500** scenes (**500 NOVEL SCENES MILESTONE!**, distinct **119**, `run_p3_novel`: **4,573 passed**).
+  - `data/dialogues.lua`: 632 → **648** dialogues (distinct **131**, `run_p2_dialogue`: **5,289 passed**).
+- Added `tests/run_p72_all_determinism.lua` (**76th suite**, `18 passed, 0 failed`): completes **6/6 scenario determinism verification** (`s184`, `s200`, `s234` **EXACT MATCH** alongside P71's `s190`, `s208`, `s220`), **0/0/0/0** dead-officer leaks (`plots`/`rulers`/`city_generals`/`best_general`), and 100% read-only traits.
+- Updated `README.md` with **76** test suites and **632 / 500 / 648** narrative counts.
+- All **76 test suites green** (`20,953+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.69 — 2026-12-25 (P71: 75th Test Suite Milestone, 8-View Render Bench & Narrative 616/484/632)
 - Added `tests/run_p71_perf_determinism.lua` (**75th test suite milestone!**, `10 passed, 0 failed`):
   - **Strict determinism** (`seed=7100`, 30 turns): **EXACT MATCH** across `s190`, `s208`, and `s220` after all P65–P70 `g.alive ~= false` guards.
