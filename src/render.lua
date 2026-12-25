@@ -3118,7 +3118,7 @@ function M:render_gallery(g, ctx)
     -- Congratulation text
     g.text(132, 246, "축하합니다! 모든 삽화를 감상했습니다.", COL_TEXT)
     g.text(112, 274, "삼국지 영웅들의 백 가지 명장면이 도감에 새겨졌습니다.", COL_PLAYER)
-    g.text(138, 304, "소설 174 · 조우 100 · 내정 36 · 창발 30 완전 정복", COL_MUTED)
+    g.text(138, 304, "소설 204 · 조우 100 · 내정 36 · 창발 30 완전 정복", COL_MUTED)
     g.line(86, 344, 554, 344, COL_BORDER)
     g.text(204, 368, "[Enter / ESC / 클릭] 도감으로 복귀", COL_GOLD)
     return
