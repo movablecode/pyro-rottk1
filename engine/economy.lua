@@ -121,10 +121,22 @@ function M.tick_turn(st)
   M.update_prices(st)
   local total_trade = 0
 
+  local okid, ideas = pcall(require, "engine.ideas")
+  local has_ideas = okid and type(ideas) == "table" and type(ideas.modifiers) == "function"
+
   for _, c in ipairs(st.cities) do
     if c.faction_id then
+      local imods = nil
+      if has_ideas then
+        local oki, m = pcall(ideas.modifiers, st, c.faction_id)
+        if oki and type(m) == "table" then imods = m end
+      end
+      local tax_mult = (imods and tonumber(imods.tax_mult)) or 0
+      local growth_mult = (imods and tonumber(imods.growth_mult)) or 0
+      local order_bonus = (imods and tonumber(imods.order_bonus)) or 0
+
       local tax = c.tax_rate or 0.10
-      local tax_gold = math.floor(((c.pop or 0) / 120) * tax * (1 + (c.infra.market or 1) * 0.1))
+      local tax_gold = math.floor(((c.pop or 0) / 120) * tax * (1 + (c.infra.market or 1) * 0.1) * (1 + tax_mult))
       c.gold = (c.gold or 0) + tax_gold
 
       -- High tax increases unrest; low tax calms population
@@ -137,6 +149,12 @@ function M.tick_turn(st)
       -- Academy softens unrest gently
       if (c.infra.academy or 1) >= 2 then
         c.unrest = math.floor(clamp((c.unrest or 0) - 1, 0, 100))
+      end
+
+      -- P27: Faction idea order bonus reduces unrest gently
+      if order_bonus > 0 then
+        local calm = math.max(1, math.floor(order_bonus / 5))
+        c.unrest = math.floor(clamp((c.unrest or 0) - calm, 0, 100))
       end
 
       -- Trade income
@@ -155,6 +173,9 @@ function M.tick_turn(st)
 
       -- Population migration / growth based on tax & irrigation
       local growth = math.floor((c.infra.irrigation or 1) * 40 + (0.14 - tax) * 1200)
+      if growth > 0 and growth_mult ~= 0 then
+        growth = math.floor(growth * (1 + growth_mult))
+      end
       c.pop = math.max(5000, (c.pop or 20000) + growth)
     end
   end

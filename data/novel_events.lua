@@ -1156,4 +1156,100 @@ return {
       { label = "병력을 정비해 안정을 다진다", effect = { troops = 800, defense = 5 } },
     },
   },
+  {
+    id = "nov_caocao_xudu_hunt",
+    title = "허전사냥의 긴장",
+    min_year = 198, max_year = 204,
+    required_generals = { "조조", "유비" },
+    speaker = "조조",
+    listener = "유비",
+    lines = {
+      { speaker = "조조", text = "천자의 금활을 빌려 사슴을 맞히니 조정의 눈빛이 차갑구려." },
+      { speaker = "유비", text = "군신 간의 예를 잃지 않으셔야 민심이 따릅니다." },
+    },
+    choices = {
+      { label = "예법을 갖추어 명분을 다진다", effect = { order = 6, loyalty = 4 } },
+      { label = "위세를 세워 제후들을 제압한다", effect = { troops = 700, gold = 500 } },
+    },
+  },
+  {
+    id = "nov_sunce_taishici_duel",
+    title = "신정의 일기토",
+    min_year = 194, max_year = 199,
+    required_generals = { "손책", "태사자" },
+    speaker = "손책",
+    listener = "태사자",
+    lines = {
+      { speaker = "손책", text = "네 투구와 내 수극을 맞바꾼 승부, 참으로 통쾌하구나!" },
+      { speaker = "태사자", text = "주군만 달리 만나지 않았다면 벗이 되었을 것이오." },
+    },
+    choices = {
+      { label = "호걸을 예우해 수하로 삼는다", effect = { troops = 800, loyalty = 5 } },
+      { label = "강동의 교역과 재정을 다진다", effect = { gold = 600, order = 4 } },
+    },
+  },
+  {
+    id = "nov_guanyu_baima_slash",
+    title = "백마의 일격",
+    min_year = 199, max_year = 202,
+    required_generals = { "관우", "조조" },
+    speaker = "관우",
+    listener = "조조",
+    lines = {
+      { speaker = "관우", text = "안량의 깃발이 저기 보입니다. 단숨에 목을 베어 오겠습니다!" },
+      { speaker = "조조", text = "과연 천하 제일의 무장이로구나! 술이 식기 전에 돌아왔다!" },
+    },
+    choices = {
+      { label = "포상과 예우로 사기를 높인다", effect = { loyalty = 6, gold = 500 } },
+      { label = "기세를 몰아 하북을 압박한다", effect = { troops = 900 } },
+    },
+  },
+  {
+    id = "nov_zhangfei_dangyang_roar",
+    title = "장판교의 호통",
+    min_year = 207, max_year = 210,
+    required_generals = { "장비", "조조" },
+    speaker = "장비",
+    listener = "조조",
+    lines = {
+      { speaker = "장비", text = "연인 장비가 여기 있다! 누가 나와 생사를 겨루려느냐!" },
+      { speaker = "조조", text = "다리 뒤 숲의 먼지를 보아라. 반드시 복병이 있을 것이다!" },
+    },
+    choices = {
+      { label = "후퇴로를 확보하며 백성을 지킨다", effect = { order = 7, food = 500 } },
+      { label = "기세를 살려 병력을 재집결한다", effect = { troops = 800, loyalty = 4 } },
+    },
+  },
+  {
+    id = "nov_zhouyu_chibi_feast",
+    title = "적벽 전승 연회",
+    min_year = 208, max_year = 211,
+    required_generals = { "주유", "손권" },
+    speaker = "주유",
+    listener = "손권",
+    lines = {
+      { speaker = "주유", text = "동남풍과 화공이 어우러져 조조의 대군을 장강 너머로 물리쳤습니다!" },
+      { speaker = "손권", text = "공근과 강동의 장수들이 천하의 균형을 지켜 내었소!" },
+    },
+    choices = {
+      { label = "전승 기념으로 교역과 수군을 키운다", effect = { gold = 700, troops = 700 } },
+      { label = "백성의 피해를 복구해 민심을 얻는다", effect = { food = 700, order = 6 } },
+    },
+  },
+  {
+    id = "nov_jiangwei_taozhou_stand",
+    title = "검각의 대치",
+    min_year = 262, max_year = 265,
+    required_generals = { "강유", "종회" },
+    speaker = "강유",
+    listener = "종회",
+    lines = {
+      { speaker = "강유", text = "험준한 검각만 지키면 십만 대군도 촉도로 들어올 수 없다!" },
+      { speaker = "종회", text = "강유의 집념이 실로 무섭구나. 진영을 쉽게 열 수 없다." },
+    },
+    choices = {
+      { label = "요새 방비를 끝까지 굳힌다", effect = { defense = 9, loyalty = 5 } },
+      { label = "군량을 아끼며 장기전에 대비한다", effect = { food = 700, order = 4 } },
+    },
+  },
 }

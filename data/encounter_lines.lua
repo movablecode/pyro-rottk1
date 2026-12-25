@@ -762,6 +762,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("유비", "여몽")] = {
+    title = "형주의 그림자",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유비", text = "강동의 뜻은 잘 아나 신의 없는 기습은 천하의 비웃음을 살 뿐이오." },
+      { speaker = "여몽", text = "군사는 오직 나라의 안위를 따라 움직일 뿐입니다." },
+    },
+  },
+  [pair_key("유비", "감녕")] = {
+    title = "강동의 호걸",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "흥패의 용맹이 과연 소문대로 호방하구려." },
+      { speaker = "감녕", text = "현덕 공의 너그러운 인덕 또한 천하에 자자합니다." },
+    },
+  },
+  [pair_key("유비", "주태")] = {
+    title = "묵묵한 충신",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "말보다 행동으로 주군을 지키는 모습이 경이롭소." },
+      { speaker = "주태", text = "신은 오직 주공의 곁을 지킬 뿐입니다." },
+    },
+  },
+  [pair_key("유비", "황개")] = {
+    title = "강동의 노장",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "노장군의 기백이 여전히 불꽃처럼 뜨겁구려." },
+      { speaker = "황개", text = "적벽의 바람을 기억하며 오늘도 칼을 닦습니다." },
+    },
+  },
+  [pair_key("관우", "태사자")] = {
+    title = "무인의 예우",
+    kind = "spar",
+    lines = {
+      { speaker = "관우", text = "강동의 명궁이라 들었는데 눈빛이 실로 맑구려." },
+      { speaker = "태사자", text = "운장 공과 겨루어 본 것만으로 큰 영광입니다." },
+    },
+  },
+  [pair_key("장비", "조운")] = {
+    title = "형제의 든든한 벗",
+    kind = "banquet",
+    lines = {
+      { speaker = "장비", text = "자룡, 자네와 함께 달릴 때면 백만 대군도 겁나지 않네!" },
+      { speaker = "조운", text = "익덕 장군의 호쾌한 기세에 저도 힘이 납니다." },
+    },
+  },
+  [pair_key("관우", "감녕")] = {
+    title = "장강의 맞수",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "관우", text = "금방울을 차고 달려드는 담력은 실로 인정하오." },
+      { speaker = "감녕", text = "언월도의 위명 아래서도 물러서지 않겠습니다." },
+    },
+  },
+  [pair_key("장비", "여몽")] = {
+    title = "거친 기백과 식견",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "장비", text = "잔꾀보다 정면 승부가 진짜 사내의 길 아니겠나!" },
+      { speaker = "여몽", text = "용기 위에 식견이 더해져야 오래도록 이기는 법입니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

@@ -95,8 +95,22 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
   local def_bonus = general_combat_bonus(def_gen)
   local fort_bonus = 1.0 + (to_c.defense / 100) * 0.55 -- 1.00..1.55
 
-  local att_power = send_troops * att_bonus * luck_att
-  local def_power = math.max(1, def_troops) * def_bonus * fort_bonus * luck_def
+  -- P27: Faction ideas combat modifiers (atk_mult / def_mult, read-only on traits)
+  local idea_atk_mult, idea_def_mult = 1.0, 1.0
+  local okid, ideas = pcall(require, "engine.ideas")
+  if okid and type(ideas) == "table" and type(ideas.modifiers) == "function" then
+    local oka, ma = pcall(ideas.modifiers, st, from_c.faction_id)
+    if oka and type(ma) == "table" and type(ma.atk_mult) == "number" then
+      idea_atk_mult = math.max(0.5, 1.0 + ma.atk_mult)
+    end
+    local okd, md = pcall(ideas.modifiers, st, to_c.faction_id)
+    if okd and type(md) == "table" and type(md.def_mult) == "number" then
+      idea_def_mult = math.max(0.5, 1.0 + md.def_mult)
+    end
+  end
+
+  local att_power = send_troops * att_bonus * idea_atk_mult * luck_att
+  local def_power = math.max(1, def_troops) * def_bonus * fort_bonus * idea_def_mult * luck_def
 
   local att_loss, def_loss
   if def_troops <= 0 then

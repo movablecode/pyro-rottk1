@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.29 — 2026-12-25 (P27: Ideas Modifiers Live Wiring & 100 Encounter Pairs Milestone)
+- Wired `engine/ideas.lua` modifiers safely into live gameplay (strictly read-only traits):
+  - `engine/battle.lua`: applies `atk_mult` / `def_mult` to `att_power` / `def_power` (clamped `>= 0.5x`).
+  - `engine/economy.lua`: applies `tax_mult`, `growth_mult`, and `order_bonus` in `tick_turn`.
+  - `engine/diplomacy.lua`: adds `dip_bonus` into `ai_accepts` effective relation threshold alongside `foreign_policy.acceptance_mod`.
+- **100-pair milestone** & narrative expansion (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 92 → **100** iconic pairs.
+  - `data/novel_events.lua`: 72 → **78** scenes.
+  - `data/dialogues.lua`: 112 → **120** dialogues.
+- Added `tests/run_p27_ideas_wire.lua` (`13 passed, 0 failed`); all **33 test suites green** (`10,850+` checks, 0 failed).
+
 ## v0.122.28 — 2026-12-25 (P26: EU4 Faction Ideas Engine & Narrative 92/72/112)
 - Added `engine/ideas.lua`: 6 EU4-style faction ideas (`농정혁신`, `병법수련`, `상업진흥`, `축성강화`, `외교술`, `민심안정`) with `init`, `list` (matches `draw_policy_view` contract), `can_unlock`, `unlock`, `modifiers` (`tax_mult`, `atk_mult`, `def_mult`, `order_bonus`, `dip_bonus`, `growth_mult`), and deterministic `tick_turn`. Wired into `engine/init.lua`, `engine/turn.lua`, and `engine/save.lua`.
 - Expanded narrative content (zero orphans, zero trait mutations):

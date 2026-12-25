@@ -79,6 +79,13 @@ function M.ai_accepts(st, a, b, kind)
       mod = clamp(math.floor(v), -25, 25)
     end
   end
+  local okid, ideas = pcall(require, "engine.ideas")
+  if okid and type(ideas) == "table" and type(ideas.modifiers) == "function" then
+    local oki, im = pcall(ideas.modifiers, st, a)
+    if oki and type(im) == "table" and type(im.dip_bonus) == "number" and im.dip_bonus == im.dip_bonus then
+      mod = mod + math.floor(im.dip_bonus)
+    end
+  end
   local eff = rel + mod
   if kind == "alliance" then return eff >= 45 end
   if kind == "truce" then return eff >= 15 end
