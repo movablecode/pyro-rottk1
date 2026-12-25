@@ -1,5 +1,19 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.277 — 2026-12-26 (P453: `2,978 / 2,438 / 2,986` + M1 Full Mouse + P1 Six Paradox Modules!)
+- **M1 Full Mouse System (`tests/run_m1_mouse.lua`: 33 passed, 0 failed)**:
+  - Hover highlights across start menu, load slots, map command buttons, and city markers; left-click across every screen; universal right-click back/cancel; mouse wheel scrolling across lists and map city cycling; reusable hit-test helpers in `src/render.lua`.
+- **P1 Six Paradox Engine Modules (wired into `engine/init.lua` & `engine/turn.lua`)**:
+  - `engine/estates.lua` (`run_p1_estates`: **9/0**), `engine/war.lua` (`run_p1_war`: **8/0**), `engine/coalition.lua` (`run_p1_coalition`: **4/0**), `engine/missions.lua` (`run_p1_missions`: **5/0**), `engine/siege.lua` (`run_p1_siege`: **4/0**), `engine/institutions.lua` (`run_p1_institutions`: **3/0**).
+- **P453 Content Expansion (`total_texts = 49,140`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 415`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 2,968 → **2,978** unique pairs (+10, `run_p15_encounters`: **5,995 passed**).
+  - `data/novel_events.lua`: 2,430 → **2,438** scenes (+8, `run_p3_novel`: **23,954 passed**).
+  - `data/dialogues.lua`: 2,976 → **2,986** dialogues (+10, `run_p2_dialogue`: **28,689 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 94**.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.277.tar.gz`.
+- **Full Suite Verification (`135/135` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.276 — 2026-12-26 (P451: `2,968 / 2,430 / 2,976` — `129/129 ≥ 94` + T5 B2/B3/B4 Fixes!)
 - **T5 Fixes (B2–B4)**:
   - **B2**: Upgraded `tools/gen_world_map.py` and regenerated `assets/tiles/world_map.png` (`432×352`, `291,807 bytes`) with NW hillshading, Gobi desert dunes, ~340 sculpted peaks, ~1,150+ layered trees, spline rivers with dual banks, 4 lakes, bathymetry/surf/waves, Great Wall watchtowers, and subtle dotted province borders.
