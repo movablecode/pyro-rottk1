@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.278 — 2026-12-26 (P455: `2,988 / 2,446 / 2,996`)
+- **P455 Content Expansion (`total_texts = 49,302`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 445`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 2,978 → **2,988** unique pairs (+10, `run_p15_encounters`: **6,015 passed**).
+  - `data/novel_events.lua`: 2,438 → **2,446** scenes (+8, `run_p3_novel`: **24,034 passed**).
+  - `data/dialogues.lua`: 2,986 → **2,996** dialogues (+10, `run_p2_dialogue`: **28,789 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 94** (8 remaining at `94`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.278.tar.gz`.
+- **Full Suite Verification (`135/135` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.277 — 2026-12-26 (P453: `2,978 / 2,438 / 2,986` + M1 Full Mouse + P1 Six Paradox Modules!)
 - **M1 Full Mouse System (`tests/run_m1_mouse.lua`: 33 passed, 0 failed)**:
   - Hover highlights across start menu, load slots, map command buttons, and city markers; left-click across every screen; universal right-click back/cancel; mouse wheel scrolling across lists and map city cycling; reusable hit-test helpers in `src/render.lua`.
