@@ -1176,6 +1176,16 @@ local function draw_detail_modal(self, g, ctx, cur)
     end
   end
 
+  -- P7: Victoria specialty/infra summary
+  if cur.specialty and cur.infra then
+    local gname = cur.specialty
+    if self.engine and self.engine.goods and self.engine.goods.GOODS and self.engine.goods.GOODS[cur.specialty] then
+      gname = self.engine.goods.GOODS[cur.specialty].name or gname
+    end
+    g.text(x + 18, y + 206 - 20, string.format("특산:%s 도로Lv%d 시장Lv%d 세율%d%%",
+      gname, cur.infra.road or 1, cur.infra.market or 1, math.floor((cur.tax_rate or 0.1) * 100 + 0.5)), COL_MUTED)
+  end
+
   g.text(x + 18, y + h - 26, "[W] 자동 배정   [ESC/Enter] 닫기", COL_MUTED)
 end
 

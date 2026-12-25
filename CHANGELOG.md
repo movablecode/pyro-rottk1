@@ -1,5 +1,10 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.6 — 2026-12-25 (P7: Victoria Regional Economy, Specialties & Infrastructure)
+- Added `data/goods.lua` (5 specialties: 쌀/소금/비단/철/말, region mappings, 4 infra types: 도로망/관개/시장/서원) and `engine/economy.lua` (`init`, `set_tax_rate`, `build_infra`, `calc_trade_income`, `update_prices`, `tick_turn`).
+- Added specialty/infra/tax summary in `src/render.lua` detail modal.
+- Added `tests/run_p7_vic.lua` and verified all 10 test suites green.
+
 ## v0.122.5 — 2026-12-25 (P6: EU4 National Policies, Decisions & Stability)
 - Added `data/policies.lua` (8 national policies, `MAX_SLOTS=3`, 6 one-shot decisions) and `engine/policies.lua` + `engine/policy.lua` (stability `-3..+3`, policy modifiers, decision prerequisites/effects, turn drift).
 - Wired into `engine/state.lua`, `engine/turn.lua`, and `engine/init.lua` (plus `src/render.lua` stability/policy HUD badge).
