@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.104 — 2026-12-25 (P108: ALL 129/129 `>= 25` Entries! — `1,258 / 1,062 / 1,266`)
+- **P108 Content Expansion (`total_texts = 21,265`, `min_cov = 25`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,248 → **1,258** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,555 passed**).
+  - `data/novel_events.lua`: 1,054 → **1,062** scenes (+8, `distinct=132`, `run_p3_novel`: **10,193 passed**).
+  - `data/dialogues.lua`: 1,256 → **1,266** dialogues (+10, `distinct=135`, `run_p2_dialogue`: **11,469 passed**).
+  - **ALL 129/129 curated officers now `>= 25` entries**, **ALL TOP-10 `>= 100` entries**.
+- **Full Suite Verification (`104/104` suites green, `run_strict`: 0 failures)**:
+  - `run_p91_roster_coverage`: **8 passed, 0 failed** (`curated=129, pairs=1258, nov=1062, dlg=1266`)
+  - `run_p56_narrative_quality`: **9 passed, 0 failed** (`total_texts=21265`)
+  - `run_s1_scene_art`: **280 passed, 0 failed** (`mapped=132`)
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.103 — 2026-12-25 (S1 Scene Art Pipeline — `104/104` Suites Green)
 - **Scene Art Pipeline (S1)**:
   - `tools/gen_scenes.py`: 256×144 64-color scene art pipeline (`a57f874`).
