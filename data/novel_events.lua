@@ -2404,4 +2404,100 @@ return {
       { label = "전군의 사기와 충절을 빛낸다", effect = { loyalty = 8, troops = 700 } },
     },
   },
+  {
+    id = "nov_liubei_mianzhu_road",
+    title = "면죽관의 평온",
+    min_year = 213, max_year = 216,
+    required_generals = { "유비", "조운" },
+    speaker = "조운",
+    listener = "유비",
+    lines = {
+      { speaker = "조운", text = "관문을 넘는 병사들이 백성의 곡식 한 톨도 건드리지 않고 있습니다." },
+      { speaker = "유비", text = "민심을 잃은 승리는 오래가지 않는 법이니 끝까지 지켜 주오." },
+    },
+    choices = {
+      { label = "치안과 민생을 한층 높인다", effect = { order = 8, food = 700 } },
+      { label = "전선 병력을 정비한다", effect = { troops = 750, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_caocao_hefei_edict",
+    title = "합비의 전승 포상",
+    min_year = 215, max_year = 219,
+    required_generals = { "조조", "장료" },
+    speaker = "조조",
+    listener = "장료",
+    lines = {
+      { speaker = "조조", text = "팔백 기병으로 십만 대군을 물리친 공로를 영원히 기록하겠소!" },
+      { speaker = "장료", text = "주공의 믿음과 장졸들의 용기가 함께 만든 승리입니다." },
+    },
+    choices = {
+      { label = "정예 기병과 사기를 크게 높인다", effect = { troops = 850, loyalty = 6 } },
+      { label = "성곽 방비와 국고를 다진다", effect = { defense = 8, gold = 500 } },
+    },
+  },
+  {
+    id = "nov_sunquan_wu_scholars",
+    title = "건업의 학당",
+    min_year = 223, max_year = 232,
+    required_generals = { "손권", "육손" },
+    speaker = "육손",
+    listener = "손권",
+    lines = {
+      { speaker = "육손", text = "칼과 붓이 함께 자랄 때 강동의 다음 백 년이 열립니다." },
+      { speaker = "손권", text = "젊은 인재들을 불러 모아 나라의 기틀을 더욱 단단히 다지겠소." },
+    },
+    choices = {
+      { label = "행정과 교역을 크게 부흥시킨다", effect = { gold = 750, order = 6 } },
+      { label = "수군과 방비를 고르게 키운다", effect = { troops = 650, defense = 6 } },
+    },
+  },
+  {
+    id = "nov_zhuge_nanman_bridge",
+    title = "노수의 화평",
+    min_year = 225, max_year = 229,
+    required_generals = { "제갈량", "맹획" },
+    speaker = "제갈량",
+    listener = "맹획",
+    lines = {
+      { speaker = "제갈량", text = "남방의 풍습과 질서를 존중하니 다시는 칼을 맞댈 일이 없을 것이오." },
+      { speaker = "맹획", text = "승상의 큰 도량을 잊지 않고 남방의 평화를 지키겠소!" },
+    },
+    choices = {
+      { label = "화합과 질서를 굳건히 한다", effect = { order = 8, relation = 20 } },
+      { label = "물자와 군량을 교류한다", effect = { food = 750, gold = 500 } },
+    },
+  },
+  {
+    id = "nov_sima_guanzhong_granary",
+    title = "관중의 큰 창고",
+    min_year = 230, max_year = 235,
+    required_generals = { "사마의", "장합" },
+    speaker = "사마의",
+    listener = "장합",
+    lines = {
+      { speaker = "사마의", text = "전쟁이 길어질수록 곡식 한 가마가 병사 백 명보다 귀한 법이오." },
+      { speaker = "장합", text = "관중의 창고가 가득 차 있으니 어떤 공세도 두렵지 않습니다." },
+    },
+    choices = {
+      { label = "군량 비축과 수비를 극대화한다", effect = { food = 850, defense = 7 } },
+      { label = "기동 예비대를 준비한다", effect = { troops = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_guanyu_spring_patrol",
+    title = "형주 봄날의 열병",
+    min_year = 214, max_year = 218,
+    required_generals = { "관우", "유비" },
+    speaker = "관우",
+    listener = "유비",
+    lines = {
+      { speaker = "관우", text = "봄바람 아래 수군과 보병이 정갈히 줄지어 섰습니다." },
+      { speaker = "유비", text = "운장이 지키는 형주는 하늘이 내린 철옹성이구려." },
+    },
+    choices = {
+      { label = "병력과 충성심을 끌어올린다", effect = { troops = 850, loyalty = 6 } },
+      { label = "민생과 방비를 함께 다진다", effect = { order = 6, defense = 6 } },
+    },
+  },
 }

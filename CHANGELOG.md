@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.42 — 2026-12-25 (P40: 20-Year Stress Soak, README Update & Narrative 208/156/224)
+- Added `tests/run_p40_stress_soak.lua` (`16 passed, 0 failed`): **20-year (240-turn)** long-horizon stress soak on `s184` (`52` battles, `20` captures, `6` alive) and `s220` (`202` battles, `79` captures, `2` alive, `54` retired/dead), zero errors/NaN/inf, bounded queues/logs, and 100% read-only traits.
+- Updated `README.md` with narrative counts and **46** test suites.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 200 → **208** iconic pairs (`run_p15_encounters`: **455 passed**).
+  - `data/novel_events.lua`: 150 → **156** scenes (`run_p3_novel`: **1,425 passed**).
+  - `data/dialogues.lua`: 216 → **224** dialogues (`run_p2_dialogue`: **1,801 passed**).
+- All **46 test suites green** (`12,904+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.41 — 2026-12-25 (P39: Full All-Mode UI Smoke Test, 200 Encounter Pairs & 150 Novel Scenes)
 - Added `tests/run_p39_ui_smoke.lua` (`35 passed, 0 failed`): renders ALL 17 UI modes/sub-modes (`start`, `map`, `detail`, `attack_select`, `battle`, `dialogue`, `relations`, `bio`, `policy:policies/ideas`, `log:tab1..4`, `help`, `gameover:victory/defeat`) with bounds checking (`0..639`, `0..479`), zero errors, and 100% read-only traits.
 - **200-pair & 150-scene milestones** (zero orphans, zero trait mutations):

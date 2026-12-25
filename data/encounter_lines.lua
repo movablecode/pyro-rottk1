@@ -1639,6 +1639,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("관우", "순욱")] = {
+    title = "한실의 두 기둥",
+    kind = "banquet",
+    lines = {
+      { speaker = "관우", text = "서로 다른 자리에서 한실을 걱정하는 마음이 같구려." },
+      { speaker = "순욱", text = "장군의 변치 않는 절개에 깊이 경의를 표합니다." },
+    },
+  },
+  [pair_key("관우", "가후")] = {
+    title = "조용한 경계",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "관우", text = "침묵 속에 감춘 칼날을 함부로 드러내지 않는구려." },
+      { speaker = "가후", text = "운장 공의 위엄 앞에서 어찌 경솔할 수 있겠소." },
+    },
+  },
+  [pair_key("장비", "장료")] = {
+    title = "두 맹장의 교감",
+    kind = "spar",
+    lines = {
+      { speaker = "장비", text = "합비의 호랑이라 불릴 만한 눈빛이로구나!" },
+      { speaker = "장료", text = "장익덕의 우렁찬 호통, 한 번 맞대 보고 싶었소!" },
+    },
+  },
+  [pair_key("장비", "서황")] = {
+    title = "거침없음과 규율",
+    kind = "spar",
+    lines = {
+      { speaker = "장비", text = "크하하, 딱딱하게 서 있지 말고 시원하게 한판 붙자!" },
+      { speaker = "서황", text = "기세는 대단하나 진형은 결코 흔들리지 않습니다." },
+    },
+  },
+  [pair_key("장비", "조인")] = {
+    title = "돌격과 방패",
+    kind = "power_clash",
+    lines = {
+      { speaker = "장비", text = "네 성벽이 아무리 두꺼워도 내 창으로 뚫어 주마!" },
+      { speaker = "조인", text = "번성에서 배운 방패는 그리 쉽게 열리지 않는다." },
+    },
+  },
+  [pair_key("장비", "장합")] = {
+    title = "바위산의 맞수",
+    kind = "power_clash",
+    lines = {
+      { speaker = "장비", text = "빠르게 돌아다녀 봐야 내 장팔사모를 피할 순 없지!" },
+      { speaker = "장합", text = "지형을 읽고 흐름을 타면 거센 돌격도 빗겨 나갑니다." },
+    },
+  },
+  [pair_key("장비", "곽가")] = {
+    title = "호쾌함과 통찰",
+    kind = "banquet",
+    lines = {
+      { speaker = "장비", text = "어려운 말 말고 술 한 잔 같이 들이켜세!" },
+      { speaker = "곽가", text = "호방한 기개에 기꺼이 잔을 맞추겠습니다." },
+    },
+  },
+  [pair_key("장비", "순욱")] = {
+    title = "우직함과 예법",
+    kind = "banquet",
+    lines = {
+      { speaker = "장비", text = "형님을 지키는 마음만큼은 예법보다 깊소이다!" },
+      { speaker = "순욱", text = "그 변치 않는 충정이 바로 큰 힘의 뿌리입니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
