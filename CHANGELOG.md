@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.112 — 2026-12-25 (P123: `1,328 / 1,118 / 1,336` — ALL 129/129 `>= 28` Entries!)
+- **P123 Content Expansion (`total_texts = 22,399`, `min_cov = 28`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,318 → **1,328** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,695 passed**).
+  - `data/novel_events.lua`: 1,110 → **1,118** scenes (+8, `distinct=132`, `run_p3_novel`: **10,753 passed**).
+  - `data/dialogues.lua`: 1,326 → **1,336** dialogues (+10, `distinct=135`, `run_p2_dialogue`: **12,169 passed**).
+  - **ALL 129/129 curated officers now `>= 28` entries**, **ALL TOP-10 `>= 107` entries**.
+- **Full Suite Verification (`104/104` suites green, `run_strict`: 0 failures)**:
+  - `run_p91_roster_coverage`: **8 passed, 0 failed** (`curated=129, pairs=1328, nov=1118, dlg=1336`)
+  - `run_p56_narrative_quality`: **9 passed, 0 failed** (`total_texts=22399`)
+  - `run_s1_scene_art`: **364 passed, 0 failed** (`mapped=174`)
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.111 — 2026-12-25 (P121: `1,318 / 1,110 / 1,326` — `run_p2_dialogue` 12,069 Assertions!)
 - **P121 Content Expansion (`total_texts = 22,237`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,308 → **1,318** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,675 passed**).
