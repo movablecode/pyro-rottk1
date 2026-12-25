@@ -189,6 +189,12 @@ end
 function M.choose(st, choice_idx)
   if not st or not st.active_dialogue then return false, "no active dialogue" end
   local dlg = st.active_dialogue
+  if dlg.is_novel then
+    local okn, nov = pcall(require, "engine.novel_events")
+    if okn and nov.apply_choice then
+      return nov.apply_choice(st, dlg, choice_idx)
+    end
+  end
   local choices = dlg.choices
   if type(choices) ~= "table" or #choices == 0 then
     M.dismiss(st)

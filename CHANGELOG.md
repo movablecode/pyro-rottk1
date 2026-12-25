@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.2 — 2026-12-25 (P3: Romance Novel Events)
+- Added `data/novel_events.lua` with 10+ conditional Romance of the Three Kingdoms events (도원결의, 십상시의 난, 삼고초려, 장판파의 조운, 적벽대전 화공, 관도대전 병량 소각, 천리주단기, 칠군 수몰, 출사표, 오장원의 별).
+- Added `engine/novel_events.lua` (`check`, `apply_choice`) integrated with `engine/turn.lua`, `engine/dialogue.lua`, and `engine/init.lua` (traits, loyalty, gold/food/troops/defense, bonds effects).
+- Updated `src/render.lua` `draw_dialogue` with gold `[역사 이벤트]` double-framed banner, year display, and choice effect preview tags.
+- Added `tests/run_p3_novel.lua` and verified all 6 suites green.
+
 ## v0.122.1 — 2026-12-25 (P2: Dialogue Library & Large Dialogue Event Screen)
 - Added `data/dialogues.lua` with 24+ curated character dialogues (famous heroes + trait-based generic pool) and multi-line/choice structure.
 - Added `engine/dialogue.lua` (`find_candidates`, `roll_event`, `advance`, `choose`, `dismiss`) wired into `engine/init.lua`, `engine/turn.lua`, and `src/input.lua` (`dialogue` mode).

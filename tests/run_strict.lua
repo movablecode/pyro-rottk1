@@ -414,6 +414,10 @@ step("app.open({}) -> Enter -> map -> 1..5 -> Space -> 6 -> attack_select -> Ent
   -- End turn
   dispatch_key("Space", false, false, false, true)
   dispatch_frame(1/30)
+  if ctx.mode == "dialogue" then
+    dispatch_key("Escape", false, false, false, true)
+    dispatch_frame(1/30)
+  end
   -- Cycle cities to find one with adjacent enemy
   local found = false
   local pcs = app._input.player_cities(ctx)

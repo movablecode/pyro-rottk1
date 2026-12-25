@@ -133,11 +133,17 @@ function M.end_turn(st)
   -- 4. Check victory / defeat
   check_end_condition(st)
 
-  -- P2: Optional character dialogue event on turn end (skipped if already active or gameover)
+  -- P3/P2: Prefer conditional novel event, fallback to character dialogue event
   if st.status == "playing" and not st.active_dialogue then
-    local okdl, dlg = pcall(require, "engine.dialogue")
-    if okdl and dlg.roll_event then
-      dlg.roll_event(st, "turn")
+    local okn, nov = pcall(require, "engine.novel_events")
+    if okn and nov.check then
+      nov.check(st)
+    end
+    if not st.active_dialogue then
+      local okdl, dlg = pcall(require, "engine.dialogue")
+      if okdl and dlg.roll_event then
+        dlg.roll_event(st, "turn")
+      end
     end
   end
 

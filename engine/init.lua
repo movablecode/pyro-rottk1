@@ -23,6 +23,8 @@ local ok_pers, personality = pcall(require, "engine.personality")
 local ok_tr, traits = pcall(require, "data.traits")
 local ok_dlg, dialogue = pcall(require, "engine.dialogue")
 local ok_dlgs, dialogues = pcall(require, "data.dialogues")
+local ok_nov, novel_events = pcall(require, "engine.novel_events")
+local ok_novd, novel_data = pcall(require, "data.novel_events")
 
 local M = {
   version = "0.1.0",
@@ -49,6 +51,8 @@ local M = {
   traits = (ok_tr and type(traits) == "table") and traits or nil,
   dialogue = (ok_dlg and type(dialogue) == "table") and dialogue or nil,
   dialogues = (ok_dlgs and type(dialogues) == "table") and dialogues or {},
+  novel_events = (ok_nov and type(novel_events) == "table") and novel_events or nil,
+  novel_data = (ok_novd and type(novel_data) == "table") and novel_data or {},
 }
 
 function M.new(opts)

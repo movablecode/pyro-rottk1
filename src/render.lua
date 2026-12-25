@@ -1352,9 +1352,64 @@ local function draw_dialogue_portrait(self, g, ctx, actor, x, y, size, is_active
   g.text(x + 8, y + size + 5, name, is_active and COL_GOLD or COL_MUTED)
 end
 
--- P2: Large-screen dialogue / event presentation modal (640x480)
+local EFFECT_KEY_LABELS = {
+  gold        = "금",
+  food        = "식",
+  troops      = "병",
+  dev         = "개발",
+  commerce    = "상업",
+  agri        = "농업",
+  defense     = "방어",
+  pop         = "인구",
+  loyalty     = "충의",
+  benevolence = "인덕",
+  ambition    = "야심",
+  valor       = "무용",
+  cunning     = "지략",
+  scheme      = "권모",
+}
+local EFFECT_KEY_ORDER = {
+  "gold", "troops", "food", "loyalty", "benevolence", "valor",
+  "cunning", "ambition", "scheme", "dev", "commerce", "agri", "defense", "pop",
+}
+
+local function format_choice_effect(ch)
+  if type(ch) ~= "table" then return "" end
+  local eff = ch.effect or ch.effects
+  if type(eff) == "string" then
+    return eff
+  end
+  if type(eff) ~= "table" then return "" end
+  local parts = {}
+  local seen = {}
+  for _, k in ipairs(EFFECT_KEY_ORDER) do
+    local v = tonumber(eff[k])
+    if v and v ~= 0 then
+      seen[k] = true
+      local sign = v > 0 and "+" or ""
+      parts[#parts + 1] = (EFFECT_KEY_LABELS[k] or k) .. sign .. tostring(math.floor(v))
+      if #parts >= 3 then break end
+    end
+  end
+  if #parts < 3 then
+    for k, raw in pairs(eff) do
+      if not seen[k] then
+        local v = tonumber(raw)
+        if v and v ~= 0 then
+          local sign = v > 0 and "+" or ""
+          parts[#parts + 1] = (EFFECT_KEY_LABELS[k] or tostring(k)) .. sign .. tostring(math.floor(v))
+          if #parts >= 3 then break end
+        end
+      end
+    end
+  end
+  return table.concat(parts, " ")
+end
+
+-- P2/P3: Large-screen dialogue / historical novel event presentation modal (640x480)
 function M:render_dialogue(g, ctx)
   local dlg = (ctx and ctx.dialogue) or {}
+  local is_novel = (dlg.is_novel == true)
   local x, y, w, h = 40, 60, 560, 360
 
   -- Dim semi-transparent full-screen overlay
@@ -1363,17 +1418,28 @@ function M:render_dialogue(g, ctx)
   g.fill(0, 0, M.W, M.H, "#05070b")
   if type(g.alpha) == "function" then g.alpha(1.0) end
 
-  -- Main framed modal panel
+  -- Main framed modal panel (double gold border for historical novel events)
   g.fill(x, y, w, h, COL_PANEL)
-  g.rect(x, y, w, h, COL_GOLD)
-  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  g.rect(x, y, w, h, is_novel and COL_PLAYER or COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, is_novel and COL_GOLD or COL_BORDER)
 
   -- Title / historical context header
-  local title = u8sub(dlg.title or "이벤트 대화", 30)
-  g.fill(x + 4, y + 4, w - 8, 28, COL_PANEL_ALT)
-  g.line(x + 4, y + 32, x + w - 4, y + 32, COL_BORDER)
-  g.text(x + 16, y + 10, title, COL_GOLD)
-  if dlg.context and dlg.context ~= "" then
+  local title_max = is_novel and 20 or 30
+  local title = u8sub(dlg.title or "이벤트 대화", title_max)
+  g.fill(x + 4, y + 4, w - 8, 28, is_novel and "#2a2315" or COL_PANEL_ALT)
+  g.line(x + 4, y + 32, x + w - 4, y + 32, is_novel and COL_GOLD or COL_BORDER)
+  local title_x = x + 16
+  if is_novel then
+    g.fill(x + 10, y + 8, 108, 18, "#3d2f12")
+    g.rect(x + 10, y + 8, 108, 18, COL_PLAYER)
+    g.text(x + 16, y + 9, "[역사 이벤트]", COL_PLAYER)
+    title_x = x + 126
+  end
+  g.text(title_x, y + 10, title, is_novel and COL_PLAYER or COL_GOLD)
+  local yr = dlg.year or (ctx and ctx.st and ctx.st.year)
+  if is_novel and yr then
+    g.text(x + w - 68, y + 10, tostring(yr) .. "년", COL_GOLD)
+  elseif dlg.context and dlg.context ~= "" then
     g.text(x + w - 160, y + 10, u8sub(dlg.context, 12), COL_MUTED)
   end
 
@@ -1409,8 +1475,8 @@ function M:render_dialogue(g, ctx)
   -- Dialogue box at bottom of modal
   local bx, by, bw, bh = x + 16, y + 198, w - 32, 148
   g.fill(bx, by, bw, bh, COL_PANEL_ALT)
-  g.rect(bx, by, bw, bh, COL_GOLD)
-  g.rect(bx + 2, by + 2, bw - 4, bh - 4, COL_BORDER)
+  g.rect(bx, by, bw, bh, is_novel and COL_PLAYER or COL_GOLD)
+  g.rect(bx + 2, by + 2, bw - 4, bh - 4, is_novel and COL_GOLD or COL_BORDER)
 
   -- Active speaker name header
   g.text(bx + 14, by + 10, u8sub(active_name, 10), COL_GOLD)
@@ -1429,19 +1495,24 @@ function M:render_dialogue(g, ctx)
     ty = ty + 20
   end
 
-  -- Choices or blinking continue indicator
+  -- Choices (with optional effect preview tags) or blinking continue indicator
   if has_choices then
     local cidx = ((math.floor(tonumber(dlg.choice_idx) or 1) - 1) % #dlg.choices) + 1
     local cy = by + 84
     for i = 1, math.min(#dlg.choices, 3) do
       local ch = dlg.choices[i]
       local clabel = type(ch) == "table" and (ch.label or ch.text or ch.id) or tostring(ch)
+      local eff_txt = format_choice_effect(ch)
       local is_sel = (i == cidx)
       if is_sel then
         g.fill(bx + 14, cy - 2, bw - 28, 18, "#2a3548")
-        g.rect(bx + 14, cy - 2, bw - 28, 18, COL_GOLD)
+        g.rect(bx + 14, cy - 2, bw - 28, 18, is_novel and COL_PLAYER or COL_GOLD)
       end
-      g.text(bx + 22, cy, (is_sel and "▶ " or "  ") .. u8sub(clabel, 28), is_sel and COL_GOLD or COL_TEXT)
+      local label_max = (eff_txt ~= "") and 18 or 28
+      g.text(bx + 22, cy, (is_sel and "▶ " or "  ") .. u8sub(clabel, label_max), is_sel and COL_GOLD or COL_TEXT)
+      if eff_txt ~= "" then
+        g.text(bx + bw - 190, cy, u8sub(eff_txt, 16), COL_GREEN)
+      end
       cy = cy + 20
     end
   else
