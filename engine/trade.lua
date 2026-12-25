@@ -36,8 +36,10 @@ end
 
 -- Trade command: gold + trade value scaled by commerce; costs the city's action.
 function M.trade(st, city_id, faction_id)
+  if not st or not city_id then return false, "잘못된 요청입니다." end
   local city = state.get_city(st, city_id)
   if not city then return false, "도시가 없습니다." end
+  if not city.faction_id then return false, "무주지에서는 교역할 수 없습니다." end
   if faction_id and city.faction_id ~= faction_id then
     return false, "소유하지 않은 도시입니다."
   end
@@ -54,6 +56,7 @@ end
 
 -- Monthly trade bonus: owning 2+ different regions gives a small gold bonus.
 function M.tick(st)
+  if not st or not st.factions then return end
   for _, f in ipairs(st.factions) do
     local regions = {}
     local n = 0

@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.85 — 2026-12-25 (P88: Trade/Domain/AI Policy Guards & 15.8k Narrative Strings)
+- **Minimal Nil/Dead-Officer Guards in `engine/trade.lua`, `engine/domain.lua` & `engine/ai_policy.lua`**:
+  - `engine/trade.lua`: guarded nil `st`/city/unowned city in `M.trade` and nil `st` in `M.tick`.
+  - `engine/domain.lua`: guarded nil `st`/IDs across `init`/`tick`/`pacify`/`set_tax`/`set_food_policy`/`appoint`; `M.appoint` rejects dead officers (`g.alive == false`).
+  - `engine/ai_policy.lua`: guarded nil `st`/IDs in `profile`/`threat_of`/`biggest_threat`/`diplomacy_turn`.
+  - Added `tests/run_p88_trade_domain_edges.lua` (**92nd suite, 31 passed, 0 failed**).
+- **Narrative Expansion (`928 / 776 / 948`, `total_texts = 15,793`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 904 → **928** pairs (+24, distinct **165**, `run_p15_encounters`: **1,895 passed**).
+  - `data/novel_events.lua`: 756 → **776** scenes (+20, distinct **131**, `run_p3_novel`: **7,333 passed**).
+  - `data/dialogues.lua`: 924 → **948** dialogues (+24, distinct **135**, `run_p2_dialogue`: **8,289 passed**).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.84 — 2026-12-25 (P87: 20/20 Engine `clamp` NaN-Safe, 900+ Pairs & 750+ Novel Scenes Milestones!)
 - **ALL 20/20 Engine `clamp` Helpers Now NaN-Safe (15 modules hardened, +26/-0 lines)**:
   - Added `v = tonumber(v) or lo` + `if v ~= v then return lo end` across `ai_policy`, `assign`, `assignments`, `commands`, `diplomacy`, `domain`, `emergent`, `encounters`, `intrigue`, `lifecycle`, `officers`, `personality`, `policies`, `tactics`, and `trade`.

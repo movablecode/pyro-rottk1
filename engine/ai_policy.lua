@@ -14,12 +14,14 @@ M.PROFILES = {
 }
 
 function M.profile(st)
+  if not st then return M.PROFILES.normal end
   return M.PROFILES[st.difficulty] or M.PROFILES.normal
 end
 
 -- Threat: sum of hostile neighbor troop strength relative to own.
 -- Returns 0..2 (1 = even), used to dampen attack scores and boost defense.
 function M.threat_of(st, faction_id)
+  if not st or not st.cities or not faction_id then return 0 end
   local own = 0
   local enemy = 0
   for _, c in ipairs(st.cities) do
@@ -38,6 +40,7 @@ end
 
 -- Which faction is the biggest threat to me (for diplomacy and defense)?
 function M.biggest_threat(st, faction_id)
+  if not st or not st.factions or not faction_id then return nil, 0 end
   local best, best_val = nil, -1
   for _, f in ipairs(st.factions) do
     if f.id ~= faction_id then
@@ -71,6 +74,7 @@ end
 
 -- AI diplomacy: a faction at war-risk with a stronger neighbor tries a truce.
 function M.diplomacy_turn(st, faction_id)
+  if not st or not faction_id then return nil end
   local okd, dip = pcall(require, "engine.diplomacy")
   if not okd then return nil end
   if faction_id ~= st.player_faction then

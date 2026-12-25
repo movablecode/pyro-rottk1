@@ -20,6 +20,7 @@ local function clamp(v, lo, hi)
 end
 
 function M.init(st)
+  if not st or not st.cities then return end
   for _, c in ipairs(st.cities) do
     c.tax = c.tax or 20
     c.food_policy = c.food_policy or "normal"
@@ -30,6 +31,7 @@ end
 
 -- M47: pacify — spend gold to lower unrest (costs the city's action).
 function M.pacify(st, city_id, faction_id)
+  if not st or not city_id then return false, "잘못된 요청입니다." end
   local c = state.get_city(st, city_id)
   if not c then return false, "도시가 없습니다." end
   if faction_id and c.faction_id ~= faction_id then return false, "소유하지 않은 도시입니다." end
@@ -47,6 +49,7 @@ function M.pacify(st, city_id, faction_id)
 end
 
 function M.set_tax(st, city_id, rate)
+  if not st or not city_id then return false, "잘못된 요청입니다." end
   local c = state.get_city(st, city_id)
   if not c then return false, "도시가 없습니다." end
   rate = math.floor(tonumber(rate) or 20)
@@ -55,6 +58,7 @@ function M.set_tax(st, city_id, rate)
 end
 
 function M.set_food_policy(st, city_id, policy)
+  if not st or not city_id then return false, "잘못된 요청입니다." end
   local c = state.get_city(st, city_id)
   if not c then return false, "도시가 없습니다." end
   for _, p in ipairs(M.FOOD_POLICY) do
@@ -69,6 +73,7 @@ end
 -- Monthly domain tick: tax income, unrest drift, population curve.
 -- Called from turn.lua after the base settlement.
 function M.tick(st)
+  if not st or not st.cities then return end
   for _, c in ipairs(st.cities) do
     if c.faction_id then
       -- tax income scales with commerce and tax rate; high tax raises unrest
@@ -121,8 +126,9 @@ M.OFFICES = {
 }
 
 function M.appoint(st, faction_id, office_key, general_id)
+  if not st or not faction_id or not general_id then return false, "잘못된 요청입니다." end
   local g = state.get_general(st, general_id)
-  if not g then return false, "인물이 없습니다." end
+  if not g or g.alive == false then return false, "인물이 없습니다." end
   if g.faction_id ~= faction_id then return false, "소속 인물이 아닙니다." end
   for _, o in ipairs(M.OFFICES) do
     if o.key == office_key then
