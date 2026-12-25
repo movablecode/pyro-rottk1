@@ -1,5 +1,12 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.24 — 2026-12-25 (P22: Manual Tactical Combat Restoration & Battle Renderer Polish)
+- Restored manual turn-based tactical combat in `src/input.lua` (`engine/tactics.lua` untouched):
+  - `attack_select`: `Enter` enters manual tactical battle (`tactics.start`, `mode = "battle"`); `a`/`A` retains legacy auto-resolve (`launch_attack`).
+  - Fixed `handle_battle_key`: `Tab` cycles alive attacker unit IDs, arrows/`hjkl` move to absolute `(nx, ny)` via `can_move`/`move`, `Enter` attacks first in-range defender via `can_attack`/`attack`, `Space` advances turn with `engine.ai_tactics.run_side` (fallback `tactics.end_side`), `Escape`/`f` retreats cleanly via `tactics.finish`.
+- Polished tactical battle view in `src/render.lua`: terrain colors (`plain`/`forest`/`hill`/`river`/`fort`), `can_move` cyan range overlay, `can_attack` red/orange target highlight, gold selected unit border, troop type labels (`보`/`기`/`궁`) & HP bars, turn/side HUD, selected unit panel, bottom command hints, and `[Enter] 직접 지휘  [A] 자동 결전  [ESC] 취소` hint in `attack_select`.
+- Added `tests/run_p22_tactics.lua` (`13 passed, 0 failed`); all **28 test suites green** (`10,072+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.23 — 2026-12-25 (P21: Help / Keybindings Overlay & Pairs 60 / Novel 48 / Dialogues 80)
 - Added in-game **Help / Keybindings Overlay (`H` / `?` key)** in `src/input.lua` and `src/render.lua` (`draw_help_view`: complete key reference + 6-axis read-only trait guide + grand strategy system guide).
 - Expanded narrative content (zero orphans, zero trait mutations):

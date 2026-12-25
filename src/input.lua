@@ -708,6 +708,91 @@ local function handle_bio_key(ctx, key)
   end
 end
 
+local function first_alive_att_id(tactics, b)
+  if not tactics or not b then return nil end
+  local ok, list = pcall(tactics.side_units, b, "attacker")
+  if ok and type(list) == "table" and list[1] then
+    return list[1].id
+  end
+  return nil
+end
+
+local function find_battle_unit(b, unit_id)
+  if not b or not b.units then return nil end
+  for _, u in ipairs(b.units) do
+    if u.id == unit_id then return u end
+  end
+  return nil
+end
+
+local function finish_tactical_battle(ctx, b, retreated)
+  local tactics = ctx.engine and ctx.engine.tactics
+  local msg = retreated and "퇴각하여 지도로 복귀했습니다." or "전투를 종료했습니다."
+  local kind = "info"
+  if tactics and type(tactics.finish) == "function" and ctx.st and b then
+    if not b.over then
+      b.over = true
+      b.winner = b.winner or "defender"
+    end
+    local ok, ok_fin, res = pcall(tactics.finish, ctx.st, b)
+    if ok and ok_fin and type(res) == "table" then
+      if res.captured or res.winner == "attacker" then
+        msg = string.format("전투 승리! 점령 완료 (잔존 %d명)", res.att_remain or 0)
+        kind = "ok"
+      elseif retreated then
+        msg = string.format("전투 퇴각 (잔존 %d명 복귀)", res.att_remain or 0)
+        kind = "info"
+      else
+        msg = string.format("전투 패배 (잔존 %d명 복귀)", res.att_remain or 0)
+        kind = "info"
+      end
+    end
+  end
+  ctx.battle = nil
+  ctx.battle_unit = nil
+  if ctx.st then ctx.st.battle = nil end
+  ctx.mode = "map"
+  clamp_sel(ctx)
+  set_msg(ctx, msg, kind)
+  check_gameover(ctx)
+end
+
+local function start_tactical_battle(ctx)
+  local tactics = ctx.engine and ctx.engine.tactics
+  local from_city = M.cur_city(ctx)
+  local targets = M.attack_targets(ctx)
+  if not from_city or #targets == 0 then
+    ctx.mode = "map"
+    set_msg(ctx, "출진 가능한 적 도시가 없습니다.", "err")
+    return false
+  end
+  local idx = ctx.target_idx
+  if idx < 1 then idx = 1 elseif idx > #targets then idx = #targets end
+  local target = targets[idx]
+  local troops = math.floor((from_city.troops or 0) * 0.7)
+  if troops < 100 then
+    ctx.mode = "map"
+    set_msg(ctx, "출진할 병력이 부족합니다.", "err")
+    return false
+  end
+  local gid = best_general_id(ctx, from_city.id, "war") or best_general_id(ctx, from_city.id, "ldr")
+  if tactics and type(tactics.start) == "function" then
+    local ok, ok_s, b_or_err = pcall(tactics.start, ctx.st, from_city.id, target.id, troops, gid)
+    if ok and ok_s and type(b_or_err) == "table" and b_or_err.units and #b_or_err.units > 0 then
+      ctx.battle = b_or_err
+      ctx.battle_unit = first_alive_att_id(tactics, b_or_err) or b_or_err.units[1].id
+      ctx.mode = "battle"
+      set_msg(ctx, "전술 전투 시작 (Tab 전환, 방향키 이동, Enter 공격, Space 턴, Esc 퇴각)", "info")
+      return true
+    end
+    ctx.mode = "map"
+    set_msg(ctx, tostring((not ok and ok_s) or b_or_err or "전투 시작 실패"), "err")
+    return false
+  end
+  -- Fallback to auto-resolve if tactics module is absent
+  return launch_attack(ctx)
+end
+
 local function handle_attack_select_key(ctx, key)
   local targets = M.attack_targets(ctx)
   if #targets == 0 then
@@ -722,6 +807,8 @@ local function handle_attack_select_key(ctx, key)
     ctx.target_idx = (ctx.target_idx % #targets) + 1
     ctx.dirty = true
   elseif key == "Enter" then
+    start_tactical_battle(ctx)
+  elseif key == "a" or key == "A" then
     launch_attack(ctx)
   elseif key == "Escape" then
     ctx.mode = "map"
@@ -748,35 +835,100 @@ end
 
 local function handle_battle_key(ctx, key)
   local b = ctx.battle
-  if key == "Escape" or key == "f" then
+  local tactics = ctx.engine and ctx.engine.tactics
+  if not b or not tactics then
     ctx.battle = nil
     ctx.mode = "map"
-    set_msg(ctx, "전투 화면을 닫았습니다.", "info")
+    ctx.dirty = true
     return
   end
+
+  if key == "Escape" or key == "f" then
+    finish_tactical_battle(ctx, b, true)
+    return
+  end
+
+  local att_alive = tactics.side_units(b, "attacker")
+  local def_alive = tactics.side_units(b, "defender")
+  if b.over or #att_alive == 0 or #def_alive == 0 then
+    finish_tactical_battle(ctx, b, false)
+    return
+  end
+
+  local cur_u = find_battle_unit(b, ctx.battle_unit)
+  if not cur_u or cur_u.side ~= "attacker" or (cur_u.hp or 0) <= 0 then
+    ctx.battle_unit = att_alive[1].id
+    cur_u = att_alive[1]
+  end
+
   if key == "Tab" then
-    local units = (b and b.units) or {}
-    if #units > 0 then
-      ctx.battle_unit = (ctx.battle_unit % #units) + 1
+    local pos = 1
+    for i, u in ipairs(att_alive) do
+      if u.id == ctx.battle_unit then pos = i; break end
     end
-    ctx.dirty = true
-  elseif key == "ArrowLeft" or key == "ArrowRight" or key == "ArrowUp" or key == "ArrowDown" then
-    if ctx.engine and ctx.engine.tactics and ctx.engine.tactics.move and b then
-      local dx = (key == "ArrowRight" and 1) or (key == "ArrowLeft" and -1) or 0
-      local dy = (key == "ArrowDown" and 1) or (key == "ArrowUp" and -1) or 0
-      pcall(ctx.engine.tactics.move, b, ctx.battle_unit, dx, dy)
+    local nxt = att_alive[(pos % #att_alive) + 1]
+    ctx.battle_unit = nxt.id
+    set_msg(ctx, "선택 부대: " .. tostring(nxt.name or nxt.id), "info")
+  elseif key == "ArrowLeft" or key == "ArrowRight" or key == "ArrowUp" or key == "ArrowDown"
+      or key == "h" or key == "l" or key == "k" or key == "j" then
+    local dx = ((key == "ArrowRight" or key == "l") and 1) or ((key == "ArrowLeft" or key == "h") and -1) or 0
+    local dy = ((key == "ArrowDown" or key == "j") and 1) or ((key == "ArrowUp" or key == "k") and -1) or 0
+    local nx = (cur_u.x or 0) + dx
+    local ny = (cur_u.y or 0) + dy
+    if tactics.can_move(b, cur_u, nx, ny) then
+      local ok, ok_m = pcall(tactics.move, b, cur_u.id, nx, ny)
+      if ok and ok_m then
+        set_msg(ctx, string.format("%s 이동 (%d,%d)", cur_u.name or "부대", nx, ny), "info")
+      end
     end
     ctx.dirty = true
   elseif key == "Enter" then
-    if ctx.engine and ctx.engine.tactics and ctx.engine.tactics.attack and b then
-      pcall(ctx.engine.tactics.attack, b, ctx.battle_unit)
+    local target = nil
+    for _, d in ipairs(def_alive) do
+      if tactics.can_attack(b, cur_u, d) then
+        target = d
+        break
+      end
+    end
+    if target then
+      local ok, ok_a, res = pcall(tactics.attack, b, cur_u.id, target.id)
+      if ok and ok_a then
+        local dmg = type(res) == "table" and res.dmg or 0
+        set_msg(ctx, string.format("%s → %s 공격 (%d 피해)", cur_u.name or "아군", target.name or "적", dmg), "ok")
+      else
+        set_msg(ctx, tostring((not ok and ok_a) or res or "공격 불가"), "err")
+      end
+    else
+      set_msg(ctx, "사거리 내 적 부대 없음", "info")
     end
     ctx.dirty = true
   elseif key == "Space" then
-    if ctx.engine and ctx.engine.tactics and ctx.engine.tactics.next_turn and b then
-      pcall(ctx.engine.tactics.next_turn, b)
+    local ok = pcall(tactics.end_side, b)
+    if ok and not b.over and b.side == "defender" then
+      local ai_t = ctx.engine and ctx.engine.ai_tactics
+      if ai_t and type(ai_t.run_side) == "function" then
+        pcall(ai_t.run_side, b, tactics)
+      else
+        pcall(tactics.end_side, b)
+      end
+    end
+    if ok then
+      set_msg(ctx, string.format("%d턴 아군 차례", b.turn or 1), "info")
+    end
+    local after_att = tactics.side_units(b, "attacker")
+    if after_att[1] then
+      ctx.battle_unit = after_att[1].id
     end
     ctx.dirty = true
+  end
+
+  -- Auto-finish check after any battle action
+  if b.over or tactics.alive(b, "attacker") == 0 or tactics.alive(b, "defender") == 0 then
+    if not b.over then
+      b.over = true
+      b.winner = (tactics.alive(b, "defender") == 0) and "attacker" or "defender"
+    end
+    finish_tactical_battle(ctx, b, false)
   end
 end
 

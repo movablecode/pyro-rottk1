@@ -1199,84 +1199,169 @@ local function draw_detail_modal(self, g, ctx, cur)
   g.text(x + 18, y + h - 26, "[W] 자동 배정   [ESC/Enter] 닫기", COL_MUTED)
 end
 
-local function draw_battle_view(g, ctx)
+local TAC_TERRAIN_COLORS = {
+  [0] = "#3d5a34", -- plain (평지)
+  [1] = "#224226", -- forest (숲)
+  [2] = "#6b5d3f", -- hill (구릉/산)
+  [3] = "#1f5a85", -- river (하천)
+  [4] = "#4f5560", -- fortress (성채)
+}
+local TAC_TERRAIN_LABELS = {
+  [0] = "평지", [1] = "숲", [2] = "언덕", [3] = "하천", [4] = "성채",
+}
+local TAC_TYPE_SHORT = {
+  inf = "보", cav = "기", arc = "궁",
+}
+
+local function is_att_side(side)
+  return side == "attacker" or side == "atk"
+end
+
+local function unit_alive(tac, u)
+  if not u then return false end
+  if tac and type(tac.alive) == "function" then
+    local ok, v = pcall(tac.alive, u)
+    if ok then return v and true or false end
+  end
+  return (tonumber(u.hp or u.troops) or 0) > 0
+end
+
+local function draw_battle_view(g, ctx, engine)
   g.clear(COL_BG)
   draw_hud(g, nil, ctx)
 
-  local cols, rows = 12, 8
+  local tac = engine and engine.tactics
+  local cols, rows = (tac and tac.GRID_W) or 12, (tac and tac.GRID_H) or 8
   local cw, ch = 36, 36
   local ox, oy = 18, 48
   local b = ctx and ctx.battle
+  local units = (b and b.units) or {}
+  local sel_u = tonumber(ctx and ctx.battle_unit) or 1
+  local active = units[sel_u]
+  if active and not unit_alive(tac, active) then
+    for i, u in ipairs(units) do
+      if unit_alive(tac, u) then sel_u = i; active = u; break end
+    end
+  end
 
   g.fill(ox - 4, oy - 4, cols * cw + 8, rows * ch + 8, COL_PANEL)
   g.rect(ox - 4, oy - 4, cols * cw + 8, rows * ch + 8, COL_BORDER)
 
+  -- 1. Terrain tiles + move range overlay
   for r = 0, rows - 1 do
     for c = 0, cols - 1 do
       local tx = ox + c * cw
       local ty = oy + r * ch
-      local t = 1
-      if b and b.grid and b.grid[r + 1] and b.grid[r + 1][c + 1] then
+      local t = 0
+      if tac and b and type(tac.terrain_at) == "function" then
+        local ok, tv = pcall(tac.terrain_at, b, c, r)
+        if ok and tv ~= nil then t = tv end
+      elseif b and b.grid and b.grid[r + 1] and b.grid[r + 1][c + 1] then
         t = b.grid[r + 1][c + 1]
-      elseif (c == 5 or c == 6) and (r == 2 or r == 5) then
-        t = 3
-      elseif c == 3 or c == 8 then
-        t = 2
       end
-      g.fill(tx, ty, cw - 1, ch - 1, TILE_COLORS[t] or "#2c4a2e")
-      g.rect(tx, ty, cw - 1, ch - 1, "#1e2923")
+      g.fill(tx, ty, cw - 1, ch - 1, TAC_TERRAIN_COLORS[t] or "#3d5a34")
+      g.rect(tx, ty, cw - 1, ch - 1, "#1b2420")
+
+      -- Subtle cyan move range highlight where can_move(b, active, c, r) is true
+      if tac and b and active and unit_alive(tac, active) and type(tac.can_move) == "function" then
+        local ok, can_m = pcall(tac.can_move, b, active, c, r)
+        if ok and can_m then
+          if type(g.blend) == "function" then g.blend("alpha") end
+          if type(g.alpha) == "function" then g.alpha(0.28) end
+          g.fill(tx + 1, ty + 1, cw - 3, ch - 3, "#58a6ff")
+          if type(g.alpha) == "function" then g.alpha(1.0) end
+          g.rect(tx + 1, ty + 1, cw - 3, ch - 3, "#7dd3fc")
+        end
+      end
     end
   end
 
-  -- Units
-  local units = (b and b.units) or {}
-  local sel_u = tonumber(ctx and ctx.battle_unit) or 1
+  -- 2. Units (attack target overlay + selected unit gold border + type label + HP bar)
   for i, u in ipairs(units) do
-    local ux = math.floor(tonumber(u.x) or (i - 1))
-    local uy = math.floor(tonumber(u.y) or (u.side == "atk" and 2 or 5))
-    if ux < 0 then ux = 0 elseif ux >= cols then ux = cols - 1 end
-    if uy < 0 then uy = 0 elseif uy >= rows then uy = rows - 1 end
-    local cx = ox + ux * cw + math.floor(cw / 2)
-    local cy = oy + uy * ch + math.floor(ch / 2)
-    local col = u.side == "atk" and COL_PLAYER or COL_ENEMY
-    if i == sel_u then
-      if type(g.blend) == "function" then g.blend("add") end
-      if type(g.alpha) == "function" then g.alpha(0.35) end
-      g.fill_circle(cx, cy, 14, COL_GOLD)
-      if type(g.blend) == "function" then g.blend("alpha") end
-      if type(g.alpha) == "function" then g.alpha(1.0) end
-      g.rect(ox + ux * cw, oy + uy * ch, cw - 1, ch - 1, COL_GOLD)
+    local alive = unit_alive(tac, u)
+    if alive then
+      local ux = math.floor(tonumber(u.x) or (i - 1))
+      local uy = math.floor(tonumber(u.y) or (is_att_side(u.side) and 2 or 5))
+      if ux < 0 then ux = 0 elseif ux >= cols then ux = cols - 1 end
+      if uy < 0 then uy = 0 elseif uy >= rows then uy = rows - 1 end
+      local tx = ox + ux * cw
+      local ty = oy + uy * ch
+      local cx = tx + math.floor(cw / 2)
+      local cy = ty + math.floor(ch / 2) - 2
+      local is_atk = is_att_side(u.side)
+      local col = is_atk and "#56d364" or COL_ENEMY
+
+      -- Attack target highlight
+      local is_target = false
+      if active and active ~= u and tac and b and type(tac.can_attack) == "function" then
+        local ok, can_a = pcall(tac.can_attack, b, active, u)
+        if ok and can_a then is_target = true end
+      end
+      if is_target then
+        g.rect(tx, ty, cw - 1, ch - 1, "#ff7b72")
+        g.rect(tx + 1, ty + 1, cw - 3, ch - 3, "#ffa657")
+      end
+
+      -- Selected unit crisp gold highlight
+      if i == sel_u then
+        if type(g.blend) == "function" then g.blend("add") end
+        if type(g.alpha) == "function" then g.alpha(0.32) end
+        g.fill_circle(cx, cy, 13, COL_GOLD)
+        if type(g.blend) == "function" then g.blend("alpha") end
+        if type(g.alpha) == "function" then g.alpha(1.0) end
+        g.rect(tx, ty, cw - 1, ch - 1, COL_PLAYER)
+      end
+
+      g.fill_circle(cx, cy, 10, col)
+      g.circle(cx, cy, 10, COL_BG)
+      local tshort = TAC_TYPE_SHORT[u.type] or (is_atk and "아" or "적")
+      g.text(cx - 8, cy - 8, tshort, COL_BG)
+
+      -- HP bar
+      local hp = tonumber(u.hp or u.troops) or 100
+      local max_hp = math.max(1, tonumber(u.max_hp or u.max_troops) or hp)
+      local frac = math.max(0, math.min(1, hp / max_hp))
+      g.fill(tx + 3, ty + ch - 7, cw - 7, 4, COL_BG)
+      local hp_col = frac > 0.5 and COL_GREEN or (frac > 0.25 and COL_PLAYER or COL_ENEMY)
+      g.fill(tx + 3, ty + ch - 7, math.floor((cw - 7) * frac), 4, hp_col)
     end
-    g.fill_circle(cx, cy, 10, col)
-    g.circle(cx, cy, 10, COL_BG)
-    -- HP bar
-    local hp = tonumber(u.hp or u.troops) or 100
-    local max_hp = math.max(1, tonumber(u.max_hp or u.max_troops) or hp)
-    local frac = math.max(0, math.min(1, hp / max_hp))
-    g.fill(ox + ux * cw + 3, oy + uy * ch + ch - 7, cw - 7, 4, COL_BG)
-    g.fill(ox + ux * cw + 3, oy + uy * ch + ch - 7, math.floor((cw - 7) * frac), 4, COL_GREEN)
   end
 
-  -- Side battle info panel
+  -- 3. Side battle info panel (header, terrain legend, selected unit details)
   local px, py, pw, ph = 462, 44, 168, 296
   g.fill(px, py, pw, ph, COL_PANEL)
-  g.rect(px, py, pw, ph, COL_BORDER)
-  g.text(px + 10, py + 10, "전술 전투", COL_GOLD)
-  g.text(px + 10, py + 34, string.format("부대 수: %d", #units), COL_TEXT)
-  local active = units[sel_u]
-  if active then
-    g.text(px + 10, py + 60, u8sub(active.name or "부대", 8), COL_GOLD)
-    g.text(px + 10, py + 84, "병력: " .. tostring(active.hp or active.troops or 0), COL_TEXT)
-    g.text(px + 10, py + 106, "진영: " .. (active.side == "atk" and "공격" or "수비"),
-      active.side == "atk" and COL_PLAYER or COL_ENEMY)
-  end
-  g.text(px + 10, py + 160, "Tab 부대 전환", COL_MUTED)
-  g.text(px + 10, py + 182, "화살표 이동", COL_MUTED)
-  g.text(px + 10, py + 204, "Enter 공격", COL_MUTED)
-  g.text(px + 10, py + 226, "Space 다음턴", COL_MUTED)
-  g.text(px + 10, py + 248, "ESC 복귀", COL_MUTED)
+  g.rect(px, py, pw, ph, COL_GOLD)
+  local turn_num = (b and b.turn) or 1
+  local side_lbl = (b and is_att_side(b.side or "attacker")) and "아군" or "적군"
+  g.text(px + 10, py + 10, string.format("전술 전투 · 턴 %d", turn_num), COL_GOLD)
+  g.text(px + 10, py + 32, "진영 차례: " .. side_lbl, side_lbl == "아군" and COL_GREEN or COL_ENEMY)
+  g.line(px + 8, py + 52, px + pw - 8, py + 52, COL_BORDER)
 
-  draw_command_bar(g, ctx, "전술 모드: Tab 전환 | 방향키 이동 | Enter 공격 | Space 턴 | ESC 닫기")
+  if active then
+    local status_str = ((active.moved and "이동완료") or "이동가능") .. "/" .. ((active.acted and "행동완료") or "대기")
+    local tname = TAC_TYPE_SHORT[active.type] or "부대"
+    g.text(px + 10, py + 60, u8sub(active.name or "부대", 9), COL_GOLD)
+    g.text(px + 10, py + 82, string.format("병종:%s  HP:%d/%d", tname, tonumber(active.hp or active.troops) or 0, tonumber(active.max_hp or active.max_troops) or 0), COL_TEXT)
+    g.text(px + 10, py + 104, u8sub(status_str, 14), COL_MUTED)
+    local cur_t = 0
+    if tac and b and type(tac.terrain_at) == "function" then
+      local ok, tv = pcall(tac.terrain_at, b, active.x or 0, active.y or 0)
+      if ok and tv ~= nil then cur_t = tv end
+    end
+    g.text(px + 10, py + 126, "지형: " .. (TAC_TERRAIN_LABELS[cur_t] or "평지"), COL_MUTED)
+  else
+    g.text(px + 10, py + 60, "선택 부대 없음", COL_MUTED)
+  end
+
+  g.line(px + 8, py + 152, px + pw - 8, py + 152, COL_BORDER)
+  g.text(px + 10, py + 162, "■ 평지  ■ 숲(방+)", "#56d364")
+  g.text(px + 10, py + 182, "■ 언덕  ■ 하천(공-)", "#7dd3fc")
+  g.text(px + 10, py + 206, "청색: 이동 가능", "#7dd3fc")
+  g.text(px + 10, py + 226, "적색: 공격 가능", "#ff7b72")
+  g.text(px + 10, py + 250, string.format("생존 부대: %d", #units), COL_MUTED)
+
+  -- Bottom legend / hint strip
+  draw_command_bar(g, ctx, "[Tab]부대  [↑↓←→]이동  [Enter]공격  [Space]턴종료  [Esc]후퇴")
 end
 
 local function draw_help_modal(g)
@@ -2289,7 +2374,7 @@ function M:render(ctx)
   end
 
   if mode == "battle" then
-    draw_battle_view(g, ctx)
+    draw_battle_view(g, ctx, self.engine)
     g.clip()
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(1.0) end
@@ -2382,7 +2467,7 @@ function M:render(ctx)
   local hint = nil
   if mode == "attack_select" and active_target then
     local f = get_faction(ctx.st, active_target.faction_id)
-    hint = string.format("공격 목표: %s (%s) 병:%d | ←/→ 변경 | Enter 출진 | ESC 취소",
+    hint = string.format("목표: %s (%s) 병:%d | [Enter] 직접 지휘  [A] 자동 결전  [ESC] 취소",
       u8sub(active_target.name or "?", 6),
       u8sub(f and f.name or "적", 4),
       active_target.troops or 0)
