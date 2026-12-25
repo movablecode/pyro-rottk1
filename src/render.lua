@@ -1757,7 +1757,16 @@ function M:render_dialogue(g, ctx)
     end
     local ok_sa, sa = pcall(require, "data.scene_art")
     if ok_sa and type(sa) == "table" and type(sa.lookup) == "function" then
-      scene_key = sa.lookup(dlg.id or dlg.event_id, pair_key)
+      local opts = nil
+      if dlg.kind or dlg.task or dlg.axis or dlg.action_kind then
+        opts = {
+          kind = dlg.kind,
+          task = dlg.task,
+          axis = dlg.axis,
+          action_kind = dlg.action_kind,
+        }
+      end
+      scene_key = sa.lookup(dlg.id or dlg.event_id, pair_key, opts)
     end
   end
   if scene_key then

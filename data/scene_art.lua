@@ -254,7 +254,54 @@ M.PAIR_SCENES = {
   ["장각|황보숭"] = "yellow_turbans",
 }
 
-function M.lookup(event_id, pair_key)
+-- S10: Domestic assignment event -> Scene Art Key mapping (data/domestic_lines.lua tasks & axes)
+M.DOMESTIC_SCENES = {
+  -- 6 domestic tasks
+  ["agri"]               = "seven_reforms",
+  ["commerce"]           = "borrow_jingzhou",
+  ["develop"]            = "longzhong_plan",
+  ["fortify"]            = "jicheng_defense",
+  ["order"]              = "seven_reforms",
+  ["recruit"]            = "guandu_charge",
+  -- 6 personality axes
+  ["cold"]               = "lu_meng_study",
+  ["daring"]             = "wei_yan_sprint",
+  ["dominance"]          = "cao_cao_counsel",
+  ["principle"]          = "three_visits",
+  ["social"]             = "wcc_chu_table",
+  ["suspicion"]          = "guangling_prison",
+  -- 6 iconic task:axis pairings
+  ["agri:principle"]     = "seven_reforms",
+  ["commerce:social"]    = "lu_su_negotiation",
+  ["develop:suspicion"]  = "cao_cao_counsel",
+  ["fortify:daring"]     = "yanghugu_defense",
+  ["order:cold"]         = "empty_strategy",
+  ["recruit:dominance"]  = "naiman_cavalry",
+}
+
+-- S10: Emergent officer event -> Scene Art Key mapping (data/emergent_lines.lua axes & engine/emergent.lua action_kinds)
+M.EMERGENT_SCENES = {
+  -- 10 emergent action_kinds
+  ["ambition_move"]   = "simayi_coup",
+  ["bold_sortie"]     = "chao_run",
+  ["intel_plan"]      = "suplai_defection",
+  ["oath_pledge"]     = "peach_oath",
+  ["guard_watch"]     = "jicheng_defense",
+  ["fellowship"]      = "wcc_chu_table",
+  ["faction_rally"]   = "dongling_coup",
+  ["counter_intel"]   = "diaoche_tempt",
+  ["rogue_sortie"]    = "wei_yan_sprint",
+  ["loyal_sacrifice"] = "zhaoren_death",
+  -- 6 personality axes
+  ["cold"]            = "lu_meng_study",
+  ["daring"]          = "bowang_expulse",
+  ["dominance"]       = "simayi_family",
+  ["principle"]       = "baidicheng_oath",
+  ["social"]          = "lu_su_counsel",
+  ["suspicion"]       = "taiming_coup",
+}
+
+function M.lookup(event_id, pair_key, opts)
   if event_id and M.SCENES[event_id] then
     return M.SCENES[event_id]
   end
@@ -263,6 +310,37 @@ function M.lookup(event_id, pair_key)
   end
   if pair_key and M.SCENES[pair_key] then
     return M.SCENES[pair_key]
+  end
+  if event_id and M.DOMESTIC_SCENES and M.DOMESTIC_SCENES[event_id] then
+    return M.DOMESTIC_SCENES[event_id]
+  end
+  if event_id and M.EMERGENT_SCENES and M.EMERGENT_SCENES[event_id] then
+    return M.EMERGENT_SCENES[event_id]
+  end
+  if type(opts) == "table" then
+    local kind = opts.kind
+    local task = opts.task
+    local axis = opts.axis
+    local action_kind = opts.action_kind
+    if kind == "domestic" or task then
+      if task and axis and M.DOMESTIC_SCENES[task .. ":" .. axis] then
+        return M.DOMESTIC_SCENES[task .. ":" .. axis]
+      end
+      if task and M.DOMESTIC_SCENES[task] then
+        return M.DOMESTIC_SCENES[task]
+      end
+      if axis and M.DOMESTIC_SCENES[axis] then
+        return M.DOMESTIC_SCENES[axis]
+      end
+    end
+    if kind == "emergent" or action_kind then
+      if action_kind and M.EMERGENT_SCENES[action_kind] then
+        return M.EMERGENT_SCENES[action_kind]
+      end
+      if axis and M.EMERGENT_SCENES[axis] then
+        return M.EMERGENT_SCENES[axis]
+      end
+    end
   end
   return nil
 end
