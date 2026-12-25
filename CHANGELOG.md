@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.110 — 2026-12-25 (P119: `1,308 / 1,102 / 1,316` & ALL `100/100` Scene Art Assets, `174` Mapped!)
+- **ALL 100/100 Scene Art Assets (S6)**:
+  - All **100/100** 256×144 64-color scene art PNGs synced and **174** novel events mapped (`ab92d43`).
+  - `tests/run_s1_scene_art.lua`: **364 passed, 0 failed (`mapped=174`)**.
+- **P119 Content Expansion (`total_texts = 22,075`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,298 → **1,308** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,655 passed** — **1,300+ pairs!**).
+  - `data/novel_events.lua`: 1,094 → **1,102** scenes (+8, `distinct=132`, `run_p3_novel`: **10,593 passed** — **1,100+ novel scenes!**).
+  - `data/dialogues.lua`: 1,306 → **1,316** dialogues (+10, `distinct=135`, `run_p2_dialogue`: **11,969 passed**).
+- **Full Suite Verification (`104/104` suites green, `run_strict`: 0 failures)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.109 — 2026-12-25 (P117: `1,298 / 1,094 / 1,306` & Scene Art `49` Assets, `155` Mapped)
 - **P117 Content Expansion (`total_texts = 21,913`, `min_cov = 27`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,288 → **1,298** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,635 passed**).
