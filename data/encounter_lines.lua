@@ -2610,6 +2610,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("태사자", "하후돈")] = {
+    title = "곧은 마음의 겨룸",
+    kind = "spar",
+    lines = {
+      { speaker = "태사자", text = "정정당당한 승부라면 언제든 응하겠습니다!" },
+      { speaker = "하후돈", text = "좋소! 오늘 밤은 칼끝으로 서로의 기개를 확인합시다." },
+    },
+  },
+  [pair_key("태사자", "장합")] = {
+    title = "화살과 기동",
+    kind = "spar",
+    lines = {
+      { speaker = "태사자", text = "움직이는 표적일수록 집중력이 더욱 살아납니다." },
+      { speaker = "장합", text = "화살비를 피하며 파고드는 맛도 대단하지요." },
+    },
+  },
+  [pair_key("태사자", "전위")] = {
+    title = "활과 쌍극",
+    kind = "spar",
+    lines = {
+      { speaker = "태사자", text = "먼 거리와 가까운 거리 모두 물러설 생각은 없소." },
+      { speaker = "전위", text = "하하, 시원한 무장이로군! 한판 제대로 겨뤄 보세!" },
+    },
+  },
+  [pair_key("태사자", "곽가")] = {
+    title = "신의와 속도",
+    kind = "banquet",
+    lines = {
+      { speaker = "태사자", text = "주군을 지키는 한 발의 화살은 결코 망설이지 않습니다." },
+      { speaker = "곽가", text = "그 한결같은 충심이 가장 값진 보물이지요." },
+    },
+  },
+  [pair_key("태사자", "순욱")] = {
+    title = "곧은 두 신하",
+    kind = "banquet",
+    lines = {
+      { speaker = "태사자", text = "난세에도 변치 않는 약속이 있다는 걸 믿습니다." },
+      { speaker = "순욱", text = "그런 신의가 바로 천하를 바로 세우는 뿌리요." },
+    },
+  },
+  [pair_key("손권", "장료")] = {
+    title = "합비의 기억",
+    kind = "power_clash",
+    lines = {
+      { speaker = "손권", text = "그날의 밤바람이 아직도 잊히지 않소, 문원 장군." },
+      { speaker = "장료", text = "적장이나 강동의 군주께 깊은 경의를 표합니다." },
+    },
+  },
+  [pair_key("손권", "서황")] = {
+    title = "절도와 균형",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "단정한 군율 속에 강군의 뿌리가 보이는구려." },
+      { speaker = "서황", text = "동오의 안정 또한 천하가 잘 알고 있습니다." },
+    },
+  },
+  [pair_key("손권", "조인")] = {
+    title = "형주와 강동",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "손권", text = "긴 다툼 끝에도 백성의 평안을 먼저 생각해야 할 때요." },
+      { speaker = "조인", text = "강동과 중원이 서로의 힘을 인정할 때 평화가 오지요." },
+    },
+  },
+  [pair_key("손권", "하후돈")] = {
+    title = "오랜 세월의 군주와 노장",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "오래도록 나라를 지킨 노장의 발자취가 든든하구려." },
+      { speaker = "하후돈", text = "젊은 군주의 도량이 강동을 여기까지 이끌었구려." },
+    },
+  },
+  [pair_key("손권", "장합")] = {
+    title = "유연한 눈빛",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "손권", text = "강물처럼 흐르는 용병이 실로 인상적이오." },
+      { speaker = "장합", text = "주공의 균형 감각 또한 천하에 드문 재주입니다." },
+    },
+  },
+  [pair_key("손권", "곽가")] = {
+    title = "단기와 장기의 안목",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "손권", text = "큰 나라는 한 번의 승리보다 긴 평온으로 증명되는 법이오." },
+      { speaker = "곽가", text = "그 긴 평온을 열기 위해 단 한 번의 결단이 필요한 법이지요." },
+    },
+  },
+  [pair_key("손권", "순욱")] = {
+    title = "문무의 예",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "예법과 재정을 함께 세우는 문신이 가장 귀하오." },
+      { speaker = "순욱", text = "주공께서 인재를 아끼시는 뜻이 강동을 크게 키웠습니다." },
+    },
+  },
+  [pair_key("손권", "가후")] = {
+    title = "조용한 경계",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "손권", text = "겉으로 드러나지 않는 수가 가장 무섭다는 걸 잘 아오." },
+      { speaker = "가후", text = "주공의 신중함이라면 어떤 함정도 피해 가실 것이오." },
+    },
+  },
+  [pair_key("초선", "사마의")] = {
+    title = "달빛과 침묵",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "초선", text = "고요한 눈빛 뒤에 얼마나 긴 인내가 숨어 있는지 보입니다." },
+      { speaker = "사마의", text = "눈치 빠른 이가 곁에 있다는 걸 잊지 말아야겠군." },
+    },
+  },
+  [pair_key("초선", "제갈량")] = {
+    title = "지혜와 마음",
+    kind = "banquet",
+    lines = {
+      { speaker = "초선", text = "승상의 계책 속에도 백성을 아끼는 따뜻한 마음이 느껴집니다." },
+      { speaker = "제갈량", text = "어지러운 세상에서도 사람의 마음을 놓지 않으려 할 뿐이오." },
+    },
+  },
+  [pair_key("초선", "주유")] = {
+    title = "거문고와 노래",
+    kind = "banquet",
+    lines = {
+      { speaker = "초선", text = "공근 도독의 선율에 천하의 시름이 잠시 멎는 듯합니다." },
+      { speaker = "주유", text = "고운 마음에 어울리는 맑은 가락을 들려드리고 싶었소." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

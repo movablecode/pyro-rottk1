@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.53 — 2026-12-25 (P51: Officer Dominant Trait Tag UI & Narrative 336/244/352)
+- **UX Polish (`src/render.lua`)**: Added right-aligned read-only dominant trait tag (`[사교]`/`[대담]`/`[냉철]`/`[원칙]`/`[지배]`/`[의심]`) with `TRAIT_COLORS` on officer rows in `draw_detail_modal` (`x + w - 76`, zero overlap, UTF-8 safe).
+- Added `tests/run_p51_trait_ui.lua` (**57th suite**, `5 passed, 0 failed`): verifies dominant trait tags in `detail`, `외교성향:` in `policy`, and 100% read-only traits.
+- Updated `README.md` with **57** test suites and narrative counts.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 320 → **336** iconic pairs (`run_p15_encounters`: **711 passed**).
+  - `data/novel_events.lua`: 232 → **244** scenes (`run_p3_novel`: **2,217 passed**).
+  - `data/dialogues.lua`: 336 → **352** dialogues (`run_p2_dialogue`: **2,825 passed**).
+- All **57 test suites green** (`15,154+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.52 — 2026-12-25 (P50: Low-Loyalty Warning UI Polish & Narrative 320/232/336)
 - **UX Polish (`src/render.lua`)**: Officers with `loyalty < 50` in `draw_detail_modal` now highlight in `COL_ENEMY` with a compact `" !"` warning marker (`충42 !`), complementing P48's trait-driven loyalty equilibrium.
 - Added `tests/run_p50_ui_polish.lua` (**56th suite**, `15 passed, 0 failed`): verifies low-loyalty warning marker/color, populated Chronicle Log tabs (all 4), Policy/Help clean rendering, and 100% read-only traits.

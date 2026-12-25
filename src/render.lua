@@ -1145,6 +1145,11 @@ local function draw_detail_modal(self, g, ctx, cur)
       g.fill(x + 16, gy - 1, w - 32, row_h - 1, COL_PANEL_ALT)
     end
     g.text(x + 22, gy, line, (loy < 50) and COL_ENEMY or COL_TEXT)
+    -- P51: compact dominant trait tag (read-only) right-aligned within modal
+    local d_axis, d_label = dominant_trait(self.engine, gen)
+    if d_axis and d_label then
+      g.text(x + w - 76, gy, "[" .. u8sub(d_label, 2) .. "]", TRAIT_COLORS[d_axis] or COL_MUTED)
+    end
     gy = gy + row_h
   end
   if #gens == 0 then
