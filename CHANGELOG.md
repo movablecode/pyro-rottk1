@@ -2,7 +2,9 @@
 
 ## v0.122.143 — 2026-12-25 (S56 Gallery Stats + P185: `1,638 / 1,366 / 1,646`)
 - **Gallery Stats Summary Line (S56)**:
-  - Added gallery stats summary line (% complete, full categories, off notice) (`ceae508`, `src/render.lua`, `tests/run_s56_gallery_stats.lua`).
+  - Added gallery stats summary line (% complete, full categories, off notice) (`ceae508`, `src/render.lua`, `tests/run_s56_gallery_stats.lua`: **6 passed, 0 failed**).
+- **Plugin Index Catch-up (S55)**:
+  - Updated `movablecode/pyro-plugin-index` to `v0.122.142` (`18c7aa6`, tag commit `3386724`, `index.json.minisig` re-signed & live-verified).
 - **P185 Content Expansion (`total_texts = 27,432`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,628 → **1,638** unique pairs (+10, `run_p15_encounters`: **3,315 passed**).
   - `data/novel_events.lua`: 1,358 → **1,366** scenes (+8, `run_p3_novel`: **13,234 passed**).

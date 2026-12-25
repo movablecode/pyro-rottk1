@@ -76,7 +76,8 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - **100/100 완전 제패 기념 화면 (S40)**: 100종을 모두 해금하면 도감/상세 화면에서 `[G]`(또는 `R`)로 황금 테두리 `삽화 도감 완전 제패` 축하 화면(`100 / 100`)을 열 수 있습니다.
 - **삽화 표시 토글 (S52)**: 도감에서 `[V]`로 `st.settings.scene_art`(기본 `true`)를 켜고 끌 수 있습니다. 끄면 모든 화면이 초상화/기본 UI로 폴백하고 도감은 실루엣·힌트(`삽화 표시 꺼짐`)만 표시하지만, `seen_scenes` 해금 및 마일스톤 기록은 그대로 유지됩니다.
 - **서사 품질 중복 제거·재감사 (S47·S50)**: `tools/audit_content.py` 기반으로 완전 중복 대사 `0`건, `2줄 미만` 항목 `0`건, `<6자`/`>120자` 대사 `0`건을 확인했습니다(`docs/content-quality.md`).
-- **플러그인 인덱스 동기화 (S41)**: `movablecode/pyro-plugin-index`를 `v0.122.134`(`00754dc`)로 갱신하고 Ed25519 minisig 서명 및 라이브 검증을 완료했습니다.
+- **도감 통계 요약·꺼짐 안내 (S56)**: 도감 상단에 `총 X/100 (Y%) · 완료분류 Z/4`를 표시하고, `삽화 표시`가 꺼져 있으면 하단에 `[주의] 삽화 표시가 꺼져 있습니다 ([V]로 켜기)` 안내를 표시합니다.
+- **플러그인 인덱스 동기화 (S41·S55)**: `movablecode/pyro-plugin-index`를 `v0.122.142`(`18c7aa6`)로 갱신하고 Ed25519 minisig 서명 및 라이브 검증을 완료했습니다.
 - **전후·외교·교역·인사 화면 삽화 연동 (S31·S32·S34)**: 공유 `draw_scene_event_overlay` 헬퍼로 전투 결과(`[전후 회고]`), 외교(`[외교 회고]`), 교역·정책(`[교역·외교]`), 인물 전기(`[인물 일화]`), 도시/인사 상세(`[인사 회고]`) 화면에서도 매핑된 삽화를 지연 로드하고 해금을 기록합니다.
 - **캡션 바·1px 프레임 (S12)**: 100종 전 키에 한국어 제목(`M.TITLES`)을 매핑하고, 대화 모달의 `256×144` 삽화 주위에 1px 내부 테두리와 하단 한 줄 캡션 바를 표시합니다.
 - **대화면 이벤트 연출 (S13)**: `dlg.stage = true` 또는 `ctx.event_stage = true`일 때 `M:render_event_stage`로 전환하여 전체 화면(`640×480`)에 상단 제목 바·중앙 `2×`(`512×288`) 삽화·하단 대사 패널·키 힌트(`[Enter/Space] 다음`, `[ESC] 건너뛰기`)를 표시합니다.
@@ -97,7 +98,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - `assets/tiles/world_tiles.png` — world map pixel tileset
 - `assets/portraits/` — 528 64×64 PNG portraits
 - `assets/scenes/` — 100 256×144 64-color scene art PNGs
-- `tests/` — **123** headless unit, UI, strict mock, invariants, and soak test suites (`123/123` modern suites passed, `0` failed; `27,108` narrative strings)
+- `tests/` — **124** headless unit, UI, strict mock, invariants, and soak test suites (`124/124` modern suites passed, `0` failed; `27,432` narrative strings)
 
 ## Test
 ```bash
