@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.71 — 2026-12-25 (P73: Modal UX Edge Audit & Narrative 648/516/664)
+- Added `tests/run_p73_modal_ux.lua` (**77th suite**, `12 passed, 0 failed`): verifies `detail` (mixed high/low loyalty + dead excluded + trait tags in bounds), `bio` (`생존`), `relations` (retired officer), and `tactics` (turn 1 units/terrain/controls inside `640×480`), zero broken UTF-8, and 100% read-only traits.
+- Expanded authentic historical narrative content (**`total_texts = 10,909`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 632 → **648** pairs (distinct **160**, `run_p15_encounters`: **1,335 passed**).
+  - `data/novel_events.lua`: 500 → **516** scenes (distinct **119**, `run_p3_novel`: **4,733 passed**).
+  - `data/dialogues.lua`: 648 → **664** dialogues (distinct **131**, `run_p2_dialogue`: **5,449 passed**).
+- Updated `README.md` with **77** test suites and **648 / 516 / 664** narrative counts.
+- All **77 test suites green** (`21,318+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.70 — 2026-12-25 (P72: 500 Novel Scenes Milestone — All 3 Pools 500+ & 6/6 Determinism Verified!)
 - **ALL 3 CORE NARRATIVE POOLS NOW 500+ (`632 / 500 / 648`, `total_texts = 10,621`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 616 → **632** pairs (distinct **160**, `run_p15_encounters`: **1,303 passed**).

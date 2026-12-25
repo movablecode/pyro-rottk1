@@ -5125,6 +5125,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("원술", "유표")] = {
+    title = "형주를 사이에 둔 신경전",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원술", text = "남양의 곡식과 형주의 물길을 내어준다면 크게 후대하겠소." },
+      { speaker = "유표", text = "욕심으로 세운 명분에는 강변의 백성도 따르지 않을 것이오." },
+    },
+  },
+  [pair_key("원소", "진궁")] = {
+    title = "지모와 망설임의 대화",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "과감히 찌를 때와 멈출 때를 가르는 안목이 그리 쉬운 일은 아니오." },
+      { speaker = "진궁", text = "기회는 망설이는 동안 바람처럼 달아나는 법입니다." },
+    },
+  },
+  [pair_key("원소", "고순")] = {
+    title = "함진영의 침묵한 위엄",
+    kind = "banquet",
+    lines = {
+      { speaker = "원소", text = "말수가 적으나 그대가 이끄는 진형은 반석처럼 단단하구나." },
+      { speaker = "고순", text = "명령의 무게가 바를 때 병사의 발걸음도 흔들리지 않습니다." },
+    },
+  },
+  [pair_key("여포", "마등")] = {
+    title = "서방 두 기병장의 자부심",
+    kind = "spar",
+    lines = {
+      { speaker = "여포", text = "천하에 내 적토마보다 빠른 말은 없다 들었소!" },
+      { speaker = "마등", text = "서량의 거친 바람 속에서 자란 준마들도 만만치 않을 것이오!" },
+    },
+  },
+  [pair_key("원소", "마등")] = {
+    title = "하북과 서량의 먼 연대",
+    kind = "banquet",
+    lines = {
+      { speaker = "원소", text = "동쪽과 서쪽에서 서로 소식을 전한다면 중원도 한결 안정되리라." },
+      { speaker = "마등", text = "신의가 있는 벗이라면 천 리 산길도 기꺼이 달려가겠소." },
+    },
+  },
+  [pair_key("원소", "한수")] = {
+    title = "서방의 오래된 경륜",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "험한 땅을 오래 지켜 온 그대의 안목이 남다르구나." },
+      { speaker = "한수", text = "난세에서는 큰소리보다 끝까지 살아남는 셈법이 귀하지요." },
+    },
+  },
+  [pair_key("원술", "공손찬")] = {
+    title = "북과 남의 맞수 연대",
+    kind = "banquet",
+    lines = {
+      { speaker = "원술", text = "하북의 원소를 견제하는 일은 우리 둘 모두에게 이로운 판이오." },
+      { speaker = "공손찬", text = "말보다 먼저 기병을 움직여 그대의 뜻이 진심인지 보겠소." },
+    },
+  },
+  [pair_key("원술", "안량")] = {
+    title = "하북 선봉을 향한 견제",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원술", text = "형님의 그늘 아래서 칼을 휘두르는 것이 아깝지 않느냐?" },
+      { speaker = "안량", text = "장수의 자리는 주군과의 신의 위에 서는 법이오." },
+    },
+  },
+  [pair_key("관우", "위연")] = {
+    title = "형주와 한중의 두 칼",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "관우", text = "용맹이 앞설수록 군율과 대의를 잊지 말아야 하는 법이오." },
+      { speaker = "위연", text = "결과로 보여 드리는 것이 내 방식이니 지켜봐 주십시오." },
+    },
+  },
+  [pair_key("관우", "왕평")] = {
+    title = "성실한 수비장을 보는 눈",
+    kind = "banquet",
+    lines = {
+      { speaker = "관우", text = "화려한 말보다 묵묵히 성문을 지키는 기개가 참으로 귀하구려." },
+      { speaker = "왕평", text = "운장 공의 엄정한 풍모를 늘 마음속의 본보기로 삼고 있습니다." },
+    },
+  },
+  [pair_key("관우", "마대")] = {
+    title = "서방 전우의 인사",
+    kind = "banquet",
+    lines = {
+      { speaker = "관우", text = "형주와 서량에서 각자 버텨 온 세월이 오늘 만나는구려." },
+      { speaker = "마대", text = "운장 공의 명성이 병사들의 등뼈를 바로 세워 줍니다." },
+    },
+  },
+  [pair_key("관우", "장완")] = {
+    title = "재상을 향한 묵직한 신임",
+    kind = "banquet",
+    lines = {
+      { speaker = "관우", text = "성도의 살림을 고요히 지탱해 주는 그대의 노고가 크구려." },
+      { speaker = "장완", text = "장군께서 전선을 막아 주시니 백성이 웃으며 농사를 짓습니다." },
+    },
+  },
+  [pair_key("관우", "비의")] = {
+    title = "부드러운 사신을 맞으며",
+    kind = "banquet",
+    lines = {
+      { speaker = "관우", text = "멀리서 찾아온 자네의 밝은 얼굴이 진영을 환하게 해 주는구려." },
+      { speaker = "비의", text = "장군의 위엄 덕분에 사신 길도 한결 든든했습니다." },
+    },
+  },
+  [pair_key("손견", "손권")] = {
+    title = "아비의 기개와 아들의 안목",
+    kind = "banquet",
+    lines = {
+      { speaker = "손견", text = "칼을 쥔 손보다 먼저 사람의 마음을 살필 줄 아는구나." },
+      { speaker = "손권", text = "아버님께서 여신 강동의 물길을 끝까지 지켜 내겠습니다." },
+    },
+  },
+  [pair_key("손견", "감녕")] = {
+    title = "강동의 두 사나운 물결",
+    kind = "spar",
+    lines = {
+      { speaker = "손견", text = "기세가 강물처럼 거센 걸 보니 강동의 큰 기둥이 되겠구나!" },
+      { speaker = "감녕", text = "맹호의 명성 앞에 저도 온힘을 다해 겨루어 보겠습니다!" },
+    },
+  },
+  [pair_key("손견", "태사자")] = {
+    title = "두 명궁의 호방한 만남",
+    kind = "spar",
+    lines = {
+      { speaker = "손견", text = "활시위가 울리는 소리에 헛됨이 없으니 참으로 통쾌하구나!" },
+      { speaker = "태사자", text = "어르신의 담대한 기백이 온 진영에 힘이 됩니다!" },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
