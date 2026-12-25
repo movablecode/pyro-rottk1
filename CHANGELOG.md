@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.93 — 2026-12-25 (P96: 100TH TEST SUITE, 19k+ STRINGS & 129/129 `>= 17` MILESTONES!)
+- **100TH TEST SUITE CAPSTONE (`tests/run_p96_century_capstone.lua`, 45 passed, 0 failed, `751.7ms`)**:
+  - Unified repository contract check: 6/6 scenarios boot → 12 turns → save/load round-trip → zero NaN/negative city values, zero dead-ruler leaks, loyalty/legitimacy in `[0, 100]`, zero trait mutations; 129/129 hero voices across all 3 pools; 528/528 valid PNG portraits; `source_dups=0`.
+- **19,000+ STRINGS & 129/129 `>= 17` MILESTONES (`1,128 / 952 / 1,136`, `total_texts = 19,105`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,104 → **1,128** unique pairs (+24, `source_dups=0`, `run_p15_encounters`: **2,295 passed**).
+  - `data/novel_events.lua`: 928 → **952** scenes (+24, distinct **131**, `run_p3_novel`: **9,093 passed**).
+  - `data/dialogues.lua`: 1,112 → **1,136** dialogues (+24, distinct **135**, `run_p2_dialogue`: **10,169 passed**).
+  - P95 bottom-10 officers (`사섭·방덕·도겸·한복·채모·조식·공융·공손찬·간옹·황조`) lifted — **every curated officer (129/129) now has `total >= 17` entries!**
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.92 — 2026-12-25 (P95: 1,100+ Pairs, 1,100+ Dialogues, 129/129 `>= 15` & Assets/Bytecode Audit)
 - **1,100+ PAIRS, 1,100+ DIALOGUES & 129/129 `>= 15` MILESTONES (`1,104 / 928 / 1,112`, `total_texts = 18,673`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,084 → **1,104** unique pairs (+20, **1,100+ PAIRS MILESTONE!**, `source_dups=0`, `run_p15_encounters`: **2,247 passed**).
