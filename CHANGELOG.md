@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.144 — 2026-12-25 (P187: `1,648 / 1,374 / 1,656` — All `129/129 ≥ 39` + S58 Docs)
+- **P187 Content Expansion (`total_texts = 27,594`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,638 → **1,648** unique pairs (+10, `run_p15_encounters`: **3,335 passed**).
+  - `data/novel_events.lua`: 1,366 → **1,374** scenes (+8, `run_p3_novel`: **13,314 passed**).
+  - `data/dialogues.lua`: 1,646 → **1,656** dialogues (+10, `run_p2_dialogue`: **15,389 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 39**.
+- **Docs Sync (S58)**:
+  - Synced S55/S56 and latest counts in `README.md` and `CHANGELOG.md` (`64b4988`).
+- **Full Suite Verification (`124/124` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.143 — 2026-12-25 (S56 Gallery Stats + P185: `1,638 / 1,366 / 1,646`)
 - **Gallery Stats Summary Line (S56)**:
   - Added gallery stats summary line (% complete, full categories, off notice) (`ceae508`, `src/render.lua`, `tests/run_s56_gallery_stats.lua`: **6 passed, 0 failed**).
