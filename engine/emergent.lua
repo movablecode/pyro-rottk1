@@ -83,8 +83,28 @@ local function pick_peer(st, g)
   return peers[idx]
 end
 
+-- Deterministic trait-combo classification for richer emergent actions (read-only).
+function M.pick_combo(g)
+  local t = personality.get(g)
+  if t.social >= 68 and t.dominance >= 68 then
+    return { kind = "faction_rally", label = "파벌 규합", line = "뜻을 같이할 동료들을 모아 세력 내 발언력을 키우겠소." }
+  elseif t.suspicion >= 72 and t.cold >= 62 then
+    return { kind = "counter_intel", label = "첩보 정탐", line = "이웃 성의 밀정과 동향을 은밀히 파헤치고 있습니다." }
+  elseif t.daring >= 74 and t.principle <= 45 then
+    return { kind = "rogue_sortie", label = "독단 출진", line = "기회를 보고 가만히 있을 순 없소. 내가 먼저 치고 나가겠다!" }
+  elseif t.principle >= 72 and t.cold <= 45 then
+    return { kind = "loyal_sacrifice", label = "의리 결행", line = "위험해도 의리상 외면할 수 없으니 제가 앞장서겠습니다." }
+  end
+  return nil
+end
+
 local function apply_event(st, g, axis, entry, peer)
   local eff = ACTION_EFFECTS[axis] or ACTION_EFFECTS.cold
+  local combo = M.pick_combo(g)
+  local use_combo = combo and st.rng and (st.rng:range(1, 100) <= 35)
+  local act_kind = use_combo and combo.kind or eff.kind
+  local act_label = use_combo and combo.label or entry.action_label
+  local act_line = use_combo and combo.line or entry.line
   if eff.loyalty ~= 0 then
     g.loyalty = clamp((g.loyalty or 70) + eff.loyalty, 1, 100)
   end
@@ -120,9 +140,9 @@ local function apply_event(st, g, axis, entry, peer)
     peer_name = peer and peer.name or nil,
     axis = axis,
     axis_label = personality.LABELS[axis] or axis,
-    action_kind = eff.kind,
-    action_label = entry.action_label,
-    line = entry.line,
+    action_kind = act_kind,
+    action_label = act_label,
+    line = act_line,
     followup = entry.followup,
   }
   return ev

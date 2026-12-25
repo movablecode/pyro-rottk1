@@ -37,6 +37,8 @@ local ok_gds, goods = pcall(require, "data.goods")
 local ok_emg, emergent = pcall(require, "engine.emergent")
 local ok_emgl, emergent_lines = pcall(require, "data.emergent_lines")
 local ok_lc, lifecycle = pcall(require, "engine.lifecycle")
+local ok_dh, dialogue_hooks = pcall(require, "engine.dialogue_hooks")
+local ok_dhd, dialogue_hook_data = pcall(require, "data.dialogue_hooks")
 
 local M = {
   version = "0.1.0",
@@ -77,6 +79,8 @@ local M = {
   emergent = (ok_emg and type(emergent) == "table") and emergent or nil,
   emergent_lines = (ok_emgl and type(emergent_lines) == "table") and emergent_lines or nil,
   lifecycle = (ok_lc and type(lifecycle) == "table") and lifecycle or nil,
+  dialogue_hooks = (ok_dh and type(dialogue_hooks) == "table") and dialogue_hooks or nil,
+  dialogue_hook_data = (ok_dhd and type(dialogue_hook_data) == "table") and dialogue_hook_data or nil,
 }
 
 function M.new(opts)

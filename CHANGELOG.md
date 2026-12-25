@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.14 — 2026-12-25 (P12: Dialogue Hooks, Emergent Combos, Historical Lifespans, Narrative Expansion & 5-Year Soak)
+- Added `data/dialogue_hooks.lua` and `engine/dialogue_hooks.lua`: 7 trait-archetype combos × 9 hook keys (`on_battle`, `on_diplomacy`, `on_domestic`), `PEER_COMMENTS`, and 32 `FAMOUS` hero overrides returning P2 dialogue schemas and appending to `emergent_log`.
+- Added `emergent.pick_combo(g)` (`faction_rally`, `counter_intel`, `rogue_sortie`, `loyal_sacrifice`) in `engine/emergent.lua` (traits strictly read-only).
+- Expanded `engine/lifecycle.lua` with `HISTORICAL_LIFE_BY_NAME` (**102** curated historical birth/death entries in addition to `g001..g032`).
+- Expanded narrative content (zero trait mutations):
+  - `data/emergent_lines.lua`: `FAMOUS` **24 → 42** heroes.
+  - `data/novel_events.lua`: **16 → 22** scenes (황건적의 봉기, 동탁의 폐립, 반동탁 연합, 사수관의 화웅, 천리주단기, 백제성의 탁고).
+  - `data/dialogues.lua`: **34 → 44** multi-line hero dialogues.
+- Added `tests/run_p12_hooks.lua` (`217 passed`) and `tests/run_p12_soak.lua` (`22 passed`, 60-turn 5-year multi-scenario soak test verifying zero NaN/inf and strict trait immutability).
+- All 17 test suites green (`7,755+` checks, 0 failed).
+
 ## v0.122.13 — 2026-12-25 (P11: UI Integration for Lifecycle & Emergent Log)
 - Updated `src/render.lua`:
   - `draw_bio_view`: displays officer age & status (`생존`/`은퇴`/`사망`), `engine.lifecycle.bio_summary(gen)` summary line, and up to 3 most recent `st.emergent_log` entries matching the officer (with UTF-8 safe `u8sub` truncation).

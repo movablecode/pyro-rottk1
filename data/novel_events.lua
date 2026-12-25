@@ -259,4 +259,100 @@ return {
       { label = "항복을 유도해 피해를 줄인다", effect = { loyalty = 3, food = 700 } },
     },
   },
+  {
+    id = "nov_yellow_turban",
+    title = "황건적의 봉기",
+    min_year = 184, max_year = 191,
+    required_generals = { "유비" },
+    speaker = "유비",
+    listener = nil,
+    lines = {
+      { speaker = "유비", text = "사방에서 백성들이 흩어지고 있소. 의병을 일으켜 질서를 바로잡아야 하오." },
+      { speaker = "유비", text = "난세를 외면하지 않는 것이 곧 한실의 후예가 갈 길이지요." },
+    },
+    choices = {
+      { label = "의병을 모아 토벌에 나선다", effect = { troops = 1100, loyalty = 3 } },
+      { label = "피난민을 구휼하며 민심을 얻는다", effect = { food = 600, order = 5 } },
+    },
+  },
+  {
+    id = "nov_dongzhuo_deposition",
+    title = "동탁의 폐립",
+    min_year = 189, max_year = 195,
+    required_generals = { "동탁" },
+    speaker = "동탁",
+    listener = nil,
+    lines = {
+      { speaker = "동탁", text = "약한 군주는 천하를 감당할 수 없다. 조정의 주인을 새로 세우겠다!" },
+      { speaker = "동탁", text = "감히 내 뜻에 토를 다는 자가 있다면 칼로 답해 주마!" },
+    },
+    choices = {
+      { label = "강압으로 조정을 장악한다", effect = { gold = 600, troops = 800, loyalty = -2 } },
+      { label = "문신들의 반발을 달랜다", effect = { order = 4, food = 500 } },
+    },
+  },
+  {
+    id = "nov_anti_dong_coalition",
+    title = "반동탁 연합",
+    min_year = 189, max_year = 196,
+    required_generals = { "원소", "조조" },
+    speaker = "원소",
+    listener = "조조",
+    lines = {
+      { speaker = "원소", text = "각지의 제후들이 모두 모였으니, 이제 맹세를 세워 동탁을 토벌하자!" },
+      { speaker = "조조", text = "말로만 외치지 말고 먼저 칼을 뽑는 자가 진짜 영웅이지요." },
+    },
+    choices = {
+      { label = "연합의 기세를 끌어올린다", effect = { troops = 1000, relation = 10 } },
+      { label = "군량과 보급을 착실히 챙긴다", effect = { food = 800, gold = 300 } },
+    },
+  },
+  {
+    id = "nov_sishui_pass",
+    title = "사수관의 화웅",
+    min_year = 189, max_year = 196,
+    required_generals = { "관우", "조조" },
+    speaker = "조조",
+    listener = "관우",
+    lines = {
+      { speaker = "관우", text = "술 한 잔을 따라 두십시오. 적장의 목을 베고 곧 돌아오겠습니다." },
+      { speaker = "조조", text = "과연 천하의 용장이로다! 이 술이 식기도 전에 돌아왔구나!" },
+    },
+    choices = {
+      { label = "관우의 공을 크게 치하한다", effect = { loyalty = 4, relation = 15, troops = 600 } },
+      { label = "전군의 사기를 정비해 진격한다", effect = { troops = 900, gold = 300 } },
+    },
+  },
+  {
+    id = "nov_thousand_li_ride",
+    title = "천리주단기",
+    min_year = 196, max_year = 205,
+    required_generals = { "관우", "조조" },
+    speaker = "관우",
+    listener = "조조",
+    lines = {
+      { speaker = "관우", text = "형님의 소식을 들었으니 황금과 봉작을 돌려드리고 떠나겠습니다." },
+      { speaker = "조조", text = "진정한 의리를 지닌 사내다. 관문마다 길을 열어 주어라!" },
+    },
+    choices = {
+      { label = "신의를 기려 보내 준다", effect = { relation = 20, order = 4 } },
+      { label = "끝까지 만류하며 예우한다", effect = { loyalty = 3, gold = -150 } },
+    },
+  },
+  {
+    id = "nov_baidi_entrust",
+    title = "백제성의 탁고",
+    min_year = 220, max_year = 230,
+    required_generals = { "유비", "제갈량" },
+    speaker = "유비",
+    listener = "제갈량",
+    lines = {
+      { speaker = "유비", text = "공명의 재주는 조비보다 열 배나 뛰어나다. 후사를 그대에게 맡기겠소." },
+      { speaker = "제갈량", text = "신이 어찌 감히 충성을 다하지 않겠습니까! 목숨으로 보답하겠습니다." },
+    },
+    choices = {
+      { label = "유지를 받들어 내정을 굳힌다", effect = { loyalty = 5, order = 6, food = 700 } },
+      { label = "중원 회복의 군비를 다진다", effect = { troops = 1100, defense = 5 } },
+    },
+  },
 }
