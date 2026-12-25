@@ -1784,6 +1784,11 @@ function M:render_dialogue(g, ctx)
   end
 
   if scene_handle and type(g.sprite) == "function" then
+    -- S13: Dedicated big-screen event stage (512x288 at 2x scale) when stage mode is active
+    if (dlg.stage == true or (ctx and ctx.event_stage == true)) and type(self.render_event_stage) == "function" then
+      self:render_event_stage(g, ctx, scene_handle, scene_key, dlg, active_name, line_text, idx, lines, is_novel)
+      return
+    end
     local sw, sh = 256, 144
     local sx = x + math.floor((w - sw) / 2)
     local sy = y + 40
@@ -2823,6 +2828,91 @@ function M:render(ctx)
   if type(g.blend) == "function" then g.blend("alpha") end
   if type(g.alpha) == "function" then g.alpha(1.0) end
   g.present()
+end
+
+-- S13: Dedicated big-screen event stage (512x288 2x illustration, title bar, bottom dialogue panel, hints)
+function M:render_event_stage(g, ctx, scene_handle, scene_key, dlg, active_name, line_text, idx, lines, is_novel)
+  g.fill(0, 0, M.W, M.H, "#05070b")
+
+  -- Top scene title bar
+  g.fill(0, 0, M.W, 30, COL_PANEL)
+  g.line(0, 30, M.W, 30, is_novel and COL_PLAYER or COL_GOLD)
+  local title_x = 18
+  if is_novel then
+    g.fill(14, 6, 98, 18, "#3d2f12")
+    g.rect(14, 6, 98, 18, COL_PLAYER)
+    g.text(20, 7, "[역사 이벤트]", COL_PLAYER)
+    title_x = 122
+  end
+  local stage_title = nil
+  local ok_sa_t, sa_t = pcall(require, "data.scene_art")
+  if ok_sa_t and type(sa_t) == "table" and type(sa_t.TITLES) == "table" then
+    stage_title = sa_t.TITLES[scene_key]
+  end
+  stage_title = stage_title or (dlg and dlg.title) or tostring(scene_key or "이벤트")
+  g.text(title_x, 8, u8sub(stage_title, 28), is_novel and COL_PLAYER or COL_GOLD)
+  local yr = (dlg and dlg.year) or (ctx and ctx.st and ctx.st.year)
+  if yr then
+    g.text(M.W - 84, 8, tostring(yr) .. "년", COL_MUTED)
+  end
+
+  -- Centered 2x illustration (512x288)
+  local sw, sh = 512, 288
+  local sx = math.floor((M.W - sw) / 2)
+  local sy = 40
+  g.fill(sx - 2, sy - 2, sw + 4, sh + 4, COL_BG)
+  g.rect(sx - 2, sy - 2, sw + 4, sh + 4, is_novel and COL_PLAYER or COL_GOLD)
+  g.rect(sx - 1, sy - 1, sw + 2, sh + 2, is_novel and COL_GOLD or COL_BORDER)
+  if scene_handle and type(g.sprite) == "function" then
+    local ok = pcall(g.sprite, scene_handle, sx, sy, { scale = 2 })
+    if not ok then
+      pcall(g.sprite, scene_handle, sx, sy)
+    end
+  end
+
+  -- Bottom dialogue panel
+  local bx, by, bw, bh = 24, 340, 592, 114
+  g.fill(bx, by, bw, bh, COL_PANEL_ALT)
+  g.rect(bx, by, bw, bh, is_novel and COL_PLAYER or COL_GOLD)
+  g.rect(bx + 2, by + 2, bw - 4, bh - 4, is_novel and COL_GOLD or COL_BORDER)
+
+  g.text(bx + 14, by + 8, u8sub(active_name or "화자", 12), COL_GOLD)
+  lines = lines or {}
+  idx = idx or 1
+  if #lines > 1 then
+    g.text(bx + bw - 56, by + 8, string.format("%d/%d", idx, #lines), COL_MUTED)
+  end
+  g.line(bx + 10, by + 26, bx + bw - 10, by + 26, COL_BORDER)
+
+  local has_choices = (type(dlg) == "table" and type(dlg.choices) == "table" and #dlg.choices > 0 and idx >= math.max(1, #lines))
+  local wrapped = wrap_u8(line_text or "", 44, has_choices and 2 or 3)
+  local ty = by + 34
+  for i = 1, #wrapped do
+    g.text(bx + 16, ty, wrapped[i], COL_TEXT)
+    ty = ty + 20
+  end
+
+  if has_choices then
+    local cidx = ((math.floor(tonumber(dlg.choice_idx) or 1) - 1) % #dlg.choices) + 1
+    local cy = by + 76
+    for i = 1, math.min(#dlg.choices, 2) do
+      local ch = dlg.choices[i]
+      local clabel = type(ch) == "table" and (ch.label or ch.text or ch.id) or tostring(ch)
+      local is_sel = (i == cidx)
+      if is_sel then
+        g.fill(bx + 14, cy - 2, bw - 28, 17, "#2a3548")
+        g.rect(bx + 14, cy - 2, bw - 28, 17, is_novel and COL_PLAYER or COL_GOLD)
+      end
+      g.text(bx + 22, cy, string.format("[%d] %s", i, u8sub(clabel, 32)), is_sel and COL_GOLD or COL_TEXT)
+      cy = cy + 18
+    end
+  end
+
+  -- Bottom keyboard hints bar
+  local hint = has_choices
+    and "[1/2] 선택   [ESC] 건너뛰기"
+    or "[Enter/Space] 다음   [ESC] 건너뛰기"
+  g.text(24, 462, hint, COL_MUTED)
 end
 
 -- S7: Scene Gallery ('삽화 도감') — lazy PNG loading, silhouette + hint for locked entries
