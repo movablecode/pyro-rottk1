@@ -2911,6 +2911,31 @@ function M:render(ctx)
     g.text(M.MAP_RECT.x + 10, M.MAP_RECT.y + M.MAP_RECT.h - 21,
       string.format("출진 대상: %s  (병력 %d)", u8sub(active_target.name or "?", 6), active_target.troops or 0),
       COL_ENEMY)
+    -- S45: Optional pre-battle historical scene illustration overlay (silent fallback if absent)
+    local pb_ev = (ctx and type(ctx.prebattle_event) == "table" and ctx.prebattle_event)
+      or (ctx and type(ctx.attack_event) == "table" and ctx.attack_event)
+      or (active_target.scene_key and { scene_key = active_target.scene_key, title = active_target.name })
+      or nil
+    if not pb_ev and cur and ctx and ctx.st then
+      local af = get_faction(ctx.st, cur.faction_id)
+      local df = f
+      local aname = af and (af.ruler_name or af.leader_name or af.name)
+      local dname = df and (df.ruler_name or df.leader_name or df.name)
+      if aname and dname and aname ~= dname then
+        local ok_el, el = pcall(require, "data.encounter_lines")
+        local ok_sa, sa = pcall(require, "data.scene_art")
+        if ok_el and type(el.pair_key) == "function" and ok_sa and type(sa.lookup) == "function" then
+          local pk = el.pair_key(aname, dname)
+          local sk = sa.lookup(nil, pk)
+          if sk then
+            pb_ev = { pair_key = pk, scene_key = sk, title = active_target.name }
+          end
+        end
+      end
+    end
+    if pb_ev then
+      draw_scene_event_overlay(self, g, ctx, pb_ev, "출진 전야")
+    end
   end
 
   draw_command_bar(g, ctx, hint)
