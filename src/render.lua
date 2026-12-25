@@ -1495,8 +1495,11 @@ function M:render_dialogue(g, ctx)
   end
   g.text(title_x, y + 10, title, is_novel and COL_PLAYER or COL_GOLD)
   local yr = dlg.year or (ctx and ctx.st and ctx.st.year)
+  local qlen = dlg.queue_len or (ctx and type(ctx.dialogue_queue) == "table" and #ctx.dialogue_queue) or 0
   if is_novel and yr then
     g.text(x + w - 68, y + 10, tostring(yr) .. "년", COL_GOLD)
+  elseif qlen > 1 then
+    g.text(x + w - 92, y + 10, string.format("[대기 %d]", qlen), COL_GREEN)
   elseif dlg.context and dlg.context ~= "" then
     g.text(x + w - 160, y + 10, u8sub(dlg.context, 12), COL_MUTED)
   end

@@ -1,5 +1,12 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.11 — 2026-12-25 (P9b: Expanded Dialogues, Novel Events, Emergent Lines & Queue Badge)
+- Expanded `data/emergent_lines.lua`: `BY_AXIS` 18 → **36** lines (6 per axis), `FAMOUS` 9 → **24** heroes.
+- Expanded `data/novel_events.lua`: 10 → **16** scenes (장판교의 일갈, 화용도의 의리, 계륵의 탄식, 공성계, 칠종칠금, 십면매복).
+- Expanded `data/dialogues.lua`: 26 → **34** multi-line hero dialogues (strictly read-only traits).
+- Added `[대기 N]` event queue badge in `src/render.lua` dialogue modal header.
+- Verified all 12 test suites green (`5,683+` checks, 0 failed).
+
 ## v0.122.10 — 2026-12-25 (P9: Trait-Driven Emergent Actions & Spontaneous Lines)
 - Added `data/emergent_lines.lua` (6 MBTI-axis pools + famous character spontaneous lines with `line`/`followup`/`action_label`).
 - Added `engine/emergent.lua` (`action_weight`, `pick_axis`, `tick_turn`, `events_since`) wired into `engine/init.lua` and `engine/turn.lua`. Deterministic seeded RNG, save/load compatible (`emergent_log`), and **strictly read-only traits**.

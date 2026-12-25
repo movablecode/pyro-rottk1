@@ -164,4 +164,99 @@ return {
       { label = "질서 있게 철수해 후일을 도모한다", effect = { food = 900, gold = 500 } },
     },
   },
+  {
+    id = "nov_changban_bridge",
+    title = "장판교의 일갈",
+    min_year = 205, max_year = 215,
+    required_generals = { "장비" },
+    speaker = "장비",
+    listener = nil,
+    lines = {
+      { speaker = "장비", text = "나는 연인 장익덕이다! 나와 죽음을 걸고 싸울 자는 앞으로 나와라!" },
+      { speaker = "장비", text = "다리 뒤의 숲에 먼지를 일으켜 대군이 매복한 듯 보이게 하라!" },
+    },
+    choices = {
+      { label = "호통으로 적의 기세를 꺾는다", effect = { loyalty = 4, troops = 700, defense = 6 } },
+      { label = "신속히 퇴로를 정비한다", effect = { food = 600, defense = 8 } },
+    },
+  },
+  {
+    id = "nov_huarong_mercy",
+    title = "화용도의 의리",
+    min_year = 208, max_year = 216,
+    required_generals = { "관우", "조조" },
+    speaker = "조조",
+    listener = "관우",
+    lines = {
+      { speaker = "조조", text = "장군, 지난날 오관육장의 인연을 잊지 않으셨을 줄 믿소." },
+      { speaker = "관우", text = "군령은 무거우나, 입은 은혜를 저버릴 수도 없는 노릇이로구나." },
+    },
+    choices = {
+      { label = "은의를 갚고 길을 열어 준다", effect = { relation = 20, loyalty = 2, gold = 300 } },
+      { label = "군령을 따라 엄히 포박한다", effect = { troops = 900, gold = 500, relation = -20 } },
+    },
+  },
+  {
+    id = "nov_chicken_rib",
+    title = "계륵의 탄식",
+    min_year = 218, max_year = 224,
+    required_generals = { "조조" },
+    speaker = "조조",
+    listener = nil,
+    lines = {
+      { speaker = "조조", text = "계륵이라... 먹자니 살이 없고, 버리자니 아깝구나." },
+      { speaker = "조조", text = "한중을 둘러싼 이 긴 대치를 이제 결단할 때가 되었다." },
+    },
+    choices = {
+      { label = "병력을 보존하고 철군한다", effect = { food = 900, defense = 6 } },
+      { label = "마지막 공세로 승부를 본다", effect = { troops = 1000, loyalty = -1, gold = -200 } },
+    },
+  },
+  {
+    id = "nov_empty_fort",
+    title = "공성계",
+    min_year = 226, max_year = 236,
+    required_generals = { "제갈량", "사마의" },
+    speaker = "제갈량",
+    listener = "사마의",
+    lines = {
+      { speaker = "제갈량", text = "성문을 활짝 열고 거문고 줄을 고르노라. 흔들리지 마라." },
+      { speaker = "사마의", text = "평생 신중한 공명이 저리 여유로울 리 없다. 분명 복병이 있다!" },
+    },
+    choices = {
+      { label = "침착히 거문고를 이어 탄다", effect = { defense = 10, loyalty = 4 } },
+      { label = "후방 병력을 신속히 집결한다", effect = { troops = 800, food = 400 } },
+    },
+  },
+  {
+    id = "nov_seven_captures",
+    title = "칠종칠금",
+    min_year = 223, max_year = 232,
+    required_generals = { "제갈량" },
+    speaker = "제갈량",
+    listener = nil,
+    lines = {
+      { speaker = "제갈량", text = "일곱 번 사로잡고 일곱 번 놓아주는 것이 진정으로 마음을 얻는 길입니다." },
+      { speaker = "제갈량", text = "남방이 안정되어야 비로소 중원을 바라볼 수 있습니다." },
+    },
+    choices = {
+      { label = "관대함으로 남방을 귀순시킨다", effect = { loyalty = 4, food = 800, gold = 400 } },
+      { label = "군사 주둔으로 방비를 굳힌다", effect = { troops = 900, defense = 8 } },
+    },
+  },
+  {
+    id = "nov_ten_ambushes",
+    title = "십면매복",
+    min_year = 198, max_year = 208,
+    required_generals = { "조조" },
+    speaker = "조조",
+    listener = nil,
+    lines = {
+      { speaker = "조조", text = "열 겹의 복병을 숨겨 두었으니, 적이 어느 길로 달아나든 빠져나가지 못하리라." },
+    },
+    choices = {
+      { label = "매복을 발동해 대승을 거둔다", effect = { troops = 1000, gold = 500 } },
+      { label = "항복을 유도해 피해를 줄인다", effect = { loyalty = 3, food = 700 } },
+    },
+  },
 }

@@ -1,6 +1,6 @@
 {
   name: "rottk-1"
-  version: "0.122.10"
+  version: "0.122.11"
   description: "ROTTK-1: Three Kingdoms 2D grand strategy game (pyro.game 640x480 pixel renderer)"
   author: "movablecode"
   min_pyro: "0.8.4"
