@@ -83,6 +83,32 @@ function M.loads(text)
   local fmaps = {}
   for _, f in ipairs(st.factions or {}) do fmaps[f.id] = f end
   st._faction_map = fmaps
+
+  -- P17: Backward-compatible defaults for older saves missing newer P1-P16 fields
+  if type(st.event_queue) ~= "table" then st.event_queue = {} end
+  if type(st.event_queue_turn_count) ~= "number" or st.event_queue_turn_count ~= st.event_queue_turn_count then
+    st.event_queue_turn_count = 0
+  end
+  if type(st.encounter_log) ~= "table" then st.encounter_log = {} end
+  if type(st.emergent_log) ~= "table" then st.emergent_log = {} end
+  if type(st.seen_dialogues) ~= "table" then st.seen_dialogues = {} end
+  if type(st.seen_novel_events) ~= "table" then st.seen_novel_events = {} end
+  if type(st.officer_relations) ~= "table" then st.officer_relations = {} end
+  if type(st.active_plots) ~= "table" then st.active_plots = {} end
+  if type(st.logs) ~= "table" then st.logs = {} end
+
+  -- Re-init optional subsystems safely (preserves all existing values; traits remain read-only)
+  local okp, pers = pcall(require, "engine.personality")
+  if okp and type(pers.init_traits) == "function" then pcall(pers.init_traits, st) end
+  local oklc, lc = pcall(require, "engine.lifecycle")
+  if oklc and type(lc.init) == "function" then pcall(lc.init, st) end
+  local okpol, pol = pcall(require, "engine.policies")
+  if okpol and type(pol.init) == "function" then pcall(pol.init, st) end
+  local okpol2, pol2 = pcall(require, "engine.policy")
+  if okpol2 and type(pol2.init) == "function" then pcall(pol2.init, st) end
+  local okeco, eco = pcall(require, "engine.economy")
+  if okeco and type(eco.init) == "function" then pcall(eco.init, st) end
+
   return st
 end
 

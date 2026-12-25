@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.19 — 2026-12-25 (P17: Full Save/Load Persistence Audit, Queue Hardening & Deep Roster Voices)
+- Hardened `engine/save.lua` with backward-compatible load defaults (`event_queue`, `encounter_log`, `emergent_log`, `seen_dialogues`, `seen_novel_events`, `officer_relations`, `active_plots`, `logs`) and safe subsystem re-initialization preserving all existing values and strict trait immutability.
+- Hardened `engine/event_queue.lua` `ensure_queue` to recover gracefully from non-table queues and NaN/non-numeric turn counts.
+- Deepened roster voices (zero orphans vs `data/generals.lua`, strictly read-only traits):
+  - `data/dialogue_hooks.lua` `FAMOUS`: 66 → **90** heroes.
+  - `data/emergent_lines.lua` `FAMOUS`: 68 → **90** heroes.
+  - `data/domestic_lines.lua` `FAMOUS`: 44 → **60** heroes.
+  - `data/encounter_lines.lua` `PAIRS`: 20 → **28** iconic pairs.
+- Added `tests/run_p17_persistence.lua` (`24 passed, 0 failed`); all **23 test suites green** (`9,021+` checks, 0 failed).
+
 ## v0.122.18 — 2026-12-25 (P16: Unified Event Queue, Policy & Economy UI, 20 Pairs / 30 Novel / 56 Dialogues / 44 Domestic)
 - Added `engine/event_queue.lua`: FIFO queue (`MAX_QUEUE=12`, `MAX_PER_TURN=4`) wired into `engine/init.lua`, `engine/turn.lua`, `engine/encounters.lua`, and `engine/novel_events.lua` (`bypass_turn_cap=true`). Overflow/capped events logged to `state.log`.
 - Added interactive **Policy & Economy screen** (`P` key) in `src/input.lua` and `src/render.lua` (`draw_policy_view`: EU4 policies/decisions/stability + Victoria city economy/specialty/infra/market prices) plus recent encounter line in `draw_bio_view`.

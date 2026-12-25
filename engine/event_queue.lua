@@ -9,8 +9,12 @@ M.MAX_QUEUE = 12
 M.MAX_PER_TURN = 4
 
 local function ensure_queue(st)
-  st.event_queue = st.event_queue or {}
-  st.event_queue_turn_count = st.event_queue_turn_count or 0
+  if type(st.event_queue) ~= "table" then
+    st.event_queue = {}
+  end
+  if type(st.event_queue_turn_count) ~= "number" or st.event_queue_turn_count ~= st.event_queue_turn_count then
+    st.event_queue_turn_count = 0
+  end
   return st.event_queue
 end
 

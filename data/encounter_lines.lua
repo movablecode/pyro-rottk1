@@ -160,6 +160,78 @@ M.PAIRS = {
       { speaker = "조조", text = "문약의 뜻은 잘 아오. 허나 난세엔 결단이 필요할 때가 있소." },
     },
   },
+  [pair_key("조조", "곽가")] = {
+    title = "영웅과 기재",
+    kind = "banquet",
+    lines = {
+      { speaker = "조조", text = "봉효가 곁에 있으니 백만 대군도 두렵지 않구나." },
+      { speaker = "곽가", text = "주공의 결단이 빠르니 제 계책도 빛을 발합니다." },
+    },
+  },
+  [pair_key("조조", "장료")] = {
+    title = "합비의 믿음",
+    kind = "banquet",
+    lines = {
+      { speaker = "조조", text = "문원, 동쪽 국경의 방비는 자네만 믿네." },
+      { speaker = "장료", text = "신명을 바쳐 합비의 성문을 지키겠습니다." },
+    },
+  },
+  [pair_key("유비", "조운")] = {
+    title = "신뢰의 검",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "유비", text = "자룡은 언제나 내 마음속 가장 든든한 방패요." },
+      { speaker = "조운", text = "주공께서 계신 곳이 곧 신이 지킬 자리입니다." },
+    },
+  },
+  [pair_key("관우", "황충")] = {
+    title = "노장의 품격",
+    kind = "spar",
+    lines = {
+      { speaker = "관우", text = "노장이라 부르지 마시오. 내 활은 아직 뜨겁소!" },
+      { speaker = "황충", text = "과연 명불허전이군. 장부의 기개가 살아 있소." },
+    },
+  },
+  [pair_key("주유", "노숙")] = {
+    title = "강동의 뜻",
+    kind = "banquet",
+    lines = {
+      { speaker = "주유", text = "자경, 내 뜻이 너무 앞서면 자네가 잡아 주구려." },
+      { speaker = "노숙", text = "공근의 불꽃과 나의 균형이 강동을 지킬 것입니다." },
+    },
+  },
+  [pair_key("주유", "감녕")] = {
+    title = "수군의 쌍검",
+    kind = "spar",
+    lines = {
+      { speaker = "주유", text = "흥패, 오늘 밤 강 위에서 선봉을 맡아 줄 수 있겠소?" },
+      { speaker = "감녕", text = "도독께서 명하시면 불바다 속이라도 뚫어 보이겠소!" },
+    },
+  },
+  [pair_key("원소", "전풍")] = {
+    title = "충언과 체면",
+    kind = "impeach",
+    lines = {
+      { speaker = "원소", text = "주공, 지금은 급히 강을 건널 때가 아닙니다!" },
+      { speaker = "전풍", text = "사기를 꺾는 직언은 이제 그만두거라." },
+    },
+  },
+  [pair_key("여포", "초선")] = {
+    title = "달빛과 방천화극",
+    kind = "banquet",
+    lines = {
+      { speaker = "여포", text = "그대만 곁에 있다면 천하의 어떤 적도 우습지!" },
+      { speaker = "초선", text = "장군님의 마음이 흔들리지 않기를 바랄 뿐이에요." },
+    },
+  },
+  [pair_key("마초", "장비")] = {
+    title = "가맹관의 밤",
+    kind = "spar",
+    lines = {
+      { speaker = "장비", text = "횃불을 밝혀라! 밤새도록 창을 맞대고 겨뤄 보자!" },
+      { speaker = "마초", text = "과연 천하의 호걸이구나. 피가 끓어오른다!" },
+    },
+  },
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
