@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.147 — 2026-12-25 (P193: `1,678 / 1,398 / 1,686` — `28k+` Texts & All `129/129 ≥ 40`)
+- **P193 Content Expansion (`total_texts = 28,080`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,668 → **1,678** unique pairs (+10, `run_p15_encounters`: **3,395 passed**).
+  - `data/novel_events.lua`: 1,390 → **1,398** scenes (+8, `run_p3_novel`: **13,554 passed**).
+  - `data/dialogues.lua`: 1,676 → **1,686** dialogues (+10, `run_p2_dialogue`: **15,689 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 40**.
+- **Full Suite Verification (`124/125` modern suites green; legacy `tests/run.lua` fails; deterministic RNG shift in `run_p47_balance_bugs.lua`: 28/29)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.146 — 2026-12-25 (S60 Toggle Consistency + P191: `1,668 / 1,390 / 1,676` + S62 Docs)
 - **Scene Art Toggle Consistency Fix & Audit (S60)**:
   - Fixed `M:render_gallery` fullscreen detail view (`ctx.gallery_detail == true`) to check `scene_art_enabled(ctx)` before calling `load_gallery_art` (`1ae6937`).
