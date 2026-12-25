@@ -1389,6 +1389,19 @@ local function record_scene_unlock(ctx, scene_key)
   end
 end
 
+-- S52: Persisted '삽화 표시' toggle check (default: ON / true)
+local function scene_art_enabled(ctx)
+  if not ctx then return true end
+  if ctx.scene_art_enabled == false then return false end
+  if type(ctx.st) == "table" and type(ctx.st.settings) == "table" and ctx.st.settings.scene_art == false then
+    return false
+  end
+  if type(ctx.settings) == "table" and ctx.settings.scene_art == false then
+    return false
+  end
+  return true
+end
+
 -- S31/S32: Shared lazy scene illustration overlay (silent fallback if unmapped or missing)
 local function draw_scene_event_overlay(renderer, g, ctx, ev, badge_label)
   if type(ev) ~= "table" or not renderer or type(renderer.load_scene_art) ~= "function" then
@@ -1404,11 +1417,18 @@ local function draw_scene_event_overlay(renderer, g, ctx, ev, badge_label)
       skey = sa.lookup(ev.id or ev.event_id, ev.pair_key, opts)
     end
   end
-  local handle = skey and renderer:load_scene_art(skey) or nil
+  if not skey then
+    return false
+  end
+  -- S52: Unlock tracking STILL runs even when '삽화 표시' is turned off
+  record_scene_unlock(ctx, skey)
+  if not scene_art_enabled(ctx) then
+    return false
+  end
+  local handle = renderer:load_scene_art(skey)
   if not (handle and type(g.sprite) == "function") then
     return false
   end
-  record_scene_unlock(ctx, skey)
   local ox, oy, ow, oh = 152, 62, 336, 268
   g.fill(ox, oy, ow, oh, COL_PANEL)
   g.rect(ox, oy, ow, oh, COL_GOLD)
@@ -1863,9 +1883,11 @@ function M:render_dialogue(g, ctx)
     end
   end
   if scene_key then
-    scene_handle = self:load_scene_art(scene_key)
-    -- S7/S29: Record seen scene illustration for gallery unlock persistence & milestone notices
+    -- S7/S29/S52: Unlock tracking ALWAYS runs even when '삽화 표시' is turned off
     record_scene_unlock(ctx, scene_key)
+    if scene_art_enabled(ctx) then
+      scene_handle = self:load_scene_art(scene_key)
+    end
   end
 
   if scene_handle and type(g.sprite) == "function" then
@@ -3220,7 +3242,8 @@ function M:render_gallery(g, ctx)
   g.fill(px - 4, py - 4, pw + 8, ph + 8, COL_BG)
   g.rect(px - 4, py - 4, pw + 8, ph + 8, cur_unlocked and COL_GOLD or COL_BORDER)
 
-  if cur_key and cur_unlocked then
+  local art_on = scene_art_enabled(ctx)
+  if cur_key and cur_unlocked and art_on then
     -- Keep gallery cache tiny: keep only the currently selected illustration loaded
     if self.gallery_cache then
       for ck in pairs(self.gallery_cache) do
@@ -3254,7 +3277,7 @@ function M:render_gallery(g, ctx)
     g.fill(px + 104, py + 36, 48, 48, COL_BG)
     g.rect(px + 104, py + 36, 48, 48, COL_BORDER)
     g.text(px + 120, py + 52, "?", COL_MUTED, { scale = 2 })
-    g.text(px + 88, py + 100, "미해금 삽화", COL_MUTED)
+    g.text(px + 72, py + 100, cur_unlocked and "삽화 표시 꺼짐" or "미해금 삽화", COL_MUTED)
     g.text(px, py + ph + 18, "해금 힌트", COL_GOLD)
     local hlines = wrap_u8(cur_meta.hint or "연의 이벤트를 통해 해금됩니다.", 20, 3)
     for hi = 1, #hlines do
@@ -3275,7 +3298,7 @@ function M:render_gallery(g, ctx)
 
   -- Footer
   g.line(28, 408, 612, 408, COL_BORDER)
-  g.text(32, 418, "[↑/↓] 이동  [←/→] 쪽  [Tab] 분류  [Enter] 감상  [ESC] 복귀", COL_MUTED)
+  g.text(32, 418, string.format("[↑/↓]이동 [←/→]쪽 [Tab]분류 [V]삽화:%s [Enter]감상 [ESC]복귀", art_on and "ON" or "OFF"), COL_MUTED)
 end
 
 return M

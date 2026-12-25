@@ -115,6 +115,13 @@ function M.loads(text)
   if type(st.scene_milestones) ~= "table" then
     st.scene_milestones = {}
   end
+  -- S52: Backward-compatible persisted settings table (default: scene_art = true)
+  if type(st.settings) ~= "table" then
+    st.settings = {}
+  end
+  if type(st.settings.scene_art) ~= "boolean" then
+    st.settings.scene_art = true
+  end
   if type(st.officer_relations) ~= "table" then st.officer_relations = {} end
   if type(st.active_plots) ~= "table" then st.active_plots = {} end
   if type(st.logs) ~= "table" then st.logs = {} end

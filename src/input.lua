@@ -586,6 +586,20 @@ local function handle_gallery_key(ctx, key)
     if idx > total then idx = 1 end
     ctx.gallery_idx = idx
     ctx.dirty = true
+  elseif key == "v" or key == "V" then
+    -- S52: Toggle persisted '삽화 표시' (scene_art on/off, default on)
+    if type(ctx.st) == "table" then
+      if type(ctx.st.settings) ~= "table" then ctx.st.settings = {} end
+      local cur = (ctx.st.settings.scene_art ~= false)
+      ctx.st.settings.scene_art = not cur
+      set_msg(ctx, "삽화 표시: " .. (ctx.st.settings.scene_art and "켜짐" or "꺼짐"), "info")
+    else
+      if type(ctx.settings) ~= "table" then ctx.settings = {} end
+      local cur = (ctx.settings.scene_art ~= false)
+      ctx.settings.scene_art = not cur
+      set_msg(ctx, "삽화 표시: " .. (ctx.settings.scene_art and "켜짐" or "꺼짐"), "info")
+    end
+    ctx.dirty = true
   elseif key == "g" or key == "G" or key == "r" or key == "R" then
     local done, cnt, tot = gallery_all_unlocked(ctx)
     if done then
