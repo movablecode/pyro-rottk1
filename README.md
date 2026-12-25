@@ -32,7 +32,8 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 |---|---|---|
 | Global (engine) | `Ctrl+0` | Reset window to exact 1:1 (`640×480`) |
 | Global (engine) | `Ctrl+K` | Toggle game-key mode (`[KEY]` HUD badge) |
-| Start Menu | `↑`/`↓` · `Enter` | Choose `NEW GAME` / `LOAD GAME` |
+| Start Menu | `↑`/`↓` · `Enter` | Choose `NEW GAME` / `LOAD GAME` / `삽화 도감` |
+| Scene Gallery (`삽화 도감`) | `↑`/`↓` · `←`/`→` · `Esc` | Move entry · Turn page (`12/page`) · Back to menu |
 | Scenario Select | `↑`/`↓` · `Enter` · `Esc` | Pick 1 of 6 scenarios (`184`/`190`/`200`/`208`/`220`/`234`) |
 | Load Menu | `↑`/`↓` · `Enter` · `Esc` | Load slot 1–3 or autosave (`"세이브 없음"` when empty) |
 | Start (Faction) | `↑`/`↓` or `w`/`s`/`k`/`j` | Select faction |
@@ -57,6 +58,21 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 | Attack Select | `←`/`→`/`Tab` · `Enter` · `a`/`A` · `Esc` | Cycle target · Tactical Battle · Auto-resolve · Cancel |
 | Battle | `1..5`/`Tab` · Arrows/`hjkl` · `Enter` · `Space` · `Esc`/`f` | Select unit · Move · Attack · Turn (AI def) · Retreat |
 
+## 장면 삽화
+
+- **100종 픽셀 일러스트 (`assets/scenes/*.png`)**: 삼국지 명장면 **100장**을 `256×144`, 인덱스 컬러(`mode P`), `64색 이하` 팔레트로 수록했습니다(총 약 `2.65 MB`, 평균 `26.5 KB`).
+- **삽화 도감 (메인 메뉴)**: 시작 메뉴의 3번째 항목 **삽화 도감**에서 100종 전체 목록을 페이지 단위(`12장/쪽`, `[↑/↓]` 이동, `[←/→]` 페이지, `[ESC]` 복귀)로 확인할 수 있습니다.
+  - **해금 항목**: `256×144` 삽화, 사건 제목, 키/이벤트 ID를 표시합니다.
+  - **미해금 항목**: 어두운 실루엣 프레임과 연도/인물 기반 해금 힌트를 표시하며, PNG는 로드하지 않습니다.
+  - **경량 지연 로딩**: 도감 전용 캐시(`gallery_cache`)는 현재 선택된 해금 삽화 1장만 유지하며, 도감을 닫으면 즉시 해제합니다.
+- **세이브 해금 영속화 (`seen_scenes`)**: 연의 이벤트·조우 페어·내정/돌발 대화에서 삽화가 렌더링될 때 `st.seen_scenes[scene_key] = true`로 기록되어 저장/불러오기를 거쳐 유지됩니다(`engine/save.lua`). 기존 세이브 파일은 로드 시 빈 테이블(`{}`)로 자동 초기화됩니다.
+- **적용 범위 (`data/scene_art.lua`)**: 연의 이벤트 `174`건(`M.SCENES`), 조우 페어 `46`건(`M.PAIR_SCENES`), 내정 업무 `18`건(`M.DOMESTIC_SCENES`), 돌발 이벤트 `16`건(`M.EMERGENT_SCENES`)이 연결되어 있습니다.
+- **초상화 폴백**: 매핑이 없거나 해당 PNG 파일이 없으면 경고나 오류 없이 기존 **2인 초상화 대화 레이아웃**으로 조용히 폴백합니다.
+- **관련 도구**:
+  - `python3 tools/gen_scenes.py` — 원본 PNG를 `256×144`·64색 인덱스 PNG(`assets/scenes/<key>.png`)로 일괄 변환
+  - `python3 tools/audit_scenes.py` — 프롬프트·원본·생성 PNG·`data/scene_art.lua` 매핑 커버리지 점검
+  - `python3 tools/audit_scene_quality.py` — 해상도·모드·색상 수·파일 크기·휘도 평균/표준편차·단일색 비중 품질 감사 (`docs/scene-quality.md`)
+
 ## Structure
 - `pyro-plugin.moon` — plugin manifest (`rottk-1`, command `rottk1:play`, `standalone: true`)
 - `init.lua` — thin `pyro.game` plugin glue (`640×480`, `30 fps`, lazy init)
@@ -66,6 +82,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - `data/` — factions, 36 cities, 528 generals, 6 scenarios, 129 curated traits & voices, goods, policies, dialogues, novel/encounter/emergent/domestic pools
 - `assets/tiles/world_tiles.png` — world map pixel tileset
 - `assets/portraits/` — 528 64×64 PNG portraits
+- `assets/scenes/` — 100 256×144 64-color scene art PNGs
 - `tests/` — **102** headless unit, UI, strict mock, invariants, and soak test suites (`102/102` passed, `0` failed; `20,329` narrative strings)
 
 ## Test

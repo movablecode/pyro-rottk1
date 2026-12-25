@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## Unreleased (S9 Quality Audit + S10 Domestic/Emergent Scene Art Reach)
+- **Scene Art Reach Extension (S10)**:
+  - Added `M.DOMESTIC_SCENES` (**18**: 6 tasks, 6 axes, 6 `task:axis` pairings) and `M.EMERGENT_SCENES` (**16**: 10 `action_kind` keys, 6 axes) to `data/scene_art.lua` (`ac1c585`, total `34` new mappings).
+  - Wired `src/render.lua` to pass `{ kind, task, axis, action_kind }` into `sa.lookup(...)` with gallery unlock (`seen_scenes`) and silent 2-portrait fallback.
+  - `tests/run_s10_scene_reach.lua`: **35 passed, 0 failed** (`dom=18, emg=16, total=34`).
+- **Scene Art Quality Audit (S9)**:
+  - Added `tools/audit_scene_quality.py` and full 100-image report in `docs/scene-quality.md` (`582b7da`): **100 / 100** passed, **0** flagged (`256×144`, mode `P`, avg `64.0` colors, avg lum `70.0 / 49.2`, max dominant color `11.3%`).
+
 ## v0.122.114 — 2026-12-25 (P127: `1,348 / 1,134 / 1,356` — `22,723` Strings)
 - **P127 Content Expansion (`total_texts = 22,723`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,338 → **1,348** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,735 passed**).
