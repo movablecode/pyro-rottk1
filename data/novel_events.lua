@@ -2020,4 +2020,100 @@ return {
       { label = "곡식과 방비를 함께 쌓는다", effect = { food = 750, defense = 5 } },
     },
   },
+  {
+    id = "nov_liubei_hanzhong_harvest",
+    title = "한중의 풍년",
+    min_year = 219, max_year = 222,
+    required_generals = { "유비", "조운" },
+    speaker = "조운",
+    listener = "유비",
+    lines = {
+      { speaker = "조운", text = "승전 뒤에도 백성이 밭으로 돌아가니 한중의 창고가 가득 찼습니다." },
+      { speaker = "유비", text = "군량은 곧 병사의 생명이요 백성의 믿음이지." },
+    },
+    choices = {
+      { label = "군량과 민생을 더욱 키운다", effect = { food = 800, order = 5 } },
+      { label = "방어 진영과 병영을 다진다", effect = { defense = 7, troops = 600 } },
+    },
+  },
+  {
+    id = "nov_caocao_luoyang_rebuild",
+    title = "낙양 중건의 첫걸음",
+    min_year = 196, max_year = 200,
+    required_generals = { "조조", "순욱" },
+    speaker = "순욱",
+    listener = "조조",
+    lines = {
+      { speaker = "순욱", text = "폐허가 된 궁성과 저자를 다시 일으켜야 천하의 눈이 모입니다." },
+      { speaker = "조조", text = "문약의 뜻대로 질서와 교역을 먼저 되살리겠소." },
+    },
+    choices = {
+      { label = "행정과 교역을 부흥시킨다", effect = { gold = 700, order = 7 } },
+      { label = "둔전과 식량 비축에 힘쓴다", effect = { food = 800, defense = 4 } },
+    },
+  },
+  {
+    id = "nov_sunquan_river_watch",
+    title = "장강 야간의 봉화",
+    min_year = 211, max_year = 219,
+    required_generals = { "손권", "여몽" },
+    speaker = "여몽",
+    listener = "손권",
+    lines = {
+      { speaker = "여몽", text = "강변 곳곳에 봉화대와 수군 초소를 늘려 기습에 대비했습니다." },
+      { speaker = "손권", text = "자명의 꼼꼼한 대비 덕분에 강동의 밤이 든든하구려." },
+    },
+    choices = {
+      { label = "수군 방비망을 완성한다", effect = { defense = 9, order = 4 } },
+      { label = "정찰과 수군 병력을 늘린다", effect = { troops = 750, gold = 300 } },
+    },
+  },
+  {
+    id = "nov_zhuge_jieting_lesson",
+    title = "기정의 교훈",
+    min_year = 228, max_year = 232,
+    required_generals = { "제갈량", "마속" },
+    speaker = "제갈량",
+    listener = "마속",
+    lines = {
+      { speaker = "제갈량", text = "전장의 오판은 한 사람의 실수가 아니라 삼군의 눈물로 돌아오오." },
+      { speaker = "마속", text = "다시는 교만하지 않고 원칙과 지형을 지키겠습니다." },
+    },
+    choices = {
+      { label = "군율을 바로잡고 기강을 세운다", effect = { order = 8, loyalty = 4 } },
+      { label = "방어선과 보급을 보강한다", effect = { defense = 7, food = 600 } },
+    },
+  },
+  {
+    id = "nov_sima_autumn_campaign",
+    title = "가을의 장기 포진",
+    min_year = 232, max_year = 236,
+    required_generals = { "사마의", "장합" },
+    speaker = "사마의",
+    listener = "장합",
+    lines = {
+      { speaker = "사마의", text = "적이 지칠 때까지 가을바람과 곡식이 우리 편이 되어 줄 것이오." },
+      { speaker = "장합", text = "태위의 깊은 인내가 결국 전장을 평정할 것입니다." },
+    },
+    choices = {
+      { label = "둔전과 방비로 버틴다", effect = { food = 750, defense = 7 } },
+      { label = "반격 예비 병력을 정비한다", effect = { troops = 750, loyalty = 4 } },
+    },
+  },
+  {
+    id = "nov_luxun_merchant_fleet",
+    title = "동오 상선의 항해",
+    min_year = 226, max_year = 238,
+    required_generals = { "육손", "노숙" },
+    speaker = "노숙",
+    listener = "육손",
+    lines = {
+      { speaker = "노숙", text = "장강을 오가는 상선들이 나라의 곳간과 외교를 함께 살찌웁니다." },
+      { speaker = "육손", text = "교역이 살아야 수군과 백성이 모두 강해지는 법입니다." },
+    },
+    choices = {
+      { label = "교역과 국고를 대폭 키운다", effect = { gold = 800, order = 5 } },
+      { label = "동맹과 수군을 확충한다", effect = { relation = 18, troops = 600 } },
+    },
+  },
 }

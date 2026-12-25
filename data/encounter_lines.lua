@@ -1347,6 +1347,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("동탁", "손견")] = {
+    title = "호랑이와 폭군",
+    kind = "power_clash",
+    lines = {
+      { speaker = "동탁", text = "강동의 쥐새끼가 감히 낙양 문턱을 넘보는구나!" },
+      { speaker = "손견", text = "역적의 목을 베어 한실의 원한을 갚아 주마!" },
+    },
+  },
+  [pair_key("사마의", "유비")] = {
+    title = "긴 그림자의 조우",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "사마의", text = "인덕만으로 이 거친 난세를 끝까지 버틸 수 있겠소?" },
+      { speaker = "유비", text = "사람의 마음을 얻지 못한 힘은 오래가지 못하오." },
+    },
+  },
+  [pair_key("제갈량", "조조")] = {
+    title = "두 거인의 문답",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "천하를 쥐고도 백성의 신뢰를 잃으면 빈 껍데기일 뿐입니다." },
+      { speaker = "조조", text = "현실을 다스리는 것은 이상이 아니라 법도와 질서요." },
+    },
+  },
+  [pair_key("관우", "사마의")] = {
+    title = "언월도와 냉철한 눈",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "관우", text = "한실의 대의 앞에 어떤 잔꾀도 통하지 않는다!" },
+      { speaker = "사마의", text = "명장일수록 형세의 거친 파도를 조심해야 하는 법이지." },
+    },
+  },
+  [pair_key("장비", "사마의")] = {
+    title = "호통과 침묵",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "장비", text = "숨어만 있지 말고 정정당당하게 나와 한판 붙어 보자!" },
+      { speaker = "사마의", text = "흥분한 맹수일수록 덫에 먼저 걸리는 법이지." },
+    },
+  },
+  [pair_key("조운", "사마의")] = {
+    title = "백마와 늑대",
+    kind = "power_clash",
+    lines = {
+      { speaker = "조운", text = "빈틈없는 진형으로 그대의 계산을 깨뜨려 보이겠소!" },
+      { speaker = "사마의", text = "침착한 무장이야말로 가장 까다로운 적이지." },
+    },
+  },
+  [pair_key("주유", "조조")] = {
+    title = "장강의 거울",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "주유", text = "대군이 강을 건너는 순간 승부는 이미 기울었습니다." },
+      { speaker = "조조", text = "재주 아까운 젊은 도독이로군. 다만 세월은 내 편이다." },
+    },
+  },
+  [pair_key("육손", "조조")] = {
+    title = "지혜의 다음 세대",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "육손", text = "강동의 젊은 세대가 어찌 물러설 줄 알겠습니까." },
+      { speaker = "조조", text = "병법을 아는 자라면 그 패기를 가벼이 여기지 않겠다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

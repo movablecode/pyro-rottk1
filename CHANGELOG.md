@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.38 — 2026-12-25 (P36: City Panel Legitimacy & Ideas Badge + Narrative 172/132/192)
+- Added compact `정통 N · 아이디어 K/M` badge to `draw_detail_modal` in `src/render.lua` (nil-safe `pcall` guards, `u8sub` UTF-8 safe, zero overlap).
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 164 → **172** iconic pairs.
+  - `data/novel_events.lua`: 126 → **132** scenes (`run_p3_novel`: **1,209 passed**).
+  - `data/dialogues.lua`: 184 → **192** dialogues (`run_p2_dialogue`: **1,545 passed**).
+- Added `tests/run_p36_city_hud.lua` (`7 passed, 0 failed`); all **42 test suites green** (`12,229+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.37 — 2026-12-25 (P35: All-6-Scenario 30-Turn Grand Soak, README Refresh & Narrative 164/126/184)
 - Added `tests/run_p35_soak_all.lua` (`48 passed, 0 failed`): 30-turn live campaign soak across ALL 6 scenarios (`s184` 93/37, `s190` 95/42, `s200` 41/16, `s208` 62/20, `s220` 55/25, `s234` 55/19), zero errors/NaN/inf, bounded queues/logs, and 100% read-only traits.
 - Refreshed `README.md` with current features, controls, module list, and **41** test suites.

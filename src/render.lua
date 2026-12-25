@@ -1186,6 +1186,35 @@ local function draw_detail_modal(self, g, ctx, cur)
     end
   end
 
+  -- P36: Imperial legitimacy & faction ideas count badge (nil-safe pcall)
+  if st and self.engine then
+    local fid_b = cur.faction_id or st.player_faction
+    local parts = {}
+    local imp_m = self.engine.imperial
+    if imp_m and type(imp_m.get_legitimacy) == "function" then
+      local okl, leg = pcall(imp_m.get_legitimacy, st, fid_b)
+      if okl and type(leg) == "number" and leg == leg then
+        parts[#parts + 1] = string.format("정통 %d", math.floor(leg))
+      end
+    end
+    local idea_m = self.engine.ideas
+    if idea_m and type(idea_m.list) == "function" then
+      local oki, ilist = pcall(idea_m.list, st, fid_b)
+      if oki and type(ilist) == "table" and #ilist > 0 then
+        local open_n = 0
+        for _, it in ipairs(ilist) do
+          if type(it) == "table" and (it.unlocked == true or it.active == true) then
+            open_n = open_n + 1
+          end
+        end
+        parts[#parts + 1] = string.format("아이디어 %d/%d", open_n, #ilist)
+      end
+    end
+    if #parts > 0 then
+      g.text(x + w - 285, y + h - 62, u8sub(table.concat(parts, " · "), 24), COL_PLAYER)
+    end
+  end
+
   -- P7/P25: Victoria specialty/infra + strata summary
   if cur.specialty and cur.infra then
     local gname = cur.specialty
