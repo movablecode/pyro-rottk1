@@ -2823,6 +2823,12 @@ function M:render(ctx)
   if mode == "bio" then
     local cur = selected_city(self.engine, ctx)
     draw_bio_view(self, g, ctx, cur)
+    -- S34: Optional historical event scene illustration overlay on officer bio screen
+    local off_ev = ctx and ((type(ctx.bio_event) == "table" and ctx.bio_event)
+      or (type(ctx.officer_event) == "table" and ctx.officer_event) or nil)
+    if off_ev then
+      draw_scene_event_overlay(self, g, ctx, off_ev, "인물 일화")
+    end
     g.clip()
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(1.0) end
@@ -2911,6 +2917,12 @@ function M:render(ctx)
 
   if mode == "detail" then
     draw_detail_modal(self, g, ctx, cur)
+    -- S34: Optional historical event scene illustration overlay on city/officer detail modal
+    local det_ev = ctx and ((type(ctx.detail_event) == "table" and ctx.detail_event)
+      or (type(ctx.officer_event) == "table" and ctx.officer_event) or nil)
+    if det_ev then
+      draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
+    end
   elseif mode == "help" then
     draw_help_modal(g)
   elseif mode == "gameover" then
