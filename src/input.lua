@@ -257,6 +257,7 @@ function M.new_ctx(opts)
     anim_t = 0,
     dirty = true,
     running = true,
+    cmd_buf = "",
     seed = opts.seed or 20261225,
     on_quit = opts.on_quit,
     key_mode_fn = opts.key_mode_fn,
@@ -786,6 +787,10 @@ local function handle_map_key(ctx, key)
     ctx.mode = "policy"
     ctx.policy_idx = 1
     set_msg(ctx, "정책 · 경제 (↑/↓ 선택, Enter 발동, ESC 복귀)", "info")
+  elseif key == "/" or key == ":" then
+    ctx.mode = "cmd"
+    ctx.cmd_buf = ""
+    set_msg(ctx, "명령 입력 (Enter 실행, Backspace 삭제, ESC 취소)", "info")
   elseif key == "?" or key == "g" or key == "h" or key == "H" then
     M.exec_action(ctx, "help")
   elseif key == "Escape" or key == "q" then
@@ -1333,14 +1338,113 @@ local function handle_gameover_key(ctx, key)
   end
 end
 
+-- B3: Non-blocking multi-key text command line (accepts letters/digits/space/backspace/enter/escape)
+local TEXT_CMD_ALIASES = {
+  dev = "develop", develop = "develop", ["개발"] = "develop",
+  com = "commerce", commerce = "commerce", ["상업"] = "commerce",
+  agri = "agri", farm = "agri", ["농업"] = "agri",
+  rec = "recruit", recruit = "recruit", ["징병"] = "recruit",
+  fort = "fortify", fortify = "fortify", ["축성"] = "fortify",
+  atk = "attack", attack = "attack", ["출진"] = "attack",
+  ["end"] = "end_turn", next = "end_turn", turn = "end_turn", end_turn = "end_turn", ["턴"] = "end_turn",
+  save = "save", ["저장"] = "save",
+  load = "load", ["불러오기"] = "load",
+  detail = "detail", info = "detail", ["정보"] = "detail",
+  help = "help", ["?"] = "help", ["도움말"] = "help",
+  quit = "quit", exit = "quit", ["종료"] = "quit",
+}
+
+function M.run_text_command(ctx, raw_line)
+  if not ctx then return false, "no ctx" end
+  local line = tostring(raw_line or "")
+  line = line:match("^%s*(.-)%s*$") or ""
+  if line == "" then
+    return false, "empty"
+  end
+  local tok = line:match("^(%S+)") or line
+  local low = tok:lower()
+  if low == "log" or tok == "기록" then
+    ctx.mode = "log"
+    ctx.log_scroll = 0
+    ctx.log_tab = 1
+    set_msg(ctx, "연대기 · 기록 (Tab 분류, ↑/↓ 스크롤, ESC 지도)", "info")
+    return true
+  elseif low == "policy" or tok == "정책" then
+    ctx.mode = "policy"
+    ctx.policy_idx = 1
+    set_msg(ctx, "정책 · 경제 (↑/↓ 선택, Enter 발동, ESC 복귀)", "info")
+    return true
+  elseif low == "rel" or low == "relations" or tok == "관계" then
+    ctx.mode = "relations"
+    ctx.rel_idx = 1
+    set_msg(ctx, "인물 관계망 (←/→ 선택, Enter 전기, ESC/R 복귀)", "info")
+    return true
+  elseif low == "bio" or tok == "전기" then
+    ctx.mode = "bio"
+    ctx.bio_idx = 1
+    set_msg(ctx, "인물 전기 (←/→ 선택, R 관계망, ESC/Enter/B 복귀)", "info")
+    return true
+  end
+  local act = TEXT_CMD_ALIASES[low] or TEXT_CMD_ALIASES[tok]
+  if act then
+    local ok, res = pcall(M.exec_action, ctx, act)
+    if not ok then
+      set_msg(ctx, "명령 오류: " .. tostring(res), "err")
+      return false, tostring(res)
+    end
+    return res and true or false
+  end
+  set_msg(ctx, "알 수 없는 명령: " .. tok, "err")
+  return false, "unknown"
+end
+
+local function handle_cmd_key(ctx, key)
+  local buf = tostring(ctx.cmd_buf or "")
+  if key == "Escape" then
+    ctx.cmd_buf = ""
+    ctx.mode = "map"
+    set_msg(ctx, "명령 입력을 취소했습니다.", "info")
+    return
+  elseif key == "Backspace" then
+    if #buf > 0 then
+      ctx.cmd_buf = buf:sub(1, #buf - 1)
+    end
+    ctx.dirty = true
+    return
+  elseif key == "Enter" or key == "Return" then
+    ctx.cmd_buf = ""
+    ctx.mode = "map"
+    M.run_text_command(ctx, buf)
+    ctx.dirty = true
+    return
+  elseif key == "Space" then
+    if #buf < 40 then
+      ctx.cmd_buf = buf .. " "
+      ctx.dirty = true
+    end
+    return
+  elseif #key == 1 and key:match("^[%w%-%_%?]$") then
+    if #buf < 40 then
+      ctx.cmd_buf = buf .. key
+      ctx.dirty = true
+    end
+    return
+  end
+  ctx.dirty = true
+end
+
 -- pyro.game.on_key(key, mods, pressed) adapter
 function M.on_key(ctx, key, mods, pressed)
   if not ctx or pressed == false then return false end
   if mods and mods.ctrl then
-    -- Reserve Ctrl+0 / Ctrl+K and other ctrl chords for pyro host
+    -- Reserve Ctrl+0 / Ctrl+2 / Ctrl+3 / Ctrl+K and other ctrl chords for pyro host
     return false
   end
   local k = tostring(key or "")
+  if ctx.mode == "cmd" then
+    handle_cmd_key(ctx, k)
+    return true
+  end
   if ctx.mode == "start" then
     handle_start_key(ctx, k)
   elseif ctx.mode == "load" then

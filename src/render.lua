@@ -406,16 +406,29 @@ local function faction_summary(engine, st)
   return #pcs, troops, gold, food
 end
 
+local function read_plugin_version(asset_root)
+  local path = join_path(asset_root or ".", "pyro-plugin.moon")
+  local f = io.open(path, "r")
+  if not f then
+    return nil
+  end
+  local text = f:read("*a") or ""
+  f:close()
+  return text:match('version%s*:%s*"([^"]+)"')
+end
+
 function M.new(opts)
   opts = opts or {}
   local g = opts.game
   if not g and type(rawget(_G, "pyro")) == "table" then
     g = _G.pyro.game
   end
+  local root = trim_slash(opts.asset_root or ".")
   local self = setmetatable({
     game = g,
     engine = opts.engine,
-    asset_root = trim_slash(opts.asset_root or "."),
+    asset_root = root,
+    version = opts.version or read_plugin_version(root),
     tileset_handle = nil,
     tilemap_handle = nil,
     world_map_handle = nil,
@@ -1007,10 +1020,18 @@ local function draw_command_bar(g, ctx, extra_hint)
   local mcol = (ctx and ctx.msg_kind == "err") and COL_ENEMY
     or (ctx and ctx.msg_kind == "ok") and COL_GREEN
     or COL_TEXT
+  if ctx and ctx.mode == "cmd" then
+    g.fill(8, 428, 624, 18, COL_BG)
+    g.rect(8, 428, 624, 18, COL_GOLD)
+    g.text(12, 429, "> " .. tostring(ctx.cmd_buf or "") .. "_", COL_GOLD)
+    g.text(10, 447, "예: dev, com, agri, rec, fort, atk, end, save, help", COL_MUTED)
+    g.text(10, 464, "[Enter] 실행 | [Backspace] 삭제 | [ESC] 취소", COL_MUTED)
+    return
+  end
   g.text(10, 430, u8sub(log1, 44), mcol)
   g.text(10, 447, u8sub(log2, 44), COL_MUTED)
 
-  local hint = extra_hint or "←/→ 도시 | 1~6 명령 | P 정책 | W 배정 | S 저장 | Space 턴 | ? 도움"
+  local hint = extra_hint or "←/→ 도시 | 1~6 명령 | / 명령입력 | P 정책 | S 저장 | Space 턴"
   g.text(10, 464, hint, COL_MUTED)
 end
 
@@ -1025,7 +1046,7 @@ local function list_scenarios(engine)
   return { { id = "190", year = 190, name = "동탁의 난", desc = "반동탁 연합 결성" } }
 end
 
-local function draw_start(g, ctx, engine)
+local function draw_start(g, ctx, engine, version)
   g.clear(COL_BG)
   draw_hud(g, nil, ctx)
 
@@ -1129,6 +1150,10 @@ local function draw_start(g, ctx, engine)
 
   -- Footer
   g.text(80, 404, (ctx and ctx.msg) or "메뉴를 선택하고 Enter를 누르세요.", COL_MUTED)
+  if version and version ~= "" then
+    local vstr = "v" .. tostring(version)
+    g.text(588 - #vstr * 8, 420, vstr, COL_MUTED)
+  end
 end
 
 local function draw_load_screen(g, ctx)
@@ -2816,7 +2841,7 @@ function M:render(ctx)
   end
 
   if mode == "start" then
-    draw_start(g, ctx, self.engine)
+    draw_start(g, ctx, self.engine, self.version)
     g.clip()
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(1.0) end
