@@ -1,5 +1,18 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.80 — 2026-12-25 (P83: Tactics `M.finish` Real Bug Fixes & 13.9k Narrative Strings)
+- **Real Bug Fixes in `engine/tactics.lua` (`M.finish`)**:
+  - Guarded attacker unit officer move and M114 fallback officer check with `g.alive ~= false`.
+  - Guarded defender dispersion block with `if old then` (prevents `state.faction_cities(st, nil)` on unowned city capture).
+  - Guarded `(g.loyalty or 70) - 20` against nil loyalty.
+  - Updated `st.stats` (`battles`, `captures`, `player_captures`, `losses`) consistently with `engine/battle.lua`.
+  - Added `tests/run_p83_battle_edges.lua` (**87th suite, 23 passed, 0 failed**).
+- **Narrative Expansion (`820 / 676 / 840`, `total_texts = 13,921`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 800 → **820** pairs (+20, distinct **165**, `run_p15_encounters`: **1,679 passed**).
+  - `data/novel_events.lua`: 660 → **676** scenes (+16, distinct **131**, `run_p3_novel`: **6,333 passed**).
+  - `data/dialogues.lua`: 820 → **840** dialogues (+20, distinct **135**, `run_p2_dialogue`: **7,209 passed**).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.79 — 2026-12-25 (P82: 800 Encounter Pairs Milestone — 13.6k Strings & 36-Turn Balance Audit)
 - **800 ENCOUNTER PAIRS MILESTONE (`800 / 660 / 820`, `total_texts = 13,597`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 780 → **800** pairs (+20, **800 PAIRS MILESTONE!**, distinct **165**, `run_p15_encounters`: **1,639 passed**).

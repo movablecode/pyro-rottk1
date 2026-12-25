@@ -6479,6 +6479,167 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("조비", "사마사")] = {
+    title = "젊은 후계자와의 조용한 문답",
+    kind = "banquet",
+    lines = {
+      { speaker = "조비", text = "아비를 닮아 감정을 쉽게 드러내지 않는구나." },
+      { speaker = "사마사", text = "폐하의 법도를 지키며 조용히 배워 나가겠습니다." },
+    },
+  },
+  [pair_key("조비", "사마소")] = {
+    title = "조정의 균형을 살피는 눈",
+    kind = "banquet",
+    lines = {
+      { speaker = "조비", text = "서두르지 않는 성정이 큰일에 잘 어울린다." },
+      { speaker = "사마소", text = "폐하의 뜻을 받들어 안팎의 조화를 살피겠습니다." },
+    },
+  },
+  [pair_key("조비", "가후")] = {
+    title = "오래된 원로 모사의 조언",
+    kind = "banquet",
+    lines = {
+      { speaker = "조비", text = "태위의 침착한 한마디가 늘 조정의 중심을 잡아 주오." },
+      { speaker = "가후", text = "고요히 판을 지켜보시면 길은 스스로 열릴 것입니다." },
+    },
+  },
+  [pair_key("조비", "순유")] = {
+    title = "말없는 지략가를 기리며",
+    kind = "banquet",
+    lines = {
+      { speaker = "조비", text = "공달의 차분한 계책이 위나라의 많은 피를 덜어 주었소." },
+      { speaker = "순유", text = "아군을 지키는 일이 제가 바라는 전부입니다." },
+    },
+  },
+  [pair_key("조비", "정욱")] = {
+    title = "노련한 담력의 가치를 묻다",
+    kind = "banquet",
+    lines = {
+      { speaker = "조비", text = "위태로울 때 거점을 붙든 그 결단을 잊지 않고 있소." },
+      { speaker = "정욱", text = "폐하께서도 늘 냉철한 저울을 잃지 마시기를 바랍니다." },
+    },
+  },
+  [pair_key("조예", "사마사")] = {
+    title = "황제와 젊은 대장군의 신임",
+    kind = "banquet",
+    lines = {
+      { speaker = "조예", text = "기강이 무너지면 변방의 성벽도 함께 흔들리는 법이오." },
+      { speaker = "사마사", text = "폐하의 엄명에 따라 한 치의 빈틈도 두지 않겠습니다." },
+    },
+  },
+  [pair_key("조예", "사마소")] = {
+    title = "먼 판을 함께 보는 대화",
+    kind = "banquet",
+    lines = {
+      { speaker = "조예", text = "동쪽과 서쪽의 균형을 살피는 데 그대의 안목이 귀하오." },
+      { speaker = "사마소", text = "국고와 민생을 함께 다지며 때를 기다리겠습니다." },
+    },
+  },
+  [pair_key("조예", "종회")] = {
+    title = "영민한 젊은 선비의 패기",
+    kind = "banquet",
+    lines = {
+      { speaker = "조예", text = "말의 조리가 밝고 셈법이 날카롭구나." },
+      { speaker = "종회", text = "폐하의 기대에 부응해 훗날 큰 공을 세우겠습니다." },
+    },
+  },
+  [pair_key("조예", "화흠")] = {
+    title = "원로 재상에게 올린 예우",
+    kind = "banquet",
+    lines = {
+      { speaker = "조예", text = "선대부터 조정의 예법을 지켜 주신 노고에 감사하오." },
+      { speaker = "화흠", text = "백성이 편안히 잠드는 나라를 오래 이끌어 주십시오." },
+    },
+  },
+  [pair_key("조예", "왕랑")] = {
+    title = "경세의 도리를 묻는 밤",
+    kind = "banquet",
+    lines = {
+      { speaker = "조예", text = "글과 법도가 맑을수록 백성의 두려움이 줄어드는 법이지요." },
+      { speaker = "왕랑", text = "폐하의 뜻이 바르시니 조정의 선비들도 안심합니다." },
+    },
+  },
+  [pair_key("유비", "마량")] = {
+    title = "백미 선비의 맑은 신뢰",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "계상께서 다녀온 자리마다 우호의 싹이 돋아나는구려." },
+      { speaker = "마량", text = "주공의 인덕을 온전히 전하는 데 힘쓰겠습니다." },
+    },
+  },
+  [pair_key("유비", "이엄")] = {
+    title = "동부 전선을 맡기는 당부",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "강동의 물길과 백제성의 문을 자네에게 깊이 의지하오." },
+      { speaker = "이엄", text = "주공의 신뢰에 어긋나지 않게 동쪽 성벽을 굳게 지키겠습니다." },
+    },
+  },
+  [pair_key("유비", "장임")] = {
+    title = "적수의 곧은 충절을 기리며",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유비", text = "끝까지 절개를 꺾지 않는 기개가 참으로 귀한 장수로구나." },
+      { speaker = "장임", text = "신하가 두 주군을 섬기는 일은 내 도리가 아닙니다." },
+    },
+  },
+  [pair_key("손권", "반장")] = {
+    title = "강변의 매복장을 치하하며",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "거친 강변의 밤을 지켜 낸 공로가 참으로 크구려." },
+      { speaker = "반장", text = "주군의 명만 떨어지면 어디든 그물을 펼쳐 놓겠습니다!" },
+    },
+  },
+  [pair_key("손권", "한당")] = {
+    title = "오랜 세월의 묵묵한 노고",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "선대부터 강동을 지켜 준 의공의 충심을 잊지 않겠소." },
+      { speaker = "한당", text = "남은 힘이 다할 때까지 강물의 길을 살피겠습니다." },
+    },
+  },
+  [pair_key("손권", "감택")] = {
+    title = "나라의 장부를 맡긴 믿음",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "창고의 숫자를 맑게 지켜 주니 안심하고 출진할 수 있소." },
+      { speaker = "감택", text = "묵묵히 뒤를 받쳐 강동의 살림을 굳게 지키겠습니다." },
+    },
+  },
+  [pair_key("손권", "육항")] = {
+    title = "오나라 마지막 등불을 향한 당부",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "선친의 침착한 안목을 그대에게서 다시 보는 듯하구나." },
+      { speaker = "육항", text = "강동의 물길과 신의를 끝까지 지켜 내겠습니다." },
+    },
+  },
+  [pair_key("주유", "서성")] = {
+    title = "갈대 강변의 젊은 지략가",
+    kind = "banquet",
+    lines = {
+      { speaker = "주유", text = "물안개 속에 방어선을 숨기는 솜씨가 참으로 영리하구나." },
+      { speaker = "서성", text = "도독의 가르침을 본받아 강변을 흔들림 없이 지키겠습니다." },
+    },
+  },
+  [pair_key("주유", "정봉")] = {
+    title = "날렵한 호걸을 눈여겨보며",
+    kind = "spar",
+    lines = {
+      { speaker = "주유", text = "담력이 크고 판단이 빠르니 훗날 강동의 선봉이 되겠구나!" },
+      { speaker = "정봉", text = "도독의 기대에 부응해 언제든 앞장서겠습니다!" },
+    },
+  },
+  [pair_key("주유", "장소")] = {
+    title = "강동 문무의 깊은 조율",
+    kind = "banquet",
+    lines = {
+      { speaker = "주유", text = "밖의 물결은 제가 막을 테니 안의 살림을 맡아 주십시오." },
+      { speaker = "장소", text = "도독의 치밀한 판단 덕분에 조정도 한결 든든하구려." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

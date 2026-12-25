@@ -357,7 +357,7 @@ function M.finish(st, b)
     for _, u in ipairs(b.units) do
       if u.side == "attacker" and u.general_id then
         local g = state.get_general(st, u.general_id)
-        if g then g.city_id = to_c.id end
+        if g and g.alive ~= false then g.city_id = to_c.id end
       end
     end
     -- M114: guarantee an officer in the captured city
@@ -369,19 +369,21 @@ function M.finish(st, b)
       for _, u in ipairs(b.units) do
         if u.side == "attacker" and u.general_id then
           local g = state.get_general(st, u.general_id)
-          if g then g.city_id = to_c.id has_officer = true break end
+          if g and g.alive ~= false then g.city_id = to_c.id has_officer = true break end
         end
       end
     end
     local old = b.defender_faction
-    local fallback = state.faction_cities(st, old)[1]
-    for _, g in ipairs(st.generals) do
-      if g.alive ~= false and g.city_id == to_c.id and g.faction_id == old then
-        if fallback and st.rng:float() < 0.70 then
-          g.city_id = fallback.id
-        else
-          g.faction_id = nil
-          g.loyalty = math.max(30, g.loyalty - 20)
+    if old then
+      local fallback = state.faction_cities(st, old)[1]
+      for _, g in ipairs(st.generals) do
+        if g.alive ~= false and g.city_id == to_c.id and g.faction_id == old then
+          if fallback and st.rng:float() < 0.70 then
+            g.city_id = fallback.id
+          else
+            g.faction_id = nil
+            g.loyalty = math.max(30, (g.loyalty or 70) - 20)
+          end
         end
       end
     end
@@ -389,6 +391,16 @@ function M.finish(st, b)
   else
     from_c.troops = from_c.troops + att_remain
     state.log(st, string.format("[전투] %s 공격 격퇴 (공격측 잔존 %d)", to_c.name, att_remain))
+  end
+  st.stats = st.stats or { captures = 0, battles = 0, player_captures = 0, losses = 0 }
+  st.stats.battles = (st.stats.battles or 0) + 1
+  if b.captured then
+    st.stats.captures = (st.stats.captures or 0) + 1
+    if from_c.faction_id == st.player_faction then
+      st.stats.player_captures = (st.stats.player_captures or 0) + 1
+    end
+  elseif to_c.faction_id == st.player_faction then
+    st.stats.losses = (st.stats.losses or 0) + 1
   end
   -- M88: units destroyed in battle — a small chance the officer is wounded
   -- (loses 1 war/ldr stat point, min 1) rather than killed.
