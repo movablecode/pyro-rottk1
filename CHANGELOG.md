@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.92 — 2026-12-25 (P95: 1,100+ Pairs, 1,100+ Dialogues, 129/129 `>= 15` & Assets/Bytecode Audit)
+- **1,100+ PAIRS, 1,100+ DIALOGUES & 129/129 `>= 15` MILESTONES (`1,104 / 928 / 1,112`, `total_texts = 18,673`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,084 → **1,104** unique pairs (+20, **1,100+ PAIRS MILESTONE!**, `source_dups=0`, `run_p15_encounters`: **2,247 passed**).
+  - `data/novel_events.lua`: 912 → **928** scenes (+16, distinct **131**, `run_p3_novel`: **8,853 passed**).
+  - `data/dialogues.lua`: 1,092 → **1,112** dialogues (+20, **1,100+ DIALOGUES MILESTONE!**, distinct **135**, `run_p2_dialogue`: **9,929 passed**).
+  - P94 bottom-10 officers (`이각·유선·문추·괴월·화흠·장임·장수·장각·유장·양수`) lifted — **every curated officer (129/129) now has `total >= 15` entries!**
+- **Full Assets, Portraits & Lua Bytecode Compilation Audit (`tests/run_p95_assets_runtime_audit.lua`, 99th suite, 6 passed, 0 failed)**:
+  - All `54/54` Lua files compile cleanly via `loadfile`; `528/528` officer portraits valid PNGs; `assets/tiles/world_tiles.png` valid PNG; `0` non-comment `pyro.tui` refs.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.91 — 2026-12-25 (P94: 900+ Novel Scenes, 18k+ Strings, 129/129 `>= 12` & Encounter Guards)
 - **900+ NOVEL SCENES, 18,000+ STRINGS & 129/129 `>= 12` MILESTONES (`1,084 / 912 / 1,092`, `total_texts = 18,349`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,056 → **1,084** unique pairs (+28, `source_dups=0`, `run_p15_encounters`: **2,207 passed**).
