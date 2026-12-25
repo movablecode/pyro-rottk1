@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.59 — 2026-12-25 (P57: Wider Distinct Officer Voices, Reachability/Battle-Summary Audits & 432/316/448)
+- Added `tests/run_p57_pool_reachability.lua` (**63rd suite**, `9 passed, 0 failed`): verifies zero hardcoded narrative pool index caps and clean 640×480 modal rendering of the longest narrative line (`114B`) and choice label (`52B`).
+- Added `tests/run_p58_battle_summary.lua` (**64th suite**, `17 passed, 0 failed`): verifies clean `ctx.battle` cleanup, finite non-negative troops, non-empty Korean battle logs, and safe `on_battle` dialogue hooks after auto-battle, officerless capture, tactical retreat, and tactical victory.
+- Updated `README.md` with **64** test suites and narrative counts.
+- Widened **distinct officer voices** with fresh scene-specific choice labels (`7,449` strings scanned, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 416 → **432** pairs (**distinct officers 73 → 86**, `run_p15_encounters`: **903 passed**).
+  - `data/novel_events.lua`: 304 → **316** scenes (**distinct speakers 55 → 69**, `run_p3_novel`: **2,865 passed**).
+  - `data/dialogues.lua`: 432 → **448** dialogues (**distinct speakers 70 → 81**, `run_p2_dialogue`: **3,593 passed**).
+- All **64 test suites green** (`16,888+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.58 — 2026-12-25 (P56: 300 Novel Scenes Milestone, Narrative Quality Audit & 416/304/432)
 - Added `tests/run_p56_narrative_quality.lua` (**62nd suite**, `9 passed, 0 failed`): scans **7,001** narrative text strings across all 6 data files confirming **0** empty lines, **0** broken UTF-8 sequences, **0** placeholders (`TODO`/`FIXME`/`TBD`/`???`/`lorem`), **0** short strings, **0** duplicate IDs/keys, and 100% read-only traits.
 - Updated `README.md` with **62** test suites and **400+ / 300+ / 400+** narrative pools (**416** pairs / **304** novel scenes / **432** dialogues).

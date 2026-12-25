@@ -3384,6 +3384,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("왕평", "제갈량")] = {
+    title = "가정의 쓴 약",
+    kind = "banquet",
+    lines = {
+      { speaker = "왕평", text = "승상, 글은 서툴러도 산길과 물줄기만큼은 똑똑히 보았습니다." },
+      { speaker = "제갈량", text = "정직한 한 장수가 백 명의 화려한 재사보다 귀하오." },
+    },
+  },
+  [pair_key("요화", "관우")] = {
+    title = "끝까지 남은 선봉",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "요화", text = "촉한의 처음부터 마지막까지 이 창을 놓지 않겠습니다." },
+      { speaker = "관우", text = "그 변치 않는 충절이 훗날 백성의 입에 오르리다." },
+    },
+  },
+  [pair_key("관흥", "장포")] = {
+    title = "두 형제의 후계",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "관흥", text = "아버님들처럼 우리 둘도 생사를 함께하는 벗이 되자꾸나!" },
+      { speaker = "장포", text = "좋아! 촉의 다음 시대는 우리가 선봉에서 연다!" },
+    },
+  },
+  [pair_key("조창", "조조")] = {
+    title = "황수아의 기백",
+    kind = "banquet",
+    lines = {
+      { speaker = "조창", text = "노란 수염의 아들이 오랑캐를 물리치고 돌아왔습니다!" },
+      { speaker = "조조", text = "문치보다 무예를 사랑하는 패기가 참으로 내 핏줄이구나!" },
+    },
+  },
+  [pair_key("조식", "조조")] = {
+    title = "시의 재능과 나라",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "조식", text = "글자 한 줄에 천하의 시름을 담아 보았습니다." },
+      { speaker = "조조", text = "아름다운 문장은 귀하나 제국은 냉철한 결단으로 지키는 법이지." },
+    },
+  },
+  [pair_key("우금", "조조")] = {
+    title = "엄정한 군율의 무게",
+    kind = "power_clash",
+    lines = {
+      { speaker = "우금", text = "아군이라 해도 군율을 어기면 용서할 수 없습니다." },
+      { speaker = "조조", text = "그 엄격함이 바로 조조군의 기강을 세워 준 힘이지." },
+    },
+  },
+  [pair_key("이엄", "제갈량")] = {
+    title = "군량과 책임",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "이엄", text = "험한 촉도에서 보급을 맞추는 일이 말처럼 쉽지 않습니다." },
+      { speaker = "제갈량", text = "그럼에도 약속한 기한만큼은 백성의 생명줄이니 지켜야 하오." },
+    },
+  },
+  [pair_key("비의", "장완")] = {
+    title = "안팎의 균형",
+    kind = "banquet",
+    lines = {
+      { speaker = "비의", text = "내가 밖에서 사신을 맞는 동안, 자네가 안살림을 지켜 주오." },
+      { speaker = "장완", text = "형님의 넓은 도량이 있어 촉의 백성이 숨을 돌립니다." },
+    },
+  },
+  [pair_key("육항", "제갈각")] = {
+    title = "신중함과 패기",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "육항", text = "강동의 힘을 너무 빨리 북쪽 원정에 쏟으면 위험합니다." },
+      { speaker = "제갈각", text = "기회가 열린 지금이야말로 치고 올라갈 때요!" },
+    },
+  },
+  [pair_key("정봉", "서성")] = {
+    title = "강변의 두 노장",
+    kind = "spar",
+    lines = {
+      { speaker = "정봉", text = "눈보라 속에서도 단도 하나로 적진을 갈랐던 밤이 기억나는군." },
+      { speaker = "서성", text = "갈대와 거짓 성벽으로 중원의 대군을 돌려보낸 날도 잊지 못하오." },
+    },
+  },
+  [pair_key("능통", "감녕")] = {
+    title = "원한을 넘은 악수",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "능통", text = "아버님의 원한은 깊었으나 주공과 강동을 위해 칼을 거두겠소." },
+      { speaker = "감녕", text = "사내다운 큰 결단에 이 감녕도 진심으로 고개를 숙이오." },
+    },
+  },
+  [pair_key("곽회", "등애")] = {
+    title = "서변의 두 방패",
+    kind = "banquet",
+    lines = {
+      { speaker = "곽회", text = "오랜 세월 옹주와 양주를 함께 지켜 온 벗이 있어 든든하오." },
+      { speaker = "등애", text = "곽회 장군의 견고한 수비가 있었기에 둔전도 자리를 잡았습니다." },
+    },
+  },
+  [pair_key("악진", "장료")] = {
+    title = "가장 먼저 오르는 성벽",
+    kind = "spar",
+    lines = {
+      { speaker = "악진", text = "합비의 선봉은 언제나 내 몫이었지!" },
+      { speaker = "장료", text = "크고 작음을 떠나 가장 먼저 오르는 용맹을 존중하오." },
+    },
+  },
+  [pair_key("고순", "진궁")] = {
+    title = "침묵의 함진영",
+    kind = "banquet",
+    lines = {
+      { speaker = "고순", text = "주군께서 충언을 들으시지 않으니 마음이 무겁습니다." },
+      { speaker = "진궁", text = "그래도 함진영 칠백은 마지막 날까지 흔들리지 않을 것이오." },
+    },
+  },
+  [pair_key("안량", "문추")] = {
+    title = "하북의 쌍벽",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "안량", text = "내가 앞장서 적장을 베면 자네가 뒤를 쓸어버리게!" },
+      { speaker = "문추", text = "하북에 우리 둘을 막아 설 장수가 누가 있겠는가!" },
+    },
+  },
+  [pair_key("마대", "강유")] = {
+    title = "서량의 마지막 창",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "마대", text = "승상의 마지막 명을 받들어 끝까지 뒤를 받치겠소." },
+      { speaker = "강유", text = "마대 장군이 곁에 있어 북벌의 행군이 든든합니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
