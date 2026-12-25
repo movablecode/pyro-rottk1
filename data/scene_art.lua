@@ -174,6 +174,13 @@ M.SCENES = {
   ["nov_p113_zhangyi_madai_north"]    = "wei_yan_sprint",
   ["nov_p68_simashi_manchong_east"]   = "yanghugu_defense",
   ["nov_p57_gongsun_zan_tower"]       = "zhaoren_death",
+
+  -- S4 Cycle 4 additions
+  ["nov_p63_sima_wuzhang_autumn"]     = "dead_generals",
+  ["nov_p67_sunquan_zhugejin_envoy"]  = "kongming_tongue_duel",
+  ["nov_sunquan_wu_river_peace"]      = "marriage_gambit",
+  ["nov_zhuge_qi_shan_camp"]          = "weijin_defeat",
+  ["nov_p64_zhuge_wuzhang_lamp"]      = "zhuge_liang_last",
 }
 
 function M.lookup(event_id, pair_key)
