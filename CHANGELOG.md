@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.128 — 2026-12-25 (S27 Domestic/Emergent Coverage + P155: `1,488 / 1,246 / 1,496`)
+- **Domestic & Emergent Scene Art Coverage (S27)**:
+  - Expanded `data/scene_art.lua` domestic mappings (18 → **36**) and emergent mappings (16 → **30**) (`a0c2535`).
+- **P155 Content Expansion (`total_texts = 24,991`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,478 → **1,488** unique pairs (+10, `run_p15_encounters`: **3,015 passed**).
+  - `data/novel_events.lua`: 1,238 → **1,246** scenes (+8, `run_p3_novel`: **12,033 passed**).
+  - `data/dialogues.lua`: 1,486 → **1,496** dialogues (+10, `run_p2_dialogue`: **13,769 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 33** (**122/129 ≥ 34**).
+- **Full Suite Verification (`115/115` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.127 — 2026-12-25 (S26 Pair Scenes 100 + P153: `1,478 / 1,238 / 1,486`)
 - **Encounter Pair Scenes Expansion (S26)**:
   - Expanded `data/scene_art.lua` `M.PAIR_SCENES` from 46 → **100** (+54 pairs; `36dfe34`, `tools/audit_scenes.py`).
