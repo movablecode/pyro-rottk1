@@ -1,5 +1,10 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.4 — 2026-12-25 (P5: CK Relations, Plots, Rebellions & Succession)
+- Added `engine/intrigue.lua` with symmetric relationship graph (`sworn`, `friend`, `rival`, `grudge`, `-100..100`), historical seeds (도원결의 의형제, 유비-제갈량 우정, 조조-사마의/주유-제갈량 라이벌, 조조-원소 원한), trait-driven plot evaluation, cooldown-guarded rebellion events, and weighted succession (`handle_succession`).
+- Wired into `engine/state.lua`, `engine/turn.lua`, `engine/init.lua`, and plot warning indicator in `src/render.lua`.
+- Added `tests/run_p5_ck.lua` and verified all 8 suites green.
+
 ## v0.122.3 — 2026-12-25 (P4: Officer Domestic Assignments & Trait Lines)
 - Added `engine/assignments.lua` (6 tasks: `develop`, `commerce`, `agri`, `recruit`, `fortify`, `order`) with 1-officer-1-task enforcement, aptitude-based `auto_assign_faction`, and per-turn `resolve_turn` with trait-influenced reports.
 - Extended `data/dialogues.lua` with `DOMESTIC_LINES` (6 personality traits × 3+ contextual lines).

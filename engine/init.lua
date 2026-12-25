@@ -28,6 +28,7 @@ local ok_novd, novel_data = pcall(require, "data.novel_events")
 local ok_asg, assign = pcall(require, "engine.assign")
 local ok_asgs, assignments = pcall(require, "engine.assignments")
 local ok_dml, domestic_lines = pcall(require, "data.domestic_lines")
+local ok_int, intrigue = pcall(require, "engine.intrigue")
 
 local M = {
   version = "0.1.0",
@@ -59,6 +60,7 @@ local M = {
   assign = (ok_asg and type(assign) == "table") and assign or nil,
   assignments = (ok_asgs and type(assignments) == "table") and assignments or nil,
   domestic_lines = (ok_dml and type(domestic_lines) == "table") and domestic_lines or nil,
+  intrigue = (ok_int and type(intrigue) == "table") and intrigue or nil,
 }
 
 function M.new(opts)

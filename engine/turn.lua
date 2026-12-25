@@ -115,6 +115,8 @@ function M.end_turn(st)
   if okp and per.tick then per.tick(st) end
   local okpers, pers = pcall(require, "engine.personality")
   if okpers and pers.drift_turn then pers.drift_turn(st) end
+  local oki, intr = pcall(require, "engine.intrigue")
+  if oki and intr.tick_turn then intr.tick_turn(st) end
   local okb2, bd = pcall(require, "engine.bonds")
   if okb2 and bd.tick then bd.tick(st) end
   local okm, dom = pcall(require, "engine.domain")

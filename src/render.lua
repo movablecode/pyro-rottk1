@@ -1156,6 +1156,17 @@ local function draw_detail_modal(self, g, ctx, cur)
     g.text(x + 18, y + h - 44, u8sub("내정담당 " .. assign_line, 56), COL_MUTED)
   end
 
+  -- P5: CK active plot warning
+  if st and type(st.active_plots) == "table" and #st.active_plots > 0 then
+    local plot_cnt = 0
+    for _, pl in ipairs(st.active_plots) do
+      if pl.city_id == cur.id then plot_cnt = plot_cnt + 1 end
+    end
+    if plot_cnt > 0 then
+      g.text(x + 18, y + h - 62, string.format("⚠ 음모 징후 %d건 감지", plot_cnt), COL_ENEMY)
+    end
+  end
+
   g.text(x + 18, y + h - 26, "[W] 자동 배정   [ESC/Enter] 닫기", COL_MUTED)
 end
 

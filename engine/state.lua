@@ -188,6 +188,9 @@ function M.new(opts)
   -- P1: 6-axis personality traits init
   local okp, pers = pcall(require, "engine.personality")
   if okp and pers.init_traits then pers.init_traits(st) end
+  -- P5: CK relation network & intrigue init
+  local oki, intr = pcall(require, "engine.intrigue")
+  if oki and intr.init_relations then intr.init_relations(st) end
 
   local pf = M.get_faction(st, player_faction)
   if sc and sc.name then
