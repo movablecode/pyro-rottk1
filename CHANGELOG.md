@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.113 — 2026-12-25 (S7 Scene Gallery 삽화 도감 + S8 46 Pair Scenes + P125 `1,338 / 1,126 / 1,346`)
+- **Scene Gallery (S7)**:
+  - Lazy-loading `삽화 도감` modal with unlock persistence (`d084e51`, `run_s7_gallery`: **35 passed, 0 failed**).
+- **Encounter Pair Scene Art (S8)**:
+  - **46** encounter pair keys mapped to scene art with gallery unlock (`2f58d19`, `run_s8_pair_scenes`: **14 passed, 0 failed**).
+- **P125 Content Expansion (`total_texts = 22,561`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,328 → **1,338** unique pairs (+10, `run_p15_encounters`: **2,715 passed**).
+  - `data/novel_events.lua`: 1,118 → **1,126** scenes (+8, `run_p3_novel`: **10,833 passed**).
+  - `data/dialogues.lua`: 1,336 → **1,346** dialogues (+10, `run_p2_dialogue`: **12,269 passed**).
+- **Full Suite Verification (`106/106` suites green, `run_strict`: 0 failures)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.112 — 2026-12-25 (P123: `1,328 / 1,118 / 1,336` — ALL 129/129 `>= 28` Entries!)
 - **P123 Content Expansion (`total_texts = 22,399`, `min_cov = 28`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,318 → **1,328** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,695 passed**).
