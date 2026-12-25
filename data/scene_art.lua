@@ -150,6 +150,13 @@ M.SCENES = {
   ["nov_liubei_hanzhong_king"]   = "dingjun_mountain",
   ["nov_chengdu_emperor"]        = "chengdu_surrender",
   ["nov_yuanshu_emperor"]        = "dong_zhuo_arrival",
+
+  -- S3 additions: ensure every assets/scenes/*.png key is mapped
+  ["nov_diaochan_moon_prayer"]        = "diaochan_dance",
+  ["nov_p98_diaochan_dongzhuo_night"] = "diaochan_dance",
+  ["nov_p62_tianfeng_prison"]         = "guangling_prison",
+  ["nov_luxun_merchant_fleet"]        = "penglai_island",
+  ["nov_p55_zhouyu_wu_horizon"]       = "penglai_island",
 }
 
 function M.lookup(event_id, pair_key)
