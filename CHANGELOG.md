@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.61 — 2026-12-25 (P59/P60a: 111 Distinct Dialogue Speakers, Save Compat Audit & 464/340/480)
+- Added `tests/run_p60_save_compat.lua` (**66th suite**, `37 passed, 0 failed`): verifies exact save/load round-trips across all 6 scenarios (`s184`..`s234`), safe stripped legacy save migration + 3 live turns + rendering (`map`/`policy`/`log`/`help`), `pyro-plugin.moon` metadata completeness, and 100% read-only traits.
+- Updated `README.md` with **66** test suites and narrative counts.
+- Widened **distinct officer voices** wave 3 (`7,897` strings scanned, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 448 → **464** pairs (**distinct officers 109 → 133**, `run_p15_encounters`: **967 passed**).
+  - `data/novel_events.lua`: 328 → **340** scenes (**distinct speakers 81 → 93**, `run_p3_novel`: **3,081 passed**).
+  - `data/dialogues.lua`: 464 → **480** dialogues (**distinct speakers 97 → 111 — 100+ milestone!**, `run_p2_dialogue`: **3,849 passed**).
+- All **66 test suites green** (`17,473+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.60 — 2026-12-25 (P58/P59a: 109 Distinct Pair Officers, Succession Audit & 448/328/464)
 - Added `tests/run_p59_succession_audit.lua` (**65th suite**, `12 passed, 0 failed`): long-era lifecycle/succession audit on `s190` (69t) & `s208` (61t, 15 retired/dead, 1 clean live succession) confirming **0** dead rulers, **0** headless factions, **0** orphan officers, and 100% read-only traits.
 - Updated `README.md` with **65** test suites and narrative counts.

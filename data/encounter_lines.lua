@@ -3642,6 +3642,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("사건", "장제")] = {
+    title = "서량의 거친 우정",
+    kind = "banquet",
+    lines = {
+      { speaker = "사건", text = "거친 세월에도 함께 살아남아 서량의 깃발을 지켜 왔구려." },
+      { speaker = "장제", text = "그럴수록 다음 발걸음을 더 단단히 내디뎌야지." },
+    },
+  },
+  [pair_key("곽사", "이각")] = {
+    title = "장안의 동맹과 불화",
+    kind = "power_clash",
+    lines = {
+      { speaker = "곽사", text = "이 장안의 주인은 힘센 자가 쥐는 법 아니냐!" },
+      { speaker = "이각", text = "네놈 욕심만 앞세우다가는 둘 다 무너질 뿐이다!" },
+    },
+  },
+  [pair_key("한당", "황개")] = {
+    title = "강동의 원로 콤비",
+    kind = "banquet",
+    lines = {
+      { speaker = "한당", text = "손견 공 때부터 함께 늙어 온 전우가 곁에 있으니 든든하오." },
+      { speaker = "황개", text = "자네의 활과 내 채찍이 아직도 강동을 지키고 있지!" },
+    },
+  },
+  [pair_key("사섭", "손권")] = {
+    title = "교주의 오랜 평화",
+    kind = "banquet",
+    lines = {
+      { speaker = "사섭", text = "남방 끝자락에서도 백성이 안심하고 장을 보도록 살피고 있습니다." },
+      { speaker = "손권", text = "사섭 공의 노련한 치정 덕분에 남쪽 국경이 평온하구려." },
+    },
+  },
+  [pair_key("도겸", "유비")] = {
+    title = "서주의 간절한 부탁",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "도겸", text = "부디 이 늙은 몸 대신 서주의 백성을 어루만져 주시오." },
+      { speaker = "유비", text = "어르신의 무거운 뜻을 받들어 서주를 지켜 보이겠습니다." },
+    },
+  },
+  [pair_key("손건", "미축")] = {
+    title = "촉의 두 사신",
+    kind = "banquet",
+    lines = {
+      { speaker = "손건", text = "멀리 강동과 중원을 오가느라 신발 밑창이 닳아 없어졌소." },
+      { speaker = "미축", text = "자네의 맑은 말솜씨가 우리 형님께 큰 힘이 되었소." },
+    },
+  },
+  [pair_key("오의", "왕평")] = {
+    title = "성도의 두 충신",
+    kind = "banquet",
+    lines = {
+      { speaker = "오의", text = "익주의 귀족도 새 시대의 질서를 기꺼이 받아들여야지요." },
+      { speaker = "왕평", text = "오의 장군의 넓은 도량 덕분에 전선도 한결 든든합니다." },
+    },
+  },
+  [pair_key("장각", "노식")] = {
+    title = "난세의 두 스승",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "장각", text = "백성이 굶주리는데 조정은 무엇을 하고 있었소!" },
+      { speaker = "노식", text = "고통을 안다 하여 폭력으로 질서를 부수는 것이 답은 아니오." },
+    },
+  },
+  [pair_key("종요", "화흠")] = {
+    title = "중원의 두 문신",
+    kind = "banquet",
+    lines = {
+      { speaker = "종요", text = "붓끝으로 나라의 법도와 예법을 반듯하게 세워야 합니다." },
+      { speaker = "화흠", text = "종요 공의 깊은 학식과 필력이 조정의 기둥이오." },
+    },
+  },
+  [pair_key("진군", "조비")] = {
+    title = "구품관인법의 설계",
+    kind = "banquet",
+    lines = {
+      { speaker = "진군", text = "인재를 공정하게 뽑는 제도가 있어야 제국이 백 년을 갑니다." },
+      { speaker = "조비", text = "그대의 치밀한 법도가 위나라의 기틀을 단단히 다져 줄 것이오." },
+    },
+  },
+  [pair_key("하후연", "장합")] = {
+    title = "번개 같은 선봉들",
+    kind = "spar",
+    lines = {
+      { speaker = "하후연", text = "삼 일에 오백 리를 달리는 속도를 누가 막을 수 있겠느냐!" },
+      { speaker = "장합", text = "빠른 기동에 지형을 읽는 눈이 더해지면 무적이 됩니다." },
+    },
+  },
+  [pair_key("정광", "임식중")] = {
+    title = "전선의 두 벗",
+    kind = "banquet",
+    lines = {
+      { speaker = "정광", text = "오랜 세월 묵묵히 성문을 지켜 온 보람이 있구려." },
+      { speaker = "임식중", text = "서로의 등을 맡길 수 있는 동지가 있어 든든합니다." },
+    },
+  },
+  [pair_key("호문림", "곽연")] = {
+    title = "변경의 파수꾼들",
+    kind = "banquet",
+    lines = {
+      { speaker = "호문림", text = "밤바람이 차가워도 봉화대 불빛만큼은 꺼뜨리지 않겠소." },
+      { speaker = "곽연", text = "평온한 새벽을 여는 것이 우리의 가장 큰 자랑이지요." },
+    },
+  },
+  [pair_key("순광", "태단철")] = {
+    title = "수비와 기동",
+    kind = "spar",
+    lines = {
+      { speaker = "순광", text = "아무리 거센 돌격도 잘 짜인 방어선 앞에서는 멈추는 법이오." },
+      { speaker = "태단철", text = "그 방어선을 뚫을 만큼 빠르고 굳센 창을 벼려 오겠소." },
+    },
+  },
+  [pair_key("호경", "정강")] = {
+    title = "군량 호송의 맹세",
+    kind = "banquet",
+    lines = {
+      { speaker = "호경", text = "산길이 험해도 전선으로 가는 곡식 수레는 늦지 않을 것이오." },
+      { speaker = "정강", text = "보급을 지키는 이들이야말로 보이지 않는 승리의 주역이지." },
+    },
+  },
+  [pair_key("한규겸", "채익")] = {
+    title = "성곽의 새벽 순찰",
+    kind = "banquet",
+    lines = {
+      { speaker = "한규겸", text = "오늘도 성벽 안팎을 꼼꼼히 둘러보니 탈이 없었습니다." },
+      { speaker = "채익", text = "작은 틈 하나를 미리 막는 것이 천 명의 병사보다 귀하지." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
