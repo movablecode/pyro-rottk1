@@ -2993,7 +2993,66 @@ function M:render_gallery(g, ctx)
   local cur_key = keys[idx]
   local cur_unlocked = cur_key and (seen[cur_key] == true) or false
   local cur_meta = (cur_key and ok_sa and type(sa.meta) == "function") and sa.meta(cur_key)
-    or { key = cur_key or "", title = cur_key or "없음", hint = "잠긴 삽화" }
+    or { key = cur_key or "", title = cur_key or "없음", hint = "잠긴 삽화", summary = "" }
+
+  -- S18: Fullscreen 2x '삽화 감상' detail recall view for unlocked entries
+  if ctx and ctx.gallery_detail == true and cur_key and cur_unlocked then
+    g.fill(0, 0, M.W, M.H, "#05070b")
+    g.fill(0, 0, M.W, 30, COL_PANEL)
+    g.line(0, 30, M.W, 30, COL_GOLD)
+    g.fill(14, 6, 86, 18, "#3d2f12")
+    g.rect(14, 6, 86, 18, COL_PLAYER)
+    g.text(20, 7, "[삽화 감상]", COL_PLAYER)
+    g.text(110, 8, u8sub(cur_meta.title or cur_key, 26), COL_GOLD)
+    g.text(M.W - 180, 8, tostring(cur_key), COL_MUTED)
+
+    -- Keep gallery cache tiny: keep only the currently viewed illustration loaded
+    if self.gallery_cache then
+      for ck in pairs(self.gallery_cache) do
+        if ck ~= cur_key then
+          local e = self.gallery_cache[ck]
+          if e and e.handle and self.game and type(self.game.free_sprite) == "function" then
+            pcall(self.game.free_sprite, e.handle)
+          end
+          self.gallery_cache[ck] = nil
+        end
+      end
+    end
+
+    local sw, sh = 512, 288
+    local sx = math.floor((M.W - sw) / 2)
+    local sy = 40
+    g.fill(sx - 2, sy - 2, sw + 4, sh + 4, COL_BG)
+    g.rect(sx - 2, sy - 2, sw + 4, sh + 4, COL_PLAYER)
+    g.rect(sx - 1, sy - 1, sw + 2, sh + 2, COL_GOLD)
+    local handle = self:load_gallery_art(cur_key)
+    if handle and type(g.sprite) == "function" then
+      local ok = pcall(g.sprite, handle, sx, sy, { scale = 2 })
+      if not ok then
+        pcall(g.sprite, handle, sx, sy)
+      end
+    else
+      g.fill(sx, sy, sw, sh, COL_PANEL_ALT)
+      g.text(sx + 200, sy + 136, "삽화 불러오기 실패", COL_MUTED)
+    end
+
+    -- Event summary panel
+    local bx, by, bw, bh = 24, 344, 592, 92
+    g.fill(bx, by, bw, bh, COL_PANEL_ALT)
+    g.rect(bx, by, bw, bh, COL_GOLD)
+    g.text(bx + 14, by + 8, u8sub(cur_meta.title or cur_key, 24), COL_GOLD)
+    if cur_meta.event_id then
+      g.text(bx + bw - 220, by + 8, "사건: " .. u8sub(tostring(cur_meta.event_id), 22), COL_MUTED)
+    end
+    g.line(bx + 10, by + 26, bx + bw - 10, by + 26, COL_BORDER)
+    local sum_lines = wrap_u8(cur_meta.summary or cur_meta.hint or "", 46, 2)
+    for si = 1, #sum_lines do
+      g.text(bx + 14, by + 34 + (si - 1) * 20, sum_lines[si], COL_TEXT)
+    end
+
+    g.text(24, 452, "[Enter / ESC] 도감으로 복귀", COL_MUTED)
+    return
+  end
 
   g.fill(px - 4, py - 4, pw + 8, ph + 8, COL_BG)
   g.rect(px - 4, py - 4, pw + 8, ph + 8, cur_unlocked and COL_GOLD or COL_BORDER)
@@ -3051,7 +3110,7 @@ function M:render_gallery(g, ctx)
 
   -- Footer
   g.line(28, 408, 612, 408, COL_BORDER)
-  g.text(32, 418, "[↑/↓] 이동   [←/→] 페이지   [Tab] 분류   [ESC/Q] 메인 메뉴", COL_MUTED)
+  g.text(32, 418, "[↑/↓] 이동  [←/→] 쪽  [Tab] 분류  [Enter] 감상  [ESC] 복귀", COL_MUTED)
 end
 
 return M

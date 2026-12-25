@@ -227,6 +227,7 @@ function M.new_ctx(opts)
     title_idx = 1,       -- 1 = NEW GAME, 2 = LOAD GAME, 3 = 삽화 도감
     gallery_idx = 1,     -- 1..N selected scene entry in gallery
     gallery_cat = "all", -- "all" | "novel" | "pair" | "domestic" | "emergent"
+    gallery_detail = false, -- S18: true when viewing fullscreen 2x '삽화 감상' detail
     gallery_page_size = 12,
     scenario_idx = 2,    -- default s190 (동탁의 난)
     save_slot_idx = 1,   -- 1..3 manual, 4 autosave
@@ -485,25 +486,44 @@ function M.exec_action(ctx, action)
 end
 
 local function handle_gallery_key(ctx, key)
+  -- S18: Fullscreen '삽화 감상' detail view returns to gallery on Escape/Enter/Space/q/Backspace
+  if ctx.gallery_detail then
+    if key == "Escape" or key == "Enter" or key == "Space" or key == "q" or key == "Backspace" then
+      ctx.gallery_detail = false
+      ctx.dirty = true
+      set_msg(ctx, "삽화 도감으로 돌아왔습니다.", "info")
+    end
+    return
+  end
+
+  local keys = nil
   local total = 100
   local cats = { "all", "novel", "pair", "domestic", "emergent" }
   local ok_sa, sa = pcall(require, "data.scene_art")
   if ok_sa and type(sa) == "table" then
     if type(sa.list_keys_by_category) == "function" then
-      local keys = sa.list_keys_by_category(ctx.gallery_cat or "all")
-      if type(keys) == "table" and #keys > 0 then
-        total = #keys
-      end
+      keys = sa.list_keys_by_category(ctx.gallery_cat or "all")
     elseif type(sa.list_keys) == "function" then
-      local keys = sa.list_keys()
-      if type(keys) == "table" and #keys > 0 then
-        total = #keys
-      end
+      keys = sa.list_keys()
+    end
+    if type(keys) == "table" and #keys > 0 then
+      total = #keys
     end
   end
   local page = tonumber(ctx.gallery_page_size) or 12
   local idx = tonumber(ctx.gallery_idx) or 1
-  if key == "Tab" or key == "c" or key == "C" or key == "f" or key == "F" then
+  if key == "Enter" or key == "Space" then
+    local sel_idx = ((idx - 1) % total) + 1
+    local cur_key = (type(keys) == "table") and keys[sel_idx] or nil
+    local seen = (type(ctx.st) == "table" and type(ctx.st.seen_scenes) == "table") and ctx.st.seen_scenes
+      or (type(ctx.seen_scenes) == "table" and ctx.seen_scenes or {})
+    if cur_key and seen[cur_key] == true then
+      ctx.gallery_detail = true
+      ctx.dirty = true
+    else
+      set_msg(ctx, "아직 해금되지 않은 삽화입니다.", "info")
+    end
+  elseif key == "Tab" or key == "c" or key == "C" or key == "f" or key == "F" then
     local cur = ctx.gallery_cat or "all"
     local cidx = 1
     for i, cid in ipairs(cats) do

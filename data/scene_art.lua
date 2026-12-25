@@ -599,11 +599,20 @@ function M.meta(scene_key)
   local ev_id = M.event_for_key(scene_key)
   local idx = load_novel_index()
   local ev = ev_id and idx[ev_id] or nil
+  local summary = nil
+  if ev and type(ev.lines) == "table" and ev.lines[1] then
+    local l1 = ev.lines[1]
+    summary = (type(l1) == "table" and (l1.text or l1.line)) or (type(l1) == "string" and l1 or nil)
+  elseif ev and type(ev.text) == "string" and ev.text ~= "" then
+    summary = ev.text
+  end
+  local hint_txt = make_hint(ev, scene_key)
   local info = {
     key = scene_key,
     event_id = ev_id,
     title = (M.TITLES and M.TITLES[scene_key]) or (ev and ev.title) or scene_key,
-    hint = make_hint(ev, scene_key),
+    hint = hint_txt,
+    summary = summary or hint_txt,
   }
   _meta_cache[scene_key] = info
   return info
