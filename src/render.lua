@@ -898,6 +898,16 @@ local function draw_command_bar(g, ctx, extra_hint)
         log2 = rtxt
       end
     end
+  elseif st and type(st.emergent_log) == "table" and #st.emergent_log > 0 then
+    if not (ctx and ctx.portrait_warn) then
+      local ev = st.emergent_log[#st.emergent_log]
+      if type(ev) == "table" and ev.line then
+        local etxt = string.format("[%s] %s", tostring(ev.general_name or ev.general_id or "?"), tostring(ev.line))
+        if etxt ~= log1 then
+          log2 = etxt
+        end
+      end
+    end
   end
 
   local mcol = (ctx and ctx.msg_kind == "err") and COL_ENEMY
@@ -1742,9 +1752,13 @@ local function draw_relations_view(self, g, ctx, cur)
     local gen = gens[i]
     local p = pos[i]
     local is_sel = (i == sel)
-    g.fill_circle(p.x, p.y, is_sel and 16 or 13, is_sel and "#2a3548" or COL_PANEL_ALT)
-    g.circle(p.x, p.y, is_sel and 17 or 13, is_sel and COL_GOLD or COL_BORDER_HI)
-    g.text(p.x - 16, p.y - 7, u8sub(gen.name or "?", 2), is_sel and COL_GOLD or COL_TEXT)
+    local is_dead = (gen.alive == false)
+    local fill_c = is_sel and "#2a3548" or (is_dead and "#14181f" or COL_PANEL_ALT)
+    local ring_c = is_sel and COL_GOLD or (is_dead and COL_BORDER or COL_BORDER_HI)
+    local text_c = is_sel and COL_GOLD or (is_dead and COL_MUTED or COL_TEXT)
+    g.fill_circle(p.x, p.y, is_sel and 16 or 13, fill_c)
+    g.circle(p.x, p.y, is_sel and 17 or 13, ring_c)
+    g.text(p.x - 16, p.y - 7, u8sub(gen.name or "?", 2), text_c)
   end
 
   -- Legend at bottom of graph panel
@@ -1760,7 +1774,14 @@ local function draw_relations_view(self, g, ctx, cur)
 
   local active = (sel > 0) and gens[sel] or nil
   if active then
-    g.text(px + 12, py + 10, u8sub(active.name or "?", 6), COL_GOLD)
+    local name_lbl = u8sub(active.name or "?", 5)
+    if active.age then
+      name_lbl = name_lbl .. string.format(" (%d세)", math.floor(tonumber(active.age) or 0))
+    end
+    if active.alive == false then
+      name_lbl = name_lbl .. " ·" .. ((tonumber(active.age) or 0) >= 72 and "사망" or "은퇴")
+    end
+    g.text(px + 12, py + 10, u8sub(name_lbl, 14), active.alive == false and COL_MUTED or COL_GOLD)
     g.line(px + 8, py + 32, px + pw - 8, py + 32, COL_BORDER)
     local tr = active.traits or {}
     local ty = py + 42
@@ -1826,8 +1847,13 @@ local function draw_bio_view(self, g, ctx, cur)
 
   -- Header
   local fac = get_faction(st, active.faction_id)
-  g.text(x + 18, y + 12, string.format("인물 전기  ·  %s (%d/%d)", u8sub(active.name or "?", 6), sel, n), COL_GOLD)
-  g.text(x + w - 160, y + 12, u8sub(fac and fac.name or "재야", 6), FACTION_COLORS[active.faction_id] or COL_MUTED)
+  local life_tag = ""
+  if active.age then
+    local st_lbl = (active.alive == false) and (((tonumber(active.age) or 0) >= 72) and "사망" or "은퇴") or "생존"
+    life_tag = string.format("  %d세·%s", math.floor(tonumber(active.age) or 0), st_lbl)
+  end
+  g.text(x + 18, y + 12, string.format("인물 전기 · %s%s (%d/%d)", u8sub(active.name or "?", 6), life_tag, sel, n), COL_GOLD)
+  g.text(x + w - 120, y + 12, u8sub(fac and fac.name or "재야", 6), FACTION_COLORS[active.faction_id] or COL_MUTED)
   g.line(x + 10, y + 36, x + w - 10, y + 36, COL_BORDER)
 
   -- Left column: 128x128 portrait + core stats
@@ -1836,9 +1862,17 @@ local function draw_bio_view(self, g, ctx, cur)
   g.text(x + 20, y + 210, string.format("무:%2d  지:%2d  정:%2d", gs.war or 0, gs.int or 0, gs.pol or 0), COL_TEXT)
   g.text(x + 20, y + 230, string.format("통:%2d  매:%2d  충:%2d", gs.ldr or 0, gs.cha or 0, active.loyalty or 0), COL_MUTED)
 
-  -- Right column: personality summary + 6-axis trait bars
+  -- Right column: lifecycle bio summary + personality summary + 6-axis trait bars
   local rx = x + 178
-  g.text(rx, y + 48, u8sub(trait_summary_sentence(active), 30), COL_GOLD)
+  local bio_line = trait_summary_sentence(active)
+  local oklc, lc = pcall(require, "engine.lifecycle")
+  if oklc and type(lc) == "table" and type(lc.bio_summary) == "function" then
+    local okb, btxt = pcall(lc.bio_summary, active)
+    if okb and type(btxt) == "string" and btxt ~= "" then
+      bio_line = btxt
+    end
+  end
+  g.text(rx, y + 48, u8sub(bio_line, 34), COL_GOLD)
   local tr = active.traits or {}
   local ty = y + 74
   for i, ax in ipairs(TRAIT_AXES) do
@@ -1871,11 +1905,20 @@ local function draw_bio_view(self, g, ctx, cur)
     end
   end
 
-  -- Recent logs / deeds matching officer name
+  -- Recent emergent lines & logs / deeds matching officer
   g.line(x + 16, y + 256, x + w - 16, y + 256, COL_BORDER)
-  g.text(x + 20, y + 264, "최근 행적", COL_GOLD)
+  g.text(x + 20, y + 264, "최근 행적 · 발언", COL_GOLD)
   local deeds = {}
-  if st and type(st.logs) == "table" and active.name and active.name ~= "" then
+  if st and type(st.emergent_log) == "table" and active.id then
+    for i = #st.emergent_log, 1, -1 do
+      local ev = st.emergent_log[i]
+      if type(ev) == "table" and (ev.general_id == active.id or ev.id == active.id) and ev.line then
+        deeds[#deeds + 1] = string.format("[%d.%02d] %s", ev.year or 0, ev.month or 0, tostring(ev.line))
+        if #deeds >= 3 then break end
+      end
+    end
+  end
+  if #deeds < 3 and st and type(st.logs) == "table" and active.name and active.name ~= "" then
     for i = #st.logs, 1, -1 do
       local entry = st.logs[i]
       if type(entry) == "string" and entry:find(active.name, 1, true) then

@@ -1,5 +1,12 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.13 — 2026-12-25 (P11: UI Integration for Lifecycle & Emergent Log)
+- Updated `src/render.lua`:
+  - `draw_bio_view`: displays officer age & status (`생존`/`은퇴`/`사망`), `engine.lifecycle.bio_summary(gen)` summary line, and up to 3 most recent `st.emergent_log` entries matching the officer (with UTF-8 safe `u8sub` truncation).
+  - `draw_relations_view`: shows officer age next to name (e.g. `유비 (29세)`), tags dead/retired officers (`사망`/`은퇴`), and dims graph nodes when `alive == false`.
+  - `draw_command_bar` (map view): shows the latest `st.emergent_log` entry cleanly on the existing `log2` line without overlapping map tiles, city badges, or `M.BUTTONS`.
+- Added `tests/run_p11_ui.lua` (`9 passed, 0 failed`); all 15 test suites green (`7,382+` checks, 0 failed).
+
 ## v0.122.12 — 2026-12-25 (P10: Officer Lifecycle — Age, Lifespan, Retirement & Succession)
 - Added `engine/lifecycle.lua`:
   - `HISTORICAL_LIFE` birth/death years covering all 32 core famous generals (`g001..g032`).
