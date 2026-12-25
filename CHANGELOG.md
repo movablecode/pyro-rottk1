@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.148 — 2026-12-25 (S65 AI Balance Fix + P195: `1,688 / 1,406 / 1,696` — `1,400+` Novel Events!)
+- **S65 Dominant AI Balance Fix (`9b753b2`)**:
+  - Sped dominant AI (`>= 10` cities) `stab=0` break and imperial claim progression (`run_p47_balance_bugs` back to green).
+- **P195 Content Expansion (`total_texts = 28,242`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,678 → **1,688** unique pairs (+10, `run_p15_encounters`: **3,415 passed**).
+  - `data/novel_events.lua`: 1,398 → **1,406** scenes (+8, milestone: **1,400+**, `run_p3_novel`: **13,634 passed**).
+  - `data/dialogues.lua`: 1,686 → **1,696** dialogues (+10, `run_p2_dialogue`: **15,789 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 40**.
+- **Full Suite Verification (`125/125` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.147 — 2026-12-25 (P193: `1,678 / 1,398 / 1,686` — `28k+` Texts & All `129/129 ≥ 40`)
 - **P193 Content Expansion (`total_texts = 28,080`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,668 → **1,678** unique pairs (+10, `run_p15_encounters`: **3,395 passed**).
