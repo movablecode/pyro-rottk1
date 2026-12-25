@@ -96,6 +96,14 @@ function M.loads(text)
   if type(st.officer_relations) ~= "table" then st.officer_relations = {} end
   if type(st.active_plots) ~= "table" then st.active_plots = {} end
   if type(st.logs) ~= "table" then st.logs = {} end
+  -- P33: Backward-compatible defaults for st.stats (captures & player_captures)
+  if type(st.stats) ~= "table" then st.stats = {} end
+  if type(st.stats.battles) ~= "number" or st.stats.battles ~= st.stats.battles then st.stats.battles = 0 end
+  if type(st.stats.captures) ~= "number" or st.stats.captures ~= st.stats.captures then st.stats.captures = 0 end
+  if type(st.stats.player_captures) ~= "number" or st.stats.player_captures ~= st.stats.player_captures then
+    st.stats.player_captures = 0
+  end
+  if type(st.stats.losses) ~= "number" or st.stats.losses ~= st.stats.losses then st.stats.losses = 0 end
 
   -- Re-init optional subsystems safely (preserves all existing values; traits remain read-only)
   local okp, pers = pcall(require, "engine.personality")

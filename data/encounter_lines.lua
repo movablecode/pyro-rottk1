@@ -1152,6 +1152,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("초선", "유비")] = {
+    title = "달빛 아래의 당부",
+    kind = "banquet",
+    lines = {
+      { speaker = "초선", text = "현덕 공의 인덕이 난세의 상처를 아물게 하길 바랍니다." },
+      { speaker = "유비", text = "어지러운 세상에서도 진심을 잊지 않고 나아가겠소." },
+    },
+  },
+  [pair_key("초선", "조조")] = {
+    title = "냉철한 시선과 미소",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "초선", text = "천하의 주인이라 해도 사람의 마음만은 칼로 쥘 수 없습니다." },
+      { speaker = "조조", text = "과연 범상치 않은 담력이로군. 마음에 새겨 두지." },
+    },
+  },
+  [pair_key("여포", "유비")] = {
+    title = "소패의 미묘한 동거",
+    kind = "power_clash",
+    lines = {
+      { speaker = "여포", text = "천하무쌍 여포가 곁에 있으니 누구도 함부로 못 할 것이다!" },
+      { speaker = "유비", text = "신의를 지켜 서로 해치는 일만 없다면 좋겠소." },
+    },
+  },
+  [pair_key("여포", "관우")] = {
+    title = "방천화극과 언월도",
+    kind = "spar",
+    lines = {
+      { speaker = "여포", text = "네 언월도가 날카롭다고 들었으니 어디 한번 부딪혀 보자!" },
+      { speaker = "관우", text = "삼군의 예를 깨는 자에게는 자비가 없다!" },
+    },
+  },
+  [pair_key("여포", "조조")] = {
+    title = "적토마와 패왕",
+    kind = "power_clash",
+    lines = {
+      { speaker = "여포", text = "힘을 쥔 자가 천하의 주인이다! 날 써 볼 용기는 있느냐!" },
+      { speaker = "조조", text = "재주는 아까우나 신의 없는 맹수는 곁에 두지 않는다." },
+    },
+  },
+  [pair_key("원소", "유비")] = {
+    title = "명문과 의형의 만남",
+    kind = "banquet",
+    lines = {
+      { speaker = "원소", text = "현덕의 뜻이 크다면 하북의 기둥으로 삼아 주겠소." },
+      { speaker = "유비", text = "황숙으로서 한실의 명분을 지키고자 할 뿐이오." },
+    },
+  },
+  [pair_key("원술", "손책")] = {
+    title = "옥새의 거래",
+    kind = "power_clash",
+    lines = {
+      { speaker = "원술", text = "그 옥새로 병력 삼천을 빌려주마. 강동을 다 쓸어 보아라!" },
+      { speaker = "손책", text = "빌린 은혜는 강동을 평정해 갚겠소." },
+    },
+  },
+  [pair_key("유표", "조조")] = {
+    title = "형주의 평온과 야망",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유표", text = "형주의 백성은 전란보다 고요한 질서를 원하오." },
+      { speaker = "조조", text = "난세에 고요함을 지키려면 강한 칼이 필요한 법이지." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

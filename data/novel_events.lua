@@ -1732,4 +1732,100 @@ return {
       { label = "질서와 충성을 굳건히 한다", effect = { order = 6, loyalty = 6 } },
     },
   },
+  {
+    id = "nov_caocao_nanyang_retreat",
+    title = "완성 이후의 결속",
+    min_year = 197, max_year = 200,
+    required_generals = { "조조", "전위" },
+    speaker = "조조",
+    listener = "전위",
+    lines = {
+      { speaker = "조조", text = "기습을 받아도 전위가 성문 앞을 굳건히 막아 주었구나!" },
+      { speaker = "전위", text = "주공께서 무사히 빠져나가셨다면 이 몸은 여한이 없습니다!" },
+    },
+    choices = {
+      { label = "친위대의 사기와 충성을 높인다", effect = { loyalty = 7, defense = 5 } },
+      { label = "병력을 정비해 재반격을 준비한다", effect = { troops = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_sunce_lujiang_oath",
+    title = "여강의 우정",
+    min_year = 194, max_year = 199,
+    required_generals = { "손책", "주유" },
+    speaker = "주유",
+    listener = "손책",
+    lines = {
+      { speaker = "주유", text = "큰 집을 내어 드리고 함께 천하의 지도를 펼치니 마음이 벅찹니다." },
+      { speaker = "손책", text = "공근, 우리 두 사람이 힘을 합치면 강동의 새 시대가 열린다!" },
+    },
+    choices = {
+      { label = "교역과 수군의 기반을 다진다", effect = { gold = 650, troops = 650 } },
+      { label = "민심과 질서를 함께 세운다", effect = { order = 6, food = 500 } },
+    },
+  },
+  {
+    id = "nov_guanyu_xuzhou_guard",
+    title = "하비성의 굳은 뜻",
+    min_year = 199, max_year = 202,
+    required_generals = { "관우", "조조" },
+    speaker = "조조",
+    listener = "관우",
+    lines = {
+      { speaker = "조조", text = "세 가지 조건이라도 기꺼이 받아들이겠소. 부디 내 곁에 머무르시오." },
+      { speaker = "관우", text = "약속을 지키시는 동안 이 관운장 또한 신의로 답하겠습니다." },
+    },
+    choices = {
+      { label = "신의와 예우로 결속을 다진다", effect = { loyalty = 6, order = 5 } },
+      { label = "기병과 보급을 보강한다", effect = { troops = 700, food = 500 } },
+    },
+  },
+  {
+    id = "nov_liubei_hanzhong_victory",
+    title = "한중 대승의 외침",
+    min_year = 218, max_year = 221,
+    required_generals = { "유비", "황충" },
+    speaker = "유비",
+    listener = "황충",
+    lines = {
+      { speaker = "유비", text = "정군산의 승전보로 한중이 마침내 우리 손에 들어왔소!" },
+      { speaker = "황충", text = "백발의 노장이 아직 제 몫을 다했으니 더 바랄 게 없소이다!" },
+    },
+    choices = {
+      { label = "전승 기념으로 사기를 드높인다", effect = { troops = 850, loyalty = 6 } },
+      { label = "한중 방어선과 군량을 다진다", effect = { defense = 8, food = 600 } },
+    },
+  },
+  {
+    id = "nov_sima_xincheng_raid",
+    title = "신성 기습의 속도",
+    min_year = 226, max_year = 229,
+    required_generals = { "사마의", "장합" },
+    speaker = "사마의",
+    listener = "장합",
+    lines = {
+      { speaker = "사마의", text = "반란군이 방심하는 사이에 여드레 만에 신성 앞까지 주파한다!" },
+      { speaker = "장합", text = "태위의 번개 같은 기동 덕분에 큰 화근을 조기에 잠재웠습니다!" },
+    },
+    choices = {
+      { label = "질서와 치안을 신속히 회복한다", effect = { order = 7, gold = 500 } },
+      { label = "정예 기병대를 확충한다", effect = { troops = 800, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_luxun_wu_diplomacy",
+    title = "동오의 평형 외교",
+    min_year = 222, max_year = 232,
+    required_generals = { "육손", "손권" },
+    speaker = "육손",
+    listener = "손권",
+    lines = {
+      { speaker = "육손", text = "북쪽과 서쪽의 힘을 고르게 견제할 때 강동은 흔들리지 않습니다." },
+      { speaker = "손권", text = "자네의 냉철한 균형 감각이 바로 오나라의 기둥이오." },
+    },
+    choices = {
+      { label = "외교와 교역으로 국력을 키운다", effect = { gold = 700, relation = 18 } },
+      { label = "방어 요새와 민생을 굳힌다", effect = { defense = 7, food = 600 } },
+    },
+  },
 }

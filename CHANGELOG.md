@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.35 — 2026-12-25 (P33: 40-Turn Full Regression, `player_captures` Persistence & Narrative 148/114/168)
+- Hardened `engine/save.lua` with backward-compatible defaults and NaN guards for `st.stats` (`battles`, `captures`, `player_captures`, `losses`).
+- Added `tests/run_p33_full_regression.lua` (`30 passed, 0 failed`): 40-turn live campaign on `s190` (`110` battles, `44` captures, `6` alive) with save/load round-trips at turns 20 & 40, bounded queues/logs, zero NaN/inf, and 100% read-only trait immutability.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 140 → **148** iconic pairs.
+  - `data/novel_events.lua`: 108 → **114** scenes (`run_p3_novel`: **1,047 passed**).
+  - `data/dialogues.lua`: 160 → **168** dialogues (`run_p2_dialogue`: **1,353 passed**).
+- All **39 test suites green** (`11,765+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.34 — 2026-12-25 (P32: `captures` Stats Bug Fix, 25-Turn Audit & Narrative 140/108/160)
 - Fixed `st.stats.captures` bug in `engine/battle.lua`: previously only incremented for player captures while `battles` counted all battles (AI + player). Now increments `captures` for every captured city and tracks player-only captures in `player_captures`.
   - 25-turn capture pacing: `s184` `27/70` (`4` alive), `s190` `25/57` (`6` alive), `s208` `26/62` (`5` alive).
