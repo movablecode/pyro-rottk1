@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.32 — 2026-12-25 (P30: AI Faction Tendencies, 10-Turn Balance Audit & Narrative 124/96/144)
+- Upgraded AI decision-making in `engine/ai_policy.lua` and `engine/ai.lua` with bounded `faction_tendency(st, fid)` reading `foreign_policy.profile` (`aggression`), `imperial.get_legitimacy`, and `ideas.modifiers` (`atk_mult`) to adjust attack ratio thresholds (`ratio_delta`), `attack_mult`, and `domestic_mult` (strictly read-only traits).
+- Added `tests/run_p30_ai_balance.lua` (`18 passed, 0 failed`): leader/legitimacy/idea differentiation + 10-turn balance audit across `s184`/`s190`/`s208`.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 116 → **124** iconic pairs.
+  - `data/novel_events.lua`: 90 → **96** scenes.
+  - `data/dialogues.lua`: 136 → **144** dialogues.
+- All **36 test suites green** (`11,298+` checks, 0 failed).
+
 ## v0.122.31 — 2026-12-25 (P29: Closed Imperial Legitimacy Loop, 5-Year Audit & Narrative 116/90/136)
 - Closed imperial legitimacy loop without double-counting (strictly read-only traits):
   - `engine/diplomacy.lua`: fallback branch calls `imperial.diplomacy_mod(st, a)` only when `foreign_policy` is unavailable (`not fp_used`).

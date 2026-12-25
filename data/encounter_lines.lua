@@ -957,6 +957,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("조운", "주태")] = {
+    title = "묵묵한 방패들",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "주군을 지키는 일에는 말수가 필요 없는 법이지." },
+      { speaker = "주태", text = "깊은 뜻이 서로 통하는 것 같구려." },
+    },
+  },
+  [pair_key("마초", "장료")] = {
+    title = "기병의 자존심",
+    kind = "spar",
+    lines = {
+      { speaker = "마초", text = "서량의 철기와 중원의 정예, 어디 겨루어 봅시다!" },
+      { speaker = "장료", text = "창끝이 날카롭군! 좋은 승부가 되겠소." },
+    },
+  },
+  [pair_key("마초", "조운")] = {
+    title = "서량과 상산",
+    kind = "banquet",
+    lines = {
+      { speaker = "마초", text = "함께 선봉에 서면 어떤 대군도 두렵지 않소!" },
+      { speaker = "조운", text = "맹기 장군의 기백이 삼군의 사기를 끌어올립니다." },
+    },
+  },
+  [pair_key("황충", "하후돈")] = {
+    title = "노장들의 교감",
+    kind = "spar",
+    lines = {
+      { speaker = "황충", text = "한 눈을 잃고도 흔들림 없으니 실로 대단하오." },
+      { speaker = "하후돈", text = "백발에도 시위를 당기는 기백을 존경하오." },
+    },
+  },
+  [pair_key("황충", "서황")] = {
+    title = "백발과 철갑",
+    kind = "spar",
+    lines = {
+      { speaker = "황충", text = "진형이 틈 하나 없이 단단하구려." },
+      { speaker = "서황", text = "노장군의 활솜씨를 감히 얕볼 수 없소." },
+    },
+  },
+  [pair_key("위연", "장료")] = {
+    title = "선봉의 호적수",
+    kind = "spar",
+    lines = {
+      { speaker = "위연", text = "한중의 문장이 합비의 맹장과 한판 겨루어 보고 싶소!" },
+      { speaker = "장료", text = "기백이 대단하군! 어디 한 번 받아 보아라." },
+    },
+  },
+  [pair_key("위연", "감녕")] = {
+    title = "거친 기질의 공명",
+    kind = "banquet",
+    lines = {
+      { speaker = "위연", text = "사내라면 먼저 칼을 뽑아 길을 여는 게 제맛이지!" },
+      { speaker = "감녕", text = "크하하, 나랑 죽이 아주 잘 맞는구려!" },
+    },
+  },
+  [pair_key("방통", "곽가")] = {
+    title = "두 기인의 문답",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "방통", text = "기책은 빠를수록 빛나지만 퇴로 또한 잊어선 안 됩니다." },
+      { speaker = "곽가", text = "병력이 아니라 결단의 속도가 천하를 가릅니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

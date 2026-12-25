@@ -1444,4 +1444,100 @@ return {
       { label = "결사대를 정비해 사기를 높인다", effect = { troops = 700, loyalty = 5 } },
     },
   },
+  {
+    id = "nov_sunce_jade_seal",
+    title = "옥새와 강동 웅비",
+    min_year = 193, max_year = 198,
+    required_generals = { "손책", "주유" },
+    speaker = "손책",
+    listener = "주유",
+    lines = {
+      { speaker = "손책", text = "옥새를 담보로 병력을 빌렸으니 이제 강동으로 건너가 큰 뜻을 펴리라!" },
+      { speaker = "주유", text = "공근이 함께하는 한 장강 남쪽의 모든 성이 우리 손에 들 것입니다." },
+    },
+    choices = {
+      { label = "병력을 모아 강동을 평정한다", effect = { troops = 800, loyalty = 5 } },
+      { label = "교역로를 정비해 자금을 채운다", effect = { gold = 600, order = 4 } },
+    },
+  },
+  {
+    id = "nov_guanyu_yanliang_wenchou",
+    title = "연진의 위명",
+    min_year = 199, max_year = 202,
+    required_generals = { "관우", "장료" },
+    speaker = "장료",
+    listener = "관우",
+    lines = {
+      { speaker = "장료", text = "하북의 두 명장이 연달아 무너지니 조조군 전체의 사기가 하늘을 찌릅니다!" },
+      { speaker = "관우", text = "형님의 소식을 확인하는 날까지만 은혜를 갚는 중이오." },
+    },
+    choices = {
+      { label = "기세를 몰아 북방을 압박한다", effect = { troops = 800, gold = 500 } },
+      { label = "진영의 기강과 예우를 다진다", effect = { loyalty = 6, order = 5 } },
+    },
+  },
+  {
+    id = "nov_liubei_xinye_fire",
+    title = "박망파의 첫 불길",
+    min_year = 202, max_year = 208,
+    required_generals = { "제갈량", "조운" },
+    speaker = "제갈량",
+    listener = "조운",
+    lines = {
+      { speaker = "제갈량", text = "자룡은 거짓으로 물러나 하후돈을 좁은 숲길로 끌어들여 주십시오." },
+      { speaker = "조운", text = "신임 군사의 첫 계책, 한 치의 오차도 없이 수행하겠습니다!" },
+    },
+    choices = {
+      { label = "화공 기습으로 전과를 거둔다", effect = { troops = 700, gold = 500 } },
+      { label = "신야 백성을 안전히 보호한다", effect = { order = 6, food = 600 } },
+    },
+  },
+  {
+    id = "nov_caocao_qingzhou_corps",
+    title = "청주병의 편입",
+    min_year = 192, max_year = 196,
+    required_generals = { "조조", "하후돈" },
+    speaker = "조조",
+    listener = "하후돈",
+    lines = {
+      { speaker = "조조", text = "항복한 황건의 정예 삼십만 중에서 굳센 자들을 골라 청주병으로 삼겠다!" },
+      { speaker = "하후돈", text = "군율을 엄격히 세우면 천하에 드문 정예군이 될 것입니다." },
+    },
+    choices = {
+      { label = "병력을 대대적으로 확충한다", effect = { troops = 1000, loyalty = 3 } },
+      { label = "둔전에 배치해 군량을 늘린다", effect = { food = 800, order = 4 } },
+    },
+  },
+  {
+    id = "nov_zhouyu_nan_jun",
+    title = "남군 공방전",
+    min_year = 208, max_year = 211,
+    required_generals = { "주유", "조인" },
+    speaker = "주유",
+    listener = "조인",
+    lines = {
+      { speaker = "주유", text = "적벽의 여세를 몰아 남군마저 손에 넣으면 형주는 강동의 것이다!" },
+      { speaker = "조인", text = "조조가 맡긴 남군이다. 화살이 빗발쳐도 문은 열지 않겠다!" },
+    },
+    choices = {
+      { label = "포위 공격으로 성문을 압박한다", effect = { troops = 800, defense = 5 } },
+      { label = "장기전 보급을 먼저 굳힌다", effect = { food = 600, order = 5 } },
+    },
+  },
+  {
+    id = "nov_zhuge_bai_di_legacy",
+    title = "영안궁의 밤",
+    min_year = 222, max_year = 224,
+    required_generals = { "유비", "제갈량" },
+    speaker = "유비",
+    listener = "제갈량",
+    lines = {
+      { speaker = "유비", text = "오랜 풍상을 함께한 벗이여, 부디 촉한의 불씨를 지켜 주시오." },
+      { speaker = "제갈량", text = "신은 죽을 때까지 오직 이 나라의 대업만 생각하겠습니다." },
+    },
+    choices = {
+      { label = "국정을 안정시키고 민심을 다진다", effect = { order = 7, loyalty = 6 } },
+      { label = "북방 수비와 군량을 다진다", effect = { defense = 7, food = 600 } },
+    },
+  },
 }

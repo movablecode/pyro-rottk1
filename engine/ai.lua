@@ -27,6 +27,9 @@ function M.evaluate_city(st, city_id)
 
   local candidates = {}
   local okd, dip = pcall(require, "engine.diplomacy")
+  local tend = policy.faction_tendency and policy.faction_tendency(st, city.faction_id) or nil
+  local atk_tend_mult = (tend and tend.attack_mult) or 1.0
+  local eco_mult = policy.economy_mult(st, city.faction_id)
 
   -- Attack candidates (neighbor enemy cities)
   local avail = city.troops - 500
@@ -48,7 +51,7 @@ function M.evaluate_city(st, city_id)
           if not policy.wants_attack(st, city.faction_id, city, nb) then
             base = base * 0.35
           end
-          base = base * policy.profile(st).aggression
+          base = base * policy.profile(st).aggression * atk_tend_mult
           -- M28: prefer attacking factions that threaten our allies
           local at = policy.ally_targets and policy.ally_targets(st, city.faction_id) or {}
           if at[nb.faction_id] then base = base * 1.15 end
@@ -95,14 +98,14 @@ function M.evaluate_city(st, city_id)
     candidates[#candidates + 1] = {
       kind = "develop",
       city_id = city.id,
-      score = (22 + (100 - city.dev) * 0.45 + surplus) * policy.economy_mult(st) + noise(st),
+      score = (22 + (100 - city.dev) * 0.45 + surplus) * eco_mult + noise(st),
     }
   end
   if city.gold >= commands.COSTS.commerce.gold and city.commerce < 100 then
     candidates[#candidates + 1] = {
       kind = "commerce",
       city_id = city.id,
-      score = (24 + (100 - city.commerce) * 0.45) * policy.economy_mult(st) + noise(st),
+      score = (24 + (100 - city.commerce) * 0.45) * eco_mult + noise(st),
     }
   end
   if city.gold >= commands.COSTS.agri.gold and city.agri < 100 then
@@ -110,7 +113,7 @@ function M.evaluate_city(st, city_id)
     candidates[#candidates + 1] = {
       kind = "agri",
       city_id = city.id,
-      score = (20 + (100 - city.agri) * 0.40 + food_pressure) * policy.economy_mult(st) + noise(st),
+      score = (20 + (100 - city.agri) * 0.40 + food_pressure) * eco_mult + noise(st),
     }
   end
 

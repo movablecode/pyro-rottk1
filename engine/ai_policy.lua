@@ -134,24 +134,94 @@ function M.ally_targets(st, faction_id)
   return targets
 end
 
+local function clamp(v, lo, hi)
+  if v < lo then return lo end
+  if v > hi then return hi end
+  return v
+end
+
+-- P30: Faction tendency derived from read-only leader foreign_policy, imperial legitimacy, and ideas.
+-- Bounded adjustments so no faction suicides or freezes completely.
+function M.faction_tendency(st, faction_id)
+  local agg_score = 50
+  local leg = 50
+  local atk_mult = 0
+
+  if st and faction_id then
+    local okfp, fp = pcall(require, "engine.foreign_policy")
+    if okfp and type(fp) == "table" and type(fp.profile) == "function" then
+      local okp, prof = pcall(fp.profile, st, faction_id)
+      if okp and type(prof) == "table" and type(prof.aggression) == "number" and prof.aggression == prof.aggression then
+        agg_score = clamp(prof.aggression, 0, 100)
+      end
+    end
+
+    local okimp, imp = pcall(require, "engine.imperial")
+    if okimp and type(imp) == "table" and type(imp.get_legitimacy) == "function" then
+      local okl, v = pcall(imp.get_legitimacy, st, faction_id)
+      if okl and type(v) == "number" and v == v then
+        leg = clamp(v, 0, 100)
+      end
+    end
+
+    local okid, ideas = pcall(require, "engine.ideas")
+    if okid and type(ideas) == "table" and type(ideas.modifiers) == "function" then
+      local oki, im = pcall(ideas.modifiers, st, faction_id)
+      if oki and type(im) == "table" and type(im.atk_mult) == "number" and im.atk_mult == im.atk_mult then
+        atk_mult = clamp(im.atk_mult, 0, 0.5)
+      end
+    end
+  end
+
+  local ratio_delta = -((agg_score - 50) / 50) * 0.14
+    - ((leg - 50) / 50) * 0.08
+    - atk_mult * 0.60
+  ratio_delta = clamp(ratio_delta, -0.22, 0.22)
+
+  local attack_mult = 1.0
+    + ((agg_score - 50) / 50) * 0.12
+    + ((leg - 50) / 50) * 0.08
+    + atk_mult * 0.50
+  attack_mult = clamp(attack_mult, 0.80, 1.25)
+
+  local domestic_mult = 1.0 + ((50 - leg) / 50) * 0.18
+  domestic_mult = clamp(domestic_mult, 0.85, 1.25)
+
+  return {
+    aggression = agg_score,
+    legitimacy = leg,
+    atk_mult = atk_mult,
+    ratio_delta = ratio_delta,
+    attack_mult = attack_mult,
+    domestic_mult = domestic_mult,
+  }
+end
+
 -- Defensive posture: a threatened city keeps a higher garrison (no attack).
 function M.wants_attack(st, faction_id, city, target)
   local prof = M.profile(st)
+  local tend = M.faction_tendency(st, faction_id)
   local threat = M.threat_of(st, faction_id)
   if threat > 1.6 then
     local ratio = city.troops / math.max(1, target.troops)
     if ratio < 1.8 then return false end
   end
-  -- M16/M17: keep a reserve and require a difficulty-dependent edge
+  -- M16/M17: keep a reserve and require a difficulty-dependent edge (adjusted by P30 tendency)
   if city.troops < (prof.min_troops or 4000) then return false end
   local ratio = city.troops / math.max(1, target.troops)
-  if ratio < (prof.attack_ratio or 1.25) then return false end
+  local need_ratio = clamp((prof.attack_ratio or 1.25) + tend.ratio_delta, 0.85, 2.00)
+  if ratio < need_ratio then return false end
   return true
 end
 
 -- Economy focus multiplier applied to domestic action scores.
-function M.economy_mult(st)
-  return M.profile(st).economy
+function M.economy_mult(st, faction_id)
+  local base = M.profile(st).economy
+  if faction_id then
+    local tend = M.faction_tendency(st, faction_id)
+    return base * tend.domestic_mult
+  end
+  return base
 end
 
 return M
