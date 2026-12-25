@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.56 — 2026-12-25 (P54: 60th Test Suite & 400 Dialogues Milestone — Unified Grand Campaign Audit)
+- Added `tests/run_p54_grand_campaign.lua` (**60th test suite milestone**, `29 passed, 0 failed`): unified 60-turn campaign audit on `s190` and `s208` with mid-campaign T30 save/load round-trip.
+  - `s190` (60t): `battles=191 captures=73 allyT=43 truceT=162 avg_loy=77.2 (dev=88.2/amb=65.5) max_stab=1 ideas=32 emperor=wei enc=40 emg=60 rice=8..12`.
+  - `s208` (42t): `battles=91 captures=39 allyT=15 truceT=78 avg_loy=75.7 (dev=85.4/amb=69.1) max_stab=1 ideas=24 emperor=wei enc=32 emg=60 rice=8..12`.
+- Updated `README.md` with **60** test suites and **400** character dialogues milestone.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 368 → **384** iconic pairs (`run_p15_encounters`: **807 passed**).
+  - `data/novel_events.lua`: 268 → **280** scenes (`run_p3_novel`: **2,541 passed**).
+  - `data/dialogues.lua`: 384 → **400** dialogues — **400 dialogues milestone** (`run_p2_dialogue`: **3,209 passed**).
+- All **60 test suites green** (`16,010+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.55 — 2026-12-25 (P53: AI-to-AI Alliance Fix, Plots Lifecycle Audit & Narrative 368/268/384)
 - **Gameplay/Bug Fix (`engine/diplomacy.lua`)**: Added gentle AI-to-AI goodwill & alliance formation inside `M.tick(st)` for living non-player factions (truced `rel >= 10` drifts `+3` at 25%/mo; `rel >= 40` proposes alliance at 18%/mo, keeping existing `40`/`45` thresholds intact).
   - `s190` `ally_turns`: `0` → **`87`**; `s208` `ally_turns`: `0` → **`2`** (previously `0` permanently because nothing proposed AI-to-AI alliances).

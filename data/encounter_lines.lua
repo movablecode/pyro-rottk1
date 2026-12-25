@@ -2997,6 +2997,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("마등", "조조")] = {
+    title = "서량과 중원",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "마등", text = "한실의 뜻이 살아 있는 한 서량의 말발굽은 멈추지 않소!" },
+      { speaker = "조조", text = "기백은 귀하나 대세를 읽는 눈도 함께 키우시오." },
+    },
+  },
+  [pair_key("마등", "유비")] = {
+    title = "의리의 두 영웅",
+    kind = "banquet",
+    lines = {
+      { speaker = "마등", text = "한실의 후예와 뜻을 함께하니 가슴이 뜨겁소!" },
+      { speaker = "유비", text = "서량의 맹장께서 함께해 주시니 천군만마를 얻은 듯하오." },
+    },
+  },
+  [pair_key("마등", "관우")] = {
+    title = "서량과 의리의 칼",
+    kind = "banquet",
+    lines = {
+      { speaker = "마등", text = "운장 공의 충의는 서량의 초원에도 널리 퍼져 있소." },
+      { speaker = "관우", text = "한실을 받드는 마음은 동서 어디서나 하나지요." },
+    },
+  },
+  [pair_key("마등", "장비")] = {
+    title = "호쾌한 두 사내",
+    kind = "spar",
+    lines = {
+      { speaker = "마등", text = "말발굽 소리만큼이나 시원한 목소리로구나!" },
+      { speaker = "장비", text = "크하하! 서량 술 한 사발 같이 기울여 봅시다!" },
+    },
+  },
+  [pair_key("마등", "조운")] = {
+    title = "준마와 백마",
+    kind = "banquet",
+    lines = {
+      { speaker = "마등", text = "자룡의 말솜씨와 창술은 서량에서도 으뜸이라 들었소." },
+      { speaker = "조운", text = "과분한 말씀이십니다. 좋은 말과 뜻을 함께 나누겠습니다." },
+    },
+  },
+  [pair_key("마등", "손권")] = {
+    title = "먼 땅의 연대",
+    kind = "banquet",
+    lines = {
+      { speaker = "마등", text = "동쪽과 서쪽이 뜻을 모으면 난세도 머지않아 끝날 것이오." },
+      { speaker = "손권", text = "강동 또한 한실의 평온을 바라는 마음은 같소." },
+    },
+  },
+  [pair_key("마등", "제갈량")] = {
+    title = "서량 원정의 안목",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "마등", text = "서량의 기병이 중원을 흔들 날이 오지 않겠소?" },
+      { speaker = "제갈량", text = "지형과 보급을 함께 준비할 때 비로소 큰 승부가 열립니다." },
+    },
+  },
+  [pair_key("동탁", "유비")] = {
+    title = "거친 권력과 인덕",
+    kind = "power_clash",
+    lines = {
+      { speaker = "동탁", text = "돗자리 짜던 놈이 감히 내 조정 앞에서 고개를 드느냐!" },
+      { speaker = "유비", text = "천하의 주인은 백성이지, 폭력이 아니오." },
+    },
+  },
+  [pair_key("동탁", "관우")] = {
+    title = "폭정과 언월도",
+    kind = "power_clash",
+    lines = {
+      { speaker = "동탁", text = "내 앞에 무릎 꿇는다면 높은 벼슬을 주마!" },
+      { speaker = "관우", text = "그 더러운 손으로 한실의 옥좌를 건드리지 마라!" },
+    },
+  },
+  [pair_key("동탁", "장비")] = {
+    title = "폭군과 호통",
+    kind = "power_clash",
+    lines = {
+      { speaker = "동탁", text = "건방진 놈을 당장 끌어내라!" },
+      { speaker = "장비", text = "네놈 목부터 베어 낙양 백성의 한을 풀어 주마!" },
+    },
+  },
+  [pair_key("동탁", "제갈량")] = {
+    title = "힘과 도리",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "동탁", text = "힘이 곧 법인데 무슨 도리를 떠드는 것이냐!" },
+      { speaker = "제갈량", text = "두려움으로 세운 제국은 모래성처럼 무너지는 법입니다." },
+    },
+  },
+  [pair_key("동탁", "손권")] = {
+    title = "오만과 절제",
+    kind = "power_clash",
+    lines = {
+      { speaker = "동탁", text = "강동의 작은 호랑이가 내 위세를 감히 알겠느냐!" },
+      { speaker = "손권", text = "오만은 가장 먼저 제 발등을 찍는 법이오." },
+    },
+  },
+  [pair_key("동탁", "주유")] = {
+    title = "폭풍과 불꽃",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "동탁", text = "네놈의 작은 거문고 소리가 내 철기 함성을 덮을 수 있겠느냐!" },
+      { speaker = "주유", text = "백성의 원성이 쌓인 불길은 누구도 끌 수 없습니다." },
+    },
+  },
+  [pair_key("맹획", "제갈량")] = {
+    title = "일곱 번의 깨달음",
+    kind = "banquet",
+    lines = {
+      { speaker = "맹획", text = "승상의 큰 마음 앞에 남방의 모든 부족이 머리를 숙이오!" },
+      { speaker = "제갈량", text = "힘으로 누르기보다 마음을 나누어야 평화가 오래갑니다." },
+    },
+  },
+  [pair_key("맹획", "유비")] = {
+    title = "남방과 촉의 화해",
+    kind = "banquet",
+    lines = {
+      { speaker = "맹획", text = "인덕 있는 군주라면 남방의 사내들도 목숨을 바쳐 따르지!" },
+      { speaker = "유비", text = "서로의 풍습을 존중하며 긴 평화를 지켜 갑시다." },
+    },
+  },
+  [pair_key("맹획", "장비")] = {
+    title = "야성과 호방함",
+    kind = "spar",
+    lines = {
+      { speaker = "맹획", text = "사내다운 기백이로군! 힘겨루기 한판 해 보자꾸나!" },
+      { speaker = "장비", text = "크하하! 남방 사내 배짱이 아주 시원하구나!" },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
