@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.106 — 2026-12-25 (S3: `scene_art.lua` Mapping `137` Keys)
+- **Scene Art Mapping (S3)**:
+  - `data/scene_art.lua` expanded to **137** mapped novel events (`7a142d7`).
+  - `tests/run_s1_scene_art.lua`: **290 passed, 0 failed (`mapped=137`)**.
+- **Release**: Tagged `v0.122.106` with `dist/rottk-1-0.122.106.tar.gz`. Full suite `104/104` green.
+
 ## v0.122.105 — 2026-12-25 (P110: `1,268 / 1,070 / 1,276` & Scene Art Assets)
 - **P110 Content Expansion (`total_texts = 21,427`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,258 → **1,268** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,575 passed**).
