@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.117 — 2026-12-25 (S12 Scene Captions/Titles + P133 `1,378 / 1,158 / 1,386` — ALL 129/129 `>= 30`!)
+- **Scene Art Polish (S12)**:
+  - Added **100** Korean scene titles, 1px frame border, and caption bar (`0b86cbf`, `run_s12_scene_polish`: **8 passed, 0 failed (`titles=100`)**).
+- **P133 Content Expansion (`total_texts = 23,209`, `min_cov = 30`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,368 → **1,378** unique pairs (+10, `run_p15_encounters`: **2,795 passed**).
+  - `data/novel_events.lua`: 1,150 → **1,158** scenes (+8, `run_p3_novel`: **11,153 passed**).
+  - `data/dialogues.lua`: 1,376 → **1,386** dialogues (+10, `run_p2_dialogue`: **12,669 passed**).
+  - **ALL 129/129 curated officers now `>= 30` entries**, **ALL TOP-10 `>= 111` entries**.
+- **Full Suite Verification (`108/108` suites green, `run_strict`: 0 failures)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.116 — 2026-12-25 (P131: `1,368 / 1,150 / 1,376` — `23,047` Strings & `run_p3_novel` 11,073 Assertions!)
 - **P131 Content Expansion (`total_texts = 23,047`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,358 → **1,368** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,775 passed**).
