@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.150 — 2026-12-25 (P199: `1,708 / 1,422 / 1,716` — `1,700+` Pairs & All `129/129 ≥ 41`!)
+- **P199 Content Expansion (`total_texts = 28,566`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,698 → **1,708** unique pairs (+10, milestone: **1,700+**, `run_p15_encounters`: **3,455 passed**).
+  - `data/novel_events.lua`: 1,414 → **1,422** scenes (+8, `run_p3_novel`: **13,794 passed**).
+  - `data/dialogues.lua`: 1,706 → **1,716** dialogues (+10, `run_p2_dialogue`: **15,989 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 41**.
+- **Full Suite Verification (`126/126` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.149 — 2026-12-25 (S67 AI Guard Test + P197: `1,698 / 1,414 / 1,706` — `1,700+` Dialogues!)
 - **S67 AI Imperial Claim & `stab=0` Regression Guard (`ab2d77c`)**:
   - Added `tests/run_s67_ai_imperial_guard.lua` (**11 passed, 0 failed**) guarding the S65 dominant AI balance fix (multi-seed `s220` + controlled RNG confirming small realms unchanged).
