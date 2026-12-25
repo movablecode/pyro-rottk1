@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.268 — 2026-12-26 (P435: `2,888 / 2,366 / 2,896`)
+- **P435 Content Expansion (`total_texts = 47,682`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 345`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 2,878 → **2,888** unique pairs (+10, `run_p15_encounters`: **5,815 passed**).
+  - `data/novel_events.lua`: 2,358 → **2,366** scenes (+8, `run_p3_novel`: **23,234 passed**).
+  - `data/dialogues.lua`: 2,886 → **2,896** dialogues (+10, `run_p2_dialogue`: **27,789 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 90** (9 remaining at `90`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.268.tar.gz`.
+- **Full Suite Verification (`127/127` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.267 — 2026-12-26 (P433: `2,878 / 2,358 / 2,886` + T2/T3/T4 Map & Stage Polish!)
 - **Map & Tooling Upgrades (T2–T4)**:
   - **T2**: City markers in `src/render.lua` now use each faction's own color (`FACTION_COLORS[c.faction_id] or COL_ENEMY`, player highlight ring).
