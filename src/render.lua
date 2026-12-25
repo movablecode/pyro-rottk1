@@ -1356,7 +1356,40 @@ local function unit_alive(tac, u)
   return (tonumber(u.hp or u.troops) or 0) > 0
 end
 
-local function draw_battle_view(g, ctx, engine)
+-- S7/S29/S31: Shared helper to record scene unlocks & announce 25/50/75/100 milestones once
+local function record_scene_unlock(ctx, scene_key)
+  if not ctx or not scene_key or scene_key == "" then return end
+  if type(ctx.st) == "table" then
+    if type(ctx.st.seen_scenes) ~= "table" then ctx.st.seen_scenes = {} end
+    local was_new = (ctx.st.seen_scenes[scene_key] ~= true)
+    ctx.st.seen_scenes[scene_key] = true
+    if was_new then
+      if type(ctx.st.scene_milestones) ~= "table" then ctx.st.scene_milestones = {} end
+      local cnt = 0
+      for _, v in pairs(ctx.st.seen_scenes) do
+        if v then cnt = cnt + 1 end
+      end
+      for _, m in ipairs({ 25, 50, 75, 100 }) do
+        if cnt >= m and not ctx.st.scene_milestones[m] then
+          ctx.st.scene_milestones[m] = true
+          local notice = (m == 100)
+            and "삽화 도감 100/100 해금! 모든 삽화를 감상했습니다"
+            or string.format("삽화 도감 %d/100 해금!", m)
+          ctx.msg = notice
+          ctx.msg_kind = "ok"
+          if type(ctx.st.logs) == "table" then
+            ctx.st.logs[#ctx.st.logs + 1] = notice
+          end
+        end
+      end
+    end
+  else
+    if type(ctx.seen_scenes) ~= "table" then ctx.seen_scenes = {} end
+    ctx.seen_scenes[scene_key] = true
+  end
+end
+
+local function draw_battle_view(g, ctx, engine, renderer)
   g.clear(COL_BG)
   draw_hud(g, nil, ctx)
 
@@ -1492,6 +1525,40 @@ local function draw_battle_view(g, ctx, engine)
 
   -- Bottom legend / hint strip
   draw_command_bar(g, ctx, "[Tab]부대  [↑↓←→]이동  [Enter]공격  [Space]턴종료  [Esc]후퇴")
+
+  -- S31: Optional post-battle historical debrief illustration overlay (silent fallback if absent)
+  local debrief = (ctx and type(ctx.battle_debrief) == "table" and ctx.battle_debrief)
+    or (b and type(b.result_event) == "table" and b.result_event)
+    or nil
+  if debrief and renderer and type(renderer.load_scene_art) == "function" then
+    local skey = debrief.scene_key
+    if not skey then
+      local ok_sa, sa = pcall(require, "data.scene_art")
+      if ok_sa and type(sa) == "table" and type(sa.lookup) == "function" then
+        skey = sa.lookup(debrief.id or debrief.event_id, debrief.pair_key)
+      end
+    end
+    local handle = skey and renderer:load_scene_art(skey) or nil
+    if handle and type(g.sprite) == "function" then
+      record_scene_unlock(ctx, skey)
+      local ox, oy, ow, oh = 152, 62, 336, 268
+      g.fill(ox, oy, ow, oh, COL_PANEL)
+      g.rect(ox, oy, ow, oh, COL_GOLD)
+      g.rect(ox + 2, oy + 2, ow - 4, oh - 4, COL_BORDER)
+      local ok_sa, sa = pcall(require, "data.scene_art")
+      local title = (ok_sa and type(sa.TITLES) == "table" and sa.TITLES[skey]) or debrief.title or tostring(skey)
+      g.text(ox + 16, oy + 10, "[전후 회고] " .. u8sub(title, 18), COL_GOLD)
+      local sx, sy, sw, sh = ox + 40, oy + 36, 256, 144
+      g.rect(sx - 1, sy - 1, sw + 2, sh + 2, COL_GOLD)
+      pcall(g.sprite, handle, sx, sy)
+      local summary = debrief.summary or debrief.text or ""
+      if summary == "" and ok_sa and type(sa.meta) == "function" then
+        summary = sa.meta(skey).blurb or ""
+      end
+      g.text(ox + 18, sy + sh + 16, u8sub(summary, 28), COL_TEXT)
+      g.text(ox + 18, oy + oh - 22, "[Enter/ESC] 전장 복귀", COL_MUTED)
+    end
+  end
 end
 
 local function draw_help_modal(g)
@@ -1785,37 +1852,7 @@ function M:render_dialogue(g, ctx)
   if scene_key then
     scene_handle = self:load_scene_art(scene_key)
     -- S7/S29: Record seen scene illustration for gallery unlock persistence & milestone notices
-    if ctx then
-      if type(ctx.st) == "table" then
-        if type(ctx.st.seen_scenes) ~= "table" then ctx.st.seen_scenes = {} end
-        local was_new = (ctx.st.seen_scenes[scene_key] ~= true)
-        ctx.st.seen_scenes[scene_key] = true
-        if was_new then
-          if type(ctx.st.scene_milestones) ~= "table" then ctx.st.scene_milestones = {} end
-          local cnt = 0
-          for _, v in pairs(ctx.st.seen_scenes) do
-            if v then cnt = cnt + 1 end
-          end
-          local milestones = { 25, 50, 75, 100 }
-          for _, m in ipairs(milestones) do
-            if cnt >= m and not ctx.st.scene_milestones[m] then
-              ctx.st.scene_milestones[m] = true
-              local notice = (m == 100)
-                and "삽화 도감 100/100 해금! 모든 삽화를 감상했습니다"
-                or string.format("삽화 도감 %d/100 해금!", m)
-              ctx.msg = notice
-              ctx.msg_kind = "ok"
-              if type(ctx.st.logs) == "table" then
-                ctx.st.logs[#ctx.st.logs + 1] = notice
-              end
-            end
-          end
-        end
-      else
-        if type(ctx.seen_scenes) ~= "table" then ctx.seen_scenes = {} end
-        ctx.seen_scenes[scene_key] = true
-      end
-    end
+    record_scene_unlock(ctx, scene_key)
   end
 
   if scene_handle and type(g.sprite) == "function" then
@@ -2742,7 +2779,7 @@ function M:render(ctx)
   end
 
   if mode == "battle" then
-    draw_battle_view(g, ctx, self.engine)
+    draw_battle_view(g, ctx, self.engine, self)
     g.clip()
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(1.0) end
