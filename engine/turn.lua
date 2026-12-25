@@ -131,6 +131,18 @@ function M.end_turn(st)
   if okpol2 and pol2.tick_turn then pol2.tick_turn(st) end
   local okid, ideas = pcall(require, "engine.ideas")
   if okid and ideas.tick_turn then ideas.tick_turn(st) end
+  local okest, est = pcall(require, "engine.estates")
+  if okest and est.tick_turn then est.tick_turn(st) end
+  local okwar, war = pcall(require, "engine.war")
+  if okwar and war.tick_turn then war.tick_turn(st) end
+  local okcoal, coal = pcall(require, "engine.coalition")
+  if okcoal and coal.tick_turn then coal.tick_turn(st) end
+  local okmis, mis = pcall(require, "engine.missions")
+  if okmis and mis.tick_turn then mis.tick_turn(st) end
+  local oksg, sg = pcall(require, "engine.siege")
+  if oksg and sg.tick_turn then sg.tick_turn(st) end
+  local okinst, inst = pcall(require, "engine.institutions")
+  if okinst and inst.tick_turn then inst.tick_turn(st) end
   local okeco, eco = pcall(require, "engine.economy")
   if okeco and eco.tick_turn then eco.tick_turn(st) end
   local okenc, enc = pcall(require, "engine.encounters")

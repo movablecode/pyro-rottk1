@@ -45,6 +45,12 @@ local ok_eq, event_queue = pcall(require, "engine.event_queue")
 local ok_imp, imperial = pcall(require, "engine.imperial")
 local ok_fp, foreign_policy = pcall(require, "engine.foreign_policy")
 local ok_id, ideas = pcall(require, "engine.ideas")
+local ok_est, estates = pcall(require, "engine.estates")
+local ok_war, war = pcall(require, "engine.war")
+local ok_coal, coalition = pcall(require, "engine.coalition")
+local ok_mis, missions = pcall(require, "engine.missions")
+local ok_sg, siege = pcall(require, "engine.siege")
+local ok_inst, institutions = pcall(require, "engine.institutions")
 
 local M = {
   version = "0.1.0",
@@ -93,6 +99,12 @@ local M = {
   imperial = (ok_imp and type(imperial) == "table") and imperial or nil,
   foreign_policy = (ok_fp and type(foreign_policy) == "table") and foreign_policy or nil,
   ideas = (ok_id and type(ideas) == "table") and ideas or nil,
+  estates = (ok_est and type(estates) == "table") and estates or nil,
+  war = (ok_war and type(war) == "table") and war or nil,
+  coalition = (ok_coal and type(coalition) == "table") and coalition or nil,
+  missions = (ok_mis and type(missions) == "table") and missions or nil,
+  siege = (ok_sg and type(siege) == "table") and siege or nil,
+  institutions = (ok_inst and type(institutions) == "table") and institutions or nil,
 }
 
 function M.new(opts)
