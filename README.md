@@ -58,6 +58,14 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 | Attack Select | `←`/`→`/`Tab` · `Enter` · `a`/`A` · `Esc` | Cycle target · Tactical Battle · Auto-resolve · Cancel |
 | Battle | `1..5`/`Tab` · Arrows/`hjkl` · `Enter` · `Space` · `Esc`/`f` | Select unit · Move · Attack · Turn (AI def) · Retreat |
 
+## 콘텐츠 규모
+
+- **조우 페어 (`data/encounter_lines.lua`)**: **1,700+** (**1,708** 고유 페어)
+- **연의 이벤트 (`data/novel_events.lua`)**: **1,400+** (**1,422** 장면)
+- **인물 대사 (`data/dialogues.lua`)**: **1,700+** (**1,716** 대화)
+- **장면 삽화 (`assets/scenes/*.png`)**: **100종** (`256×144`, 64색 인덱스, 총 **340**건 매핑: 소설 `174` · 조우 `100` · 내정 `36` · 창발 `30`)
+- **서사 문자열 총합**: **`28,566`** (`empty = 0`, `bad_utf8 = 0`, `129/129` 명장 전수 `≥ 41`건 커버리지)
+
 ## 장면 삽화
 
 - **100종 픽셀 일러스트 (`assets/scenes/*.png`)**: 삼국지 명장면 **100장**을 `256×144`, 인덱스 컬러(`mode P`), `64색 이하` 팔레트로 수록했습니다(총 약 `2.65 MB`, 평균 `26.5 KB`).
@@ -98,7 +106,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - `assets/tiles/world_tiles.png` — world map pixel tileset
 - `assets/portraits/` — 528 64×64 PNG portraits
 - `assets/scenes/` — 100 256×144 64-color scene art PNGs
-- `tests/` — **126** headless unit, UI, strict mock, invariants, and soak test suites (`126/126` modern suites passed, `0` failed; `28,404` narrative strings)
+- `tests/` — **126** headless unit, UI, strict mock, invariants, and soak test suites (`126/126` modern suites passed, `0` failed; `28,566` narrative strings)
 
 ## Test
 ```bash
