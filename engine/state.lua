@@ -185,6 +185,9 @@ function M.new(opts)
   if okg and gr.init then gr.init(st) end
   local okb, bd = pcall(require, "engine.bonds")
   if okb and bd.init then bd.init(st) end
+  -- P1: 6-axis personality traits init
+  local okp, pers = pcall(require, "engine.personality")
+  if okp and pers.init_traits then pers.init_traits(st) end
 
   local pf = M.get_faction(st, player_faction)
   if sc and sc.name then

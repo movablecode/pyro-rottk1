@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.0 — 2026-12-25 (P1: 6-Axis Personality Traits)
+- Added `data/traits.lua` with 6 personality axes (`ambition`/야심, `loyalty`/충의, `valor`/무용, `cunning`/지략, `benevolence`/인덕, `scheme`/권모, `0..100`): curated profiles for 30+ famous officers and seeded archetype-blended generation for all 528 officers.
+- Added `engine/personality.lua` (`init_traits`, `get`, `adjust`, `dominant`, `tendencies`, `drift_turn`) wired into `engine/state.lua`, `engine/turn.lua`, and `engine/init.lua`.
+- Updated `src/render.lua` to show dominant trait badges in the right info panel and a 6-axis trait mini bar chart in the city/officer detail modal.
+- Added `tests/run_p1_traits.lua` and verified all suites green.
+
 ## v0.121.2 — 2026-12-25 (NEW/LOAD + 6 scenarios + 16-tile KOEI pixel tileset)
 - Added 6 historical scenarios (`data/scenarios.lua`: 184 황건적의 난, 190 동탁의 난, 200 관도대전, 208 적벽대전, 220 삼국정립, 234 오장원) wired into `engine/state.lua` and `engine/init.lua`.
 - Restored save/load via `engine/save.lua` + cross-platform `pyro.fs` adapter (`init.lua`, slots 1–3 + autosave every 5 turns, manual save `[S]`).

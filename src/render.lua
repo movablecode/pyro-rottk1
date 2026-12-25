@@ -731,6 +731,48 @@ local function draw_map_view(self, g, ctx, cur, targets_map, active_target)
   g.rect(mr.x, mr.y, mr.w, mr.h, COL_BORDER)
 end
 
+local TRAIT_AXES = { "ambition", "loyalty", "valor", "cunning", "benevolence", "scheme" }
+local TRAIT_LABELS = {
+  ambition    = "야심",
+  loyalty     = "충의",
+  valor       = "무용",
+  cunning     = "지략",
+  benevolence = "인덕",
+  scheme      = "권모",
+}
+local TRAIT_COLORS = {
+  ambition    = "#f85149",
+  loyalty     = "#56d364",
+  valor       = "#ffd400",
+  cunning     = "#7dd3fc",
+  benevolence = "#56d364",
+  scheme      = "#f85149",
+}
+
+local function dominant_trait(engine, g)
+  if not g then return nil, nil, nil end
+  if engine and engine.personality and type(engine.personality.dominant) == "function" then
+    local ok, axis, label, val = pcall(engine.personality.dominant, g)
+    if ok and axis then
+      local lbl = label or TRAIT_LABELS[axis] or axis
+      return axis, lbl, math.floor(tonumber(val) or 0)
+    end
+  end
+  if type(g.traits) == "table" then
+    local best_axis, best_val = nil, -1
+    for _, ax in ipairs(TRAIT_AXES) do
+      local v = tonumber(g.traits[ax])
+      if v and v > best_val then
+        best_axis, best_val = ax, v
+      end
+    end
+    if best_axis then
+      return best_axis, TRAIT_LABELS[best_axis] or best_axis, math.floor(best_val)
+    end
+  end
+  return nil, nil, nil
+end
+
 local function draw_info_panel(self, g, ctx, cur)
   local pr = M.PANEL_RECT
   g.fill(pr.x, pr.y, pr.w, pr.h, COL_PANEL)
@@ -798,6 +840,15 @@ local function draw_info_panel(self, g, ctx, cur)
     g.text(sx, y, string.format("통%d 매%d 충%d", st_g.ldr or 0, st_g.cha or 0, lead.loyalty or 0), COL_MUTED)
     y = y + 20
     g.text(sx, y, string.format("장수 %d명", #gens), COL_MUTED)
+    local d_axis, d_label, d_val = dominant_trait(self.engine, lead)
+    if d_axis then
+      local tcol = TRAIT_COLORS[d_axis] or COL_GOLD
+      y = y + 20
+      local tag = string.format("[%s%d]", u8sub(d_label or d_axis, 4), d_val or 0)
+      g.fill(sx, y - 1, 78, 17, COL_PANEL_ALT)
+      g.rect(sx, y - 1, 78, 17, tcol)
+      g.text(sx + 6, y, tag, tcol)
+    end
   else
     g.text(sx, y, "배치 장수 없음", COL_MUTED)
   end
@@ -1018,21 +1069,61 @@ local function draw_detail_modal(self, g, ctx, cur)
     cur.dev or 0, cur.commerce or 0, cur.agri or 0, cur.defense or 0), COL_TEXT)
 
   g.line(x + 14, y + 128, x + w - 14, y + 128, COL_BORDER)
-  g.text(x + 18, y + 136, string.format("배치 장수 (%d명)", #gens), COL_GOLD)
+  local gy_head = y + 136
+  local max_show = 8
+  local row_h = 20
 
-  local gy = y + 160
-  local max_show = math.min(#gens, 8)
-  for i = 1, max_show do
+  -- 6-axis personality trait mini bar chart for lead officer (P1)
+  if lead and type(lead.traits) == "table" then
+    local axes = (self.engine and self.engine.personality and self.engine.personality.AXES) or TRAIT_AXES
+    local labels = (self.engine and self.engine.personality and self.engine.personality.LABELS) or TRAIT_LABELS
+    local d_axis, d_label, d_val = dominant_trait(self.engine, lead)
+    local title = "기질 · " .. u8sub(lead.name or "?", 5)
+    if d_axis then
+      title = title .. string.format(" [%s%d]", u8sub(d_label or d_axis, 4), d_val or 0)
+    end
+    g.text(x + 18, y + 134, title, COL_GOLD)
+
+    local col_w = 224
+    local bar_w = 132
+    for i = 1, math.min(#axes, 6) do
+      local ax = axes[i]
+      local val = math.max(0, math.min(100, math.floor(tonumber(lead.traits[ax]) or 0)))
+      local col = TRAIT_COLORS[ax] or COL_TEXT
+      local ci = (i - 1) % 2
+      local ri = math.floor((i - 1) / 2)
+      local tx = x + 18 + ci * col_w
+      local ty = y + 153 + ri * 18
+      g.text(tx, ty, u8sub(labels[ax] or TRAIT_LABELS[ax] or ax, 2), COL_MUTED)
+      g.fill(tx + 38, ty + 3, bar_w, 10, COL_BG)
+      local fw = math.floor(bar_w * val / 100)
+      if fw > 0 then
+        g.fill(tx + 38, ty + 3, fw, 10, col)
+      end
+      g.rect(tx + 38, ty + 3, bar_w, 10, COL_BORDER)
+      g.text(tx + 38 + bar_w + 6, ty, string.format("%3d", val), col)
+    end
+
+    g.line(x + 14, y + 209, x + w - 14, y + 209, COL_BORDER)
+    gy_head = y + 215
+    max_show = 6
+    row_h = 18
+  end
+
+  g.text(x + 18, gy_head, string.format("배치 장수 (%d명)", #gens), COL_GOLD)
+
+  local gy = gy_head + 21
+  for i = 1, math.min(#gens, max_show) do
     local gen = gens[i]
     local gs = gen.stats or {}
     local line = string.format("%-4s  무%2d 지%2d 정%2d 통%2d 매%2d 충%2d",
       u8sub(gen.name or "?", 4),
       gs.war or 0, gs.int or 0, gs.pol or 0, gs.ldr or 0, gs.cha or 0, gen.loyalty or 0)
     if i % 2 == 1 then
-      g.fill(x + 16, gy - 1, w - 32, 18, COL_PANEL_ALT)
+      g.fill(x + 16, gy - 1, w - 32, row_h - 1, COL_PANEL_ALT)
     end
     g.text(x + 22, gy, line, COL_TEXT)
-    gy = gy + 20
+    gy = gy + row_h
   end
   if #gens == 0 then
     g.text(x + 22, gy, "배치된 장수가 없습니다.", COL_MUTED)

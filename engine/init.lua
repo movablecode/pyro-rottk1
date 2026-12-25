@@ -19,6 +19,8 @@ local growth = require("engine.growth")
 local bonds = require("engine.bonds")
 local trade = require("engine.trade")
 local ok_sc, scenarios = pcall(require, "data.scenarios")
+local ok_pers, personality = pcall(require, "engine.personality")
+local ok_tr, traits = pcall(require, "data.traits")
 
 local M = {
   version = "0.1.0",
@@ -41,6 +43,8 @@ local M = {
   bonds = bonds,
   trade = trade,
   scenarios = (ok_sc and type(scenarios) == "table") and scenarios or {},
+  personality = (ok_pers and type(personality) == "table") and personality or nil,
+  traits = (ok_tr and type(traits) == "table") and traits or nil,
 }
 
 function M.new(opts)
