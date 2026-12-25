@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.31 — 2026-12-25 (P29: Closed Imperial Legitimacy Loop, 5-Year Audit & Narrative 116/90/136)
+- Closed imperial legitimacy loop without double-counting (strictly read-only traits):
+  - `engine/diplomacy.lua`: fallback branch calls `imperial.diplomacy_mod(st, a)` only when `foreign_policy` is unavailable (`not fp_used`).
+  - `engine/intrigue.lua`: caches and adds `imperial.rebel_risk_mod(st, g.faction_id)` in `eval_plots` before clamping risk `0..1`.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 108 → **116** iconic pairs.
+  - `data/novel_events.lua`: 84 → **90** scenes.
+  - `data/dialogues.lua`: 128 → **136** dialogues.
+- Added `tests/run_p29_diplomacy_audit.lua` (`8 passed, 0 failed`, including 60-turn soak with all subsystems active); all **35 test suites green** (`11,146+` checks, 0 failed).
+
 ## v0.122.30 — 2026-12-25 (P28: Interactive Ideas Unlock UI & Narrative 108/84/128)
 - Added interactive EU4 **Ideas unlock UI** inside `mode == "policy"` (`src/input.lua`, `src/render.lua`): `Tab` toggles focus between `정책` and `▶ 세력 아이디어`, `↑/↓` scrolls across 6 ideas, `Enter`/`Space` calls `engine.ideas.unlock` safely with cost (`금N`) / `[개방]` display and Korean status feedback.
 - Expanded narrative content (zero orphans, zero trait mutations):

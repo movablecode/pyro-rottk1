@@ -128,6 +128,9 @@ end
 -- Evaluate active plots & rebellion risks from traits + loyalty + faction relations.
 function M.eval_plots(st)
   if not st or not st.generals then return {} end
+  local okimp, imp = pcall(require, "engine.imperial")
+  local has_imp = okimp and type(imp) == "table" and type(imp.rebel_risk_mod) == "function"
+  local imp_cache = {}
   local plots = {}
   for _, g in ipairs(st.generals) do
     if g.faction_id and g.city_id then
@@ -149,6 +152,17 @@ function M.eval_plots(st)
             elseif rel.kind == "rival" then risk = risk + 0.15
             end
           end
+        end
+
+        -- P29: Imperial legitimacy modifies rebellion risk (high lowers, low raises)
+        if has_imp then
+          local mod = imp_cache[g.faction_id]
+          if mod == nil then
+            local okm, v = pcall(imp.rebel_risk_mod, st, g.faction_id)
+            mod = (okm and type(v) == "number" and v == v) and v or 0
+            imp_cache[g.faction_id] = mod
+          end
+          risk = risk + mod
         end
 
         risk = clamp(risk, 0, 1)

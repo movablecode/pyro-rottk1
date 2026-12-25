@@ -72,11 +72,23 @@ end
 function M.ai_accepts(st, a, b, kind)
   local rel = M.get_relation(st, a, b)
   local mod = 0
+  local fp_used = false
   local okfp, fp = pcall(require, "engine.foreign_policy")
   if okfp and type(fp) == "table" and type(fp.acceptance_mod) == "function" then
     local okm, v = pcall(fp.acceptance_mod, st, a, b, kind)
     if okm and type(v) == "number" and v == v then
       mod = clamp(math.floor(v), -25, 25)
+      fp_used = true
+    end
+  end
+  -- Fallback: apply imperial legitimacy mod directly only if foreign_policy was unavailable (no double-counting).
+  if not fp_used then
+    local okimp, imp = pcall(require, "engine.imperial")
+    if okimp and type(imp) == "table" and type(imp.diplomacy_mod) == "function" then
+      local okm, v = pcall(imp.diplomacy_mod, st, a)
+      if okm and type(v) == "number" and v == v then
+        mod = clamp(math.floor(v), -15, 15)
+      end
     end
   end
   local okid, ideas = pcall(require, "engine.ideas")

@@ -892,6 +892,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("관우", "허저")] = {
+    title = "묵직한 호적수",
+    kind = "spar",
+    lines = {
+      { speaker = "관우", text = "태산처럼 묵직한 기세로군. 한 수 겨루어 봅시다." },
+      { speaker = "허저", text = "좋소! 힘과 의리가 누가 더 큰지 봅시다!" },
+    },
+  },
+  [pair_key("장비", "하후돈")] = {
+    title = "거침없는 기백",
+    kind = "spar",
+    lines = {
+      { speaker = "장비", text = "어디 내 장팔사모를 받아 볼 테냐!" },
+      { speaker = "하후돈", text = "물러설 생각은 애초에 없다!" },
+    },
+  },
+  [pair_key("장비", "전위")] = {
+    title = "괴력의 대결",
+    kind = "spar",
+    lines = {
+      { speaker = "장비", text = "힘깨나 쓴다는 놈을 드디어 만났구나!" },
+      { speaker = "전위", text = "주먹이든 무기든 얼마든지 덤벼라!" },
+    },
+  },
+  [pair_key("장비", "허저")] = {
+    title = "호후와의 승부",
+    kind = "spar",
+    lines = {
+      { speaker = "장비", text = "크하하, 오늘 밤은 술이 아니라 창으로 한판 붙어 보자!" },
+      { speaker = "허저", text = "호후 허저가 피할 것 같으냐!" },
+    },
+  },
+  [pair_key("조운", "장료")] = {
+    title = "두 명장의 예우",
+    kind = "spar",
+    lines = {
+      { speaker = "조운", text = "합비의 맹장 문원을 드디어 뵙는구려." },
+      { speaker = "장료", text = "상산 조자룡의 창끝, 한 번 맞대 보고 싶었소." },
+    },
+  },
+  [pair_key("조운", "서황")] = {
+    title = "절도 있는 대결",
+    kind = "spar",
+    lines = {
+      { speaker = "조운", text = "진형이 바위처럼 굳건하니 빈틈을 찾기 어렵소." },
+      { speaker = "서황", text = "자룡의 기동력은 천하제일이라 들었소." },
+    },
+  },
+  [pair_key("조운", "조인")] = {
+    title = "공방의 고수들",
+    kind = "power_clash",
+    lines = {
+      { speaker = "조운", text = "아군을 지키는 마음만큼은 서로 다를 게 없구려." },
+      { speaker = "조인", text = "내 성문 앞에서 한 치도 물러서지 않겠다." },
+    },
+  },
+  [pair_key("조운", "감녕")] = {
+    title = "질주와 급습",
+    kind = "spar",
+    lines = {
+      { speaker = "조운", text = "흥패의 기습 속도는 눈 깜짝할 사이로구려." },
+      { speaker = "감녕", text = "백마의 기세도 만만치 않은 걸!" },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

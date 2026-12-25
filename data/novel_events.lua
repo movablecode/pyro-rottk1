@@ -1348,4 +1348,100 @@ return {
       { label = "안정적으로 방비를 굳힌다", effect = { defense = 8, order = 5 } },
     },
   },
+  {
+    id = "nov_caocao_tong_pass_beard",
+    title = "동관의 수염 절단",
+    min_year = 210, max_year = 213,
+    required_generals = { "조조", "마초" },
+    speaker = "마초",
+    listener = "조조",
+    lines = {
+      { speaker = "마초", text = "붉은 갑옷을 입은 자가 조조다! 수염을 자른 자가 조조다!" },
+      { speaker = "조조", text = "서량의 철기가 이토록 사납구나! 강을 건너 재정비하라!" },
+    },
+    choices = {
+      { label = "수비 진영을 재정비한다", effect = { defense = 8, order = 4 } },
+      { label = "기병 반격 준비를 서두른다", effect = { troops = 800, gold = 300 } },
+    },
+  },
+  {
+    id = "nov_liubei_yi_zhou_banquet",
+    title = "부성의 회동",
+    min_year = 211, max_year = 215,
+    required_generals = { "유비", "방통" },
+    speaker = "방통",
+    listener = "유비",
+    lines = {
+      { speaker = "방통", text = "촉의 험한 산세와 풍요로운 들판이 바로 대업의 터전입니다." },
+      { speaker = "유비", text = "민심을 해치지 않으면서 천하의 균형을 세울 길을 찾겠소." },
+    },
+    choices = {
+      { label = "익주의 민심을 먼저 어루만진다", effect = { order = 6, food = 700 } },
+      { label = "병력을 정비해 관문을 지킨다", effect = { troops = 800, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_sunquan_zhuge_alliance",
+    title = "시상 회합의 맹약",
+    min_year = 208, max_year = 211,
+    required_generals = { "제갈량", "손권" },
+    speaker = "제갈량",
+    listener = "손권",
+    lines = {
+      { speaker = "제갈량", text = "조조의 남하를 막는 길은 강동과 형주가 힘을 합치는 것뿐입니다." },
+      { speaker = "손권", text = "공명의 식견에 눈이 트였소! 함께 대적을 물리치겠소!" },
+    },
+    choices = {
+      { label = "공동 전선을 확고히 다진다", effect = { relation = 20, troops = 700 } },
+      { label = "교역과 수군 물자를 늘린다", effect = { gold = 600, food = 500 } },
+    },
+  },
+  {
+    id = "nov_guanyu_single_blade",
+    title = "단도부회의 기개",
+    min_year = 215, max_year = 219,
+    required_generals = { "관우", "노숙" },
+    speaker = "노숙",
+    listener = "관우",
+    lines = {
+      { speaker = "노숙", text = "형주의 반환 문제를 술잔 앞에서 허심탄회하게 논합시다." },
+      { speaker = "관우", text = "형주는 빌린 땅이 아니라 의로 지키는 땅이오. 물러서지 않겠소!" },
+    },
+    choices = {
+      { label = "대담한 기개로 협상을 주도한다", effect = { order = 5, loyalty = 5 } },
+      { label = "평화로운 절충안을 모색한다", effect = { relation = 15, gold = 500 } },
+    },
+  },
+  {
+    id = "nov_caocao_baima_relief",
+    title = "백마포위 구출",
+    min_year = 199, max_year = 202,
+    required_generals = { "조조", "장료" },
+    speaker = "조조",
+    listener = "장료",
+    lines = {
+      { speaker = "조조", text = "연진 쪽으로 병력을 움직이는 척해 안량의 진영을 갈라 놓겠다!" },
+      { speaker = "장료", text = "주공의 유연한 기동 덕분에 포위망이 단숨에 흔들렸습니다!" },
+    },
+    choices = {
+      { label = "신속한 추격으로 전과를 넓힌다", effect = { troops = 800, gold = 500 } },
+      { label = "군량을 확보해 장기전을 준비한다", effect = { food = 700, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_jiangwei_nine_campaigns",
+    title = "조중의 결의",
+    min_year = 253, max_year = 260,
+    required_generals = { "강유", "등애" },
+    speaker = "강유",
+    listener = "등애",
+    lines = {
+      { speaker = "강유", text = "비록 촉의 국력이 기울었어도 승상의 뜻만은 결코 꺾이지 않는다!" },
+      { speaker = "등애", text = "조중에서 힘을 기르는 한, 강유의 칼날은 언제든 다시 날아올 것이오." },
+    },
+    choices = {
+      { label = "둔전과 방비를 튼튼히 한다", effect = { food = 600, defense = 8 } },
+      { label = "결사대를 정비해 사기를 높인다", effect = { troops = 700, loyalty = 5 } },
+    },
+  },
 }
