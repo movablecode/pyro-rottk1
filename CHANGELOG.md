@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.121.2 — 2026-12-25 (NEW/LOAD + 6 scenarios + 16-tile KOEI pixel tileset)
+- Added 6 historical scenarios (`data/scenarios.lua`: 184 황건적의 난, 190 동탁의 난, 200 관도대전, 208 적벽대전, 220 삼국정립, 234 오장원) wired into `engine/state.lua` and `engine/init.lua`.
+- Restored save/load via `engine/save.lua` + cross-platform `pyro.fs` adapter (`init.lua`, slots 1–3 + autosave every 5 turns, manual save `[S]`).
+- Updated start flow (`NEW GAME` → scenario → faction/difficulty → map; `LOAD GAME` → 3 slots + autosave with `"세이브 없음"` indicator), preserving `0.35s` `start_grace`.
+- Replaced `assets/tiles/world_tiles.png` with a reproducible 16-tile `256×16` Bayer-dithered KOEI-style pixel-art tileset (`tools/gen_tileset.py`, 6–15 unique colors per tile, 0 flat tiles).
+- Upgraded `src/render.lua` terrain generator (China-inspired coastline, teal ocean, central ochre plains, olive/snow mountain ridges, winding Yellow/Yangtze/Han rivers) + dithered fallback + NEW/LOAD/scenario/load screens.
+- Verified: `run_g6.lua` (25 passed), `run_scenarios_save.lua` (402 passed), `run_strict.lua` (0 failures), tileset (`256×16`, 16 tiles, 0 flat).
+
 ## v0.121.1 — 2026-12-25 (Freeze guard & start screen grace window)
 - `init.lua`: Guard non-table `opts` in `M.open(opts)` (`if type(opts) ~= "table" then opts = {} end`).
 - `init.lua`: Wrap `handle_frame`, `handle_key`, `handle_mouse`, `renderer:init_assets()`, and initial `renderer:render()` in `xpcall` with `debug.traceback`, showing one-shot `pyro.alert("ROTTK-1 Error", ...)` + status bar error + stderr log so exceptions never silently freeze the GUI.

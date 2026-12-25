@@ -64,6 +64,31 @@ local function index_by_id(list)
   return idx
 end
 
+local function resolve_scenario(scenario_opt)
+  if not scenario_opt then return nil end
+  if type(scenario_opt) == "table" then
+    return scenario_opt
+  end
+  if type(scenario_opt) ~= "string" then
+    return nil
+  end
+  local lookup_id = scenario_opt
+  if lookup_id == "middle" then
+    lookup_id = "s208"
+  elseif lookup_id == "late" then
+    lookup_id = "s220"
+  end
+  local ok, list = pcall(require, "data.scenarios")
+  if ok and type(list) == "table" then
+    for _, sc in ipairs(list) do
+      if sc.id == lookup_id then
+        return sc
+      end
+    end
+  end
+  return nil
+end
+
 function M.new(opts)
   opts = opts or {}
   local raw = opts.data or load_default_data()
@@ -79,12 +104,14 @@ function M.new(opts)
     normalize_general(g)
   end
 
+  local sc = resolve_scenario(opts.scenario)
+
   local diff = opts.difficulty or "normal"
   if not VALID_DIFFICULTIES[diff] then
     diff = "normal"
   end
 
-  local player_faction = opts.player_faction
+  local player_faction = opts.player_faction or (sc and sc.default_faction)
   if not player_faction then
     for _, f in ipairs(factions) do
       if f.is_player_default then
@@ -97,11 +124,17 @@ function M.new(opts)
     player_faction = factions[1].id
   end
 
+  local default_year = (sc and sc.year)
+    or (opts.scenario == "middle" and 208 or opts.scenario == "late" and 220 or 190)
+  local default_month = (sc and sc.month) or 1
+
   local st = {
     seed = tonumber(opts.seed) or 20261225,
     rng = rng_mod.new(opts.seed or 20261225),
-    year = math.floor(tonumber(opts.year) or (opts.scenario == "middle" and 208 or opts.scenario == "late" and 220 or 190)),
-    month = math.floor(tonumber(opts.month) or 1),
+    year = math.floor(tonumber(opts.year) or default_year),
+    month = math.floor(tonumber(opts.month) or default_month),
+    scenario_id = sc and sc.id or (type(opts.scenario) == "string" and opts.scenario or nil),
+    scenario_name = sc and sc.name or nil,
     turn_count = 1,
     max_turns = math.floor(tonumber(opts.max_turns) or (opts.length == "short" and 240 or opts.length == "long" and 900 or 600)),
     difficulty = diff,
@@ -118,6 +151,29 @@ function M.new(opts)
     stats = { captures = 0, battles = 0, losses = 0 },
   }
 
+  -- Apply scenario city overrides (and re-normalize)
+  if sc and type(sc.cities) == "table" then
+    for cid, ov in pairs(sc.cities) do
+      local city = st._city_map[cid]
+      if city and type(ov) == "table" then
+        for k, v in pairs(ov) do
+          city[k] = v
+        end
+        normalize_city(city)
+      end
+    end
+  elseif opts.scenario == "middle" then
+    for _, c in ipairs(st.cities) do
+      if c.faction_id == "dong" then c.faction_id = "wei" end
+    end
+  elseif opts.scenario == "late" then
+    for _, c in ipairs(st.cities) do
+      if c.faction_id == "yuan" or c.faction_id == "dong" then c.faction_id = "wei" end
+      if c.faction_id == "liu" then c.faction_id = "wu" end
+      if c.faction_id == "ma" then c.faction_id = "wei" end
+    end
+  end
+
   -- M3 subsystems init
   local okd, dip = pcall(require, "engine.diplomacy")
   if okd and dip.init then dip.init(st) end
@@ -130,21 +186,12 @@ function M.new(opts)
   local okb, bd = pcall(require, "engine.bonds")
   if okb and bd.init then bd.init(st) end
 
-  -- M73: scenario setup (208 적벽: 동탁 소멸, 220 삼국: 원소 소멸)
-  if opts.scenario == "middle" then
-    for _, c in ipairs(st.cities) do
-      if c.faction_id == "dong" then c.faction_id = "wei" end
-    end
-  elseif opts.scenario == "late" then
-    for _, c in ipairs(st.cities) do
-      if c.faction_id == "yuan" or c.faction_id == "dong" then c.faction_id = "wei" end
-      if c.faction_id == "liu" then c.faction_id = "wu" end
-      if c.faction_id == "ma" then c.faction_id = "wei" end
-    end
-  end
-
   local pf = M.get_faction(st, player_faction)
-  M.log(st, string.format("%d년 %d월 — %s 세력으로 시작합니다.", st.year, st.month, pf and pf.name or tostring(player_faction)))
+  if sc and sc.name then
+    M.log(st, string.format("%d년 %d월 [%s] — %s 세력으로 시작합니다.", st.year, st.month, sc.name, pf and pf.name or tostring(player_faction)))
+  else
+    M.log(st, string.format("%d년 %d월 — %s 세력으로 시작합니다.", st.year, st.month, pf and pf.name or tostring(player_faction)))
+  end
 
   return st
 end

@@ -37,6 +37,121 @@ local function list_factions(ctx)
   return { { id = "shu", name = "촉한" } }
 end
 
+local function list_scenarios(ctx)
+  if ctx and ctx.engine and type(ctx.engine.scenarios) == "table" and #ctx.engine.scenarios > 0 then
+    return ctx.engine.scenarios
+  end
+  local ok, sc = pcall(require, "data.scenarios")
+  if ok and type(sc) == "table" and #sc > 0 then
+    return sc
+  end
+  return { { id = "s190", year = 190, month = 1, name = "동탁의 난", default_faction = "shu" } }
+end
+
+local function default_save_slots()
+  return {
+    { exists = false, label = "슬롯 1" },
+    { exists = false, label = "슬롯 2" },
+    { exists = false, label = "슬롯 3" },
+    { exists = false, label = "자동저장" },
+  }
+end
+
+function M.refresh_save_slots(ctx)
+  local slots = default_save_slots()
+  if ctx and ctx.save_io and type(ctx.save_io.list) == "function" then
+    local ok, res = pcall(ctx.save_io.list)
+    if ok and type(res) == "table" then
+      for i = 1, 4 do
+        if type(res[i]) == "table" then
+          slots[i] = res[i]
+          if not slots[i].label then
+            slots[i].label = (i == 4) and "자동저장" or ("슬롯 " .. tostring(i))
+          end
+        end
+      end
+    end
+  end
+  if ctx then
+    ctx.save_slots = slots
+  end
+  return slots
+end
+
+function M.list_scenarios(ctx)
+  return list_scenarios(ctx)
+end
+
+function M.save_slot(ctx, slot, is_auto)
+  if not ctx or not ctx.st then
+    if ctx then set_msg(ctx, "저장할 게임 상태가 없습니다.", "err") end
+    return false, "no state"
+  end
+  slot = math.floor(tonumber(slot) or ctx.save_slot_idx or 1)
+  if slot < 1 or slot > 4 then slot = 1 end
+  if not ctx.engine or not ctx.engine.save or type(ctx.engine.save.dumps) ~= "function" then
+    set_msg(ctx, "저장 모듈을 사용할 수 없습니다.", "err")
+    return false, "no save module"
+  end
+  if not ctx.save_io or type(ctx.save_io.save) ~= "function" then
+    if not is_auto then
+      set_msg(ctx, "저장 기능이 연결되지 않았습니다.", "err")
+    end
+    return false, "no save_io"
+  end
+  local ok_d, text = pcall(ctx.engine.save.dumps, ctx.st)
+  if not ok_d or type(text) ~= "string" then
+    set_msg(ctx, "직렬화 실패: " .. tostring(text), "err")
+    return false, tostring(text)
+  end
+  local ok_s, res, err = pcall(ctx.save_io.save, slot, text)
+  if not ok_s or res == false then
+    local msg = tostring((not ok_s and res) or err or "저장 실패")
+    set_msg(ctx, "저장 실패: " .. msg, "err")
+    return false, msg
+  end
+  M.refresh_save_slots(ctx)
+  if is_auto then
+    set_msg(ctx, string.format("자동저장 완료 (%d년 %d월)", ctx.st.year or 0, ctx.st.month or 0), "ok")
+  else
+    local label = (slot == 4) and "자동저장" or ("슬롯 " .. tostring(slot))
+    set_msg(ctx, label .. " 저장 완료", "ok")
+  end
+  return true
+end
+
+function M.load_slot(ctx, slot)
+  if not ctx then return false, "no ctx" end
+  slot = math.floor(tonumber(slot) or ctx.save_slot_idx or 1)
+  if slot < 1 or slot > 4 then slot = 1 end
+  if not ctx.save_io or type(ctx.save_io.load) ~= "function" then
+    set_msg(ctx, "세이브 없음", "err")
+    return false, "no save_io"
+  end
+  local ok_l, text, err = pcall(ctx.save_io.load, slot)
+  if not ok_l or type(text) ~= "string" or text == "" then
+    set_msg(ctx, "세이브 없음", "err")
+    return false, tostring((not ok_l and text) or err or "empty")
+  end
+  if not ctx.engine or not ctx.engine.save or type(ctx.engine.save.loads) ~= "function" then
+    set_msg(ctx, "로드 모듈을 사용할 수 없습니다.", "err")
+    return false, "no save module"
+  end
+  local ok_d, st, derr = pcall(ctx.engine.save.loads, text)
+  if not ok_d or type(st) ~= "table" then
+    set_msg(ctx, "세이브 손상: " .. tostring((not ok_d and st) or derr or "load error"), "err")
+    return false, tostring(derr or st)
+  end
+  ctx.st = st
+  ctx.sel = 1
+  ctx.target_idx = 1
+  ctx.battle = nil
+  ctx.battle_unit = 1
+  ctx.mode = "map"
+  set_msg(ctx, string.format("세이브 로드 완료 (%d년 %d월)", st.year or 0, st.month or 0), "ok")
+  return true
+end
+
 local function clamp_sel(ctx)
   local cities = M.player_cities(ctx)
   if #cities == 0 then
@@ -76,13 +191,17 @@ local function start_new_game(ctx)
     set_msg(ctx, "엔진이 초기화되지 않았습니다", "err")
     return false
   end
+  local scenarios = list_scenarios(ctx)
+  local sc_idx = ((tonumber(ctx.scenario_idx) or 1) - 1) % #scenarios + 1
+  local sc = scenarios[sc_idx]
   local factions = list_factions(ctx)
   local f_idx = ((ctx.start_faction - 1) % #factions) + 1
-  local fid = factions[f_idx] and factions[f_idx].id or "shu"
+  local fid = factions[f_idx] and factions[f_idx].id or (sc and sc.default_faction) or "shu"
   local ok, st_or_err = pcall(ctx.engine.new, {
     player_faction = fid,
     difficulty = ctx.start_diff or "normal",
     seed = ctx.seed or 20261225,
+    scenario = sc and sc.id or nil,
   })
   if not ok or type(st_or_err) ~= "table" then
     set_msg(ctx, "게임 시작 실패: " .. tostring(st_or_err), "err")
@@ -94,7 +213,8 @@ local function start_new_game(ctx)
   ctx.battle = nil
   ctx.battle_unit = 1
   ctx.mode = "map"
-  set_msg(ctx, "새 캠페인을 시작했습니다.", "ok")
+  local sname = (sc and sc.name) and (sc.name .. " ") or ""
+  set_msg(ctx, sname .. "새 캠페인을 시작했습니다.", "ok")
   return true
 end
 
@@ -103,6 +223,12 @@ function M.new_ctx(opts)
   local skip_start = (opts.skip_start == true)
   local ctx = {
     mode = "start",
+    start_step = "menu", -- "menu" | "scenario" | "faction"
+    title_idx = 1,       -- 1 = NEW GAME, 2 = LOAD GAME
+    scenario_idx = 2,    -- default s190 (동탁의 난)
+    save_slot_idx = 1,   -- 1..3 manual, 4 autosave
+    save_slots = default_save_slots(),
+    save_io = opts.save_io,
     engine = opts.engine,
     st = nil,
     sel = 1,
@@ -112,7 +238,7 @@ function M.new_ctx(opts)
     start_grace = skip_start and 0 or ((opts.start_grace ~= nil) and opts.start_grace or 0.35),
     battle = nil,
     battle_unit = 1,
-    msg = "세력과 난이도를 선택하고 Enter를 누르세요.",
+    msg = "NEW GAME / LOAD GAME 을 선택하세요.",
     msg_kind = "info",
     portrait_warn = nil,
     anim_t = 0,
@@ -122,6 +248,21 @@ function M.new_ctx(opts)
     on_quit = opts.on_quit,
     key_mode_fn = opts.key_mode_fn,
   }
+
+  local scenarios = list_scenarios(ctx)
+  if ctx.scenario_idx > #scenarios then
+    ctx.scenario_idx = 1
+  end
+  if opts.scenario then
+    for i, sc in ipairs(scenarios) do
+      if sc.id == opts.scenario then
+        ctx.scenario_idx = i
+        break
+      end
+    end
+  end
+
+  M.refresh_save_slots(ctx)
 
   -- Honor initial faction id or index if provided
   if opts.faction then
@@ -304,7 +445,18 @@ function M.exec_action(ctx, action)
     clamp_sel(ctx)
     local msg = string.format("%d년 %d월 턴 시작", ctx.st.year or 0, ctx.st.month or 0)
     set_msg(ctx, msg, "info")
+    if (ctx.st.turn_count or 0) % 5 == 0 and ctx.save_io and type(ctx.save_io.save) == "function" then
+      M.save_slot(ctx, 4, true)
+    end
     check_gameover(ctx)
+    return true
+  elseif action == "save" then
+    local ok_s = M.save_slot(ctx, ctx.save_slot_idx or 1, false)
+    return ok_s
+  elseif action == "load" then
+    M.refresh_save_slots(ctx)
+    ctx.mode = "load"
+    set_msg(ctx, "불러올 슬롯을 선택하고 Enter를 누르세요 (ESC 복귀).", "info")
     return true
   elseif action == "detail" then
     if M.cur_city(ctx) then
@@ -319,6 +471,65 @@ function M.exec_action(ctx, action)
 end
 
 local function handle_start_key(ctx, key)
+  local step = ctx.start_step or "menu"
+  if step == "menu" then
+    if key == "ArrowUp" or key == "w" or key == "k" or key == "ArrowDown" or key == "s" or key == "j" then
+      ctx.title_idx = (ctx.title_idx == 1) and 2 or 1
+      ctx.dirty = true
+    elseif key == "Enter" or key == "Space" then
+      if (ctx.anim_t or 0) < (ctx.start_grace or 0) then
+        set_msg(ctx, "시작 화면 — 잠시 후 Enter로 선택", "info")
+        return
+      end
+      if ctx.title_idx == 2 then
+        M.refresh_save_slots(ctx)
+        ctx.mode = "load"
+        set_msg(ctx, "불러올 슬롯을 선택하고 Enter를 누르세요 (ESC 복귀).", "info")
+      else
+        ctx.start_step = "scenario"
+        set_msg(ctx, "시나리오를 선택하고 Enter를 누르세요 (ESC 복귀).", "info")
+      end
+    elseif key == "Escape" or key == "q" then
+      quit_game(ctx)
+    end
+    return
+  end
+
+  if step == "scenario" then
+    local scenarios = list_scenarios(ctx)
+    if key == "ArrowUp" or key == "w" or key == "k" then
+      ctx.scenario_idx = ((ctx.scenario_idx - 2) % #scenarios) + 1
+      ctx.dirty = true
+    elseif key == "ArrowDown" or key == "s" or key == "j" then
+      ctx.scenario_idx = (ctx.scenario_idx % #scenarios) + 1
+      ctx.dirty = true
+    elseif key == "Enter" or key == "Space" then
+      if (ctx.anim_t or 0) < (ctx.start_grace or 0) then
+        set_msg(ctx, "시작 화면 — 잠시 후 Enter로 진행", "info")
+        return
+      end
+      local sc = scenarios[ctx.scenario_idx]
+      if sc and sc.default_faction then
+        local factions = list_factions(ctx)
+        for i, f in ipairs(factions) do
+          if f.id == sc.default_faction then
+            ctx.start_faction = i
+            break
+          end
+        end
+      end
+      ctx.start_step = "faction"
+      set_msg(ctx, "세력과 난이도를 선택하고 Enter를 누르세요.", "info")
+    elseif key == "Escape" then
+      ctx.start_step = "menu"
+      set_msg(ctx, "NEW GAME / LOAD GAME 을 선택하세요.", "info")
+    elseif key == "q" then
+      quit_game(ctx)
+    end
+    return
+  end
+
+  -- step == "faction"
   local factions = list_factions(ctx)
   if key == "ArrowUp" or key == "w" or key == "k" then
     ctx.start_faction = ((ctx.start_faction - 2) % #factions) + 1
@@ -336,7 +547,28 @@ local function handle_start_key(ctx, key)
       return
     end
     start_new_game(ctx)
-  elseif key == "Escape" or key == "q" then
+  elseif key == "Escape" then
+    ctx.start_step = "scenario"
+    set_msg(ctx, "시나리오를 선택하고 Enter를 누르세요 (ESC 복귀).", "info")
+  elseif key == "q" then
+    quit_game(ctx)
+  end
+end
+
+local function handle_load_key(ctx, key)
+  if key == "ArrowUp" or key == "w" or key == "k" then
+    ctx.save_slot_idx = ((ctx.save_slot_idx - 2) % 4) + 1
+    ctx.dirty = true
+  elseif key == "ArrowDown" or key == "s" or key == "j" then
+    ctx.save_slot_idx = (ctx.save_slot_idx % 4) + 1
+    ctx.dirty = true
+  elseif key == "Enter" or key == "Space" then
+    M.load_slot(ctx, ctx.save_slot_idx)
+  elseif key == "Escape" then
+    ctx.mode = "start"
+    ctx.start_step = "menu"
+    set_msg(ctx, "NEW GAME / LOAD GAME 을 선택하세요.", "info")
+  elseif key == "q" then
     quit_game(ctx)
   end
 end
@@ -364,6 +596,8 @@ local function handle_map_key(ctx, key)
     M.exec_action(ctx, "attack")
   elseif key == "Space" or key == "n" then
     M.exec_action(ctx, "end_turn")
+  elseif key == "s" then
+    M.exec_action(ctx, "save")
   elseif key == "Enter" or key == "i" then
     M.exec_action(ctx, "detail")
   elseif key == "?" or key == "g" then
@@ -440,9 +674,10 @@ end
 local function handle_gameover_key(ctx, key)
   if key == "r" or key == "Enter" then
     ctx.mode = "start"
+    ctx.start_step = "menu"
     ctx.st = nil
     ctx.battle = nil
-    set_msg(ctx, "세력과 난이도를 선택하고 Enter를 누르세요.", "info")
+    set_msg(ctx, "NEW GAME / LOAD GAME 을 선택하세요.", "info")
   elseif key == "Escape" or key == "q" then
     quit_game(ctx)
   end
@@ -458,6 +693,8 @@ function M.on_key(ctx, key, mods, pressed)
   local k = tostring(key or "")
   if ctx.mode == "start" then
     handle_start_key(ctx, k)
+  elseif ctx.mode == "load" then
+    handle_load_key(ctx, k)
   elseif ctx.mode == "map" then
     handle_map_key(ctx, k)
   elseif ctx.mode == "attack_select" then

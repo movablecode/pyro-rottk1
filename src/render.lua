@@ -44,12 +44,32 @@ local COL_WARN_BG     = "#3a1414"
 local COL_BTN_BG      = "#21262d"
 local COL_BTN_TURN    = "#1f3a5f"
 
--- Fallback tile colors if tileset PNG cannot be loaded
+-- Fallback tile colors (1..16) if tileset PNG cannot be loaded
 local TILE_COLORS = {
-  [1] = "#2c4a2e", -- grass
-  [2] = "#1e3a24", -- forest
-  [3] = "#4a4e57", -- mountain
-  [4] = "#1f3b5c", -- river / sea
+  [1]  = "#b29a65", -- central plains (ochre)
+  [2]  = "#4e7f3a", -- fertile grassland
+  [3]  = "#838544", -- dry steppe
+  [4]  = "#9f8450", -- farmland
+  [5]  = "#3c6630", -- light forest
+  [6]  = "#214622", -- dense forest
+  [7]  = "#5c753d", -- rolling hills
+  [8]  = "#4c5c36", -- low mountains
+  [9]  = "#5a564c", -- high craggy mountains
+  [10] = "#505d6b", -- snow peaks
+  [11] = "#2c82b5", -- river h
+  [12] = "#2c82b5", -- river v
+  [13] = "#287cb0", -- river bend
+  [14] = "#c2aa72", -- coast / beach
+  [15] = "#2277a3", -- shallow sea
+  [16] = "#124168", -- deep sea
+}
+
+-- Secondary dot/dither accent color for procedural fallback (no flat squares)
+local TILE_ACCENTS = {
+  [1]  = "#cbb680", [2]  = "#6fa24f", [3]  = "#989650", [4]  = "#6e5630",
+  [5]  = "#5e9846", [6]  = "#3d7434", [7]  = "#758b49", [8]  = "#8f8558",
+  [9]  = "#a69c88", [10] = "#eef4fb", [11] = "#7ed4f2", [12] = "#7ed4f2",
+  [13] = "#88daf5", [14] = "#dceff5", [15] = "#5bb9d8", [16] = "#2c6d99",
 }
 
 local FACTION_COLORS = {
@@ -130,42 +150,142 @@ local function format_num(n)
   return tostring(n)
 end
 
+-- Deterministic 16-tile China-inspired terrain generator (v0.121.2)
+-- Uses all tile indices 1..16 with clamping guard.
+local function hash2(c, r)
+  local v = math.sin(c * 12.9898 + r * 78.233) * 43758.5453
+  return v - math.floor(v)
+end
+
 local function generate_terrain(cols, rows)
   local map = {}
+  local river_mask = {}
+  local function set_cell(c, r, t)
+    if c >= 0 and c < cols and r >= 0 and r < rows then
+      if t < 1 then t = 1 elseif t > 16 then t = 16 end
+      map[r * cols + c + 1] = t
+    end
+  end
+
+  -- 1. Base continental landmass, coastline, mountains, plains, forests
   for r = 0, rows - 1 do
     for c = 0, cols - 1 do
-      local idx = r * cols + c + 1
       local nx = c / math.max(1, cols - 1)
       local ny = r / math.max(1, rows - 1)
-      local h = math.sin(c * 0.43 + r * 0.27) * 0.5 + math.cos(c * 0.19 - r * 0.51) * 0.5
-      local tile = 1 -- grass
+      local n1 = math.sin(c * 0.41 + r * 0.29) * 0.5 + math.cos(c * 0.21 - r * 0.47) * 0.5
+      local n2 = hash2(c, r)
 
-      -- Eastern coast & southern sea
-      if nx > 0.90 and ny > 0.30 then
-        tile = 4
-      elseif ny > 0.91 and nx > 0.48 then
-        tile = 4
-      -- Yangtze river band
-      elseif math.abs(ny - (0.64 + math.sin(nx * 5.2) * 0.04)) < 0.032 and nx > 0.34 then
-        tile = 4
-      -- Yellow river band
-      elseif math.abs(ny - (0.31 + math.cos(nx * 6.0) * 0.035)) < 0.028 and nx > 0.24 and nx < 0.86 then
-        tile = 4
-      -- Western & northwestern mountains
-      elseif nx < 0.20 and ny < 0.65 then
-        tile = 3
-      elseif nx < 0.13 and ny < 0.85 then
-        tile = 3
-      elseif (nx > 0.33 and nx < 0.44 and ny > 0.43 and ny < 0.52) then
-        tile = 3 -- Qinling pass
-      elseif h > 0.58 and ny < 0.35 then
-        tile = 3
-      -- Forested hills
-      elseif h > 0.22 then
-        tile = 2
+      -- Curved eastern/southern coastline silhouette
+      local coast_x = 0.87 + math.sin(ny * 4.8) * 0.045 - (ny > 0.65 and (ny - 0.65) * 0.28 or 0)
+      local coast_y = 0.90 + math.cos(nx * 5.4) * 0.035
+
+      local tile = 1 -- central plains
+      if nx > coast_x + 0.11 or (ny > coast_y + 0.06 and nx > 0.52) then
+        tile = 16 -- deep sea
+      elseif nx > coast_x + 0.03 or (ny > coast_y and nx > 0.46) then
+        tile = 15 -- shallow sea
+      elseif nx > coast_x - 0.015 or (ny > coast_y - 0.035 and nx > 0.42) then
+        tile = 14 -- coast / beach
+      -- Far-west snow peaks (Kunlun / Hengduan)
+      elseif nx < 0.09 and (ny < 0.34 or (ny > 0.42 and ny < 0.62)) then
+        tile = 10
+      -- Western & northwestern high craggy mountains
+      elseif nx < 0.18 and ny < 0.72 then
+        tile = (n1 > 0.15) and 9 or 8
+      -- Qinling mountain pass across center-west
+      elseif ny > 0.43 and ny < 0.51 and nx > 0.20 and nx < 0.46 then
+        tile = (n1 > 0.20) and 9 or 8
+      -- Northern border hills & dry steppe
+      elseif ny < 0.16 then
+        if nx < 0.42 then
+          tile = (n2 > 0.45) and 3 or 7
+        else
+          tile = (n1 > 0.35) and 8 or 7
+        end
+      -- Southern dense forest / lush highlands (Jiangnan & Bashu)
+      elseif ny > 0.62 then
+        if nx < 0.28 then
+          tile = (n1 > 0.25) and 8 or 6
+        elseif n1 > 0.28 then
+          tile = 6
+        elseif n1 > -0.10 then
+          tile = 5
+        elseif n2 > 0.50 then
+          tile = 7
+        else
+          tile = 2
+        end
+      -- Central plains (Zhongyuan): warm ochre, farmland, grass, light forest
+      else
+        if nx > 0.38 and nx < 0.78 and ny > 0.24 and ny < 0.58 then
+          if n2 > 0.70 then
+            tile = 4 -- farmland
+          elseif n2 > 0.32 then
+            tile = 1 -- central plains
+          elseif n2 > 0.16 then
+            tile = 2 -- fertile grass
+          else
+            tile = 5 -- light forest
+          end
+        elseif n1 > 0.42 then
+          tile = 7 -- rolling hills
+        elseif n1 > 0.16 then
+          tile = 5 -- light forest
+        elseif n1 < -0.35 then
+          tile = 3 -- dry steppe
+        else
+          tile = (n2 > 0.45) and 2 or 1
+        end
       end
 
-      map[idx] = tile
+      set_cell(c, r, tile)
+    end
+  end
+
+  -- 2. Carve meandering Yellow River (upper) & Yangtze River (lower)
+  local function carve_river(points)
+    local prev_c, prev_r = nil, nil
+    for i = 1, #points do
+      local c, r = points[i][1], points[i][2]
+      if prev_c ~= nil then
+        local dc, dr = c - prev_c, r - prev_r
+        local steps = math.max(math.abs(dc), math.abs(dr))
+        for s = 0, steps do
+          local cc = math.floor(prev_c + dc * s / math.max(1, steps) + 0.5)
+          local rr = math.floor(prev_r + dr * s / math.max(1, steps) + 0.5)
+          if cc >= 0 and cc < cols and rr >= 0 and rr < rows then
+            local cur_t = map[rr * cols + cc + 1]
+            if cur_t ~= 15 and cur_t ~= 16 then
+              local key = rr * cols + cc + 1
+              local is_vert = math.abs(dr) > math.abs(dc)
+              if river_mask[key] then
+                set_cell(cc, rr, 13) -- confluence / bend
+              elseif (i < #points and s == 0) then
+                set_cell(cc, rr, 13)
+              else
+                set_cell(cc, rr, is_vert and 12 or 11)
+              end
+              river_mask[key] = true
+            end
+          end
+        end
+      end
+      prev_c, prev_r = c, r
+    end
+  end
+
+  -- Yellow River path (cols 0..26, rows 0..21)
+  carve_river({ { 3, 7 }, { 6, 6 }, { 9, 4 }, { 12, 5 }, { 15, 7 }, { 19, 6 }, { 23, 5 } })
+  -- Yangtze River path
+  carve_river({ { 4, 14 }, { 7, 15 }, { 11, 14 }, { 15, 13 }, { 19, 14 }, { 23, 13 } })
+  -- Han tributary linking north-south
+  carve_river({ { 11, 9 }, { 12, 11 }, { 13, 13 } })
+
+  -- Final clamp guard
+  for i = 1, cols * rows do
+    local t = map[i]
+    if type(t) ~= "number" or t < 1 or t > 16 then
+      map[i] = 1
     end
   end
   return map
@@ -490,19 +610,26 @@ end
 
 local function draw_tilemap_bg(self, g)
   local mr = M.MAP_RECT
-  g.fill(mr.x, mr.y, mr.w, mr.h, "#112233")
+  g.fill(mr.x, mr.y, mr.w, mr.h, "#124168")
   g.clip(mr.x, mr.y, mr.w, mr.h)
 
   if self.tilemap_handle and type(g.tiles) == "function" then
     g.tiles(self.tilemap_handle, self.terrain, -mr.x, -mr.y)
   else
-    -- Procedural fallback when PNG tileset cannot be opened
+    -- Procedural dithered fallback when PNG tileset cannot be opened (no flat squares)
     local ts = M.TILE_SIZE
     local map = self.terrain or {}
     for r = 0, M.MAP_ROWS - 1 do
       for c = 0, M.MAP_COLS - 1 do
         local t = map[r * M.MAP_COLS + c + 1] or 1
-        g.fill(mr.x + c * ts, mr.y + r * ts, ts, ts, TILE_COLORS[t] or "#2c4a2e")
+        local x0, y0 = mr.x + c * ts, mr.y + r * ts
+        g.fill(x0, y0, ts, ts, TILE_COLORS[t] or "#4e7f3a")
+        local ac = TILE_ACCENTS[t] or "#6fa24f"
+        for py = 0, ts - 1, 4 do
+          for px = ((py / 4 + c + r) % 2) * 2, ts - 1, 4 do
+            g.fill(x0 + px, y0 + py, 2, 2, ac)
+          end
+        end
       end
     end
   end
@@ -718,11 +845,22 @@ local function draw_command_bar(g, ctx, extra_hint)
   g.text(10, 430, u8sub(log1, 44), mcol)
   g.text(10, 447, u8sub(log2, 44), COL_MUTED)
 
-  local hint = extra_hint or "←/→ 도시 | 1~6 명령 | Space 턴 | Enter 상세 | ? 도움말 | Q 종료"
+  local hint = extra_hint or "←/→ 도시 | 1~6 명령 | Space 턴 | S 저장 | Enter 상세 | ? 도움말 | Q 종료"
   g.text(10, 464, hint, COL_MUTED)
 end
 
-local function draw_start(g, ctx)
+local function list_scenarios(engine)
+  if engine and type(engine.scenarios) == "table" and #engine.scenarios > 0 then
+    return engine.scenarios
+  end
+  local ok, sc = pcall(require, "data.scenarios")
+  if ok and type(sc) == "table" and #sc > 0 then
+    return sc
+  end
+  return { { id = "190", year = 190, name = "동탁의 난", desc = "반동탁 연합 결성" } }
+end
+
+local function draw_start(g, ctx, engine)
   g.clear(COL_BG)
   draw_hud(g, nil, ctx)
 
@@ -734,39 +872,121 @@ local function draw_start(g, ctx)
   -- Title
   g.text(200, 68, "ROTTK-1", COL_GOLD, { scale = 2 })
   g.text(232, 108, "삼국지 2D 전략", COL_TEXT)
-
   g.line(70, 134, 570, 134, COL_BORDER)
 
-  -- Faction list
-  g.text(80, 148, "세력 선택 (↑/↓)", COL_GOLD)
-  local factions = list_factions(ctx)
-  local sel = ((tonumber(ctx and ctx.start_faction) or 1) - 1) % #factions + 1
-  local y = 172
-  for i, f in ipairs(factions) do
-    local is_sel = (i == sel)
-    if is_sel then
-      g.fill(78, y - 2, 260, 20, COL_PANEL_ALT)
-      g.rect(78, y - 2, 260, 20, COL_GOLD)
+  local step = (ctx and ctx.start_step) or "menu"
+
+  if step == "menu" then
+    local items = {
+      { label = "NEW GAME  (새 게임)", desc = "시나리오·세력·난이도 선택" },
+      { label = "LOAD GAME (불러오기)", desc = "저장된 슬롯에서 이어하기" },
+    }
+    local idx = ((tonumber(ctx and ctx.title_idx) or 1) - 1) % #items + 1
+    local y = 186
+    for i, it in ipairs(items) do
+      local is_sel = (i == idx)
+      if is_sel then
+        g.fill(140, y - 6, 360, 48, COL_PANEL_ALT)
+        g.rect(140, y - 6, 360, 48, COL_GOLD)
+      else
+        g.fill(140, y - 6, 360, 48, COL_BG)
+        g.rect(140, y - 6, 360, 48, COL_BORDER)
+      end
+      g.text(164, y + 2, (is_sel and "▶ " or "  ") .. it.label, is_sel and COL_GOLD or COL_TEXT)
+      g.text(182, y + 22, it.desc, COL_MUTED)
+      y = y + 68
     end
-    local fc = FACTION_COLORS[f.id] or COL_TEXT
-    local mark = is_sel and "▶ " or "  "
-    g.text(84, y, mark .. u8sub(f.name or f.id, 6), is_sel and COL_GOLD or fc)
-    g.text(220, y, u8sub(f.trait or "", 4), COL_MUTED)
-    y = y + 24
+    g.text(160, 356, "[↑/↓] 선택   [Enter] 결정   [Q/ESC] 종료", COL_MUTED)
+  elseif step == "scenario" then
+    g.text(80, 148, "시나리오 선택 (↑/↓)", COL_GOLD)
+    local scs = list_scenarios(engine)
+    local sel = ((tonumber(ctx and ctx.scenario_idx) or 1) - 1) % #scs + 1
+    local y = 176
+    for i = 1, math.min(#scs, 7) do
+      local sc = scs[i]
+      local is_sel = (i == sel)
+      if is_sel then
+        g.fill(78, y - 3, 484, 28, COL_PANEL_ALT)
+        g.rect(78, y - 3, 484, 28, COL_GOLD)
+      end
+      local yr = sc.year and (tostring(sc.year) .. "년 ") or ""
+      local label = (is_sel and "▶ " or "  ") .. yr .. u8sub(sc.name or sc.id, 14)
+      g.text(86, y + 2, label, is_sel and COL_GOLD or COL_TEXT)
+      local sub = sc.subtitle or sc.desc or ""
+      if sub ~= "" then
+        g.text(310, y + 2, u8sub(sub, 16), COL_MUTED)
+      end
+      y = y + 32
+    end
+  else
+    -- Faction list (step == "faction")
+    g.text(80, 148, "세력 선택 (↑/↓)", COL_GOLD)
+    local factions = list_factions(ctx)
+    local sel = ((tonumber(ctx and ctx.start_faction) or 1) - 1) % #factions + 1
+    local y = 172
+    for i, f in ipairs(factions) do
+      local is_sel = (i == sel)
+      if is_sel then
+        g.fill(78, y - 2, 260, 20, COL_PANEL_ALT)
+        g.rect(78, y - 2, 260, 20, COL_GOLD)
+      end
+      local fc = FACTION_COLORS[f.id] or COL_TEXT
+      local mark = is_sel and "▶ " or "  "
+      g.text(84, y, mark .. u8sub(f.name or f.id, 6), is_sel and COL_GOLD or fc)
+      g.text(220, y, u8sub(f.trait or "", 4), COL_MUTED)
+      y = y + 24
+    end
+
+    -- Difficulty & controls box
+    g.fill(360, 170, 210, 160, COL_PANEL_ALT)
+    g.rect(360, 170, 210, 160, COL_BORDER)
+    local diff = (ctx and ctx.start_diff) or "normal"
+    g.text(378, 186, "난이도 (D 전환)", COL_GOLD)
+    g.text(378, 214, "▶ " .. (DIFF_LABELS[diff] or diff) .. " (" .. diff .. ")", COL_GREEN)
+    g.text(378, 250, "[Enter] 게임 시작", COL_TEXT)
+    g.text(378, 276, "[ESC] 이전", COL_MUTED)
+    g.text(378, 302, "[Ctrl+K] 키모드", COL_MUTED)
   end
 
-  -- Difficulty & controls box
-  g.fill(360, 170, 210, 160, COL_PANEL_ALT)
-  g.rect(360, 170, 210, 160, COL_BORDER)
-  local diff = (ctx and ctx.start_diff) or "normal"
-  g.text(378, 186, "난이도 (D 전환)", COL_GOLD)
-  g.text(378, 214, "▶ " .. (DIFF_LABELS[diff] or diff) .. " (" .. diff .. ")", COL_GREEN)
-  g.text(378, 250, "[Enter] 게임 시작", COL_TEXT)
-  g.text(378, 276, "[Q/ESC] 종료", COL_MUTED)
-  g.text(378, 302, "[Ctrl+K] 키모드", COL_MUTED)
-
   -- Footer
-  g.text(80, 404, (ctx and ctx.msg) or "세력과 난이도를 선택하고 Enter를 누르세요.", COL_MUTED)
+  g.text(80, 404, (ctx and ctx.msg) or "메뉴를 선택하고 Enter를 누르세요.", COL_MUTED)
+end
+
+local function draw_load_screen(g, ctx)
+  g.clear(COL_BG)
+  draw_hud(g, nil, ctx)
+
+  g.fill(60, 56, 520, 368, COL_PANEL)
+  g.rect(60, 56, 520, 368, COL_GOLD)
+  g.rect(64, 60, 512, 360, COL_BORDER)
+
+  g.text(90, 78, "세이브 불러오기 (LOAD GAME)", COL_GOLD)
+  g.line(82, 106, 558, 106, COL_BORDER)
+
+  local slots = (ctx and ctx.save_slots) or {
+    { id = 1, label = "슬롯 1", exists = false },
+    { id = 2, label = "슬롯 2", exists = false },
+    { id = 3, label = "슬롯 3", exists = false },
+    { id = "auto", label = "자동저장", exists = false },
+  }
+  local sel = ((tonumber(ctx and ctx.save_slot_idx) or 1) - 1) % math.max(1, #slots) + 1
+  local y = 128
+  for i, slot in ipairs(slots) do
+    local is_sel = (i == sel)
+    g.fill(88, y - 4, 464, 42, is_sel and COL_PANEL_ALT or COL_BG)
+    g.rect(88, y - 4, 464, 42, is_sel and COL_GOLD or COL_BORDER)
+    local title = (is_sel and "▶ " or "  ") .. (slot.label or ("슬롯 " .. tostring(i)))
+    g.text(102, y + 2, title, is_sel and COL_GOLD or COL_TEXT)
+    if slot.exists then
+      local info = slot.summary or (tostring(slot.year or "") .. "년 " .. tostring(slot.faction or ""))
+      g.text(120, y + 20, u8sub(info, 34), COL_GREEN)
+    else
+      g.text(120, y + 20, "세이브 없음", COL_MUTED)
+    end
+    y = y + 54
+  end
+
+  g.text(90, 382, "[↑/↓] 슬롯 선택   [Enter] 불러오기   [ESC] 뒤로", COL_MUTED)
 end
 
 local function draw_detail_modal(self, g, ctx, cur)
@@ -961,7 +1181,16 @@ function M:render(ctx)
   local mode = ctx.mode or "map"
 
   if mode == "start" then
-    draw_start(g, ctx)
+    draw_start(g, ctx, self.engine)
+    g.clip()
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.present()
+    return
+  end
+
+  if mode == "load" then
+    draw_load_screen(g, ctx)
     g.clip()
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(1.0) end

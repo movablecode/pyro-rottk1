@@ -79,6 +79,92 @@ local function safe_call(tag, fn, ...)
   return true, res
 end
 
+local function make_pyro_save_io()
+  local fs = pyro and pyro.fs
+  if not fs or type(fs.config_dir) ~= "function" or type(fs.join) ~= "function" then
+    return nil
+  end
+  local slot_files = {
+    [1] = "rottk1_save_1.lua",
+    [2] = "rottk1_save_2.lua",
+    [3] = "rottk1_save_3.lua",
+    [4] = "rottk1_autosave.lua",
+  }
+  local slot_labels = {
+    [1] = "슬롯 1",
+    [2] = "슬롯 2",
+    [3] = "슬롯 3",
+    [4] = "자동 저장",
+  }
+  local function slot_path(slot)
+    local fname = slot_files[slot]
+    if not fname then return nil end
+    local ok, base = pcall(fs.config_dir)
+    if not ok or type(base) ~= "string" or base == "" then return nil end
+    local jok, p = pcall(fs.join, base, fname)
+    if not jok or type(p) ~= "string" or p == "" then return nil end
+    return p
+  end
+  local function parse_meta(slot, text)
+    local label = slot_labels[slot] or ("슬롯 " .. tostring(slot))
+    if type(text) ~= "string" or text == "" then
+      return { slot = slot, exists = false, label = label }
+    end
+    local year = tonumber(text:match("year%s*=%s*(%d+)"))
+    local month = tonumber(text:match("month%s*=%s*(%d+)"))
+    local faction = text:match('player_faction%s*=%s*"([^"]+)"')
+    local sc = text:match('scenario_name%s*=%s*"([^"]+)"')
+    return {
+      slot = slot,
+      exists = true,
+      label = label,
+      year = year,
+      month = month,
+      faction = faction,
+      scenario_name = sc,
+    }
+  end
+  return {
+    list = function()
+      local out = {}
+      for s = 1, 4 do
+        local p = slot_path(s)
+        local text = nil
+        if p and type(fs.read_text) == "function" then
+          local ok, res = pcall(fs.read_text, p)
+          if ok and type(res) == "string" and #res > 0 then
+            text = res
+          end
+        end
+        out[s] = parse_meta(s, text)
+      end
+      return out
+    end,
+    save = function(slot, text)
+      local p = slot_path(slot)
+      if not p or type(fs.write_text) ~= "function" then
+        return false, "저장 경로를 사용할 수 없습니다."
+      end
+      local ok, err = pcall(fs.write_text, p, text)
+      if not ok then
+        return false, tostring(err)
+      end
+      return true
+    end,
+    load = function(slot)
+      local p = slot_path(slot)
+      if not p or type(fs.read_text) ~= "function" then
+        return nil, "세이브 없음"
+      end
+      local ok, text = pcall(fs.read_text, p)
+      if not ok or type(text) ~= "string" or #text == 0 then
+        return nil, "세이브 없음"
+      end
+      return text
+    end,
+  }
+end
+
 function M.open(opts)
   if type(opts) ~= "table" then opts = {} end
   shown_error = false
@@ -94,8 +180,10 @@ function M.open(opts)
     seed = opts.seed,
     faction = opts.faction,
     difficulty = opts.difficulty,
+    scenario = opts.scenario,
     skip_start = (opts.skip_start == true),
     start_grace = opts.start_grace,
+    save_io = opts.save_io or make_pyro_save_io(),
     key_mode_fn = function()
       if game.key_mode then
         local ok, v = pcall(game.key_mode)

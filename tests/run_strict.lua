@@ -397,7 +397,11 @@ step("app.open({}) -> Enter -> map -> 1..5 -> Space -> 6 -> attack_select -> Ent
   local ctx = app.open({})
   assert(ctx and ctx.mode == "start")
   dispatch_frame(0.4)
-  -- Enter to start game
+  -- Enter through menu -> scenario -> faction -> map
+  dispatch_key("Enter", false, false, false, true)
+  assert(ctx.mode == "start" and ctx.start_step == "scenario", "expected scenario step")
+  dispatch_key("Enter", false, false, false, true)
+  assert(ctx.mode == "start" and ctx.start_step == "faction", "expected faction step")
   dispatch_key("Enter", false, false, false, true)
   assert(ctx.mode == "map", "expected map after Enter, got " .. tostring(ctx.mode))
   assert(ctx.st ~= nil, "expected st after Enter")
@@ -598,7 +602,11 @@ step("start screen grace window (ignore early Enter -> allow after 0.4s)", funct
   assert(ctx.msg and ctx.msg:find("잠시 후", 1, true), "expected grace hint msg, got " .. tostring(ctx.msg))
   dispatch_frame(0.4)
   dispatch_key("Enter", false, false, false, true)
-  assert(ctx.mode == "map", "Enter after grace window must enter map, got " .. tostring(ctx.mode))
+  assert(ctx.mode == "start" and ctx.start_step == "scenario", "Enter after grace window must advance to scenario")
+  dispatch_key("Enter", false, false, false, true)
+  assert(ctx.mode == "start" and ctx.start_step == "faction", "next Enter must advance to faction")
+  dispatch_key("Enter", false, false, false, true)
+  assert(ctx.mode == "map", "final Enter must enter map, got " .. tostring(ctx.mode))
 end)
 
 -- 12. Regression: safe_call catches callback error, alerts ONCE, keeps game alive

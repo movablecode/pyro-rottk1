@@ -17,9 +17,13 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, rewritten on the *
 |---|---|---|
 | Global (engine) | `Ctrl+0` | Reset window to exact 1:1 (`640×480`) |
 | Global (engine) | `Ctrl+K` | Toggle game-key mode (`[KEY]` HUD badge) |
-| Start | `↑`/`↓` or `w`/`s`/`k`/`j` | Select faction |
-| Start | `d` | Cycle difficulty (`easy`/`normal`/`hard`) |
-| Start | `Enter` / `Space` | Start game |
+| Start Menu | `↑`/`↓` · `Enter` | Choose `NEW GAME` / `LOAD GAME` |
+| Scenario Select | `↑`/`↓` · `Enter` · `Esc` | Pick 1 of 6 scenarios (184/190/200/208/220/234) |
+| Load Menu | `↑`/`↓` · `Enter` · `Esc` | Load slot 1–3 or autosave (`"세이브 없음"` when empty) |
+| Start (Faction) | `↑`/`↓` or `w`/`s`/`k`/`j` | Select faction |
+| Start (Faction) | `d` | Cycle difficulty (`easy`/`normal`/`hard`) |
+| Start (Faction) | `Enter` / `Space` | Start game |
+| Map | `s` | Manual save (slot 1; autosave every 5 turns) |
 | Map | `←`/`→`/`Tab`/`h`/`l` or Mouse click | Select city |
 | Map | `1`/`d`, `2`/`c`, `3`/`a`, `4`/`r`, `5`/`f` | Develop / Commerce / Agri / Recruit / Fortify |
 | Map | `6`/`x` | Attack target selection |
