@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.99 — 2026-12-25 (P102: 100TH `v0.122.*` Release! — `1,222 / 1,034 / 1,230`, `20,689` Strings, 129/129 `>= 22`)
+- **100TH `v0.122.*` TAGGED RELEASE (`v0.122.0` → `v0.122.99`) & ALL 129/129 `>= 22` ENTRIES!**
+  - `data/encounter_lines.lua` `PAIRS`: 1,212 → **1,222** unique pairs (+10, `source_dups=0`, `run_p15_encounters`: **2,483 passed**).
+  - `data/novel_events.lua`: 1,026 → **1,034** scenes (+8, distinct **131**, `run_p3_novel`: **9,913 passed**).
+  - `data/dialogues.lua`: 1,220 → **1,230** dialogues (+10, distinct **135**, `run_p2_dialogue`: **11,109 passed**).
+  - `total_texts = 20,689` (`0` empty / `0` bad UTF-8 / `0` placeholder); **`조조 total=200`**, **`육손 total=100`**, **ALL 129/129 curated officers `>= 22` entries!**
+  - Note: P102 `data/*.lua` additions were included in the `92f3642` working tree snapshot and are formally tallied/tagged here as `v0.122.99`.
+- **Campaign Audit (`RELEASES.md` + `pyro` Core)**:
+  - `RELEASES.md`: 100 tagged releases (`v0.122.0` → `v0.122.99`), `0` duplicate versions, `0` broken table rows.
+  - `pyro` core untouched at `fb77f59`.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.98 — 2026-12-25 (P101: ALL 129/129 Curated Officers `>= 21` Entries! — `1,212 / 1,026 / 1,220`)
 - **ALL 129/129 CURATED OFFICERS `>= 21` ENTRIES MILESTONE (`min_cov = 21`, `total_texts = 20,527`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,200 → **1,212** unique pairs (+12, `source_dups=0`, `run_p15_encounters`: **2,463 passed**).
