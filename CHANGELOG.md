@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.77 — 2026-12-25 (P80: Save/Load Round-Trip Fidelity & Boundary Fixes + 12.8k Narrative Strings)
+- **Save/Load Round-Trip Fidelity & Real Boundary Bug Fixes (`engine/save.lua`)**:
+  - `M.dumps`: guards non-table `st` (previously threw on `nil`).
+  - `M.loads`: guards `nil`/non-string/empty input (previously threw `bad argument #1 to loadstring`).
+  - `M.loads`: guards city/general/faction map rebuild loops against malformed entries lacking `.id` (prevented `table index is nil`).
+  - Added `tests/run_p80_save_boundary.lua` (**84th suite, 111 passed, 0 failed**): verifies 100% round-trip fidelity across all 6 scenarios after 20 turns, 12-turn post-reload continuation with zero dead-ruler leaks or trait mutations, and corrupted/boundary save inputs.
+- **Narrative Expansion (`756 / 620 / 772`, `total_texts = 12,817`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 736 → **756** pairs (+20, distinct **165**, `run_p15_encounters`: **1,551 passed**).
+  - `data/novel_events.lua`: 600 → **620** scenes (+20, distinct **129**, `run_p3_novel`: **5,773 passed**).
+  - `data/dialogues.lua`: 752 → **772** dialogues (+20, distinct **135**, `run_p2_dialogue`: **6,529 passed**).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.76 — 2026-12-25 (P78/P79: 600 Novel Scenes Milestone — All 3 Pools 600+ & Full Input-Validation Sweep Complete!)
 - **ALL 3 CORE NARRATIVE POOLS NOW 600+ (`736 / 600 / 752`, `total_texts = 12,421+`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 716 → **736** pairs (distinct **160**, `run_p15_encounters`: **1,511 passed**).

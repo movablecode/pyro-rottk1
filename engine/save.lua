@@ -53,6 +53,7 @@ M.ser = ser
 
 -- Serialize the state (skips derived maps; they are rebuilt on load).
 function M.dumps(st)
+  if type(st) ~= "table" then return nil, "저장할 상태가 없습니다." end
   local out = {}
   for k, v in pairs(st) do
     if k ~= "_faction_map" and k ~= "_city_map" and k ~= "_general_map" and k ~= "rng" then
@@ -65,6 +66,9 @@ end
 
 -- Load a state from a serialized string. Rebuilds derived maps and the RNG.
 function M.loads(text)
+  if type(text) ~= "string" or #text == 0 then
+    return nil, "저장 파일을 읽을 수 없습니다."
+  end
   local chunk = loadstring(text)
   if not chunk then return nil, "저장 파일을 읽을 수 없습니다." end
   local ok, st = pcall(chunk)
@@ -75,13 +79,13 @@ function M.loads(text)
   st._faction_map = state.index_by_id and state.index_by_id(st.factions) or nil
   -- rebuild maps via state helpers if the module exposes them
   local maps = {}
-  for _, c in ipairs(st.cities or {}) do maps[c.id] = c end
+  for _, c in ipairs(st.cities or {}) do if type(c) == "table" and c.id ~= nil then maps[c.id] = c end end
   st._city_map = maps
   local gmaps = {}
-  for _, g in ipairs(st.generals or {}) do gmaps[g.id] = g end
+  for _, g in ipairs(st.generals or {}) do if type(g) == "table" and g.id ~= nil then gmaps[g.id] = g end end
   st._general_map = gmaps
   local fmaps = {}
-  for _, f in ipairs(st.factions or {}) do fmaps[f.id] = f end
+  for _, f in ipairs(st.factions or {}) do if type(f) == "table" and f.id ~= nil then fmaps[f.id] = f end end
   st._faction_map = fmaps
 
   -- P17: Backward-compatible defaults for older saves missing newer P1-P16 fields
