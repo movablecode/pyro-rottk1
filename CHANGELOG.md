@@ -1,5 +1,9 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.9 — 2026-12-25 (P8: Relations & Officer Bio Views + Input Wiring)
+- Wired `relations` (`R`) and `bio` (`B`) views in `src/input.lua` with officer wrap navigation, cross-navigation (`Enter`/`R`), and `Escape` return to `map`.
+- Updated `data/traits.lua` and `tests/run_p1_traits.lua` preset refinements; added `tests/run_p8_ui.lua` (`17 passed, 0 failed`) and `tests/run_p7_economy.lua`.
+
 ## v0.122.8 — 2026-12-25 (Expanded Historical Character Roster: 129/129 Presets Active)
 - Mapped all 96 remaining curated historical Romance characters from `data/traits.lua` `FAMOUS` into faction-matched slots in `data/generals.lua` (preserving all `id`, `faction_id`, `city_id`, and 64×64 `portrait_id` mappings; `dups=0`).
 - **129/129** `FAMOUS` 6-axis MBTI personality presets are now live in-game (`unmatched=0`), with 399 procedural officers using seeded fixed traits.

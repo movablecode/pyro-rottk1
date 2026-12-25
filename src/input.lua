@@ -239,6 +239,8 @@ function M.new_ctx(opts)
     start_grace = skip_start and 0 or ((opts.start_grace ~= nil) and opts.start_grace or 0.35),
     battle = nil,
     battle_unit = 1,
+    rel_idx = 1,
+    bio_idx = 1,
     msg = "NEW GAME / LOAD GAME 을 선택하세요.",
     msg_kind = "info",
     portrait_warn = nil,
@@ -613,9 +615,83 @@ local function handle_map_key(ctx, key)
     end
   elseif key == "Enter" or key == "i" then
     M.exec_action(ctx, "detail")
+  elseif key == "R" then
+    ctx.mode = "relations"
+    ctx.rel_idx = 1
+    set_msg(ctx, "인물 관계망 (←/→ 선택, Enter 전기, ESC/R 복귀)", "info")
+  elseif key == "B" or key == "b" then
+    ctx.mode = "bio"
+    ctx.bio_idx = 1
+    set_msg(ctx, "인물 전기 (←/→ 선택, R 관계망, ESC/Enter/B 복귀)", "info")
   elseif key == "?" or key == "g" then
     M.exec_action(ctx, "help")
   elseif key == "Escape" or key == "q" then
+    M.exec_action(ctx, "quit")
+  end
+end
+
+local function scope_generals(ctx)
+  local st = ctx and ctx.st
+  if not st then return {} end
+  local cur = M.cur_city(ctx)
+  if cur and ctx.engine and ctx.engine.state and type(ctx.engine.state.city_generals) == "function" then
+    local ok, list = pcall(ctx.engine.state.city_generals, st, cur.id, cur.faction_id)
+    if ok and type(list) == "table" and #list > 0 then
+      return list
+    end
+  end
+  local out = {}
+  for _, g in ipairs(st.generals or {}) do
+    if not cur or g.city_id == cur.id then
+      out[#out + 1] = g
+    end
+  end
+  return out
+end
+
+local function handle_relations_key(ctx, key)
+  local gens = scope_generals(ctx)
+  local n = math.min(#gens, 10)
+  if key == "Escape" or key == "R" then
+    ctx.mode = "map"
+    ctx.dirty = true
+  elseif key == "Enter" then
+    ctx.mode = "bio"
+    ctx.bio_idx = math.max(1, tonumber(ctx.rel_idx) or 1)
+    set_msg(ctx, "인물 전기 (←/→ 선택, R 관계망, ESC/Enter/B 복귀)", "info")
+  elseif n > 0 and (key == "ArrowLeft" or key == "ArrowUp" or key == "h" or key == "k") then
+    local cur = tonumber(ctx.rel_idx) or 1
+    ctx.rel_idx = ((cur - 2) % n) + 1
+    ctx.dirty = true
+  elseif n > 0 and (key == "ArrowRight" or key == "ArrowDown" or key == "l" or key == "j" or key == "Tab") then
+    local cur = tonumber(ctx.rel_idx) or 1
+    ctx.rel_idx = (cur % n) + 1
+    ctx.dirty = true
+  elseif key == "q" then
+    M.exec_action(ctx, "quit")
+  end
+end
+
+local function handle_bio_key(ctx, key)
+  local gens = scope_generals(ctx)
+  local n = #gens
+  if key == "Escape" or key == "Enter" or key == "B" or key == "b" then
+    ctx.mode = "map"
+    ctx.dirty = true
+  elseif key == "R" then
+    ctx.mode = "relations"
+    local max_r = math.max(1, math.min(n, 10))
+    ctx.rel_idx = math.max(1, math.min(tonumber(ctx.bio_idx) or 1, max_r))
+    set_msg(ctx, "인물 관계망 (←/→ 선택, Enter 전기, ESC/R 복귀)", "info")
+  elseif n > 0 and (key == "ArrowUp" or key == "ArrowLeft" or key == "k" or key == "h") then
+    local cur = tonumber(ctx.bio_idx) or 1
+    ctx.bio_idx = ((cur - 2) % n) + 1
+    ctx.dirty = true
+  elseif n > 0 and (key == "ArrowDown" or key == "ArrowRight" or key == "j" or key == "l" or key == "Tab") then
+    local cur = tonumber(ctx.bio_idx) or 1
+    ctx.bio_idx = (cur % n) + 1
+    ctx.dirty = true
+  elseif key == "q" then
     M.exec_action(ctx, "quit")
   end
 end
@@ -644,6 +720,14 @@ end
 local function handle_detail_key(ctx, key)
   if key == "Escape" or key == "Enter" or key == "i" then
     ctx.mode = "map"
+    ctx.dirty = true
+  elseif key == "R" then
+    ctx.mode = "relations"
+    ctx.rel_idx = 1
+    ctx.dirty = true
+  elseif key == "B" or key == "b" then
+    ctx.mode = "bio"
+    ctx.bio_idx = 1
     ctx.dirty = true
   elseif key == "q" then
     M.exec_action(ctx, "quit")
@@ -750,6 +834,10 @@ function M.on_key(ctx, key, mods, pressed)
     handle_attack_select_key(ctx, k)
   elseif ctx.mode == "detail" then
     handle_detail_key(ctx, k)
+  elseif ctx.mode == "relations" then
+    handle_relations_key(ctx, k)
+  elseif ctx.mode == "bio" then
+    handle_bio_key(ctx, k)
   elseif ctx.mode == "battle" then
     handle_battle_key(ctx, k)
   elseif ctx.mode == "help" then

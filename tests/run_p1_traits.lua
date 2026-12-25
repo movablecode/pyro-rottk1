@@ -28,8 +28,14 @@ for i, a in ipairs(expected_axes) do
 end
 
 local famous_count = 0
-for _ in pairs(traits.FAMOUS) do famous_count = famous_count + 1 end
-check("FAMOUS >= 32", famous_count >= 32, tostring(famous_count))
+for name, p in pairs(traits.FAMOUS) do
+  famous_count = famous_count + 1
+  for _, a in ipairs(expected_axes) do
+    local v = p[a]
+    check("FAMOUS valid " .. name .. "." .. a, type(v) == "number" and v == math.floor(v) and v >= 0 and v <= 100)
+  end
+end
+check("FAMOUS >= 120", famous_count >= 120, tostring(famous_count))
 
 -- 2. All 528 generals initialized with integer 0..100 traits
 local st = engine.new({ seed = 20261225 })
