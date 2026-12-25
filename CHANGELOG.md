@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.137 — 2026-12-25 (P173: `1,578 / 1,318 / 1,586` + S45 Pre-Battle Scene Art)
+- **Pre-Battle Scene Art (S45)**:
+  - Shown mapped scene art on pre-battle confirmation screen (`625245d`).
+- **P173 Content Expansion (`total_texts = 26,449`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,568 → **1,578** unique pairs (+10, `run_p15_encounters`: **3,195 passed**).
+  - `data/novel_events.lua`: 1,310 → **1,318** scenes (+8, `run_p3_novel`: **12,753 passed**).
+  - `data/dialogues.lua`: 1,576 → **1,586** dialogues (+10, `run_p2_dialogue`: **14,669 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 36** (**124/129 ≥ 37**).
+- **Full Suite Verification (`121/121` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.136 — 2026-12-25 (P171: `1,568 / 1,310 / 1,576`)
 - **P171 Content Expansion (`total_texts = 26,287`, `empty = 0`, `bad_utf8 = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,558 → **1,568** unique pairs (+10, `run_p15_encounters`: **3,175 passed**).
