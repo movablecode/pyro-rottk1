@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.39 — 2026-12-25 (P37: Final Data Integrity Audit & 200 Dialogues Milestone)
+- Added `tests/run_p37_final_audit.lua` (`51 passed, 0 failed`): audits `7` factions, `36` cities, `528` generals, `6` scenarios, `129/129` `FAMOUS` presence without duplicates, and `129/129` voice pool coverage across `dh`/`em`/`dm`. Zero dangling refs, zero trait mutations.
+- **200-dialogue milestone** & narrative expansion (zero orphans, zero trait mutations):
+  - `data/dialogues.lua`: 192 → **200** dialogues (`run_p2_dialogue`: **1,609 passed**).
+  - `data/encounter_lines.lua` `PAIRS`: 172 → **180** iconic pairs.
+  - `data/novel_events.lua`: 132 → **138** scenes (`run_p3_novel`: **1,263 passed**).
+- All **43 test suites green** (`12,414+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.38 — 2026-12-25 (P36: City Panel Legitimacy & Ideas Badge + Narrative 172/132/192)
 - Added compact `정통 N · 아이디어 K/M` badge to `draw_detail_modal` in `src/render.lua` (nil-safe `pcall` guards, `u8sub` UTF-8 safe, zero overlap).
 - Expanded narrative content (zero orphans, zero trait mutations):

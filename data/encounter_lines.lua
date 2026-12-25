@@ -1412,6 +1412,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("여몽", "조조")] = {
+    title = "숨겨진 발톱",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "여몽", text = "겉모습만 보고 사람을 재면 큰코다칠 것입니다." },
+      { speaker = "조조", text = "글을 읽는 무장이라면 참으로 반갑고도 두렵군." },
+    },
+  },
+  [pair_key("노숙", "조조")] = {
+    title = "동맹의 저울",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "노숙", text = "천하가 셋으로 나뉘어야 백성도 숨을 돌립니다." },
+      { speaker = "조조", text = "하나로 묶어야 비로소 긴 전란이 끝나는 법이오." },
+    },
+  },
+  [pair_key("손권", "조조")] = {
+    title = "아들 같은 군주",
+    kind = "power_clash",
+    lines = {
+      { speaker = "손권", text = "중원의 위세에도 강동은 결코 고개를 숙이지 않겠소!" },
+      { speaker = "조조", text = "아들을 낳으려면 마땅히 손중모 같아야 하는 법이지!" },
+    },
+  },
+  [pair_key("감녕", "조조")] = {
+    title = "강변의 금방울",
+    kind = "power_clash",
+    lines = {
+      { speaker = "감녕", text = "밤하늘이 붉어지는 날 내 금방울 소리를 듣게 될 것이오!" },
+      { speaker = "조조", text = "호기로운 적장이로군. 방비를 늦추지 마라." },
+    },
+  },
+  [pair_key("황개", "조조")] = {
+    title = "적벽의 불꽃",
+    kind = "power_clash",
+    lines = {
+      { speaker = "황개", text = "이 노장의 거짓 항복이 조조의 대군을 불태웠소!" },
+      { speaker = "조조", text = "방심한 순간에 당한 상처가 가장 깊은 법이지." },
+    },
+  },
+  [pair_key("태사자", "조조")] = {
+    title = "신의의 궁장",
+    kind = "spar",
+    lines = {
+      { speaker = "태사자", text = "주군을 향한 한 발의 화살은 결코 빗나가지 않소." },
+      { speaker = "조조", text = "기개와 신의가 함께 있는 장수는 언제나 귀한 법이지." },
+    },
+  },
+  [pair_key("주태", "조조")] = {
+    title = "흉터의 방패",
+    kind = "power_clash",
+    lines = {
+      { speaker = "주태", text = "주공이 서 있는 곳이라면 내 목숨으로 막아 서겠소." },
+      { speaker = "조조", text = "그런 충신을 둔 손권이 내심 부럽구나." },
+    },
+  },
+  [pair_key("정보", "조조")] = {
+    title = "강동의 원로",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "정보", text = "세 대를 이어 온 강동의 뿌리는 쉽게 뽑히지 않소." },
+      { speaker = "조조", text = "노장의 무게감이 전선 전체를 떠받치고 있구려." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

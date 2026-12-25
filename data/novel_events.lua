@@ -2116,4 +2116,100 @@ return {
       { label = "동맹과 수군을 확충한다", effect = { relation = 18, troops = 600 } },
     },
   },
+  {
+    id = "nov_liubei_three_kingdoms_oath",
+    title = "삼국 정립의 새벽",
+    min_year = 220, max_year = 224,
+    required_generals = { "유비", "제갈량" },
+    speaker = "유비",
+    listener = "제갈량",
+    lines = {
+      { speaker = "유비", text = "천하가 셋으로 갈라졌으나 우리의 뜻은 언제나 백성을 향하오." },
+      { speaker = "제갈량", text = "민생과 국방을 고르게 다스리면 끝내 큰 길이 열릴 것입니다." },
+    },
+    choices = {
+      { label = "민생 안정과 치안을 높인다", effect = { order = 8, food = 700 } },
+      { label = "병영과 국방을 한층 강화한다", effect = { troops = 800, defense = 6 } },
+    },
+  },
+  {
+    id = "nov_caocao_short_song",
+    title = "단가행의 달빛",
+    min_year = 208, max_year = 212,
+    required_generals = { "조조", "곽가" },
+    speaker = "조조",
+    listener = "곽가",
+    lines = {
+      { speaker = "조조", text = "술을 앞에 두고 노래하니, 천하의 인재들이 모두 내 마음에 모이는구나." },
+      { speaker = "곽가", text = "주공의 큰 도량이 난세의 영웅들을 불러들이는 법입니다." },
+    },
+    choices = {
+      { label = "인재와 재정을 크게 모은다", effect = { gold = 750, loyalty = 5 } },
+      { label = "대군의 사기와 훈련을 높인다", effect = { troops = 800, order = 4 } },
+    },
+  },
+  {
+    id = "nov_sunquan_yiling_victory",
+    title = "이릉 이후의 화합",
+    min_year = 222, max_year = 226,
+    required_generals = { "손권", "육손" },
+    speaker = "손권",
+    listener = "육손",
+    lines = {
+      { speaker = "손권", text = "큰 승전 뒤에 교만을 경계하는 자가 진정한 대도독이로구려." },
+      { speaker = "육손", text = "동쪽의 평화를 지키기 위해 촉과의 우의도 다시 살펴야 합니다." },
+    },
+    choices = {
+      { label = "외교 균형과 교역을 넓힌다", effect = { relation = 20, gold = 650 } },
+      { label = "장강 방비와 민생을 굳힌다", effect = { defense = 8, food = 600 } },
+    },
+  },
+  {
+    id = "nov_guanyu_chibi_guard",
+    title = "화용도의 바람",
+    min_year = 208, max_year = 211,
+    required_generals = { "관우", "조운" },
+    speaker = "관우",
+    listener = "조운",
+    lines = {
+      { speaker = "관우", text = "진흙길에 불빛이 흔들리니 전장의 끝에도 사람의 의리가 남는구나." },
+      { speaker = "조운", text = "장군의 깊은 뜻과 충절은 삼군이 모두 잘 알고 있습니다." },
+    },
+    choices = {
+      { label = "군율과 충성심을 드높인다", effect = { loyalty = 7, order = 5 } },
+      { label = "군량과 방어를 보강한다", effect = { food = 700, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_simayi_liaodong_snow",
+    title = "요동의 눈보라",
+    min_year = 237, max_year = 240,
+    required_generals = { "사마의", "장합" },
+    speaker = "사마의",
+    listener = "장합",
+    lines = {
+      { speaker = "사마의", text = "눈보라가 매섭더라도 군량이 넉넉하고 진영이 굳건하면 승리는 우리 것이다." },
+      { speaker = "장합", text = "백 일 안에 요동을 평정하겠다는 태위의 다짐이 현실이 되었습니다." },
+    },
+    choices = {
+      { label = "기동 원정으로 치안을 세운다", effect = { troops = 850, order = 6 } },
+      { label = "국고와 보급을 탄탄히 쌓는다", effect = { gold = 700, food = 650 } },
+    },
+  },
+  {
+    id = "nov_jiangwei_shu_twilight",
+    title = "촉한의 마지막 깃발",
+    min_year = 260, max_year = 265,
+    required_generals = { "강유", "등애" },
+    speaker = "강유",
+    listener = "등애",
+    lines = {
+      { speaker = "강유", text = "산이 험하고 길이 멀어도 승상께서 남기신 뜻만은 지워지지 않는다." },
+      { speaker = "등애", text = "시대가 저물어도 굳센 절개를 지킨 이름은 천년에 남을 것이오." },
+    },
+    choices = {
+      { label = "요새 수비와 사기를 굳힌다", effect = { defense = 9, loyalty = 6 } },
+      { label = "군량 비축과 민생을 돌본다", effect = { food = 750, order = 5 } },
+    },
+  },
 }
