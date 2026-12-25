@@ -199,6 +199,17 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
   end
   state.log(st, msg)
 
+  -- P13: Fire contextual battle reaction hook safely (read-only on traits)
+  local hook_res = nil
+  local okdh, dh = pcall(require, "engine.dialogue_hooks")
+  if okdh and type(dh) == "table" and type(dh.on_battle) == "function" then
+    local outcome = captured and "capture" or (winner == "attacker" and "win" or "lose")
+    if att_gen or def_gen then
+      local okh, h = pcall(dh.on_battle, st, att_gen or def_gen, (att_gen and def_gen) or nil, outcome)
+      if okh then hook_res = h end
+    end
+  end
+
   return true, {
     from_city_id = from_c.id,
     to_city_id = to_c.id,
@@ -215,6 +226,7 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
     luck_att = math.floor(luck_att * 1000) / 1000,
     luck_def = math.floor(luck_def * 1000) / 1000,
     msg = msg,
+    hook = hook_res,
   }
 end
 

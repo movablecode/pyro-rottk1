@@ -149,6 +149,8 @@ function M.resolve_turn(st)
   if not st or not st.cities then return {} end
   local reports = {}
   local rng = st.rng
+  local hook_count = 0
+  local okdh, dh = pcall(require, "engine.dialogue_hooks")
 
   for _, city in ipairs(st.cities) do
     if city.assignments then
@@ -205,6 +207,12 @@ function M.resolve_turn(st)
             msg = msg .. " — \"" .. line .. "\""
           end
           state.log(st, msg)
+
+          -- P13: Fire domestic reaction hook (capped at 2 per turn to avoid log spam)
+          if hook_count < 2 and okdh and type(dh) == "table" and type(dh.on_domestic) == "function" then
+            pcall(dh.on_domestic, st, gen, nil, grade ~= "미흡")
+            hook_count = hook_count + 1
+          end
 
           reports[#reports + 1] = {
             city_id = city.id,

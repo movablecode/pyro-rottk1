@@ -1,5 +1,12 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.15 — 2026-12-25 (P13: Live Dialogue Hook Wiring — Battle, Diplomacy & Domestic)
+- Wired `engine/dialogue_hooks.lua` safely into live gameplay (strictly read-only traits, `st.emergent_log` bounded at `<= 60`):
+  - `engine/battle.lua`: `M.attack` triggers `on_battle` (`"capture"` | `"win"` | `"lose"`) and attaches optional `hook` field without altering battle math.
+  - `engine/diplomacy.lua`: `propose_alliance` (`"ally"`), `propose_truce` (`"truce"`), and `break_alliance` (`"betray"`) trigger `on_diplomacy` via faction rep helper.
+  - `engine/assignments.lua`: `resolve_turn` triggers `on_domestic` capped at 2 hooks per turn to prevent log spam.
+- Added `tests/run_p13_hook_wiring.lua` (`15 passed, 0 failed`); all 18 test suites green (`7,770+` checks, 0 failed).
+
 ## v0.122.14 — 2026-12-25 (P12: Dialogue Hooks, Emergent Combos, Historical Lifespans, Narrative Expansion & 5-Year Soak)
 - Added `data/dialogue_hooks.lua` and `engine/dialogue_hooks.lua`: 7 trait-archetype combos × 9 hook keys (`on_battle`, `on_diplomacy`, `on_domestic`), `PEER_COMMENTS`, and 32 `FAMOUS` hero overrides returning P2 dialogue schemas and appending to `emergent_log`.
 - Added `emergent.pick_combo(g)` (`faction_rally`, `counter_intel`, `rogue_sortie`, `loyal_sacrifice`) in `engine/emergent.lua` (traits strictly read-only).

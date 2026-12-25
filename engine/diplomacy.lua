@@ -76,6 +76,30 @@ function M.ai_accepts(st, a, b, kind)
   return true
 end
 
+local function find_faction_rep(st, fid)
+  if not st or not fid then return nil end
+  local f = state.get_faction(st, fid)
+  if f and f.ruler_id then
+    local g = state.get_general(st, f.ruler_id)
+    if g and g.alive ~= false then return g end
+  end
+  for _, g in ipairs(st.generals or {}) do
+    if g.faction_id == fid and g.alive ~= false then
+      return g
+    end
+  end
+  return nil
+end
+
+local function fire_dip_hook(st, fid, kind)
+  local rep_g = find_faction_rep(st, fid)
+  if not rep_g then return end
+  local okdh, dh = pcall(require, "engine.dialogue_hooks")
+  if okdh and type(dh) == "table" and type(dh.on_diplomacy) == "function" then
+    pcall(dh.on_diplomacy, st, rep_g, kind)
+  end
+end
+
 function M.propose_alliance(st, a, b)
   if a == b then return false, "자기 세력과는 동맹할 수 없습니다." end
   if (a == st.player_faction or b == st.player_faction) then
@@ -95,6 +119,7 @@ function M.propose_alliance(st, a, b)
   dip(st)[pair_key(a, b)].alliance_until = (st.turn_count or 0) + M.ALLIANCE_TURNS
   M.add_relation(st, a, b, 10)
   state.log(st, string.format("동맹 체결: %s ↔ %s (%d턴)", a, b, M.ALLIANCE_TURNS))
+  fire_dip_hook(st, a, "ally")
   return true, "동맹을 체결했습니다."
 end
 
@@ -127,6 +152,7 @@ function M.propose_truce(st, a, b)
   dip(st)[pair_key(a, b)].truce_until = (st.turn_count or 0) + M.TRUCE_TURNS
   M.add_relation(st, a, b, 5)
   state.log(st, string.format("휴전 협정: %s ↔ %s (%d턴)", a, b, M.TRUCE_TURNS))
+  fire_dip_hook(st, a, "truce")
   return true, "휴전을 체결했습니다."
 end
 
@@ -137,6 +163,7 @@ function M.break_alliance(st, a, b)
   d.alliance_until = 0
   M.add_relation(st, a, b, -30)
   state.log(st, string.format("동맹 파기: %s ↔ %s", a, b))
+  fire_dip_hook(st, a, "betray")
   return true, "동맹을 파기했습니다."
 end
 
