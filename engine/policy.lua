@@ -125,6 +125,7 @@ end
 
 function M.activate_policy(st, fid, pid)
   if not st or not fid then return false, "invalid faction" end
+  if not state.get_faction(st, fid) then return false, "존재하지 않는 세력입니다." end
   local pol = POLICY_BY_ID[pid]
   if not pol then return false, "존재하지 않는 정책입니다." end
   st.active_policies = st.active_policies or {}
@@ -168,6 +169,7 @@ local function faction_totals(st, fid)
 end
 
 function M.available_decisions(st, fid)
+  if not st or not fid then return {} end
   local out = {}
   local cities, gold, food = faction_totals(st, fid)
   local stab = M.get_stability(st, fid)
@@ -196,6 +198,8 @@ function M.available_decisions(st, fid)
 end
 
 function M.enact_decision(st, fid, did)
+  if not st or not fid or not did then return false, "잘못된 요청입니다." end
+  if not state.get_faction(st, fid) then return false, "존재하지 않는 세력입니다." end
   local dec = DECISION_BY_ID[did]
   if not dec then return false, "존재하지 않는 디시전입니다." end
   local avail = M.available_decisions(st, fid)
@@ -256,6 +260,7 @@ function M.modifiers(st, fid)
     unrest_delta     = 0,
     stability_chance = 0,
   }
+  if not st or not fid then return m end
   st.active_policies = st.active_policies or {}
   for _, pid in ipairs(st.active_policies[fid] or {}) do
     local pol = POLICY_BY_ID[pid]

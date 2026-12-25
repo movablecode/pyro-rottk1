@@ -129,8 +129,14 @@ end
 
 function M.start(st, from_city_id, to_city_id, troops, attacker_general_id, opts)
   opts = opts or {}
+  if not st then
+    return false, "잘못된 요청입니다."
+  end
   if st.status ~= "playing" then
     return false, "게임이 이미 종료되었습니다."
+  end
+  if from_city_id == to_city_id then
+    return false, "같은 도시는 공격할 수 없습니다."
   end
   local from_c = state.get_city(st, from_city_id)
   local to_c = state.get_city(st, to_city_id)
@@ -324,7 +330,7 @@ end
 
 -- Apply the outcome to the world state.
 function M.finish(st, b)
-  if not b or not b.over then return false, "전투가 끝나지 않았습니다." end
+  if not st or not b or not b.over then return false, "전투가 끝나지 않았습니다." end
   local from_c = state.get_city(st, b.from_city_id)
   local to_c = state.get_city(st, b.to_city_id)
   if not from_c or not to_c then return false, "도시가 없습니다." end

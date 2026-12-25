@@ -43,7 +43,7 @@ function M.pick_axis(st, g)
     weights[#weights + 1] = { axis = ax, w = w }
     total = total + w
   end
-  local roll = (st.rng and st.rng:range(1, math.max(1, total))) or 1
+  local roll = (st and st.rng and st.rng:range(1, math.max(1, total))) or 1
   local acc = 0
   for _, item in ipairs(weights) do
     acc = acc + item.w

@@ -5802,6 +5802,168 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("황충", "마대")] = {
+    title = "노익장과 성실한 정찰",
+    kind = "banquet",
+    lines = {
+      { speaker = "황충", text = "자네처럼 발 빠른 눈이 있어 산길 활 쏘기가 훨씬 쉬워지오." },
+      { speaker = "마대", text = "어르신의 정확한 화살이 아군의 길을 늘 먼저 열어 줍니다." },
+    },
+  },
+  [pair_key("황충", "요화")] = {
+    title = "백발의 두 수호자",
+    kind = "banquet",
+    lines = {
+      { speaker = "황충", text = "세월이 흘러도 촉을 향한 기백은 여전히 맑구려." },
+      { speaker = "요화", text = "어르신과 함께 전선을 지킬 수 있어 참으로 자랑스럽습니다." },
+    },
+  },
+  [pair_key("황충", "장완")] = {
+    title = "성도의 봄을 지킨 노장",
+    kind = "banquet",
+    lines = {
+      { speaker = "황충", text = "곳간이 넉넉하니 늙은 장수도 힘이 절로 솟아나는구려." },
+      { speaker = "장완", text = "어르신의 무훈이 모든 젊은 장수의 귀감이 됩니다." },
+    },
+  },
+  [pair_key("황충", "비의")] = {
+    title = "온화한 재상과 백발의 궁수",
+    kind = "banquet",
+    lines = {
+      { speaker = "황충", text = "따뜻한 말 한마디가 긴 행군의 피로를 말끔히 씻어 주는구려." },
+      { speaker = "비의", text = "어르신께서 오래도록 건강하시길 진심으로 바랍니다." },
+    },
+  },
+  [pair_key("황충", "강유")] = {
+    title = "노장과 젊은 도독의 화답",
+    kind = "banquet",
+    lines = {
+      { speaker = "황충", text = "북쪽을 바라보는 눈빛에 흔들림이 없어 참으로 미덥소." },
+      { speaker = "강유", text = "어르신의 불굴의 기개를 가슴에 품고 나아가겠습니다." },
+    },
+  },
+  [pair_key("황충", "미축")] = {
+    title = "오랜 공신과 백발의 활",
+    kind = "banquet",
+    lines = {
+      { speaker = "황충", text = "넉넉한 보급 덕분에 병사들이 활을 더 힘껏 당기오." },
+      { speaker = "미축", text = "어르신의 노고에 비해 제 수고는 작은 보탬일 뿐입니다." },
+    },
+  },
+  [pair_key("황충", "손건")] = {
+    title = "예법과 무예의 조화",
+    kind = "banquet",
+    lines = {
+      { speaker = "황충", text = "먼 길 오가며 신의를 전해 주어 진영이 한결 편안하구려." },
+      { speaker = "손건", text = "어르신의 굳건한 기세가 외교의 큰 든든함이 됩니다." },
+    },
+  },
+  [pair_key("황충", "법정")] = {
+    title = "정군산의 완벽한 호흡",
+    kind = "banquet",
+    lines = {
+      { speaker = "황충", text = "깃발을 흔드는 그 찰나에 이미 승부가 결정되었지요!" },
+      { speaker = "법정", text = "어르신의 매서운 기세가 제 계책을 천 배로 빛내 주었습니다." },
+    },
+  },
+  [pair_key("위연", "마대")] = {
+    title = "서방과 한중의 두 기동대",
+    kind = "banquet",
+    lines = {
+      { speaker = "위연", text = "별동대로 움직일 때 자네 같은 성실한 장수가 꼭 필요하오." },
+      { speaker = "마대", text = "명령의 뜻이 분명하면 어떤 산맥도 거뜬히 넘겠습니다." },
+    },
+  },
+  [pair_key("위연", "요화")] = {
+    title = "거친 창과 묵묵한 방패",
+    kind = "banquet",
+    lines = {
+      { speaker = "위연", text = "앞장서서 돌파할 때 뒤를 지켜 주는 전우가 있어 든든하오." },
+      { speaker = "요화", text = "아군의 등 뒤만큼은 끝까지 빈틈없이 지켜 내겠습니다." },
+    },
+  },
+  [pair_key("위연", "장완")] = {
+    title = "날카로운 창과 차분한 재상",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "위연", text = "기회가 왔을 때 망설이면 북벌의 문이 금세 닫히오." },
+      { speaker = "장완", text = "허나 백성의 숨결이 버텨 주어야 대업도 끝까지 가는 법이지요." },
+    },
+  },
+  [pair_key("위연", "비의")] = {
+    title = "촉의 뜨거운 패기와 여유",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "위연", text = "신중함만 앞세우다가는 끝내 장안의 성문도 못 보리다!" },
+      { speaker = "비의", text = "서두르지 않는 지혜가 결국 더 먼 길까지 데려다 줍니다." },
+    },
+  },
+  [pair_key("위연", "강유")] = {
+    title = "두 북벌 지휘관의 논쟁",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "위연", text = "자오곡의 좁은 길에 승리의 열쇠가 분명히 숨어 있소." },
+      { speaker = "강유", text = "장군의 대담함은 존중하나 보급과 퇴로도 함께 보아야 합니다." },
+    },
+  },
+  [pair_key("위연", "법정")] = {
+    title = "두 결단가의 맑은 공명",
+    kind = "banquet",
+    lines = {
+      { speaker = "위연", text = "망설이지 않고 급소를 찌르는 안목이 참으로 통쾌하오!" },
+      { speaker = "법정", text = "장군 같은 날카로운 창이 있어 제 계책도 살아나는 법이지요." },
+    },
+  },
+  [pair_key("법정", "장완")] = {
+    title = "촉 땅을 다스린 두 재주",
+    kind = "banquet",
+    lines = {
+      { speaker = "법정", text = "빠른 결단으로 판을 열고 차분한 손길로 채워 가는 게 상책이지요." },
+      { speaker = "장완", text = "효직의 날카로운 눈과 제 성실함이 어우러져 나라가 평온합니다." },
+    },
+  },
+  [pair_key("법정", "비의")] = {
+    title = "강단과 온화의 대화",
+    kind = "banquet",
+    lines = {
+      { speaker = "법정", text = "때로는 매서운 처사가 나라의 기강을 바로잡아 줍니다." },
+      { speaker = "비의", text = "그래도 마지막엔 백성을 품는 아량이 남아 있어야 하지요." },
+    },
+  },
+
+  [pair_key("법정", "강유")] = {
+    title = "결단과 계승의 짧은 대화",
+    kind = "banquet",
+    lines = {
+      { speaker = "법정", text = "때로는 매서운 결단이 긴 세월의 망설임보다 백성을 빨리 살리오." },
+      { speaker = "강유", text = "효직 공의 날카로운 눈빛을 잊지 않고 북방을 살펴보겠습니다." },
+    },
+  },
+  [pair_key("법정", "왕평")] = {
+    title = "기책과 성벽의 만남",
+    kind = "banquet",
+    lines = {
+      { speaker = "법정", text = "빠른 창으로 찌른 뒤엔 그대 같은 성실한 방패가 꼭 필요하지요." },
+      { speaker = "왕평", text = "한중의 문은 언제나 흔들림 없이 지켜 내겠습니다." },
+    },
+  },
+  [pair_key("법정", "마대")] = {
+    title = "산악의 발과 빠른 꾀",
+    kind = "banquet",
+    lines = {
+      { speaker = "법정", text = "발 빠른 정찰이 들어올 때 계책의 성공률이 배로 뛰는 법이지요." },
+      { speaker = "마대", text = "어르신의 지시라면 험한 고갯길도 곧장 달려가겠습니다." },
+    },
+  },
+  [pair_key("법정", "요화")] = {
+    title = "노병과 결단가의 술잔",
+    kind = "banquet",
+    lines = {
+      { speaker = "법정", text = "오래된 충심이 흔들리지 않을 때 새로운 승부수도 통하는 법이오." },
+      { speaker = "요화", text = "촉을 향한 마음이라면 누구에게도 뒤지지 않겠소." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

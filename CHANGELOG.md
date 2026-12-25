@@ -1,5 +1,19 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.76 — 2026-12-25 (P78/P79: 600 Novel Scenes Milestone — All 3 Pools 600+ & Full Input-Validation Sweep Complete!)
+- **ALL 3 CORE NARRATIVE POOLS NOW 600+ (`736 / 600 / 752`, `total_texts = 12,421+`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 716 → **736** pairs (distinct **160**, `run_p15_encounters`: **1,511 passed**).
+  - `data/novel_events.lua`: 580 → **600** scenes (**600 NOVEL SCENES MILESTONE!**, distinct **119**, `run_p3_novel`: **5,573 passed**).
+  - `data/dialogues.lua`: 732 → **752** dialogues (distinct **131**, `run_p2_dialogue`: **6,329 passed**).
+- **Repo-Wide Nil/Bogus-ID Validation Sweep 100% Complete (`policy`, `encounters`, `emergent`, `tactics`, plus already-clean `ideas`/`intrigue`)**:
+  - `engine/policy.lua`: `activate_policy`, `available_decisions`, `enact_decision`, `modifiers` safely validate `st` and faction existence.
+  - `engine/encounters.lua`: `build_encounter` safely rejects nil `st`/`ga`/`gb`.
+  - `engine/emergent.lua`: `pick_axis` guards `st and st.rng`.
+  - `engine/tactics.lua`: `start` rejects nil `st` and self-attack (`from == to`); `finish` guards nil `st`.
+- Added `tests/run_p79_full_guards.lua` (**83rd suite**, `35 passed, 0 failed`).
+- Updated `README.md` with **83** test suites and **736 / 600 / 752** narrative counts.
+- All **83 test suites green** (`23,443+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.75 — 2026-12-25 (P77/P78a: 12,000+ Narrative Strings Milestone, 4-Module Input Validation Hardening & 716/580/732)
 - **12,000+ Total Narrative Strings Milestone!** (**`total_texts = 12,097`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
   - `data/encounter_lines.lua` `PAIRS`: 700 → **716** pairs (distinct **160**, `run_p15_encounters`: **1,471 passed**).
