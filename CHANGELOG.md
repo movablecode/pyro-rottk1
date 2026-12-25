@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.90 — 2026-12-25 (P93: 129/129 Curated Officers `>= 10` Entries Milestone & Event Queue Bounds Audit)
+- **ROSTER COVERAGE MILESTONE: ALL 129/129 CURATED OFFICERS NOW HAVE `total >= 10`!** (`1,056 / 888 / 1,068`, `total_texts = 17,905`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 1,030 → **1,056** unique pairs (+26, `source_dups=0`, `run_p15_encounters`: **2,151 passed**).
+  - `data/novel_events.lua`: 864 → **888** scenes (+24, distinct **131**, `run_p3_novel`: **8,453 passed**).
+  - `data/dialogues.lua`: 1,044 → **1,068** dialogues (+24, distinct **135**, `run_p2_dialogue`: **9,489 passed**).
+- **Event Queue FIFO/Cap & Log Bounds Audit (`tests/run_p93_event_queue_edges.lua`, 97th suite, 27 passed, 0 failed)**:
+  - Verified `MAX_PER_TURN = 4`, `MAX_QUEUE = 12` FIFO overflow, save/load sanitization, and bounded logs across 36 turns (`s190`: `max_q=12 max_emg=60 max_enc=21 max_log=50`; `s208`: `max_q=12 max_emg=60 max_enc=24 max_log=50`, `bad_utf8=0`).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.89 — 2026-12-25 (P92: Bottom-10 Officers Spotlight — 17.4k Strings & 6-Scenario Data Integrity Audit)
 - **Bottom-10 Curated Officers Spotlight (`1,030 / 864 / 1,044`, `total_texts = 17,467`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - All 10 lowest-covered curated officers (`장수`, `황조`, `유종`, `곽사`, `한수`, `채옹`, `진궁`, `전풍`, `장각`, `유장`) lifted out of the bottom 10 (new roster floor: `total = 9`).
