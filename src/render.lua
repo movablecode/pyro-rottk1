@@ -3192,7 +3192,9 @@ function M:render_gallery(g, ctx)
   local cur_meta = (cur_key and ok_sa and type(sa.meta) == "function") and sa.meta(cur_key)
     or { key = cur_key or "", title = cur_key or "없음", hint = "잠긴 삽화", summary = "" }
 
-  -- S18: Fullscreen 2x '삽화 감상' detail recall view for unlocked entries
+  local art_on = scene_art_enabled(ctx)
+
+  -- S18/S60: Fullscreen 2x '삽화 감상' detail recall view for unlocked entries (honors scene_art toggle)
   if ctx and ctx.gallery_detail == true and cur_key and cur_unlocked then
     g.fill(0, 0, M.W, M.H, "#05070b")
     g.fill(0, 0, M.W, 30, COL_PANEL)
@@ -3203,34 +3205,42 @@ function M:render_gallery(g, ctx)
     g.text(110, 8, u8sub(cur_meta.title or cur_key, 26), COL_GOLD)
     g.text(M.W - 180, 8, tostring(cur_key), COL_MUTED)
 
-    -- Keep gallery cache tiny: keep only the currently viewed illustration loaded
-    if self.gallery_cache then
-      for ck in pairs(self.gallery_cache) do
-        if ck ~= cur_key then
-          local e = self.gallery_cache[ck]
-          if e and e.handle and self.game and type(self.game.free_sprite) == "function" then
-            pcall(self.game.free_sprite, e.handle)
-          end
-          self.gallery_cache[ck] = nil
-        end
-      end
-    end
-
     local sw, sh = 512, 288
     local sx = math.floor((M.W - sw) / 2)
     local sy = 40
     g.fill(sx - 2, sy - 2, sw + 4, sh + 4, COL_BG)
     g.rect(sx - 2, sy - 2, sw + 4, sh + 4, COL_PLAYER)
     g.rect(sx - 1, sy - 1, sw + 2, sh + 2, COL_GOLD)
-    local handle = self:load_gallery_art(cur_key)
-    if handle and type(g.sprite) == "function" then
-      local ok = pcall(g.sprite, handle, sx, sy, { scale = 2 })
-      if not ok then
-        pcall(g.sprite, handle, sx, sy)
+
+    if art_on then
+      -- Keep gallery cache tiny: keep only the currently viewed illustration loaded
+      if self.gallery_cache then
+        for ck in pairs(self.gallery_cache) do
+          if ck ~= cur_key then
+            local e = self.gallery_cache[ck]
+            if e and e.handle and self.game and type(self.game.free_sprite) == "function" then
+              pcall(self.game.free_sprite, e.handle)
+            end
+            self.gallery_cache[ck] = nil
+          end
+        end
+      end
+      local handle = self:load_gallery_art(cur_key)
+      if handle and type(g.sprite) == "function" then
+        local ok = pcall(g.sprite, handle, sx, sy, { scale = 2 })
+        if not ok then
+          pcall(g.sprite, handle, sx, sy)
+        end
+      else
+        g.fill(sx, sy, sw, sh, COL_PANEL_ALT)
+        g.text(sx + 200, sy + 136, "삽화 불러오기 실패", COL_MUTED)
       end
     else
-      g.fill(sx, sy, sw, sh, COL_PANEL_ALT)
-      g.text(sx + 200, sy + 136, "삽화 불러오기 실패", COL_MUTED)
+      g.fill(sx, sy, sw, sh, COL_BG)
+      g.fill(sx + 24, sy + 24, sw - 48, sh - 48, COL_PANEL_ALT)
+      g.rect(sx + 24, sy + 24, sw - 48, sh - 48, COL_BORDER)
+      g.text(sx + 248, sy + 112, "?", COL_MUTED, { scale = 2 })
+      g.text(sx + 184, sy + 162, "삽화 표시 꺼짐 ([V]로 켜기)", COL_MUTED)
     end
 
     -- S18/S23: Event title + 1-2 line Korean flavor blurb panel
@@ -3255,7 +3265,6 @@ function M:render_gallery(g, ctx)
   g.fill(px - 4, py - 4, pw + 8, ph + 8, COL_BG)
   g.rect(px - 4, py - 4, pw + 8, ph + 8, cur_unlocked and COL_GOLD or COL_BORDER)
 
-  local art_on = scene_art_enabled(ctx)
   if cur_key and cur_unlocked and art_on then
     -- Keep gallery cache tiny: keep only the currently selected illustration loaded
     if self.gallery_cache then
