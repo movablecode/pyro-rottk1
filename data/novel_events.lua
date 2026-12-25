@@ -1060,4 +1060,100 @@ return {
       { label = "보급로와 퇴로를 확보한다", effect = { food = 600, defense = 8 } },
     },
   },
+  {
+    id = "nov_guanyu_scratch_bone",
+    title = "괄골요독",
+    min_year = 218, max_year = 221,
+    required_generals = { "관우", "화타" },
+    speaker = "화타",
+    listener = "관우",
+    lines = {
+      { speaker = "화타", text = "화살의 독이 뼈에 스며들었으니 팔을 고정하고 긁어내야 합니다." },
+      { speaker = "관우", text = "묶을 필요 없소. 바둑을 두며 술 한 잔 하리니 시작하시오!" },
+    },
+    choices = {
+      { label = "치료 후 사기를 크게 높인다", effect = { troops = 800, loyalty = 5 } },
+      { label = "방비를 다지며 휴식을 취한다", effect = { defense = 7, food = 500 } },
+    },
+  },
+  {
+    id = "nov_zhaoyun_han_river",
+    title = "한수공성계",
+    min_year = 218, max_year = 221,
+    required_generals = { "조운", "황충" },
+    speaker = "조운",
+    listener = "황충",
+    lines = {
+      { speaker = "조운", text = "진영을 비우고 북을 울려 조조군을 유인하겠습니다!" },
+      { speaker = "황충", text = "자룡의 담대한 계책이라면 한중의 승기를 굳힐 수 있소!" },
+    },
+    choices = {
+      { label = "역습으로 군량과 전과를 얻는다", effect = { food = 700, troops = 700 } },
+      { label = "견고한 진형으로 적을 막는다", effect = { defense = 8, order = 4 } },
+    },
+  },
+  {
+    id = "nov_caocao_bronze_sparrow",
+    title = "동작대 낙성",
+    min_year = 209, max_year = 214,
+    required_generals = { "조조", "조비" },
+    speaker = "조조",
+    listener = "조비",
+    lines = {
+      { speaker = "조조", text = "업성에 동작대를 세워 천하의 문장과 영웅들을 모으려 하네." },
+      { speaker = "조비", text = "문무의 기풍이 함께 흥하는 위대한 시대가 열릴 것입니다." },
+    },
+    choices = {
+      { label = "학사와 인재를 크게 불러 모은다", effect = { gold = 600, order = 5 } },
+      { label = "화려한 연회로 사기를 돋운다", effect = { loyalty = 4, troops = 600 } },
+    },
+  },
+  {
+    id = "nov_sunquan_hefei_retreat",
+    title = "소요진의 위기",
+    min_year = 214, max_year = 218,
+    required_generals = { "손권", "장료" },
+    speaker = "장료",
+    listener = "손권",
+    lines = {
+      { speaker = "장료", text = "합비 성의 팔백 기병이 강동 대군의 허점을 정면으로 친다!" },
+      { speaker = "손권", text = "주태와 능통이여, 끝까지 말을 돌려 진영을 지켜라!" },
+    },
+    choices = {
+      { label = "친위대를 수습해 반격한다", effect = { troops = 700, defense = 6 } },
+      { label = "질서 정연하게 후퇴해 정비한다", effect = { order = 5, food = 500 } },
+    },
+  },
+  {
+    id = "nov_zhuge_nanman_peace",
+    title = "칠종칠금의 화해",
+    min_year = 224, max_year = 229,
+    required_generals = { "제갈량", "맹획" },
+    speaker = "맹획",
+    listener = "제갈량",
+    lines = {
+      { speaker = "맹획", text = "일곱 번 잡혔다 풀려나니 이제야 진심으로 승상께 복종하겠소!" },
+      { speaker = "제갈량", text = "힘으로 누르기보다 마음을 얻어야 남방이 오래 편안하오." },
+    },
+    choices = {
+      { label = "남방의 자치와 화합을 약속한다", effect = { order = 7, relation = 20 } },
+      { label = "물자와 병력을 교류한다", effect = { gold = 500, troops = 600 } },
+    },
+  },
+  {
+    id = "nov_simayi_gaoping_tombs",
+    title = "고평릉 사변",
+    min_year = 248, max_year = 251,
+    required_generals = { "사마의", "사마사" },
+    speaker = "사마의",
+    listener = "사마사",
+    lines = {
+      { speaker = "사마의", text = "오랜 인내의 시간이 끝났다. 오늘 낙양의 성문을 장악한다!" },
+      { speaker = "사마사", text = "아버님의 치밀한 준비로 한 치의 오차도 없을 것입니다." },
+    },
+    choices = {
+      { label = "신속히 권력을 장악하고 기강을 세운다", effect = { order = 6, gold = 700 } },
+      { label = "병력을 정비해 안정을 다진다", effect = { troops = 800, defense = 5 } },
+    },
+  },
 }

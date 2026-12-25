@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.28 — 2026-12-25 (P26: EU4 Faction Ideas Engine & Narrative 92/72/112)
+- Added `engine/ideas.lua`: 6 EU4-style faction ideas (`농정혁신`, `병법수련`, `상업진흥`, `축성강화`, `외교술`, `민심안정`) with `init`, `list` (matches `draw_policy_view` contract), `can_unlock`, `unlock`, `modifiers` (`tax_mult`, `atk_mult`, `def_mult`, `order_bonus`, `dip_bonus`, `growth_mult`), and deterministic `tick_turn`. Wired into `engine/init.lua`, `engine/turn.lua`, and `engine/save.lua`.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 84 → **92** iconic pairs.
+  - `data/novel_events.lua`: 66 → **72** scenes.
+  - `data/dialogues.lua`: 104 → **112** dialogues.
+- Added `tests/run_p26_ideas.lua` (`26 passed, 0 failed`); all **32 test suites green** (`10,700+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.27 — 2026-12-25 (P25: Imperial/Foreign Policy Live Wiring, Ideas/Estates UI & Narrative 84/66/104)
 - Wired `engine/foreign_policy.lua` (`acceptance_mod`, clamped `-25..+25`) into `engine/diplomacy.lua` `M.ai_accepts`.
 - Wired `engine/imperial.lua` (`on_capture`, `+4` legitimacy) into `engine/battle.lua` on city capture.

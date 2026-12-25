@@ -697,6 +697,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("유비", "손권")] = {
+    title = "형주와 동맹의 무게",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유비", text = "오나라와 촉이 손을 잡는 한 천하는 쉽게 기울지 않을 것이오." },
+      { speaker = "손권", text = "신의를 지키는 동맹이라면 강동의 배들도 언제든 함께하겠소." },
+    },
+  },
+  [pair_key("유비", "위연")] = {
+    title = "한중 태수의 기개",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "유비", text = "한중이라는 천험의 요새를 문장에게 맡기오." },
+      { speaker = "위연", text = "조조가 직접 대군을 이끌고 와도 문은 열리지 않을 것입니다!" },
+    },
+  },
+  [pair_key("유비", "강유")] = {
+    title = "젊은 인재의 뜻",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "서촉의 미래가 자네 같은 젊은 장수의 어깨에 달려 있소." },
+      { speaker = "강유", text = "어르신들의 대업을 끝까지 이어 나가겠습니다." },
+    },
+  },
+  [pair_key("유비", "노숙")] = {
+    title = "대의의 중재자",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "자경의 너그러움이 있었기에 두 나라가 다시 손을 잡았소." },
+      { speaker = "노숙", text = "큰 판을 지키려는 마음만은 예나 지금이나 같습니다." },
+    },
+  },
+  [pair_key("조조", "서황")] = {
+    title = "주아부의 풍모",
+    kind = "banquet",
+    lines = {
+      { speaker = "조조", text = "진영이 흐트러지지 않으니 옛 명장 주아부를 보는 듯하오." },
+      { speaker = "서황", text = "군율과 평정을 지키는 것이 장수의 본분입니다." },
+    },
+  },
+  [pair_key("조조", "조인")] = {
+    title = "난공불락의 수비",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "조조", text = "가장 위험한 성을 맡길 사람은 결국 자효뿐이네." },
+      { speaker = "조인", text = "성이 무너져도 물러서지 않겠습니다." },
+    },
+  },
+  [pair_key("관우", "여몽")] = {
+    title = "강동과 형주의 대립",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "관우", text = "강동의 맹세가 변치 않는다면 창을 들 일은 없을 것이오." },
+      { speaker = "여몽", text = "장군께서 방심하지 않으신다면 강동도 예를 지키겠소." },
+    },
+  },
+  [pair_key("유비", "주유")] = {
+    title = "장강의 미묘한 긴장",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유비", text = "공근의 지략 덕분에 적벽에서 천하의 흐름이 바뀌었소." },
+      { speaker = "주유", text = "현덕 공의 뜻도 크나 강동의 이익 또한 소중하오." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

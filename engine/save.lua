@@ -110,6 +110,8 @@ function M.loads(text)
   if okeco and type(eco.init) == "function" then pcall(eco.init, st) end
   local okimp, imp = pcall(require, "engine.imperial")
   if okimp and type(imp.init) == "function" then pcall(imp.init, st) end
+  local okid, ideas = pcall(require, "engine.ideas")
+  if okid and type(ideas.init) == "function" then pcall(ideas.init, st) end
 
   return st
 end

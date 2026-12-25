@@ -129,6 +129,8 @@ function M.end_turn(st)
   if okpol and pol.tick_turn then pol.tick_turn(st) end
   local okpol2, pol2 = pcall(require, "engine.policy")
   if okpol2 and pol2.tick_turn then pol2.tick_turn(st) end
+  local okid, ideas = pcall(require, "engine.ideas")
+  if okid and ideas.tick_turn then ideas.tick_turn(st) end
   local okeco, eco = pcall(require, "engine.economy")
   if okeco and eco.tick_turn then eco.tick_turn(st) end
   local okenc, enc = pcall(require, "engine.encounters")
