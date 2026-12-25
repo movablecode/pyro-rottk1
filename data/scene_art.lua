@@ -204,9 +204,62 @@ M.SCENES = {
   ["nov_p50_liubei_oath_renew"]       = "zhugeliang_pear",
 }
 
+-- S8: Encounter pair key -> Scene Art Key mapping (pair_key(a, b) from data/encounter_lines.lua)
+M.PAIR_SCENES = {
+  ["관우|유비"]   = "peach_oath",
+  ["유비|장비"]   = "peach_oath",
+  ["관우|장비"]   = "peach_oath",
+  ["유비|제갈량"] = "three_visits",
+  ["제갈량|주유"] = "change_fire",
+  ["사마의|제갈량"] = "empty_strategy",
+  ["유비|조조"]   = "chibi_cliffs",
+  ["관우|조조"]   = "huarong_trail",
+  ["원소|조조"]   = "guandu_charge",
+  ["순욱|조조"]   = "cao_cao_counsel",
+  ["곽가|조조"]   = "puyang_fire",
+  ["사마의|조조"] = "simayi_family",
+  ["손권|주유"]   = "chibi_cliffs",
+  ["노숙|손권"]   = "lu_su_counsel",
+  ["손권|육손"]   = "yiling_fire",
+  ["손권|여몽"]   = "lu_meng_study",
+  ["노숙|주유"]   = "zhou_yu_farewell",
+  ["주유|황개"]   = "borrow_east_wind",
+  ["관우|여몽"]   = "white_clothes",
+  ["관우|장료"]   = "guandu_siege",
+  ["관우|조인"]   = "fancheng_flood",
+  ["관우|황충"]   = "dingjun_mountain",
+  ["관우|마초"]   = "white_water",
+  ["동탁|여포"]   = "sichang_pavilion",
+  ["여포|초선"]   = "diao_farewell",
+  ["여포|조조"]   = "lv_bu_fight",
+  ["여포|진궁"]   = "white_gate_avalanche",
+  ["왕윤|초선"]   = "diaoche_tempt",
+  ["동탁|왕윤"]   = "dong_zhuo_fire",
+  ["강유|제갈량"] = "jiang_wei_nine",
+  ["위연|제갈량"] = "wei_yan_sprint",
+  ["맹획|제갈량"] = "seven_captures",
+  ["마속|제갈량"] = "jieting_loss",
+  ["방통|제갈량"] = "longzhong_plan",
+  ["유비|조운"]   = "chao_run",
+  ["손권|유비"]   = "marriage_gambit",
+  ["유비|육손"]   = "yiling_fire",
+  ["손권|조조"]   = "red_water",
+  ["하후연|황충"] = "dingjun_mountain",
+  ["강유|등애"]   = "weijin_defeat",
+  ["손책|주유"]   = "sunce_ferry",
+  ["손책|태사자"] = "sunce_unify",
+  ["동탁|손견"]   = "dong_zhuo_arrival",
+  ["원소|전풍"]   = "guangling_prison",
+  ["원소|저수"]   = "guandu_burn",
+  ["장각|황보숭"] = "yellow_turbans",
+}
+
 function M.lookup(event_id, pair_key)
   if event_id and M.SCENES[event_id] then
     return M.SCENES[event_id]
+  end
+  if pair_key and M.PAIR_SCENES and M.PAIR_SCENES[pair_key] then
+    return M.PAIR_SCENES[pair_key]
   end
   if pair_key and M.SCENES[pair_key] then
     return M.SCENES[pair_key]

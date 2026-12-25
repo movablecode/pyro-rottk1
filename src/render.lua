@@ -1741,13 +1741,23 @@ function M:render_dialogue(g, ctx)
     line_text = entry
   end
 
-  -- S1: Lazy scene illustration (256x144 centered); silent fallback to 2 portraits if absent
+  -- S1/S8: Lazy scene illustration (256x144 centered); event id first, then encounter pair_key; silent 2-portrait fallback
   local scene_handle = nil
   local scene_key = dlg.scene_key
   if not scene_key then
+    local pair_key = dlg.pair_key
+    if not pair_key and type(left_actor) == "table" and type(right_actor) == "table"
+       and left_actor.name and left_actor.name ~= "" and left_actor.name ~= "화자"
+       and right_actor.name and right_actor.name ~= "" and right_actor.name ~= "청자"
+       and dlg.listener then
+      local ok_el, el = pcall(require, "data.encounter_lines")
+      if ok_el and type(el) == "table" and type(el.pair_key) == "function" then
+        pair_key = el.pair_key(left_actor.name, right_actor.name)
+      end
+    end
     local ok_sa, sa = pcall(require, "data.scene_art")
     if ok_sa and type(sa) == "table" and type(sa.lookup) == "function" then
-      scene_key = sa.lookup(dlg.id or dlg.event_id, dlg.pair_key)
+      scene_key = sa.lookup(dlg.id or dlg.event_id, pair_key)
     end
   end
   if scene_key then
