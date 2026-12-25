@@ -115,6 +115,10 @@ function M.end_turn(st)
   if okb and bal.balance_relations then bal.balance_relations(st) end
   local okd, dip = pcall(require, "engine.diplomacy")
   if okd and dip.tick then dip.tick(st) end
+  local okimp, imp = pcall(require, "engine.imperial")
+  if okimp and imp.tick_turn then imp.tick_turn(st) end
+  local okfp, fp = pcall(require, "engine.foreign_policy")
+  if okfp and fp.tick_turn then fp.tick_turn(st) end
   local okp, per = pcall(require, "engine.personnel")
   if okp and per.tick then per.tick(st) end
   local okpers, pers = pcall(require, "engine.personality")

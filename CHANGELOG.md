@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.26 — 2026-12-25 (P24: Imperial Legitimacy, Trait-Driven Foreign Policy & Narrative 76/60/96)
+- Added `engine/imperial.lua`: imperial claim/emperor system (`can_claim`, `claim`, `compute_authority`, `get_legitimacy`, `adjust_legitimacy`, `rebel_risk_mod`, `diplomacy_mod`, `on_capture`, `tick_turn`), one-shot historical events (`yuanshu_emperor` 197+, `caocao_king_wei` 216+), save backward-compat.
+- Added `engine/foreign_policy.lua`: deterministic leader 6-axis trait-driven diplomacy profile (`aggression`, `betrayal_risk`, `honor`, `opportunism`), `acceptance_mod`, `break_chance`, `should_break_alliance`, `should_demand_alliance`, `tick_turn`. Wired into `engine/init.lua`, `engine/turn.lua`, `engine/save.lua`.
+- Updated `src/render.lua`: nil-safe `칭제:<rank> 정통:<n>` header badge in `draw_policy_view` and tactical/imperial summary in `draw_help_view`.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 68 → **76** iconic pairs.
+  - `data/novel_events.lua`: 54 → **60** scenes (`원술의 칭제`, `조조의 위왕 책봉`, `조비의 선양`, `유비의 한중왕`, `성도의 등극`, `삼분천하의 맹약`).
+  - `data/dialogues.lua`: 88 → **96** dialogues.
+- Added `tests/run_p24_imperial.lua` (`37 passed, 0 failed`); all **30 test suites green** (`10,390+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.25 — 2026-12-25 (P23: Tactical Battle 1..5 Select, Post-Battle Hook & Narrative Expansion)
 - Added `1..5` direct unit selection in `src/input.lua` `handle_battle_key` (`engine/tactics.lua` untouched).
 - Fired `engine.dialogue_hooks.on_battle` safely after `tactics.finish` on victory/defeat/retreat so manual tactical battles record commander reaction lines in `st.emergent_log`.

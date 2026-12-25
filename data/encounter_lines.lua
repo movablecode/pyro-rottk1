@@ -568,6 +568,70 @@ M.PAIRS = {
       { speaker = "안량", text = "한 합에 적장의 목을 취해 바치겠습니다!" },
     },
   },
+  [pair_key("유비", "마초")] = {
+    title = "서량의 합류",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "유비", text = "금마초가 우리 진영에 와 주었으니 천하가 들썩이겠소!" },
+      { speaker = "마초", text = "인덕의 군주 아래에서 명예롭게 싸우겠습니다." },
+    },
+  },
+  [pair_key("유비", "황충")] = {
+    title = "노장의 맹세",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "유비", text = "백발의 노장이 어찌 이리도 기개가 넘치는구려!" },
+      { speaker = "황충", text = "주공의 은혜에 정군산 승리로 보답하겠습니다." },
+    },
+  },
+  [pair_key("조조", "장수")] = {
+    title = "과거를 묻지 않는 도량",
+    kind = "banquet",
+    lines = {
+      { speaker = "조조", text = "지난 일은 묻지 않겠다. 재주 있는 자라면 기꺼이 쓰마." },
+      { speaker = "장수", text = "관대한 도량에 감복하여 충성을 다하겠습니다." },
+    },
+  },
+  [pair_key("조조", "악진")] = {
+    title = "선봉의 작은 거인",
+    kind = "banquet",
+    lines = {
+      { speaker = "조조", text = "가장 먼저 성벽을 오르는 그대의 용맹을 높이 사네." },
+      { speaker = "악진", text = "앞으로도 맨 앞에서 길을 열겠습니다!" },
+    },
+  },
+  [pair_key("손권", "정보")] = {
+    title = "노장의 충언",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "덕모의 오랜 경험이 있어 강동이 흔들리지 않소." },
+      { speaker = "정보", text = "젊은 주군을 받들어 끝까지 지키겠습니다." },
+    },
+  },
+  [pair_key("주유", "황개")] = {
+    title = "화공의 결의",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "주유", text = "노장군의 등이 상할 텐데 정말 괜찮으시겠소?" },
+      { speaker = "황개", text = "강동의 승리만 얻을 수 있다면 무엇이 아깝겠소!" },
+    },
+  },
+  [pair_key("여포", "진궁")] = {
+    title = "엇갈린 지략",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "여포", text = "공대의 계책은 좋은데 너무 조심스럽지 않은가?" },
+      { speaker = "진궁", text = "주군께서 제 말을 한 번만 들어주셨다면 상황이 달랐을 것입니다." },
+    },
+  },
+  [pair_key("사마의", "곽회")] = {
+    title = "서방 방어의 약속",
+    kind = "banquet",
+    lines = {
+      { speaker = "사마의", text = "백제, 서방의 관문은 자네의 신중함을 믿겠소." },
+      { speaker = "곽회", text = "강유의 기동에도 빈틈없이 대비해 두겠습니다." },
+    },
+  },
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

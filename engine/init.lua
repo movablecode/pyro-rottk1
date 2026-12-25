@@ -42,6 +42,8 @@ local ok_dhd, dialogue_hook_data = pcall(require, "data.dialogue_hooks")
 local ok_enc, encounters = pcall(require, "engine.encounters")
 local ok_encd, encounter_lines = pcall(require, "data.encounter_lines")
 local ok_eq, event_queue = pcall(require, "engine.event_queue")
+local ok_imp, imperial = pcall(require, "engine.imperial")
+local ok_fp, foreign_policy = pcall(require, "engine.foreign_policy")
 
 local M = {
   version = "0.1.0",
@@ -87,6 +89,8 @@ local M = {
   encounters = (ok_enc and type(encounters) == "table") and encounters or nil,
   encounter_lines = (ok_encd and type(encounter_lines) == "table") and encounter_lines or nil,
   event_queue = (ok_eq and type(event_queue) == "table") and event_queue or nil,
+  imperial = (ok_imp and type(imperial) == "table") and imperial or nil,
+  foreign_policy = (ok_fp and type(foreign_policy) == "table") and foreign_policy or nil,
 }
 
 function M.new(opts)

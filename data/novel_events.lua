@@ -868,4 +868,100 @@ return {
       { label = "제국의 민심과 질서를 다진다", effect = { order = 6, food = 700 } },
     },
   },
+  {
+    id = "nov_yuanshu_emperor",
+    title = "원술의 칭제",
+    min_year = 196, max_year = 202,
+    required_generals = { "원술" },
+    speaker = "원술",
+    listener = nil,
+    lines = {
+      { speaker = "원술", text = "옥새가 내 손에 있으니 하늘의 뜻대로 중나라의 황제가 되리라!" },
+      { speaker = "원술", text = "천하 제후들은 모두 내 앞에 고개를 숙여라!" },
+    },
+    choices = {
+      { label = "제위를 선포하고 위세를 과시한다", effect = { gold = 600, troops = 800, loyalty = -2 } },
+      { label = "조정의 명분을 먼저 살핀다", effect = { order = 5, food = 500 } },
+    },
+  },
+  {
+    id = "nov_caocao_duke_wei",
+    title = "조조의 위왕 책봉",
+    min_year = 214, max_year = 220,
+    required_generals = { "조조", "순욱" },
+    speaker = "조조",
+    listener = "순욱",
+    lines = {
+      { speaker = "조조", text = "한실을 지켜 온 공로로 이제 위왕의 자리에 오르게 되었소." },
+      { speaker = "순욱", text = "초심과 대의를 잃지 않으시길 간절히 바랍니다." },
+    },
+    choices = {
+      { label = "위왕의 권위를 세운다", effect = { gold = 700, troops = 900 } },
+      { label = "조정의 예법을 존중한다", effect = { order = 6, loyalty = 4 } },
+    },
+  },
+  {
+    id = "nov_caopi_abdication",
+    title = "조비의 선양",
+    min_year = 219, max_year = 224,
+    required_generals = { "조비", "사마의" },
+    speaker = "조비",
+    listener = "사마의",
+    lines = {
+      { speaker = "조비", text = "한실의 기운은 다했으니 이제 새 제국 위의 시대를 열겠다!" },
+      { speaker = "사마의", text = "만세의 질서가 비로소 바로 서게 되었습니다." },
+    },
+    choices = {
+      { label = "새 제국의 법령을 반포한다", effect = { order = 7, gold = 500 } },
+      { label = "전군에 대사면과 포상을 내린다", effect = { loyalty = 5, troops = 800 } },
+    },
+  },
+  {
+    id = "nov_liubei_hanzhong_king",
+    title = "유비의 한중왕",
+    min_year = 217, max_year = 223,
+    required_generals = { "유비", "제갈량" },
+    speaker = "유비",
+    listener = "제갈량",
+    lines = {
+      { speaker = "제갈량", text = "조조가 위왕에 올랐으니 주공께서도 한중왕의 명분을 세우셔야 합니다." },
+      { speaker = "유비", text = "백성과 한실을 지킬 책임이 무겁구나." },
+    },
+    choices = {
+      { label = "한중왕의 명분을 선포한다", effect = { order = 6, loyalty = 5 } },
+      { label = "병참과 군비를 보충한다", effect = { food = 900, troops = 700 } },
+    },
+  },
+  {
+    id = "nov_chengdu_emperor",
+    title = "성도의 등극",
+    min_year = 220, max_year = 226,
+    required_generals = { "유비", "제갈량" },
+    speaker = "유비",
+    listener = "제갈량",
+    lines = {
+      { speaker = "유비", text = "끊어져 가는 한실의 명맥을 이 성도에서 다시 이어 가리라!" },
+      { speaker = "제갈량", text = "신들이 목숨을 바쳐 폐하의 대업을 보좌하겠나이다." },
+    },
+    choices = {
+      { label = "황제의 정통성을 천하에 알린다", effect = { loyalty = 6, order = 7 } },
+      { label = "북벌을 위한 군비를 비축한다", effect = { troops = 1000, food = 700 } },
+    },
+  },
+  {
+    id = "nov_tripartite_oath",
+    title = "삼분천하의 맹약",
+    min_year = 222, max_year = 234,
+    required_generals = { "손권", "제갈량" },
+    speaker = "손권",
+    listener = "제갈량",
+    lines = {
+      { speaker = "제갈량", text = "위나라의 압박이 거세니 촉과 오가 다시 손잡아야 합니다." },
+      { speaker = "손권", text = "장강과 파촉이 합심하면 천하의 균형은 무너지지 않을 것이오!" },
+    },
+    choices = {
+      { label = "동맹을 맺고 공동 대응한다", effect = { relation = 20, order = 5 } },
+      { label = "교역로를 열어 국고를 채운다", effect = { gold = 700, food = 600 } },
+    },
+  },
 }

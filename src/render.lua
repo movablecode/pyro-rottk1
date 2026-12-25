@@ -2070,10 +2070,49 @@ local function draw_policy_view(self, g, ctx, cur)
   local hx, hy, hw, hh = 12, 36, 616, 28
   g.fill(hx, hy, hw, hh, COL_PANEL)
   g.rect(hx, hy, hw, hh, COL_GOLD)
-  g.text(hx + 10, hy + 6, u8sub((fac and fac.name or fid) .. "  ·  국가 정책 / 디시전", 22), COL_GOLD)
+  g.text(hx + 10, hy + 6, u8sub((fac and fac.name or fid) .. " · 정책/디시전", 16), COL_GOLD)
+
+  -- P24: Imperial title & legitimacy (nil-safe pcall)
+  local imp_str = nil
+  local imp_mod = self.engine and self.engine.imperial
+  if not imp_mod then
+    local okm, m = pcall(require, "engine.imperial")
+    if okm and type(m) == "table" then imp_mod = m end
+  end
+  if st and (imp_mod or st.imperial) then
+    local title_lbl = nil
+    local legit = nil
+    if imp_mod and type(imp_mod.status) == "function" then
+      local ok, info = pcall(imp_mod.status, st, fid)
+      if ok and type(info) == "table" then
+        title_lbl = info.title or info.rank_label or (info.is_emperor and "황제" or nil)
+        legit = info.legitimacy
+      elseif ok and type(info) == "string" then
+        title_lbl = info
+      end
+    end
+    if not legit and imp_mod and type(imp_mod.get_legitimacy) == "function" then
+      local ok, v = pcall(imp_mod.get_legitimacy, st, fid)
+      if ok and v ~= nil then legit = v end
+    end
+    if not title_lbl and type(st.imperial) == "table" then
+      if st.imperial.emperor == fid then title_lbl = "황제"
+      elseif st.imperial.titles and st.imperial.titles[fid] then title_lbl = tostring(st.imperial.titles[fid]) end
+    end
+    if not legit and type(st.imperial) == "table" and st.imperial.legitimacy then
+      legit = st.imperial.legitimacy[fid]
+    end
+    if title_lbl or legit ~= nil then
+      imp_str = string.format("칭제:%s 정통:%s", u8sub(title_lbl or "제후", 4), legit ~= nil and tostring(math.floor(tonumber(legit) or 0)) or "-")
+    end
+  end
+
+  if imp_str then
+    g.text(hx + 204, hy + 6, imp_str, COL_PLAYER)
+  end
   local stab_col = (stab >= 70) and COL_GREEN or ((stab <= 35) and COL_ENEMY or COL_PLAYER)
-  g.text(hx + 340, hy + 6, string.format("안정도: %d", stab), stab_col)
-  g.text(hx + 454, hy + 6, "[P/Esc] 지도", COL_MUTED)
+  g.text(hx + 392, hy + 6, string.format("안정도:%d", stab), stab_col)
+  g.text(hx + 492, hy + 6, "[P/Esc] 지도", COL_MUTED)
 
   -- Left column: Policies & Decisions list
   local lx, ly, lw, lh = 12, 70, 344, 342
@@ -2316,6 +2355,9 @@ local function draw_help_view(self, g, ctx, _cur)
     { "6축 기질 (고정·읽기 전용)", COL_GOLD,
       "사교·대담·냉철·원칙·지배욕·의심",
       "게임 중 변하지 않으며 행동과 대사 결정" },
+    { "전술 전투 / 칭제·정통성", "#7dd3fc",
+      "[1..5] 전술 부대 직접 선택 · [Enter] 직접 지휘",
+      "[A] 자동 결전 · 칭제/정통성은 [P] 정책에서 확인" },
     { "조우 / 음모 (CK)", "#ffd400",
       "같은 도시 장수 간 설전·대련·탄핵 발생",
       "야심·의심·원한 높으면 반란·모반 주의" },
