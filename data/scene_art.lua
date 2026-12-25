@@ -181,6 +181,27 @@ M.SCENES = {
   ["nov_sunquan_wu_river_peace"]      = "marriage_gambit",
   ["nov_zhuge_qi_shan_camp"]          = "weijin_defeat",
   ["nov_p64_zhuge_wuzhang_lamp"]      = "zhuge_liang_last",
+
+  -- S6 final 19 additions (100/100 scene art coverage)
+  ["nov_caoren_fancheng_vow"]         = "caoren_flood",
+  ["nov_p61_han_dang_veteran"]        = "ce_farewell",
+  ["nov_p117_diaochan_guanyu_moon"]   = "diao_farewell",
+  ["nov_p81_wangyun_caiyong_scrolls"] = "diaoche_tempt",
+  ["nov_p60_zhuge_ke_dongxing"]       = "dongling_coup",
+  ["nov_p60_yu_jin_rain"]             = "hansui_weir",
+  ["nov_p83_liubei_liyan_baidi"]      = "liu_bei_end",
+  ["nov_lumeng_scholar_lamp"]         = "lu_meng_study",
+  ["nov_p61_huangfusong_night"]       = "puyang_fire",
+  ["nov_p69_lingtong_dingfeng_river"] = "ruoxu_escape",
+  ["nov_p110_guosi_jiaxu_changan"]    = "sichang_pavilion",
+  ["nov_caocao_ye_granary"]           = "taiming_coup",
+  ["nov_p58_ma_dai_legacy"]           = "wei_yan_end",
+  ["nov_machao_western_wind"]         = "white_water",
+  ["nov_caocao_xuchu_river"]          = "xuchuang_bone",
+  ["nov_p75_zhangfei_machao_night"]   = "zhangfei_end",
+  ["nov_p67_zhouyu_lusu_handover"]    = "zhou_yu_farewell",
+  ["nov_caocao_hefei_wall"]           = "zhuge_dan_jiang_wei",
+  ["nov_p50_liubei_oath_renew"]       = "zhugeliang_pear",
 }
 
 function M.lookup(event_id, pair_key)
