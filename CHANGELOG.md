@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.68 — 2026-12-25 (P69/P70: 600 Encounter Pairs, 10,009 Narrative Strings & Full Engine Alive Sweep Complete)
+- **Milestones achieved** (**`total_texts = 10,009`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 580 → **600** pairs (**600 ENCOUNTER PAIRS MILESTONE!**, distinct **160**, `run_p15_encounters`: **1,239 passed**).
+  - `data/novel_events.lua`: 448 → **464** scenes (distinct **119**, `run_p3_novel`: **4,213 passed**).
+  - `data/dialogues.lua`: 600 → **616** dialogues (distinct **131**, `run_p2_dialogue`: **4,969 passed**).
+- **Repo-Wide `g.alive ~= false` Sweep 100% Complete (`engine/tactics.lua`, `engine/policy.lua`)**:
+  - `engine/tactics.lua`: added `g.alive ~= false` to `M114` occupied-city check and post-capture defender dispersion.
+  - `engine/policy.lua`: added `g.alive ~= false` to `relief_grain` loyalty boost.
+  - Added `tests/run_p70_full_alive_sweep.lua` (**74th suite**, `8 passed, 0 failed`): confirms `encounters`, `imperial`, `diplomacy`, `ideas`, `tactics`, and `policy` are 100% clean.
+- Updated `README.md` with **74** test suites and **600 / 464 / 616** narrative counts.
+- All **74 test suites green** (`20,181+` checks, 0 failed). Determinism (`run_p41_determinism`: 21 passed exact match) & strictly read-only traits.
+
 ## v0.122.67 — 2026-12-25 (P68/P69a: 600 Dialogues Milestone, Root-Level Dead-Officer Guards & 580/448/600)
 - **Root-Level Dead-Officer Guards (`engine/state.lua`, `src/render.lua`)**:
   - `engine/state.lua` (`city_generals`, `best_general`): filter `g.alive ~= false` by default (optional `include_dead` param), protecting `ai.lua`, `assignments.lua`, `tactics.lua`, `battle.lua`, and city detail modals from ever selecting dead officers.

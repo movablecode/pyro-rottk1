@@ -226,7 +226,7 @@ function M.enact_decision(st, fid, did)
       c.unrest = math.max(0, (c.unrest or 0) - 10)
     end
     for _, g in ipairs(st.generals or {}) do
-      if g.faction_id == fid then
+      if g.alive ~= false and g.faction_id == fid then
         g.loyalty = math.min(100, (g.loyalty or 70) + 5)
       end
     end
