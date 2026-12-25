@@ -247,6 +247,25 @@ function M.tick(st)
       d.alliance = false
     end
   end
+  -- P53: Gentle AI-to-AI alliance formation when truced/friendly non-player factions share goodwill
+  local alive = state.alive_factions(st)
+  if #alive >= 2 and st.rng then
+    for i = 1, #alive do
+      for j = i + 1, #alive do
+        local a, b = alive[i].id, alive[j].id
+        if a ~= st.player_faction and b ~= st.player_faction and not M.allied(st, a, b) then
+          local rel = M.get_relation(st, a, b)
+          if M.truced(st, a, b) and rel >= 10 and rel < 45 and st.rng:float() < 0.25 then
+            M.add_relation(st, a, b, 3)
+            rel = M.get_relation(st, a, b)
+          end
+          if rel >= 40 and st.rng:float() < 0.18 then
+            M.propose_alliance(st, a, b)
+          end
+        end
+      end
+    end
+  end
 end
 
 return M

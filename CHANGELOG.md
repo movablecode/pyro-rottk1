@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.55 — 2026-12-25 (P53: AI-to-AI Alliance Fix, Plots Lifecycle Audit & Narrative 368/268/384)
+- **Gameplay/Bug Fix (`engine/diplomacy.lua`)**: Added gentle AI-to-AI goodwill & alliance formation inside `M.tick(st)` for living non-player factions (truced `rel >= 10` drifts `+3` at 25%/mo; `rel >= 40` proposes alliance at 18%/mo, keeping existing `40`/`45` thresholds intact).
+  - `s190` `ally_turns`: `0` → **`87`**; `s208` `ally_turns`: `0` → **`2`** (previously `0` permanently because nothing proposed AI-to-AI alliances).
+- Added `tests/run_p53_plots_alliances.lua` (**59th suite**, `9 passed, 0 failed`): confirms `active_plots` is rebuilt cleanly every turn (not a leak; shrinks `49 → 24` in `s190`), verifies AI-to-AI alliances form, and confirms 100% read-only traits.
+- Updated `README.md` with **59** test suites and narrative counts.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 352 → **368** iconic pairs (`run_p15_encounters`: **775 passed**).
+  - `data/novel_events.lua`: 256 → **268** scenes (`run_p3_novel`: **2,433 passed**).
+  - `data/dialogues.lua`: 368 → **384** dialogues (`run_p2_dialogue`: **3,081 passed**).
+- All **59 test suites green** (`15,713+` checks, 0 failed). Determinism (`run_p41_determinism`: 21 passed exact match) & strictly read-only traits.
+
 ## v0.122.54 — 2026-12-25 (P52: 250 Novel Scenes Milestone, Diplomacy/Intrigue Audit & Narrative 352/256/368)
 - Added `tests/run_p52_diplomacy_intrigue.lua` (**58th suite**, `14 passed, 0 failed`): 40-turn diplomacy & intrigue audit confirming zero self-alliances, symmetric bounded relations (`-100..100`), natural AI truces, well-formed plots, non-empty `source="intrigue"` logs, and 100% read-only traits.
 - Updated `README.md` with **58** test suites and **256** novel scenes.

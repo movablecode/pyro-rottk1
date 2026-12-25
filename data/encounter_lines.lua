@@ -2868,6 +2868,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("원소", "제갈량")] = {
+    title = "대군과 책략",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "열 배의 병력이 있으면 계책 따위는 필요 없소." },
+      { speaker = "제갈량", text = "지형과 마음을 읽지 못한 대군은 스스로 지치는 법입니다." },
+    },
+  },
+  [pair_key("원소", "곽가")] = {
+    title = "결단과 망설임",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "하북의 너른 땅과 곡식을 얕보지 마라!" },
+      { speaker = "곽가", text = "승부는 크기가 아니라 망설이지 않는 한 수에서 갈립니다." },
+    },
+  },
+  [pair_key("원소", "순욱")] = {
+    title = "명문의 책임",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "사세삼공의 뜻을 이어 천하를 바로잡겠소." },
+      { speaker = "순욱", text = "그 큰 뜻을 이루려면 먼저 작은 쓴소리도 들으셔야 합니다." },
+    },
+  },
+  [pair_key("원소", "가후")] = {
+    title = "조용한 통찰",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "숨어 있는 책사 따위가 내 대군을 막을 수 있겠느냐!" },
+      { speaker = "가후", text = "소란스러운 진영일수록 작은 틈이 크게 벌어지는 법이지요." },
+    },
+  },
+  [pair_key("원소", "서황")] = {
+    title = "진영의 무게",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "대세 앞에서 작은 군율 따위가 무엇을 바꿀 수 있겠소." },
+      { speaker = "서황", text = "질서가 무너진 대군은 스스로 흩어지는 법입니다." },
+    },
+  },
+  [pair_key("원소", "조인")] = {
+    title = "공세와 인내",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "내 십만 대군을 성문 하나로 막을 수 있겠느냐?" },
+      { speaker = "조인", text = "버티고 지키는 자의 뚝심도 만만치 않다는 걸 보게 될 것이오." },
+    },
+  },
+  [pair_key("원소", "하후돈")] = {
+    title = "하북과 중원",
+    kind = "power_clash",
+    lines = {
+      { speaker = "원소", text = "조조의 오른팔이라니 오늘 한번 시험해 보겠소." },
+      { speaker = "하후돈", text = "하북의 깃발이 그리 높아 보여도 물러설 생각은 없소!" },
+    },
+  },
+  [pair_key("원소", "장합")] = {
+    title = "떠난 명장",
+    kind = "power_clash",
+    lines = {
+      { speaker = "원소", text = "하북의 녹을 먹던 자가 어찌 등을 돌렸느냐!" },
+      { speaker = "장합", text = "충언을 듣지 않는 진영에선 그 누구도 뜻을 펼칠 수 없었습니다." },
+    },
+  },
+  [pair_key("원술", "조조")] = {
+    title = "옛 벗의 오만",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원술", text = "네가 천자를 안고 있다 해도 진짜 옥새는 내 손에 있소!" },
+      { speaker = "조조", text = "명분 없는 욕심은 결국 스스로의 목을 조르는 법이지." },
+    },
+  },
+  [pair_key("원술", "유비")] = {
+    title = "명문과 인덕",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원술", text = "돗자리 짜던 무리가 어찌 내 앞에서 큰소리를 치느냐!" },
+      { speaker = "유비", text = "사람의 마음을 얻지 못한 금은은 한 줌의 모래일 뿐이오." },
+    },
+  },
+  [pair_key("원술", "관우")] = {
+    title = "위세와 의리",
+    kind = "power_clash",
+    lines = {
+      { speaker = "원술", text = "금과 비단을 주면 천하무쌍도 고개를 숙이겠지!" },
+      { speaker = "관우", text = "의리 없는 재물은 이 청룡언월도 앞에 티끌에 불과하오." },
+    },
+  },
+  [pair_key("원술", "장비")] = {
+    title = "허세와 호통",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원술", text = "천박한 목소리로 내 옥좌 앞을 어지럽히지 마라!" },
+      { speaker = "장비", text = "하하! 옥새 끌어안고 떠드는 꼴이 볼만하구나!" },
+    },
+  },
+  [pair_key("유표", "장비")] = {
+    title = "고요함과 우렁참",
+    kind = "banquet",
+    lines = {
+      { speaker = "유표", text = "형주의 서재가 울릴 만큼 호방한 목소리로구려!" },
+      { speaker = "장비", text = "하하, 어르신! 글 읽는 방에서도 술 한 잔은 괜찮지 않소?" },
+    },
+  },
+  [pair_key("유표", "조운")] = {
+    title = "형주의 품격",
+    kind = "banquet",
+    lines = {
+      { speaker = "유표", text = "자룡처럼 단정하고 곧은 무장은 천하에도 드물구려." },
+      { speaker = "조운", text = "형주의 평온한 민심을 보니 절로 마음이 놓입니다." },
+    },
+  },
+  [pair_key("유표", "강유")] = {
+    title = "다음 세대의 눈",
+    kind = "banquet",
+    lines = {
+      { speaker = "유표", text = "젊은 선비와 무장의 뜻이 함께 빛나는구려." },
+      { speaker = "강유", text = "형주의 맑은 기풍이 오래도록 기억될 것입니다." },
+    },
+  },
+  [pair_key("유표", "육손")] = {
+    title = "강을 지키는 지혜",
+    kind = "banquet",
+    lines = {
+      { speaker = "유표", text = "큰 강을 사이에 두고도 백성을 먼저 생각해야지요." },
+      { speaker = "육손", text = "유표 공의 평온한 안목에 깊이 공감합니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
