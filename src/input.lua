@@ -224,7 +224,9 @@ function M.new_ctx(opts)
   local ctx = {
     mode = "start",
     start_step = "menu", -- "menu" | "scenario" | "faction"
-    title_idx = 1,       -- 1 = NEW GAME, 2 = LOAD GAME
+    title_idx = 1,       -- 1 = NEW GAME, 2 = LOAD GAME, 3 = 삽화 도감
+    gallery_idx = 1,     -- 1..N selected scene entry in gallery
+    gallery_page_size = 12,
     scenario_idx = 2,    -- default s190 (동탁의 난)
     save_slot_idx = 1,   -- 1..3 manual, 4 autosave
     save_slots = default_save_slots(),
@@ -481,11 +483,51 @@ function M.exec_action(ctx, action)
   return false
 end
 
+local function handle_gallery_key(ctx, key)
+  local total = 100
+  local ok_sa, sa = pcall(require, "data.scene_art")
+  if ok_sa and type(sa) == "table" and type(sa.list_keys) == "function" then
+    local keys = sa.list_keys()
+    if type(keys) == "table" and #keys > 0 then
+      total = #keys
+    end
+  end
+  local page = tonumber(ctx.gallery_page_size) or 12
+  local idx = tonumber(ctx.gallery_idx) or 1
+  if key == "ArrowUp" or key == "w" or key == "k" then
+    idx = ((idx - 2) % total) + 1
+    ctx.gallery_idx = idx
+    ctx.dirty = true
+  elseif key == "ArrowDown" or key == "s" or key == "j" then
+    idx = (idx % total) + 1
+    ctx.gallery_idx = idx
+    ctx.dirty = true
+  elseif key == "ArrowLeft" or key == "a" or key == "h" or key == "PageUp" then
+    idx = idx - page
+    if idx < 1 then idx = total end
+    ctx.gallery_idx = idx
+    ctx.dirty = true
+  elseif key == "ArrowRight" or key == "d" or key == "l" or key == "PageDown" then
+    idx = idx + page
+    if idx > total then idx = 1 end
+    ctx.gallery_idx = idx
+    ctx.dirty = true
+  elseif key == "Escape" or key == "q" or key == "Backspace" then
+    ctx.mode = "start"
+    ctx.start_step = "menu"
+    ctx.dirty = true
+    set_msg(ctx, "메인 메뉴로 돌아왔습니다.", "info")
+  end
+end
+
 local function handle_start_key(ctx, key)
   local step = ctx.start_step or "menu"
   if step == "menu" then
-    if key == "ArrowUp" or key == "w" or key == "k" or key == "ArrowDown" or key == "s" or key == "j" then
-      ctx.title_idx = (ctx.title_idx == 1) and 2 or 1
+    if key == "ArrowUp" or key == "w" or key == "k" then
+      ctx.title_idx = (((tonumber(ctx.title_idx) or 1) - 2) % 3) + 1
+      ctx.dirty = true
+    elseif key == "ArrowDown" or key == "s" or key == "j" then
+      ctx.title_idx = ((tonumber(ctx.title_idx) or 1) % 3) + 1
       ctx.dirty = true
     elseif key == "Enter" or key == "Space" then
       if (ctx.anim_t or 0) < (ctx.start_grace or 0) then
@@ -496,6 +538,11 @@ local function handle_start_key(ctx, key)
         M.refresh_save_slots(ctx)
         ctx.mode = "load"
         set_msg(ctx, "불러올 슬롯을 선택하고 Enter를 누르세요 (ESC 복귀).", "info")
+      elseif ctx.title_idx == 3 then
+        ctx.gallery_idx = tonumber(ctx.gallery_idx) or 1
+        ctx.mode = "gallery"
+        ctx.dirty = true
+        set_msg(ctx, "삽화 도감 — [↑/↓] 이동 [←/→] 페이지 [ESC] 복귀", "info")
       else
         ctx.start_step = "scenario"
         set_msg(ctx, "시나리오를 선택하고 Enter를 누르세요 (ESC 복귀).", "info")
@@ -1196,6 +1243,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_start_key(ctx, k)
   elseif ctx.mode == "load" then
     handle_load_key(ctx, k)
+  elseif ctx.mode == "gallery" then
+    handle_gallery_key(ctx, k)
   elseif ctx.mode == "dialogue" then
     handle_dialogue_key(ctx, k)
   elseif ctx.mode == "map" then

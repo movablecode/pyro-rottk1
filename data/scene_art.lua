@@ -214,4 +214,99 @@ function M.lookup(event_id, pair_key)
   return nil
 end
 
+-- S7: Gallery metadata helpers (lazy, read-only, pure Lua 5.1)
+local _keys_cache = nil
+local _first_event_cache = nil
+local _meta_cache = nil
+local _novel_index = nil
+
+local function build_key_index()
+  if _keys_cache and _first_event_cache then return end
+  local by_key = {}
+  for ev_id, skey in pairs(M.SCENES) do
+    if type(skey) == "string" and skey ~= "" then
+      local list = by_key[skey]
+      if not list then
+        list = {}
+        by_key[skey] = list
+      end
+      list[#list + 1] = tostring(ev_id)
+    end
+  end
+  local keys = {}
+  local first_ev = {}
+  for skey, list in pairs(by_key) do
+    table.sort(list)
+    keys[#keys + 1] = skey
+    first_ev[skey] = list[1]
+  end
+  table.sort(keys)
+  _keys_cache = keys
+  _first_event_cache = first_ev
+end
+
+local function load_novel_index()
+  if _novel_index then return _novel_index end
+  local idx = {}
+  local ok, ne = pcall(require, "data.novel_events")
+  if ok and type(ne) == "table" then
+    local list = ne.EVENTS or ne.LIST or ne
+    for k, ev in pairs(list) do
+      if type(ev) == "table" then
+        local id = ev.id or (type(k) == "string" and k or nil)
+        if id then idx[id] = ev end
+      end
+    end
+  end
+  _novel_index = idx
+  return idx
+end
+
+function M.list_keys()
+  build_key_index()
+  return _keys_cache
+end
+
+function M.event_for_key(scene_key)
+  build_key_index()
+  return _first_event_cache[scene_key]
+end
+
+local function make_hint(ev, scene_key)
+  if type(ev) ~= "table" then
+    return "연의 이벤트를 통해 해금됩니다."
+  end
+  local parts = {}
+  if ev.min_year and ev.max_year then
+    parts[#parts + 1] = string.format("%d~%d년경", ev.min_year, ev.max_year)
+  elseif ev.min_year then
+    parts[#parts + 1] = string.format("%d년 이후", ev.min_year)
+  end
+  if ev.speaker and ev.speaker ~= "" then
+    parts[#parts + 1] = tostring(ev.speaker) .. " 관련"
+  elseif type(ev.required_generals) == "table" and ev.required_generals[1] then
+    parts[#parts + 1] = tostring(ev.required_generals[1]) .. " 등장"
+  end
+  if #parts == 0 then
+    return "캠페인 중 " .. tostring(scene_key) .. " 관련 이벤트"
+  end
+  return table.concat(parts, " · ") .. " 이벤트"
+end
+
+function M.meta(scene_key)
+  if not _meta_cache then _meta_cache = {} end
+  if _meta_cache[scene_key] then return _meta_cache[scene_key] end
+  local ev_id = M.event_for_key(scene_key)
+  local idx = load_novel_index()
+  local ev = ev_id and idx[ev_id] or nil
+  local info = {
+    key = scene_key,
+    event_id = ev_id,
+    title = (ev and ev.title) or scene_key,
+    hint = make_hint(ev, scene_key),
+  }
+  _meta_cache[scene_key] = info
+  return info
+end
+
 return M

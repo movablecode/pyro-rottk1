@@ -423,6 +423,7 @@ function M.new(opts)
     terrain = nil,
     portraits = {},
     scenes = {},
+    gallery_cache = {},
   }, M)
   return self
 end
@@ -564,6 +565,47 @@ function M:hit_button(mx, my)
   return nil
 end
 
+-- S7: Lightweight lazy loader for gallery view (holds only currently opened gallery PNGs)
+function M:load_gallery_art(scene_key)
+  if not scene_key or scene_key == "" then
+    return nil, "missing scene_key"
+  end
+  self.gallery_cache = self.gallery_cache or {}
+  local cached = self.gallery_cache[scene_key]
+  if cached then
+    return cached.handle, cached.err
+  end
+  local g = self.game
+  if not g or type(g.load_sprite) ~= "function" then
+    local err = "load_sprite unavailable"
+    self.gallery_cache[scene_key] = { handle = nil, err = err }
+    return nil, err
+  end
+  local path = join_path(self.asset_root, "assets/scenes/" .. tostring(scene_key) .. ".png")
+  local ok, h, w_or_err = pcall(g.load_sprite, path)
+  if ok and h then
+    self.gallery_cache[scene_key] = { handle = h, err = nil }
+    return h, nil
+  end
+  local err = (not ok) and tostring(h) or tostring(w_or_err or "load failed")
+  self.gallery_cache[scene_key] = { handle = nil, err = err }
+  return nil, err
+end
+
+function M:clear_gallery_cache()
+  local cache = self.gallery_cache
+  if not cache then return end
+  local g = self.game
+  if g and type(g.free_sprite) == "function" then
+    for _, entry in pairs(cache) do
+      if entry.handle then
+        pcall(g.free_sprite, entry.handle)
+      end
+    end
+  end
+  self.gallery_cache = {}
+end
+
 function M:dispose()
   local g = self.game
   if g and type(g.free_sprite) == "function" then
@@ -581,6 +623,7 @@ function M:dispose()
       pcall(g.free_sprite, self.tileset_handle)
     end
   end
+  self:clear_gallery_cache()
   self.portraits = {}
   self.scenes = {}
   self.tileset_handle = nil
@@ -983,21 +1026,22 @@ local function draw_start(g, ctx, engine)
     local items = {
       { label = "NEW GAME  (새 게임)", desc = "시나리오·세력·난이도 선택" },
       { label = "LOAD GAME (불러오기)", desc = "저장된 슬롯에서 이어하기" },
+      { label = "삽화 도감 (GALLERY)", desc = "해금된 삼국지 명장면 100선 감상" },
     }
     local idx = ((tonumber(ctx and ctx.title_idx) or 1) - 1) % #items + 1
-    local y = 186
+    local y = 160
     for i, it in ipairs(items) do
       local is_sel = (i == idx)
       if is_sel then
-        g.fill(140, y - 6, 360, 48, COL_PANEL_ALT)
-        g.rect(140, y - 6, 360, 48, COL_GOLD)
+        g.fill(140, y - 4, 360, 42, COL_PANEL_ALT)
+        g.rect(140, y - 4, 360, 42, COL_GOLD)
       else
-        g.fill(140, y - 6, 360, 48, COL_BG)
-        g.rect(140, y - 6, 360, 48, COL_BORDER)
+        g.fill(140, y - 4, 360, 42, COL_BG)
+        g.rect(140, y - 4, 360, 42, COL_BORDER)
       end
       g.text(164, y + 2, (is_sel and "▶ " or "  ") .. it.label, is_sel and COL_GOLD or COL_TEXT)
-      g.text(182, y + 22, it.desc, COL_MUTED)
-      y = y + 68
+      g.text(182, y + 20, it.desc, COL_MUTED)
+      y = y + 54
     end
     g.text(160, 356, "[↑/↓] 선택   [Enter] 결정   [Q/ESC] 종료", COL_MUTED)
   elseif step == "scenario" then
@@ -1708,6 +1752,16 @@ function M:render_dialogue(g, ctx)
   end
   if scene_key then
     scene_handle = self:load_scene_art(scene_key)
+    -- S7: Record seen scene illustration for gallery unlock persistence
+    if ctx then
+      if type(ctx.st) == "table" then
+        if type(ctx.st.seen_scenes) ~= "table" then ctx.st.seen_scenes = {} end
+        ctx.st.seen_scenes[scene_key] = true
+      else
+        if type(ctx.seen_scenes) ~= "table" then ctx.seen_scenes = {} end
+        ctx.seen_scenes[scene_key] = true
+      end
+    end
   end
 
   if scene_handle and type(g.sprite) == "function" then
@@ -2583,8 +2637,22 @@ function M:render(ctx)
 
   local mode = ctx.mode or "map"
 
+  -- S7: Free lazy gallery PNG cache whenever gallery is not open
+  if mode ~= "gallery" and self.gallery_cache and next(self.gallery_cache) ~= nil then
+    self:clear_gallery_cache()
+  end
+
   if mode == "start" then
     draw_start(g, ctx, self.engine)
+    g.clip()
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.present()
+    return
+  end
+
+  if mode == "gallery" then
+    self:render_gallery(g, ctx)
     g.clip()
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(1.0) end
@@ -2723,6 +2791,114 @@ function M:render(ctx)
   if type(g.blend) == "function" then g.blend("alpha") end
   if type(g.alpha) == "function" then g.alpha(1.0) end
   g.present()
+end
+
+-- S7: Scene Gallery ('삽화 도감') — lazy PNG loading, silhouette + hint for locked entries
+function M:render_gallery(g, ctx)
+  g.clear(COL_BG)
+  draw_hud(g, nil, ctx)
+
+  local ok_sa, sa = pcall(require, "data.scene_art")
+  local keys = (ok_sa and type(sa.list_keys) == "function") and sa.list_keys() or {}
+  local total = #keys
+  local seen = (ctx and type(ctx.st) == "table" and type(ctx.st.seen_scenes) == "table") and ctx.st.seen_scenes
+    or (ctx and type(ctx.seen_scenes) == "table" and ctx.seen_scenes or {})
+
+  local unlocked_count = 0
+  for _, k in ipairs(keys) do
+    if seen[k] then unlocked_count = unlocked_count + 1 end
+  end
+
+  -- Outer frame
+  g.fill(16, 40, 608, 408, COL_PANEL)
+  g.rect(16, 40, 608, 408, COL_GOLD)
+  g.rect(20, 44, 600, 400, COL_BORDER)
+
+  -- Header
+  g.text(32, 54, "삽화 도감", COL_GOLD)
+  g.text(124, 54, string.format("해금 %d / %d", unlocked_count, total), COL_TEXT)
+  local page_size = (ctx and tonumber(ctx.gallery_page_size)) or 12
+  local idx = (total > 0) and (((tonumber(ctx and ctx.gallery_idx) or 1) - 1) % total + 1) or 1
+  local page = math.floor((idx - 1) / page_size) + 1
+  local total_pages = math.max(1, math.ceil(total / page_size))
+  g.text(510, 54, string.format("%d / %d쪽", page, total_pages), COL_MUTED)
+  g.line(28, 74, 612, 74, COL_BORDER)
+
+  -- Left column: paginated list of scene keys
+  local first = (page - 1) * page_size + 1
+  local last = math.min(total, first + page_size - 1)
+  local ly = 84
+  for i = first, last do
+    local skey = keys[i]
+    local is_sel = (i == idx)
+    local is_unlocked = (seen[skey] == true)
+    local meta = (ok_sa and type(sa.meta) == "function") and sa.meta(skey) or { key = skey, title = skey, hint = "" }
+    if is_sel then
+      g.fill(28, ly - 2, 300, 22, COL_PANEL_ALT)
+      g.rect(28, ly - 2, 300, 22, COL_GOLD)
+    end
+    local mark = is_unlocked and "★ " or "· "
+    local label = is_unlocked and u8sub(meta.title or skey, 12) or "???"
+    local num = string.format("%03d ", i)
+    g.text(34, ly + 2, num .. mark .. label, is_sel and COL_GOLD or (is_unlocked and COL_TEXT or COL_MUTED))
+    ly = ly + 26
+  end
+
+  -- Right column: preview card (256x144 illustration or dark silhouette + hint)
+  local px, py, pw, ph = 348, 92, 256, 144
+  local cur_key = keys[idx]
+  local cur_unlocked = cur_key and (seen[cur_key] == true) or false
+  local cur_meta = (cur_key and ok_sa and type(sa.meta) == "function") and sa.meta(cur_key)
+    or { key = cur_key or "", title = cur_key or "없음", hint = "잠긴 삽화" }
+
+  g.fill(px - 4, py - 4, pw + 8, ph + 8, COL_BG)
+  g.rect(px - 4, py - 4, pw + 8, ph + 8, cur_unlocked and COL_GOLD or COL_BORDER)
+
+  if cur_key and cur_unlocked then
+    -- Keep gallery cache tiny: keep only the currently selected illustration loaded
+    if self.gallery_cache then
+      for ck in pairs(self.gallery_cache) do
+        if ck ~= cur_key then
+          local e = self.gallery_cache[ck]
+          if e and e.handle and self.game and type(self.game.free_sprite) == "function" then
+            pcall(self.game.free_sprite, e.handle)
+          end
+          self.gallery_cache[ck] = nil
+        end
+      end
+    end
+    local handle = self:load_gallery_art(cur_key)
+    if handle and type(g.sprite) == "function" then
+      pcall(g.sprite, handle, px, py)
+    else
+      g.fill(px, py, pw, ph, COL_PANEL_ALT)
+      g.text(px + 84, py + 64, "삽화 불러오기 실패", COL_MUTED)
+    end
+    g.text(px, py + ph + 18, u8sub(cur_meta.title or cur_key, 18), COL_GOLD)
+    g.text(px, py + ph + 40, "ID: " .. tostring(cur_key), COL_MUTED)
+    if cur_meta.event_id then
+      g.text(px, py + ph + 58, "사건: " .. u8sub(tostring(cur_meta.event_id), 24), COL_TEXT)
+    end
+  else
+    -- Dark silhouette frame + hint
+    g.fill(px, py, pw, ph, COL_BG)
+    g.fill(px + 12, py + 12, pw - 24, ph - 24, COL_PANEL_ALT)
+    g.rect(px + 12, py + 12, pw - 24, ph - 24, COL_BORDER)
+    -- Simple silhouette emblem
+    g.fill(px + 104, py + 36, 48, 48, COL_BG)
+    g.rect(px + 104, py + 36, 48, 48, COL_BORDER)
+    g.text(px + 120, py + 52, "?", COL_MUTED, { scale = 2 })
+    g.text(px + 88, py + 100, "미해금 삽화", COL_MUTED)
+    g.text(px, py + ph + 18, "해금 힌트", COL_GOLD)
+    local hlines = wrap_u8(cur_meta.hint or "연의 이벤트를 통해 해금됩니다.", 20, 3)
+    for hi = 1, #hlines do
+      g.text(px, py + ph + 38 + (hi - 1) * 18, hlines[hi], COL_TEXT)
+    end
+  end
+
+  -- Footer
+  g.line(28, 408, 612, 408, COL_BORDER)
+  g.text(32, 418, "[↑/↓] 이동   [←/→] 페이지   [ESC/Q] 메인 메뉴", COL_MUTED)
 end
 
 return M
