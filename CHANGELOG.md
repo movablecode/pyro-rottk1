@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.40 — 2026-12-25 (P38: Live Event-Trigger Audit & Narrative 188/144/208)
+- Added `tests/run_p38_event_triggers.lua` (`29 passed, 0 failed`): 20-turn live event-trigger audit across `s184`, `s190`, `s208` verifying active `emergent_log` (`60`), `encounter_log` (`15/22/10`), `seen_novel_events`, bounded `event_queue`, `lifecycle` aging (`528/528/518`), `battles`/`captures` (`65/26`, `49/18`, `42/14`), zero NaN/inf, and 100% read-only traits.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 180 → **188** iconic pairs.
+  - `data/novel_events.lua`: 138 → **144** scenes (`run_p3_novel`: **1,317 passed**).
+  - `data/dialogues.lua`: 200 → **208** dialogues (`run_p2_dialogue`: **1,673 passed**).
+- All **44 test suites green** (`12,577+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.39 — 2026-12-25 (P37: Final Data Integrity Audit & 200 Dialogues Milestone)
 - Added `tests/run_p37_final_audit.lua` (`51 passed, 0 failed`): audits `7` factions, `36` cities, `528` generals, `6` scenarios, `129/129` `FAMOUS` presence without duplicates, and `129/129` voice pool coverage across `dh`/`em`/`dm`. Zero dangling refs, zero trait mutations.
 - **200-dialogue milestone** & narrative expansion (zero orphans, zero trait mutations):

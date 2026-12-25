@@ -2212,4 +2212,100 @@ return {
       { label = "군량 비축과 민생을 돌본다", effect = { food = 750, order = 5 } },
     },
   },
+  {
+    id = "nov_liubei_jing_south_pacify",
+    title = "형남 사군의 귀부",
+    min_year = 209, max_year = 212,
+    required_generals = { "유비", "조운" },
+    speaker = "유비",
+    listener = "조운",
+    lines = {
+      { speaker = "유비", text = "무릉과 영릉, 계양과 장사를 피 흘리지 않고 얻으니 민심이 환호하오!" },
+      { speaker = "조운", text = "덕망이 앞서는 곳에는 성문이 스스로 열리는 법입니다." },
+    },
+    choices = {
+      { label = "형남의 질서와 민생을 다진다", effect = { order = 8, food = 700 } },
+      { label = "인재와 재정을 모은다", effect = { gold = 700, loyalty = 5 } },
+    },
+  },
+  {
+    id = "nov_caocao_hexin_code",
+    title = "둔전과 법도의 확립",
+    min_year = 201, max_year = 206,
+    required_generals = { "조조", "하후돈" },
+    speaker = "하후돈",
+    listener = "조조",
+    lines = {
+      { speaker = "하후돈", text = "전쟁이 길어져도 백성과 병사가 함께 농사를 지으니 창고가 넉넉합니다." },
+      { speaker = "조조", text = "칼보다 먼저 밭을 다진 자가 천하를 오래 지키는 법이지." },
+    },
+    choices = {
+      { label = "둔전을 크게 넓혀 군량을 쌓는다", effect = { food = 850, order = 5 } },
+      { label = "병영과 성곽을 보강한다", effect = { troops = 750, defense = 6 } },
+    },
+  },
+  {
+    id = "nov_sunquan_jiangling_watch",
+    title = "강릉의 수군 열병",
+    min_year = 215, max_year = 222,
+    required_generals = { "손권", "감녕" },
+    speaker = "감녕",
+    listener = "손권",
+    lines = {
+      { speaker = "감녕", text = "붉은 깃발과 함선이 장강을 덮으니 누구도 함부로 건널 수 없습니다!" },
+      { speaker = "손권", text = "강동의 물길이 곧 우리의 철옹성이로구나." },
+    },
+    choices = {
+      { label = "수군 훈련과 사기를 높인다", effect = { troops = 850, loyalty = 5 } },
+      { label = "교역과 국고를 확충한다", effect = { gold = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_zhuge_autumn_scroll",
+    title = "오장원의 등불",
+    min_year = 232, max_year = 235,
+    required_generals = { "제갈량", "강유" },
+    speaker = "제갈량",
+    listener = "강유",
+    lines = {
+      { speaker = "제갈량", text = "이 등불이 꺼지기 전에 촉의 모든 병법과 장부를 그대에게 전해 두겠소." },
+      { speaker = "강유", text = "승상, 부디 무리하지 마시고 몸을 돌보십시오." },
+    },
+    choices = {
+      { label = "국방과 군량을 탄탄히 다진다", effect = { defense = 8, food = 650 } },
+      { label = "장수들의 결속을 다진다", effect = { loyalty = 7, order = 5 } },
+    },
+  },
+  {
+    id = "nov_sima_wei_regency",
+    title = "위나라의 고요한 권좌",
+    min_year = 249, max_year = 252,
+    required_generals = { "사마의", "사마사" },
+    speaker = "사마의",
+    listener = "사마사",
+    lines = {
+      { speaker = "사마의", text = "큰 권력을 쥔 뒤일수록 목소리를 낮추고 법도를 엄히 세워야 한다." },
+      { speaker = "사마사", text = "아버님의 깊은 뜻을 따라 안팎의 균형을 지키겠습니다." },
+    },
+    choices = {
+      { label = "치안과 국고를 크게 다진다", effect = { order = 8, gold = 700 } },
+      { label = "정예 군세를 유지한다", effect = { troops = 800, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_zhouyu_wu_training",
+    title = "파양호의 수군 연습",
+    min_year = 206, max_year = 209,
+    required_generals = { "주유", "황개" },
+    speaker = "주유",
+    listener = "황개",
+    lines = {
+      { speaker = "주유", text = "강바람과 조류의 변화를 몸으로 익힌 수군이라면 백만 대군도 두렵지 않소!" },
+      { speaker = "황개", text = "젊은 도독의 지휘 아래 노장의 피도 다시 끓어오릅니다!" },
+    },
+    choices = {
+      { label = "수군 정예를 대대적으로 조련한다", effect = { troops = 850, defense = 5 } },
+      { label = "화공 자재와 보급을 채운다", effect = { gold = 600, food = 600 } },
+    },
+  },
 }

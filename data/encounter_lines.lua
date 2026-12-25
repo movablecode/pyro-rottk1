@@ -1477,6 +1477,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("마초", "사마의")] = {
+    title = "철기와 냉철함",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "마초", text = "서량의 기병이 달리는 곳엔 계산할 틈조차 없다!" },
+      { speaker = "사마의", text = "사납게 몰아치는 바람일수록 멎는 순간을 기다리면 되지." },
+    },
+  },
+  [pair_key("황충", "사마의")] = {
+    title = "노장의 칼끝",
+    kind = "power_clash",
+    lines = {
+      { speaker = "황충", text = "백발이라 얕보았다간 정군산의 전철을 밟을 것이오!" },
+      { speaker = "사마의", text = "방심을 경계하는 것이 내 평생의 버릇이지." },
+    },
+  },
+  [pair_key("위연", "사마의")] = {
+    title = "예리한 공세",
+    kind = "power_clash",
+    lines = {
+      { speaker = "위연", text = "성문을 열고 정면으로 맞서 볼 담력이 있느냐!" },
+      { speaker = "사마의", text = "지키고 버티며 이기는 것이 진짜 병법이다." },
+    },
+  },
+  [pair_key("강유", "조조")] = {
+    title = "시대를 넘는 문답",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "강유", text = "끝내 무너져도 대의는 기록으로 남아 살아 숨 쉽니다." },
+      { speaker = "조조", text = "현실 위에 질서를 세우는 자만이 난세를 닫을 수 있소." },
+    },
+  },
+  [pair_key("방통", "사마의")] = {
+    title = "봉추와 늑대",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "방통", text = "지키는 자가 아무리 굳건해도 틈은 반드시 생기기 마련이지요." },
+      { speaker = "사마의", text = "그 틈조차 유인책일 수 있다는 점을 잊지 마시오." },
+    },
+  },
+  [pair_key("법정", "사마의")] = {
+    title = "칼날 같은 수",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "법정", text = "한 번의 결단으로 전장을 뒤집는 수가 있습니다." },
+      { speaker = "사마의", text = "그 뒤의 긴 세월까지 계산해야 진정한 승자라 하오." },
+    },
+  },
+  [pair_key("서서", "사마의")] = {
+    title = "고요한 두 지모",
+    kind = "banquet",
+    lines = {
+      { speaker = "서서", text = "전란의 끝을 바라는 마음만큼은 다르지 않을 것이오." },
+      { speaker = "사마의", text = "그래서 나는 더 길게 참고 기다리는 법을 택했소." },
+    },
+  },
+  [pair_key("제갈량", "장료")] = {
+    title = "지략과 용맹의 예우",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "합비의 수호는 실로 명장의 귀감이오." },
+      { speaker = "장료", text = "승상의 치밀한 용병 또한 천하가 경외하고 있습니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
