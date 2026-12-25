@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.151 — 2026-12-25 (P201: `1,718 / 1,430 / 1,726` + S70 Docs)
+- **S70 Docs (`a9d28f7`)**:
+  - Added `콘텐츠 규모` summary for `v0.122.150` (`1,708 / 1,422 / 1,716` + 100 scenes).
+- **P201 Content Expansion (`total_texts = 28,728`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,708 → **1,718** unique pairs (+10, `run_p15_encounters`: **3,475 passed**).
+  - `data/novel_events.lua`: 1,422 → **1,430** scenes (+8, `run_p3_novel`: **13,874 passed**).
+  - `data/dialogues.lua`: 1,716 → **1,726** dialogues (+10, `run_p2_dialogue`: **16,089 passed**, **`16k+` milestone**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 41**.
+- **Full Suite Verification (`126/126` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.150 — 2026-12-25 (P199: `1,708 / 1,422 / 1,716` — `1,700+` Pairs & All `129/129 ≥ 41`!)
 - **P199 Content Expansion (`total_texts = 28,566`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,698 → **1,708** unique pairs (+10, milestone: **1,700+**, `run_p15_encounters`: **3,455 passed**).
