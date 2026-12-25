@@ -2500,4 +2500,100 @@ return {
       { label = "민생과 방비를 함께 다진다", effect = { order = 6, defense = 6 } },
     },
   },
+  {
+    id = "nov_liubei_chengdu_spring",
+    title = "성도의 봄비",
+    min_year = 215, max_year = 220,
+    required_generals = { "유비", "법정" },
+    speaker = "유비",
+    listener = "법정",
+    lines = {
+      { speaker = "유비", text = "긴 전란 끝에 익주의 논밭이 다시 푸른빛을 되찾았구려." },
+      { speaker = "법정", text = "백성이 안도할 때 나라의 뿌리도 더욱 깊어집니다." },
+    },
+    choices = {
+      { label = "농정과 질서를 함께 높인다", effect = { food = 800, order = 6 } },
+      { label = "재정과 인재를 모은다", effect = { gold = 700, loyalty = 5 } },
+    },
+  },
+  {
+    id = "nov_caocao_ye_scholars",
+    title = "업성의 문장가들",
+    min_year = 208, max_year = 216,
+    required_generals = { "조조", "조비" },
+    speaker = "조비",
+    listener = "조조",
+    lines = {
+      { speaker = "조비", text = "전쟁의 한복판에서도 시와 글이 살아 숨 쉬니 천하의 선비가 모입니다." },
+      { speaker = "조조", text = "문무가 함께 흥하는 나라가 오래가는 법이지." },
+    },
+    choices = {
+      { label = "국고와 질서를 부흥시킨다", effect = { gold = 750, order = 6 } },
+      { label = "장졸의 사기와 충성을 높인다", effect = { loyalty = 6, troops = 700 } },
+    },
+  },
+  {
+    id = "nov_sunquan_jiangdong_autumn",
+    title = "강동의 풍년 잔치",
+    min_year = 216, max_year = 224,
+    required_generals = { "손권", "노숙" },
+    speaker = "손권",
+    listener = "노숙",
+    lines = {
+      { speaker = "손권", text = "수군과 농민이 함께 웃는 가을을 보니 마음이 든든하오." },
+      { speaker = "노숙", text = "교역과 농정이 고르게 자란 덕분입니다." },
+    },
+    choices = {
+      { label = "교역과 국고를 대폭 키운다", effect = { gold = 800, order = 5 } },
+      { label = "군량과 방비를 함께 쌓는다", effect = { food = 800, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_zhuge_hanzhong_watch",
+    title = "한중의 밤안개",
+    min_year = 227, max_year = 232,
+    required_generals = { "제갈량", "위연" },
+    speaker = "위연",
+    listener = "제갈량",
+    lines = {
+      { speaker = "위연", text = "관문의 경계를 겹겹이 세웠으니 적의 척후도 발을 못 들입니다." },
+      { speaker = "제갈량", text = "담대한 기개와 세밀한 경계가 함께 있을 때 비로소 완벽하오." },
+    },
+    choices = {
+      { label = "요새 방비를 더욱 강화한다", effect = { defense = 9, order = 4 } },
+      { label = "선봉 병력을 증강한다", effect = { troops = 800, loyalty = 4 } },
+    },
+  },
+  {
+    id = "nov_sima_wei_granary",
+    title = "하내의 군량 수송",
+    min_year = 228, max_year = 234,
+    required_generals = { "사마의", "서황" },
+    speaker = "서황",
+    listener = "사마의",
+    lines = {
+      { speaker = "서황", text = "보급 수레가 한 치의 흐트러짐 없이 전선에 닿았습니다." },
+      { speaker = "사마의", text = "규율과 보급이야말로 천하를 지키는 보이지 않는 성벽이오." },
+    },
+    choices = {
+      { label = "군량과 방비를 크게 다진다", effect = { food = 850, defense = 6 } },
+      { label = "기동 병력을 정예화한다", effect = { troops = 750, order = 5 } },
+    },
+  },
+  {
+    id = "nov_guanyu_jiangling_watch",
+    title = "강릉의 높은 망루",
+    min_year = 215, max_year = 220,
+    required_generals = { "관우", "장비" },
+    speaker = "관우",
+    listener = "장비",
+    lines = {
+      { speaker = "관우", text = "장강 위 안개가 짙어도 형주의 망루는 결코 불을 끄지 않소." },
+      { speaker = "장비", text = "형님, 언제든 부르기만 하면 이 장비가 달려가겠습니다!" },
+    },
+    choices = {
+      { label = "형제와 전군의 결속을 높인다", effect = { loyalty = 7, troops = 750 } },
+      { label = "수군과 방어선을 굳힌다", effect = { defense = 8, order = 5 } },
+    },
+  },
 }

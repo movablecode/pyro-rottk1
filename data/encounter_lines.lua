@@ -1704,6 +1704,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("장비", "가후")] = {
+    title = "불꽃과 안개",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "장비", text = "안개 뒤에 숨어 있지 말고 나와서 승부해 보게!" },
+      { speaker = "가후", text = "바람이 불면 안개는 스스로 걷히는 법이지요." },
+    },
+  },
+  [pair_key("조운", "곽가")] = {
+    title = "속도와 침착",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "기습의 속도가 놀랍되 백성도 잊지 않기를 바라오." },
+      { speaker = "곽가", text = "자룡 장군의 맑은 충심 또한 존중합니다." },
+    },
+  },
+  [pair_key("조운", "순욱")] = {
+    title = "맑은 충신들",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "어지러운 세상에도 곧은 마음을 지키는 벗이 있어 다행이오." },
+      { speaker = "순욱", text = "흔들리지 않는 의리가 바로 난세의 등불이지요." },
+    },
+  },
+  [pair_key("조운", "가후")] = {
+    title = "경계와 평정",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "조운", text = "숨겨 둔 계책이 많아도 정면의 원칙은 무너지지 않소." },
+      { speaker = "가후", text = "지킬 것을 아는 무장이야말로 가장 두렵구려." },
+    },
+  },
+  [pair_key("조운", "장합")] = {
+    title = "기동전의 맞수",
+    kind = "spar",
+    lines = {
+      { speaker = "조운", text = "변화를 거듭하는 창끝이 실로 매섭구려." },
+      { speaker = "장합", text = "자룡의 빈틈없는 방어도 만만치 않군요!" },
+    },
+  },
+  [pair_key("조운", "전위")] = {
+    title = "충의의 쌍벽",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "주공의 곁을 지키는 마음이 서로 꼭 닮았구려." },
+      { speaker = "전위", text = "하하, 오늘 밤은 같이 성문 앞을 지켜 보세!" },
+    },
+  },
+  [pair_key("조운", "허저")] = {
+    title = "백마와 호후",
+    kind = "spar",
+    lines = {
+      { speaker = "조운", text = "산처럼 묵직한 힘에 맞서는 것도 좋은 수련이군." },
+      { speaker = "허저", text = "호후의 창을 버텨 내다니 대단하오!" },
+    },
+  },
+  [pair_key("조운", "하후돈")] = {
+    title = "강직한 무장들",
+    kind = "spar",
+    lines = {
+      { speaker = "조운", text = "오랜 세월을 버텨 온 눈빛이 실로 맑구려." },
+      { speaker = "하후돈", text = "자룡과 나눈 겨룸이라면 언제든 반갑소." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

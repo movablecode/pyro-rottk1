@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.43 — 2026-12-25 (P41: Strict Same-Seed Determinism Audit & Narrative 216/162/232)
+- Added `tests/run_p41_determinism.lua` (`21 passed, 0 failed`): two independent 20-turn runs with `seed=20261225` across `s184`, `s190`, `s208` achieve **exact match** on `stats`, every city (`faction_id`/`gold`/`food`/`troops`), log lengths, alive officers & `age` sums, imperial legitimacy, unlocked ideas, and 100% read-only traits.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 208 → **216** iconic pairs (`run_p15_encounters`: **471 passed**).
+  - `data/novel_events.lua`: 156 → **162** scenes (`run_p3_novel`: **1,479 passed**).
+  - `data/dialogues.lua`: 224 → **232** dialogues (`run_p2_dialogue`: **1,865 passed**).
+- All **47 test suites green** (**13,059+ checks**, 0 failed). Strictly read-only traits.
+
 ## v0.122.42 — 2026-12-25 (P40: 20-Year Stress Soak, README Update & Narrative 208/156/224)
 - Added `tests/run_p40_stress_soak.lua` (`16 passed, 0 failed`): **20-year (240-turn)** long-horizon stress soak on `s184` (`52` battles, `20` captures, `6` alive) and `s220` (`202` battles, `79` captures, `2` alive, `54` retired/dead), zero errors/NaN/inf, bounded queues/logs, and 100% read-only traits.
 - Updated `README.md` with narrative counts and **46** test suites.
