@@ -1389,6 +1389,45 @@ local function record_scene_unlock(ctx, scene_key)
   end
 end
 
+-- S31/S32: Shared lazy scene illustration overlay (silent fallback if unmapped or missing)
+local function draw_scene_event_overlay(renderer, g, ctx, ev, badge_label)
+  if type(ev) ~= "table" or not renderer or type(renderer.load_scene_art) ~= "function" then
+    return false
+  end
+  local skey = ev.scene_key
+  if not skey then
+    local ok_sa, sa = pcall(require, "data.scene_art")
+    if ok_sa and type(sa) == "table" and type(sa.lookup) == "function" then
+      local opts = (ev.kind or ev.task or ev.axis or ev.action_kind) and {
+        kind = ev.kind, task = ev.task, axis = ev.axis, action_kind = ev.action_kind,
+      } or nil
+      skey = sa.lookup(ev.id or ev.event_id, ev.pair_key, opts)
+    end
+  end
+  local handle = skey and renderer:load_scene_art(skey) or nil
+  if not (handle and type(g.sprite) == "function") then
+    return false
+  end
+  record_scene_unlock(ctx, skey)
+  local ox, oy, ow, oh = 152, 62, 336, 268
+  g.fill(ox, oy, ow, oh, COL_PANEL)
+  g.rect(ox, oy, ow, oh, COL_GOLD)
+  g.rect(ox + 2, oy + 2, ow - 4, oh - 4, COL_BORDER)
+  local ok_sa, sa = pcall(require, "data.scene_art")
+  local title = (ok_sa and type(sa.TITLES) == "table" and sa.TITLES[skey]) or ev.title or tostring(skey)
+  g.text(ox + 16, oy + 10, "[" .. tostring(badge_label or "장면 회고") .. "] " .. u8sub(title, 18), COL_GOLD)
+  local sx, sy, sw, sh = ox + 40, oy + 36, 256, 144
+  g.rect(sx - 1, sy - 1, sw + 2, sh + 2, COL_GOLD)
+  pcall(g.sprite, handle, sx, sy)
+  local summary = ev.summary or ev.text or ""
+  if summary == "" and ok_sa and type(sa.meta) == "function" then
+    summary = sa.meta(skey).blurb or ""
+  end
+  g.text(ox + 18, sy + sh + 16, u8sub(summary, 28), COL_TEXT)
+  g.text(ox + 18, oy + oh - 22, "[Enter/ESC] 복귀", COL_MUTED)
+  return true
+end
+
 local function draw_battle_view(g, ctx, engine, renderer)
   g.clear(COL_BG)
   draw_hud(g, nil, ctx)
@@ -1530,34 +1569,8 @@ local function draw_battle_view(g, ctx, engine, renderer)
   local debrief = (ctx and type(ctx.battle_debrief) == "table" and ctx.battle_debrief)
     or (b and type(b.result_event) == "table" and b.result_event)
     or nil
-  if debrief and renderer and type(renderer.load_scene_art) == "function" then
-    local skey = debrief.scene_key
-    if not skey then
-      local ok_sa, sa = pcall(require, "data.scene_art")
-      if ok_sa and type(sa) == "table" and type(sa.lookup) == "function" then
-        skey = sa.lookup(debrief.id or debrief.event_id, debrief.pair_key)
-      end
-    end
-    local handle = skey and renderer:load_scene_art(skey) or nil
-    if handle and type(g.sprite) == "function" then
-      record_scene_unlock(ctx, skey)
-      local ox, oy, ow, oh = 152, 62, 336, 268
-      g.fill(ox, oy, ow, oh, COL_PANEL)
-      g.rect(ox, oy, ow, oh, COL_GOLD)
-      g.rect(ox + 2, oy + 2, ow - 4, oh - 4, COL_BORDER)
-      local ok_sa, sa = pcall(require, "data.scene_art")
-      local title = (ok_sa and type(sa.TITLES) == "table" and sa.TITLES[skey]) or debrief.title or tostring(skey)
-      g.text(ox + 16, oy + 10, "[전후 회고] " .. u8sub(title, 18), COL_GOLD)
-      local sx, sy, sw, sh = ox + 40, oy + 36, 256, 144
-      g.rect(sx - 1, sy - 1, sw + 2, sh + 2, COL_GOLD)
-      pcall(g.sprite, handle, sx, sy)
-      local summary = debrief.summary or debrief.text or ""
-      if summary == "" and ok_sa and type(sa.meta) == "function" then
-        summary = sa.meta(skey).blurb or ""
-      end
-      g.text(ox + 18, sy + sh + 16, u8sub(summary, 28), COL_TEXT)
-      g.text(ox + 18, oy + oh - 22, "[Enter/ESC] 전장 복귀", COL_MUTED)
-    end
+  if debrief then
+    draw_scene_event_overlay(renderer, g, ctx, debrief, "전후 회고")
   end
 end
 
@@ -2175,6 +2188,10 @@ local function draw_relations_view(self, g, ctx, cur)
     g.text(14, 412, u8sub(trait_summary_sentence(active), 42), COL_TEXT)
   end
   g.text(14, 450, "[←/→/↑/↓] 장수 선택   [Enter] 인물 전기   [ESC/R] 복귀", COL_MUTED)
+  -- S32: Optional diplomacy event scene illustration overlay (silent fallback if absent)
+  if ctx and type(ctx.diplomacy_event) == "table" then
+    draw_scene_event_overlay(self, g, ctx, ctx.diplomacy_event, "외교 회고")
+  end
 end
 
 -- P8: Officer biography / narrative screen (640x480)
@@ -2550,6 +2567,12 @@ local function draw_policy_view(self, g, ctx, cur)
     g.text(14, 428, u8sub(ctx.msg, 44), mc)
   end
   g.text(14, 452, "[Tab]영역 [↑↓]선택 [Enter]실행 [C]칭제 [Esc]지도", COL_MUTED)
+  -- S32: Optional trade / policy event scene illustration overlay (silent fallback if absent)
+  local tp_ev = ctx and ((type(ctx.trade_event) == "table" and ctx.trade_event)
+    or (type(ctx.policy_event) == "table" and ctx.policy_event) or nil)
+  if tp_ev then
+    draw_scene_event_overlay(self, g, ctx, tp_ev, "교역·외교")
+  end
 end
 
 -- P18: Chronicle / Event Log Viewer screen (640x480)
