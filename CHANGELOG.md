@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.62 — 2026-12-25 (P60/P61a: 500 Dialogues Milestone, 100+ Novel Speakers, Keyboard E2E & 480/352/500)
+- **Milestones achieved** (`8,141` narrative strings scanned, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/dialogues.lua`: 480 → **500** dialogues (**500 DIALOGUES MILESTONE!**, distinct speakers **111 → 127**, `run_p2_dialogue`: **4,009 passed**).
+  - `data/novel_events.lua`: 340 → **352** scenes (**distinct speakers 93 → 103 — 100+ milestone!**, `run_p3_novel`: **3,189 passed**).
+  - `data/encounter_lines.lua` `PAIRS`: 464 → **480** pairs (**distinct officers 133 → 159**, `run_p15_encounters`: **999 passed**).
+- Added `tests/run_p61_full_loop.lua` (**67th suite**, `21 passed, 0 failed`): full keyboard-driven E2E loop (`map` → `Enter` detail → `L`/`Tab`×4 log → `P`/`Tab` policy/ideas → `H` help → 3 turns via `n`/`Space` with modal dismissal), zero stuck modals, zero NaN/negative stats, 100% read-only traits.
+- Updated `README.md` with **67** test suites and **500** dialogues milestone.
+- All **67 test suites green** (`17,794+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.61 — 2026-12-25 (P59/P60a: 111 Distinct Dialogue Speakers, Save Compat Audit & 464/340/480)
 - Added `tests/run_p60_save_compat.lua` (**66th suite**, `37 passed, 0 failed`): verifies exact save/load round-trips across all 6 scenarios (`s184`..`s234`), safe stripped legacy save migration + 3 live turns + rendering (`map`/`policy`/`log`/`help`), `pyro-plugin.moon` metadata completeness, and 100% read-only traits.
 - Updated `README.md` with **66** test suites and narrative counts.

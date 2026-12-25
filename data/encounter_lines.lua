@@ -3771,6 +3771,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("유선", "제갈량")] = {
+    title = "후주와 승상의 아침",
+    kind = "banquet",
+    lines = {
+      { speaker = "유선", text = "승상께서 모든 정사를 챙겨 주시니 성도가 늘 평온합니다." },
+      { speaker = "제갈량", text = "폐하께서 어진 마음을 잃지 않으시길 간절히 바랍니다." },
+    },
+  },
+  [pair_key("황보숭", "노식")] = {
+    title = "한실의 두 노장",
+    kind = "banquet",
+    lines = {
+      { speaker = "황보숭", text = "황건의 불길이 거세어도 조정의 기강을 놓지 않아야 하오." },
+      { speaker = "노식", text = "어려울수록 백성을 살피는 어진 군대가 이기는 법이지요." },
+    },
+  },
+  [pair_key("화타", "관우")] = {
+    title = "뼈를 긁는 담력",
+    kind = "banquet",
+    lines = {
+      { speaker = "화타", text = "묶지 않고 바둑을 두시는 장군은 천하에 처음 뵈었습니다." },
+      { speaker = "관우", text = "의원의 맑은 손길이 있었기에 이 팔로 다시 창을 쥐오." },
+    },
+  },
+  [pair_key("채옹", "왕윤")] = {
+    title = "역사와 붓의 눈물",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "채옹", text = "오래된 한실의 기록을 남기는 일도 나라를 지키는 길입니다." },
+      { speaker = "왕윤", text = "조정의 위기가 깊어질수록 바른 글이 더 귀해지는 법이오." },
+    },
+  },
+  [pair_key("장수", "가후")] = {
+    title = "완성의 오랜 스승",
+    kind = "banquet",
+    lines = {
+      { speaker = "장수", text = "문화 선생의 조언이 없었더라면 난세에서 살아남지 못했소." },
+      { speaker = "가후", text = "한 걸음 물러서서 큰 판을 보는 법을 기억해 두시오." },
+    },
+  },
+  [pair_key("장자", "정윤진")] = {
+    title = "변방의 두 파수꾼",
+    kind = "banquet",
+    lines = {
+      { speaker = "장자", text = "밤바람이 매섭지만 국경의 불빛은 오늘도 환합니다." },
+      { speaker = "정윤진", text = "백성이 안심하고 잠드는 밤을 지키는 것이 우리의 몫이지요." },
+    },
+  },
+  [pair_key("소덕철", "화장")] = {
+    title = "묵묵한 전우애",
+    kind = "banquet",
+    lines = {
+      { speaker = "소덕철", text = "험한 싸움이 지나고 나니 전우의 얼굴이 더 반갑구려." },
+      { speaker = "화장", text = "다음 전장에서도 서로의 등을 굳건히 맡깁시다." },
+    },
+  },
+  [pair_key("여식", "정승준")] = {
+    title = "성곽의 새벽 순찰",
+    kind = "banquet",
+    lines = {
+      { speaker = "여식", text = "성벽의 작은 균열 하나도 미리 살펴 두었습니다." },
+      { speaker = "정승준", text = "평소의 성실함이 위기에서 빛을 발하는 법이지요." },
+    },
+  },
+  [pair_key("비명도", "여국위")] = {
+    title = "강변의 초소",
+    kind = "banquet",
+    lines = {
+      { speaker = "비명도", text = "안개가 짙어도 물길의 움직임은 놓치지 않고 있습니다." },
+      { speaker = "여국위", text = "우리의 눈이 깨어 있는 한 강물은 평온할 것입니다." },
+    },
+  },
+  [pair_key("진도훈", "여준")] = {
+    title = "군량 수송대의 맹세",
+    kind = "banquet",
+    lines = {
+      { speaker = "진도훈", text = "가파른 고개를 넘느라 힘들었지만 곡식 한 톨도 잃지 않았소." },
+      { speaker = "여준", text = "전선에서 기다리는 병사들이 큰 힘을 얻을 것이오." },
+    },
+  },
+  [pair_key("손도학", "채완일")] = {
+    title = "새벽의 학당",
+    kind = "banquet",
+    lines = {
+      { speaker = "손도학", text = "전란 속에서도 책을 펴는 젊은이들이 있으니 희망이 있습니다." },
+      { speaker = "채완일", text = "글과 법도가 살아 있는 고을은 쉽게 무너지지 않습니다." },
+    },
+  },
+  [pair_key("한명신", "서단")] = {
+    title = "진영의 호흡",
+    kind = "spar",
+    lines = {
+      { speaker = "한명신", text = "발걸음과 방패의 간격을 맞추면 어떤 돌격도 막아 냅니다." },
+      { speaker = "서단", text = "기본이 단단한 군대는 어디서나 두려울 게 없지요." },
+    },
+  },
+  [pair_key("유달", "배언원")] = {
+    title = "치안의 수호자",
+    kind = "banquet",
+    lines = {
+      { speaker = "유달", text = "저자의 소란이 잦아들고 백성이 웃으며 오가고 있습니다." },
+      { speaker = "배언원", text = "질서가 선 고을에는 인재와 재물이 스스로 모여드는 법이오." },
+    },
+  },
+  [pair_key("방섭", "고요도")] = {
+    title = "북방의 정찰",
+    kind = "banquet",
+    lines = {
+      { speaker = "방섭", text = "산 너머의 작은 연기 하나까지 모두 기록해 두었습니다." },
+      { speaker = "고요도", text = "먼저 보고 먼저 준비하는 자가 늘 유리한 고지를 쥐지요." },
+    },
+  },
+  [pair_key("우명겸", "이태산")] = {
+    title = "오랜 우정",
+    kind = "banquet",
+    lines = {
+      { speaker = "우명겸", text = "세월이 흘러도 처음 나눈 약속은 바래지 않는구려." },
+      { speaker = "이태산", text = "힘든 길이라도 함께 걸으면 한결 가벼워지는 법이오." },
+    },
+  },
+  [pair_key("문우", "주위준")] = {
+    title = "변경의 단결",
+    kind = "banquet",
+    lines = {
+      { speaker = "문우", text = "서로 다른 고을 출신이어도 깃발 아래에선 한마음이지요." },
+      { speaker = "주위준", text = "오늘도 성문을 굳건히 지키며 내일을 맞읍시다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
