@@ -333,6 +333,25 @@ M.DOMESTIC_SCENES = {
   ["fortify:daring"]     = "yanghugu_defense",
   ["order:cold"]         = "empty_strategy",
   ["recruit:dominance"]  = "naiman_cavalry",
+  -- S27: +18 curated famous officers from data/domestic_lines.lua (18 -> 36 total)
+  ["제갈량"]             = "seven_reforms",
+  ["조조"]               = "cao_cao_counsel",
+  ["손권"]               = "sunce_unify",
+  ["유비"]               = "chaisang_river_escape",
+  ["사마의"]             = "simayi_family",
+  ["순욱"]               = "cao_cao_counsel",
+  ["노숙"]               = "lu_su_counsel",
+  ["육손"]               = "yiling_fire",
+  ["장완"]               = "jiangwan_defense",
+  ["비의"]               = "seven_reforms",
+  ["미축"]               = "borrow_jingzhou",
+  ["정욱"]               = "guandu_ravages",
+  ["곽가"]               = "puyang_fire",
+  ["주유"]               = "chibi_cliffs",
+  ["여몽"]               = "lu_meng_study",
+  ["관우"]               = "guanyu_arm",
+  ["장비"]               = "hankui_bridge",
+  ["조운"]               = "chao_run",
 }
 
 -- S10: Emergent officer event -> Scene Art Key mapping (data/emergent_lines.lua axes & engine/emergent.lua action_kinds)
@@ -355,6 +374,21 @@ M.EMERGENT_SCENES = {
   ["principle"]       = "baidicheng_oath",
   ["social"]          = "lu_su_counsel",
   ["suspicion"]       = "taiming_coup",
+  -- S27: +14 curated famous officers from data/emergent_lines.lua (16 -> 30 total)
+  ["조조"]            = "guandu_charge",
+  ["사마의"]          = "simayi_coup",
+  ["제갈량"]          = "zhuge_liang_fu",
+  ["여포"]            = "lv_bu_fight",
+  ["관우"]            = "huarong_trail",
+  ["장비"]            = "zhangfei_end",
+  ["조운"]            = "chao_run",
+  ["강유"]            = "jiang_wei_nine",
+  ["위연"]            = "wei_yan_sprint",
+  ["가후"]            = "wancheng_loss",
+  ["주유"]            = "borrow_east_wind",
+  ["손권"]            = "marriage_gambit",
+  ["동탁"]            = "dong_zhuo_fire",
+  ["원소"]            = "guandu_burn",
 }
 
 function M.lookup(event_id, pair_key, opts)
