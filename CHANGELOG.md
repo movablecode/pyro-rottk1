@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.46 — 2026-12-25 (P44: 50th Test Suite Milestone — Victory/Defeat End-Game & Narrative 240/180/256)
+- Added `tests/run_p44_victory_check.lua` (**50th suite**, `11 passed, 0 failed`): verifies victory (`winner == player_faction`) & defeat end-game transitions, `gameover` rendering, save/load preservation of `status`/`winner`, and 100% read-only traits.
+- Updated `README.md` with **50** test suites.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 232 → **240** iconic pairs (`run_p15_encounters`: **519 passed**).
+  - `data/novel_events.lua`: 174 → **180** scenes (`run_p3_novel`: **1,641 passed**).
+  - `data/dialogues.lua`: 248 → **256** dialogues (`run_p2_dialogue`: **2,057 passed**).
+- All **50 test suites green** (`13,513+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.45 — 2026-12-25 (P43: Save/Load Continuity Determinism, README & Narrative 232/174/248)
 - Added `tests/run_p43_save_stress.lua` (`21 passed, 0 failed`): **EXACT MATCH** comparing 30 uninterrupted turns vs `15t → save → load → 15t` across `s184`, `s190`, `s208` (`seed=20261225`, zero RNG/state drift, 100% read-only traits).
 - Updated `README.md` with current counts and **49** test suites.

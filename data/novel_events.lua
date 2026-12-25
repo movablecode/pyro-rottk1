@@ -2788,4 +2788,100 @@ return {
       { label = "방어선과 민생을 다진다", effect = { defense = 7, order = 6 } },
     },
   },
+  {
+    id = "nov_liubei_hanzhong_autumn",
+    title = "한중의 맑은 가을",
+    min_year = 219, max_year = 223,
+    required_generals = { "유비", "황충" },
+    speaker = "유비",
+    listener = "황충",
+    lines = {
+      { speaker = "유비", text = "가을바람 속에 추수가 끝나니 병사들의 얼굴에도 웃음이 가득하오." },
+      { speaker = "황충", text = "노장의 눈에도 올해처럼 든든한 가을은 드물었소이다." },
+    },
+    choices = {
+      { label = "군량과 민생을 크게 키운다", effect = { food = 850, order = 5 } },
+      { label = "병력과 사기를 끌어올린다", effect = { troops = 750, loyalty = 5 } },
+    },
+  },
+  {
+    id = "nov_caocao_ye_autumn_banquet",
+    title = "업성의 가을 연회",
+    min_year = 209, max_year = 217,
+    required_generals = { "조조", "곽가" },
+    speaker = "조조",
+    listener = "곽가",
+    lines = {
+      { speaker = "조조", text = "업성 누각 위에 오르니 북방의 너른 들판이 한눈에 펼쳐지는구나." },
+      { speaker = "곽가", text = "이제는 힘과 지혜를 모아 긴 평화를 설계할 때입니다." },
+    },
+    choices = {
+      { label = "국고와 질서를 부흥시킨다", effect = { gold = 800, order = 6 } },
+      { label = "정예 군세를 정비한다", effect = { troops = 750, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_sunquan_wu_river_peace",
+    title = "장강의 고요한 새벽",
+    min_year = 225, max_year = 236,
+    required_generals = { "손권", "육손" },
+    speaker = "손권",
+    listener = "육손",
+    lines = {
+      { speaker = "손권", text = "안개가 걷힌 강물 위로 상선과 누선이 나란히 흐르는구려." },
+      { speaker = "육손", text = "교역과 수군이 함께 번성하는 한 강동은 흔들리지 않습니다." },
+    },
+    choices = {
+      { label = "교역과 국고를 확충한다", effect = { gold = 800, order = 5 } },
+      { label = "수군 방비를 극대화한다", effect = { defense = 8, troops = 650 } },
+    },
+  },
+  {
+    id = "nov_zhuge_shu_granary",
+    title = "성도의 풍요로운 창고",
+    min_year = 226, max_year = 233,
+    required_generals = { "제갈량", "유비" },
+    speaker = "제갈량",
+    listener = "유비",
+    lines = {
+      { speaker = "제갈량", text = "수리 시설과 농정을 정비한 덕분에 성도의 창고가 가득 찼습니다." },
+      { speaker = "유비", text = "나라의 근본이 든든하니 백성도 안심하고 생업에 힘쓰오." },
+    },
+    choices = {
+      { label = "식량과 질서를 크게 높인다", effect = { food = 850, order = 7 } },
+      { label = "국방과 사기를 보강한다", effect = { defense = 6, loyalty = 6 } },
+    },
+  },
+  {
+    id = "nov_sima_chang_an_granary",
+    title = "장안의 비축",
+    min_year = 230, max_year = 236,
+    required_generals = { "사마의", "서황" },
+    speaker = "사마의",
+    listener = "서황",
+    lines = {
+      { speaker = "사마의", text = "보급선을 겹겹이 보호한 덕분에 전선의 군량이 마르지 않았소." },
+      { speaker = "서황", text = "규율이 선 군대는 먼 길에서도 지치지 않습니다." },
+    },
+    choices = {
+      { label = "군량과 방어를 크게 쌓는다", effect = { food = 850, defense = 7 } },
+      { label = "정예 병력을 정비한다", effect = { troops = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_three_kingdoms_peace_hall",
+    title = "천하의 등불을 밝히며",
+    min_year = 240, max_year = 265,
+    required_generals = { "강유", "육손" },
+    speaker = "강유",
+    listener = "육손",
+    lines = {
+      { speaker = "강유", text = "긴 세월의 격돌 속에서도 백성과 의리를 지키려는 마음은 같았소." },
+      { speaker = "육손", text = "어떤 시대가 오더라도 지혜와 절개의 이름은 사라지지 않을 것입니다." },
+    },
+    choices = {
+      { label = "질서와 충성을 크게 높인다", effect = { order = 8, loyalty = 7 } },
+      { label = "군량과 국고를 비축한다", effect = { food = 750, gold = 650 } },
+    },
+  },
 }

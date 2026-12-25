@@ -1899,6 +1899,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("위연", "장합")] = {
+    title = "공세와 기동",
+    kind = "power_clash",
+    lines = {
+      { speaker = "위연", text = "빠르게 피해 다녀 봐야 승부는 정면에서 난다!" },
+      { speaker = "장합", text = "지형을 타는 눈이 승부를 가르는 법이지요." },
+    },
+  },
+  [pair_key("위연", "하후돈")] = {
+    title = "두 맹장의 자존심",
+    kind = "spar",
+    lines = {
+      { speaker = "위연", text = "조조군의 선봉이라니 한판 붙어 볼 만하구나!" },
+      { speaker = "하후돈", text = "네 기개가 어디까지 버틸지 보겠다!" },
+    },
+  },
+  [pair_key("위연", "전위")] = {
+    title = "칼날과 쌍극",
+    kind = "spar",
+    lines = {
+      { speaker = "위연", text = "주먹이든 쌍극이든 정면에서 받아 주마!" },
+      { speaker = "전위", text = "호쾌한 사내로군! 힘껏 맞서 보자!" },
+    },
+  },
+  [pair_key("위연", "허저")] = {
+    title = "사나운 격돌",
+    kind = "spar",
+    lines = {
+      { speaker = "위연", text = "네 큰 몸집을 정면에서 밀어붙여 보겠다!" },
+      { speaker = "허저", text = "허저를 밀어낸 장수는 아직 없었다!" },
+    },
+  },
+  [pair_key("위연", "곽가")] = {
+    title = "기개와 통찰",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "위연", text = "기회는 잡았을 때 단숨에 치고 들어가야 합니다!" },
+      { speaker = "곽가", text = "그 기세를 뒷받침할 퇴로도 잊지 마시오." },
+    },
+  },
+  [pair_key("위연", "순욱")] = {
+    title = "선봉과 명분",
+    kind = "banquet",
+    lines = {
+      { speaker = "위연", text = "전장에서 피를 흘리는 자가 길을 여는 법이오." },
+      { speaker = "순욱", text = "그 길이 백성에게 향할 때 진정한 공이 됩니다." },
+    },
+  },
+  [pair_key("위연", "가후")] = {
+    title = "칼날과 그림자",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "위연", text = "앞으로 나아가는 데 왜 자꾸 뒤를 돌아보라 하오?" },
+      { speaker = "가후", text = "가장 먼저 쓰러지는 자는 뒤를 보지 않은 자이기 때문이지요." },
+    },
+  },
+  [pair_key("강유", "장료")] = {
+    title = "두 세대의 맹장",
+    kind = "spar",
+    lines = {
+      { speaker = "강유", text = "합비의 전설 문원 장군과 겨루어 보고 싶었습니다!" },
+      { speaker = "장료", text = "승상의 뜻을 잇는 젊은 장수의 기백이 대단하구려." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
