@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.89 — 2026-12-25 (P92: Bottom-10 Officers Spotlight — 17.4k Strings & 6-Scenario Data Integrity Audit)
+- **Bottom-10 Curated Officers Spotlight (`1,030 / 864 / 1,044`, `total_texts = 17,467`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - All 10 lowest-covered curated officers (`장수`, `황조`, `유종`, `곽사`, `한수`, `채옹`, `진궁`, `전풍`, `장각`, `유장`) lifted out of the bottom 10 (new roster floor: `total = 9`).
+  - `data/encounter_lines.lua` `PAIRS`: 1,003 → **1,030** unique pairs (+27, `table_dups=0`, `source_dups=0`, `run_p15_encounters`: **2,099 passed**).
+  - `data/novel_events.lua`: 840 → **864** scenes (+24, distinct **131**, `run_p3_novel`: **8,213 passed**).
+  - `data/dialogues.lua`: 1,020 → **1,044** dialogues (+24, distinct **135**, `run_p2_dialogue`: **9,249 passed**).
+- **6-Scenario Static Data & Roster Integrity Audit (`tests/run_p92_scenario_data_audit.lua`, 96th suite, 67 passed, 0 failed)**:
+  - Verified zero duplicate city/faction/general IDs, 100% symmetric city neighbor adjacency (`asym_nb=0`), alive in-faction rulers across all alive factions, valid stats (`[0, 120]`) for all 528 officers, and valid 6-axis traits (`[0, 100]`) for all 129 curated officers.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.88 — 2026-12-25 (P91: 1,000+ ENCOUNTER PAIRS & 17k+ STRINGS GRAND MILESTONES + 3 Duplicate Pair Fixes!)
 - **1,000+ ENCOUNTER PAIRS & 17,000+ NARRATIVE STRINGS GRAND MILESTONES (`1,003 / 840 / 1,020`, `0` empty / `0` broken UTF-8 / `0` placeholders / `0` duplicate symmetric keys)**:
   - `data/encounter_lines.lua` `PAIRS`: 972 → **1,003** unique pairs (+28 from P91 + 3 shadowed duplicates replaced with `황조×유표`, `유종×유표`, `진궁×조조`, **1,000+ ENCOUNTER PAIRS MILESTONE!**).
