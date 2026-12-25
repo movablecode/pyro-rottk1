@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.123 — 2026-12-25 (S19 Save Migration Guard + P145: `1,438 / 1,206 / 1,446` — `1,200+` Novel & All `129/129 ≥ 32`)
+- **Save Migration Guard & Round-Trip Tests (S19)**:
+  - Added `seen_scenes` save migration guard in `engine/save.lua` and `>100` scene round-trip tests (`7f8dacf`, `tests/run_s19_save_scenes.lua`).
+- **P145 Content Expansion (`total_texts = 24,181`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,428 → **1,438** unique pairs (+10, `run_p15_encounters`: **2,915 passed**).
+  - `data/novel_events.lua`: 1,198 → **1,206** scenes (+8, `run_p3_novel`: **11,633 passed** — **1,200+ novel events!**).
+  - `data/dialogues.lua`: 1,436 → **1,446** dialogues (+10, `run_p2_dialogue`: **13,269 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 32**.
+- **Full Suite Verification (`113/113` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.122 — 2026-12-25 (P143: `1,428 / 1,198 / 1,436` — `24,000+` Strings + S18 Gallery Detail View)
 - **P143 Content Expansion (`total_texts = 24,019`, `empty = 0`, `bad_utf8 = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,418 → **1,428** unique pairs (+10, `run_p15_encounters`: **2,895 passed**).
