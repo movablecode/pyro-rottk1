@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## Unreleased (S32 Diplomacy/Trade + S34 Officer/Detail Scene Art)
+- **Officer & Personnel Screen Scene Art (S34)**:
+  - Wired shared `draw_scene_event_overlay` into `bio` (`ctx.bio_event`/`ctx.officer_event`, `[인물 일화]`) and `detail` (`ctx.detail_event`/`ctx.officer_event`, `[인사 회고]`) screens (`6fd7504`, `run_s34_officer_scene`: **10 passed, 0 failed**).
+- **Diplomacy & Trade Panel Scene Art (S32)**:
+  - Extracted shared `draw_scene_event_overlay` helper and wired `relations` (`[외교 회고]`) and `policy` (`[교역·외교]`) screens with lazy caching and unlock tracking (`9b835ca`, `run_s32_diplomacy_scene`: **10 passed, 0 failed**).
+
 ## v0.122.131 — 2026-12-25 (P161: `1,518 / 1,270 / 1,526`)
 - **P161 Content Expansion (`total_texts = 25,477`, `empty = 0`, `bad_utf8 = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,508 → **1,518** unique pairs (+10, `run_p15_encounters`: **3,075 passed**).
