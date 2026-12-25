@@ -2,16 +2,16 @@
 
 ## Summary
 
-- Total entries: **4,538**
-- Total lines: **10,969**
+- Total entries: **5,154**
+- Total lines: **12,597**
 - Exact duplicate lines (global): **0**
-- Curated officers: **129** (zero-coverage gaps: **0**, min: **37**, avg: **57.4**, max: **200**)
+- Curated officers: **129** (zero-coverage gaps: **0**, min: **45**, avg: **65.2**, max: **201**)
 
 | Source | Entries | Lines | Exact Dups | `< 6` chars | `> 120` chars | `< 2` lines |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `data/encounter_lines.lua` | 1,598 | 3,196 | 0 | 0 | 0 | 0 |
-| `data/novel_events.lua` | 1,334 | 3,555 | 0 | 0 | 0 | 0 |
-| `data/dialogues.lua` | 1,606 | 4,218 | 0 | 0 | 0 | 0 |
+| `data/encounter_lines.lua` | 1,818 | 3,636 | 0 | 0 | 0 | 0 |
+| `data/novel_events.lua` | 1,510 | 4,083 | 0 | 0 | 0 | 0 |
+| `data/dialogues.lua` | 1,826 | 4,878 | 0 | 0 | 0 | 0 |
 
 ## Exact Duplicate Lines
 
