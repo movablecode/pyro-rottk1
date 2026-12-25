@@ -1542,6 +1542,103 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("제갈량", "서황")] = {
+    title = "절도 있는 대결",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "규율이 흐트러지지 않는 군대가 가장 상대하기 까다롭소." },
+      { speaker = "서황", text = "승상의 진법 앞에서는 한 치의 방심도 허락되지 않소." },
+    },
+  },
+  [pair_key("제갈량", "조인")] = {
+    title = "공방의 거장",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "단단한 방패도 보급이 마르면 스스로 열리는 법이오." },
+      { speaker = "조인", text = "그전에 승상의 군량이 먼저 다할 수도 있지." },
+    },
+  },
+  [pair_key("제갈량", "하후돈")] = {
+    title = "둔전과 농정",
+    kind = "banquet",
+    lines = {
+      { speaker = "제갈량", text = "전장 밖의 백성을 돌보는 안목은 실로 귀하오." },
+      { speaker = "하후돈", text = "승상께서도 같은 뜻을 품고 계시다는 걸 알고 있소." },
+    },
+  },
+  [pair_key("제갈량", "곽가")] = {
+    title = "하늘이 부른 지모",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "속전속결의 기세가 실로 날카롭습니다." },
+      { speaker = "곽가", text = "큰 대업에는 지략만큼이나 결단이 필요한 법이지요." },
+    },
+  },
+  [pair_key("제갈량", "순욱")] = {
+    title = "왕좌와 출사의 길",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "지키는 명분과 여는 대의가 서로 닮아 있구려." },
+      { speaker = "순욱", text = "그래서 난세 속에서도 예와 도리를 놓을 수 없습니다." },
+    },
+  },
+  [pair_key("제갈량", "가후")] = {
+    title = "빛과 그림자의 계책",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "숨어 있는 수가 많을수록 전장은 길어집니다." },
+      { speaker = "가후", text = "가장 적은 피로 끝내는 것이 진정한 병법 아니겠소." },
+    },
+  },
+  [pair_key("제갈량", "장합")] = {
+    title = "지형의 싸움",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "기민하게 진형을 바꾸는 그대의 감각이 놀랍소." },
+      { speaker = "장합", text = "승상의 깊은 수 앞에서는 한순간도 쉴 수 없습니다." },
+    },
+  },
+  [pair_key("제갈량", "전위")] = {
+    title = "충직한 호위의 기개",
+    kind = "banquet",
+    lines = {
+      { speaker = "제갈량", text = "말보다 먼저 몸을 던지는 충심은 천하가 알아야 합니다." },
+      { speaker = "전위", text = "주공을 지키는 게 전부일 뿐, 거창할 건 없소!" },
+    },
+  },
+  [pair_key("제갈량", "허저")] = {
+    title = "우직한 방패",
+    kind = "banquet",
+    lines = {
+      { speaker = "제갈량", text = "산처럼 흔들리지 않는 충절을 높이 평가하오." },
+      { speaker = "허저", text = "어려운 말은 모르지만 주공 명령은 끝까지 지키겠소." },
+    },
+  },
+  [pair_key("관우", "서황")] = {
+    title = "진영의 예우",
+    kind = "spar",
+    lines = {
+      { speaker = "관우", text = "옛 벗이라 해도 전장에선 칼끝으로 예를 다하리다." },
+      { speaker = "서황", text = "언월도의 무게를 정면으로 받아 보겠소." },
+    },
+  },
+  [pair_key("관우", "장합")] = {
+    title = "기동과 정면",
+    kind = "power_clash",
+    lines = {
+      { speaker = "관우", text = "빠르게 움직여도 대의의 칼날은 피할 수 없을 것이오." },
+      { speaker = "장합", text = "명장일수록 정면의 위압감을 경계해야 하는 법이지요." },
+    },
+  },
+  [pair_key("관우", "곽가")] = {
+    title = "예리한 통찰",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "관우", text = "한 번의 결단으로 대세를 기울이는 눈이 매섭구려." },
+      { speaker = "곽가", text = "운장 공의 충의는 천하의 계산 너머에 있습니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

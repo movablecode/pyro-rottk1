@@ -2308,4 +2308,100 @@ return {
       { label = "화공 자재와 보급을 채운다", effect = { gold = 600, food = 600 } },
     },
   },
+  {
+    id = "nov_liubei_hanzhong_oath",
+    title = "한중의 새벽 맹세",
+    min_year = 218, max_year = 222,
+    required_generals = { "유비", "조운" },
+    speaker = "유비",
+    listener = "조운",
+    lines = {
+      { speaker = "유비", text = "관중과 중원이 보이는 이 산마루에서 천하의 대의를 다시 다짐하오." },
+      { speaker = "조운", text = "신이 살아 있는 한 이 깃발은 결코 흔들리지 않을 것입니다." },
+    },
+    choices = {
+      { label = "전선 방비와 군량을 다진다", effect = { defense = 8, food = 650 } },
+      { label = "사기와 병력을 끌어올린다", effect = { troops = 850, loyalty = 6 } },
+    },
+  },
+  {
+    id = "nov_caocao_north_peace",
+    title = "북방 평정의 선언",
+    min_year = 206, max_year = 210,
+    required_generals = { "조조", "순욱" },
+    speaker = "조조",
+    listener = "순욱",
+    lines = {
+      { speaker = "조조", text = "마침내 하북과 요동의 바람이 잦아드니 북방이 하나로 묶였소." },
+      { speaker = "순욱", text = "이제는 백성이 밭을 갈고 학사가 책을 펴는 시대를 열어 주십시오." },
+    },
+    choices = {
+      { label = "민생과 법도를 크게 세운다", effect = { order = 8, gold = 700 } },
+      { label = "남방 원정 군비를 정비한다", effect = { troops = 800, food = 600 } },
+    },
+  },
+  {
+    id = "nov_sunquan_wu_fleet",
+    title = "건업의 대함대",
+    min_year = 220, max_year = 228,
+    required_generals = { "손권", "육손" },
+    speaker = "손권",
+    listener = "육손",
+    lines = {
+      { speaker = "손권", text = "장강을 수놓은 백 척의 누선이 바로 동오의 자부심이로구나!" },
+      { speaker = "육손", text = "강동의 교역과 수군이 어우러지면 어떤 강적도 넘보지 못합니다." },
+    },
+    choices = {
+      { label = "수군과 교역을 확충한다", effect = { gold = 750, troops = 750 } },
+      { label = "장강 방어망을 완성한다", effect = { defense = 8, order = 5 } },
+    },
+  },
+  {
+    id = "nov_zhuge_shu_revival",
+    title = "촉중의 봄바람",
+    min_year = 225, max_year = 230,
+    required_generals = { "제갈량", "유비" },
+    speaker = "제갈량",
+    listener = "유비",
+    lines = {
+      { speaker = "제갈량", text = "어지러운 시련을 딛고 백성의 웃음이 다시 성도의 거리에 번집니다." },
+      { speaker = "유비", text = "공명의 헌신이 있었기에 이 나라가 흔들림 없이 서 있소." },
+    },
+    choices = {
+      { label = "농정과 질서를 더욱 높인다", effect = { food = 800, order = 7 } },
+      { label = "충성심과 국고를 다진다", effect = { loyalty = 6, gold = 650 } },
+    },
+  },
+  {
+    id = "nov_sima_long_watch",
+    title = "낙양의 긴 달밤",
+    min_year = 238, max_year = 248,
+    required_generals = { "사마의", "사마사" },
+    speaker = "사마의",
+    listener = "사마사",
+    lines = {
+      { speaker = "사마의", text = "세월이 흘러도 변하지 않는 것은 오직 인내하고 준비하는 자의 힘이다." },
+      { speaker = "사마사", text = "아버님의 가르침을 따라 한 치의 흐트러짐도 없이 대비하겠습니다." },
+    },
+    choices = {
+      { label = "치안과 국고를 크게 쌓는다", effect = { order = 7, gold = 750 } },
+      { label = "정예 군세와 수비를 강화한다", effect = { troops = 800, defense = 6 } },
+    },
+  },
+  {
+    id = "nov_three_kingdoms_finale",
+    title = "삼국의 장엄한 서사",
+    min_year = 260, max_year = 265,
+    required_generals = { "강유", "등애" },
+    speaker = "강유",
+    listener = "등애",
+    lines = {
+      { speaker = "강유", text = "영웅들의 뜻과 눈물이 강과 산에 새겨져 천년의 이야기가 될 것이오." },
+      { speaker = "등애", text = "칼을 내려놓은 뒤에도 그 시대의 기개는 영원히 기억되리다." },
+    },
+    choices = {
+      { label = "역사의 질서와 민심을 기린다", effect = { order = 9, food = 700 } },
+      { label = "전군의 사기와 충절을 빛낸다", effect = { loyalty = 8, troops = 700 } },
+    },
+  },
 }

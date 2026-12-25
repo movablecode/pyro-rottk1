@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.41 — 2026-12-25 (P39: Full All-Mode UI Smoke Test, 200 Encounter Pairs & 150 Novel Scenes)
+- Added `tests/run_p39_ui_smoke.lua` (`35 passed, 0 failed`): renders ALL 17 UI modes/sub-modes (`start`, `map`, `detail`, `attack_select`, `battle`, `dialogue`, `relations`, `bio`, `policy:policies/ideas`, `log:tab1..4`, `help`, `gameover:victory/defeat`) with bounds checking (`0..639`, `0..479`), zero errors, and 100% read-only traits.
+- **200-pair & 150-scene milestones** (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 188 → **200** iconic pairs (`run_p15_encounters`: **439 passed**).
+  - `data/novel_events.lua`: 144 → **150** scenes (`run_p3_novel`: **1,371 passed**).
+  - `data/dialogues.lua`: 208 → **216** dialogues (`run_p2_dialogue`: **1,737 passed**).
+- All **45 test suites green** (`12,754+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.40 — 2026-12-25 (P38: Live Event-Trigger Audit & Narrative 188/144/208)
 - Added `tests/run_p38_event_triggers.lua` (`29 passed, 0 failed`): 20-turn live event-trigger audit across `s184`, `s190`, `s208` verifying active `emergent_log` (`60`), `encounter_log` (`15/22/10`), `seen_novel_events`, bounded `event_queue`, `lifecycle` aging (`528/528/518`), `battles`/`captures` (`65/26`, `49/18`, `42/14`), zero NaN/inf, and 100% read-only traits.
 - Expanded narrative content (zero orphans, zero trait mutations):
