@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.1 — 2026-12-25 (P2: Dialogue Library & Large Dialogue Event Screen)
+- Added `data/dialogues.lua` with 24+ curated character dialogues (famous heroes + trait-based generic pool) and multi-line/choice structure.
+- Added `engine/dialogue.lua` (`find_candidates`, `roll_event`, `advance`, `choose`, `dismiss`) wired into `engine/init.lua`, `engine/turn.lua`, and `src/input.lua` (`dialogue` mode).
+- Added large two-portrait dialogue modal (`draw_dialogue`) in `src/render.lua` with speaker highlight, UTF-8 wrapping, and choice display.
+- Added `tests/run_p2_dialogue.lua` and verified all 5 suites green.
+
 ## v0.122.0 — 2026-12-25 (P1: 6-Axis Personality Traits)
 - Added `data/traits.lua` with 6 personality axes (`ambition`/야심, `loyalty`/충의, `valor`/무용, `cunning`/지략, `benevolence`/인덕, `scheme`/권모, `0..100`): curated profiles for 30+ famous officers and seeded archetype-blended generation for all 528 officers.
 - Added `engine/personality.lua` (`init_traits`, `get`, `adjust`, `dominant`, `tendencies`, `drift_turn`) wired into `engine/state.lua`, `engine/turn.lua`, and `engine/init.lua`.

@@ -229,6 +229,7 @@ function M.new_ctx(opts)
     save_slot_idx = 1,   -- 1..3 manual, 4 autosave
     save_slots = default_save_slots(),
     save_io = opts.save_io,
+    no_dialogue = opts.no_dialogue and true or false,
     engine = opts.engine,
     st = nil,
     sel = 1,
@@ -448,7 +449,10 @@ function M.exec_action(ctx, action)
     if (ctx.st.turn_count or 0) % 5 == 0 and ctx.save_io and type(ctx.save_io.save) == "function" then
       M.save_slot(ctx, 4, true)
     end
-    check_gameover(ctx)
+    if not check_gameover(ctx) and not ctx.no_dialogue and ctx.st.active_dialogue then
+      ctx.mode = "dialogue"
+      set_msg(ctx, ctx.st.active_dialogue.title or "대화 이벤트", "info")
+    end
     return true
   elseif action == "save" then
     local ok_s = M.save_slot(ctx, ctx.save_slot_idx or 1, false)
@@ -671,6 +675,40 @@ local function handle_battle_key(ctx, key)
   end
 end
 
+local function handle_dialogue_key(ctx, key)
+  local st = ctx.st
+  local dlg_mod = ctx.engine and ctx.engine.dialogue
+  if not st or not st.active_dialogue or not dlg_mod then
+    ctx.mode = "map"
+    ctx.dirty = true
+    return
+  end
+  if key == "Escape" then
+    dlg_mod.dismiss(st)
+    ctx.mode = "map"
+    ctx.dirty = true
+  elseif key == "1" or key == "2" or key == "3" then
+    local idx = tonumber(key)
+    local dlg = st.active_dialogue
+    if dlg.choices and dlg.choices[idx] then
+      local ok, ch = dlg_mod.choose(st, idx)
+      ctx.mode = "map"
+      if ok and ch then
+        set_msg(ctx, "선택: " .. tostring(ch.label or idx), "ok")
+      end
+      ctx.dirty = true
+    end
+  elseif key == "Enter" or key == "Space" then
+    local res = dlg_mod.advance(st)
+    if res == "done" then
+      ctx.mode = "map"
+    elseif res == "choices" then
+      set_msg(ctx, "선택지를 고르세요 (1/2, ESC 닫기).", "info")
+    end
+    ctx.dirty = true
+  end
+end
+
 local function handle_gameover_key(ctx, key)
   if key == "r" or key == "Enter" then
     ctx.mode = "start"
@@ -695,6 +733,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_start_key(ctx, k)
   elseif ctx.mode == "load" then
     handle_load_key(ctx, k)
+  elseif ctx.mode == "dialogue" then
+    handle_dialogue_key(ctx, k)
   elseif ctx.mode == "map" then
     handle_map_key(ctx, k)
   elseif ctx.mode == "attack_select" then

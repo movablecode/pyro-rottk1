@@ -1260,6 +1260,200 @@ local function draw_gameover_modal(g, ctx)
   g.text(x + 64, y + 168, "[R/Enter] 재시작   [Q] 종료", COL_TEXT)
 end
 
+-- UTF-8 safe line wrapper (LuaJIT / Lua 5.1 compatible)
+local function wrap_u8(text, max_chars, max_lines)
+  local s = tostring(text or "")
+  if s == "" then return {} end
+  local out = {}
+  local chars = {}
+  local i, len = 1, #s
+  while i <= len do
+    local b = string.byte(s, i)
+    local n = (b < 0x80 and 1) or (b < 0xE0 and 2) or (b < 0xF0 and 3) or 4
+    chars[#chars + 1] = string.sub(s, i, i + n - 1)
+    i = i + n
+  end
+  local limit = math.max(4, max_chars or 30)
+  local cap = max_lines or 4
+  local cur = {}
+  local last_space = nil
+  for ci = 1, #chars do
+    local ch = chars[ci]
+    if ch == "\n" then
+      out[#out + 1] = table.concat(cur)
+      cur = {}
+      last_space = nil
+      if #out >= cap then return out end
+    else
+      cur[#cur + 1] = ch
+      if ch == " " then last_space = #cur end
+      if #cur >= limit then
+        if last_space and last_space > math.floor(limit * 0.4) then
+          local line = {}
+          for k = 1, last_space - 1 do line[k] = cur[k] end
+          out[#out + 1] = table.concat(line)
+          local rem = {}
+          for k = last_space + 1, #cur do rem[#rem + 1] = cur[k] end
+          cur = rem
+        else
+          out[#out + 1] = table.concat(cur)
+          cur = {}
+        end
+        last_space = nil
+        if #out >= cap then return out end
+      end
+    end
+  end
+  if #cur > 0 and #out < cap then
+    out[#out + 1] = table.concat(cur)
+  end
+  return out
+end
+
+local function draw_dialogue_portrait(self, g, ctx, actor, x, y, size, is_active)
+  local border = is_active and COL_GOLD or COL_BORDER
+  g.fill(x - 3, y - 3, size + 6, size + 6, is_active and "#2b2416" or COL_BG)
+
+  local pid = actor and (actor.portrait_id or actor.id) or nil
+  local h, err = nil, "missing"
+  if pid and pid ~= "" then
+    h, err = self:load_portrait(pid)
+  end
+
+  if h and type(g.sprite) == "function" then
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(is_active and 1.0 or 0.6) end
+    local ok = pcall(g.sprite, h, x, y, { scale = 2 })
+    if not ok then
+      pcall(g.sprite, h, x, y)
+    end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    if not is_active then
+      if type(g.alpha) == "function" then g.alpha(0.35) end
+      g.fill(x, y, size, size, "#000000")
+      if type(g.alpha) == "function" then g.alpha(1.0) end
+    end
+    g.rect(x - 2, y - 2, size + 4, size + 4, border)
+  else
+    -- Missing portrait: visible red warning box (never silent)
+    g.fill(x, y, size, size, COL_WARN_BG)
+    g.rect(x - 2, y - 2, size + 4, size + 4, COL_ENEMY)
+    g.text(x + 28, y + 44, "초상화", COL_ENEMY)
+    g.text(x + 36, y + 66, "없음", COL_ENEMY)
+    if ctx and pid then
+      ctx.portrait_warn = tostring(pid) .. ": " .. tostring(err or "load failed")
+    end
+  end
+
+  -- Nameplate below portrait
+  local name = u8sub(actor and actor.name or "?", 8)
+  g.fill(x - 2, y + size + 4, size + 4, 18, is_active and COL_PANEL_ALT or COL_BG)
+  g.rect(x - 2, y + size + 4, size + 4, 18, border)
+  g.text(x + 8, y + size + 5, name, is_active and COL_GOLD or COL_MUTED)
+end
+
+-- P2: Large-screen dialogue / event presentation modal (640x480)
+function M:render_dialogue(g, ctx)
+  local dlg = (ctx and ctx.dialogue) or {}
+  local x, y, w, h = 40, 60, 560, 360
+
+  -- Dim semi-transparent full-screen overlay
+  if type(g.blend) == "function" then g.blend("alpha") end
+  if type(g.alpha) == "function" then g.alpha(0.72) end
+  g.fill(0, 0, M.W, M.H, "#05070b")
+  if type(g.alpha) == "function" then g.alpha(1.0) end
+
+  -- Main framed modal panel
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+
+  -- Title / historical context header
+  local title = u8sub(dlg.title or "이벤트 대화", 30)
+  g.fill(x + 4, y + 4, w - 8, 28, COL_PANEL_ALT)
+  g.line(x + 4, y + 32, x + w - 4, y + 32, COL_BORDER)
+  g.text(x + 16, y + 10, title, COL_GOLD)
+  if dlg.context and dlg.context ~= "" then
+    g.text(x + w - 160, y + 10, u8sub(dlg.context, 12), COL_MUTED)
+  end
+
+  -- Determine active line & speaking side
+  local lines = (type(dlg.lines) == "table" and dlg.lines) or {}
+  local idx = math.floor(tonumber(dlg.index) or 1)
+  if idx < 1 then idx = 1 end
+  if #lines > 0 and idx > #lines then idx = #lines end
+  local entry = lines[idx]
+
+  local left_actor = dlg.speaker or { name = "화자" }
+  local right_actor = dlg.listener or { name = "청자" }
+  local active_side = "left"
+  local active_name = left_actor.name or "화자"
+  local line_text = ""
+
+  if type(entry) == "table" then
+    line_text = tostring(entry.text or "")
+    if entry.side == "right" or entry.side == "left" then
+      active_side = entry.side
+    elseif entry.speaker and right_actor.name and entry.speaker == right_actor.name then
+      active_side = "right"
+    end
+    active_name = entry.speaker or (active_side == "right" and right_actor.name or left_actor.name) or "화자"
+  elseif type(entry) == "string" then
+    line_text = entry
+  end
+
+  -- Draw left & right 128x128 portraits
+  draw_dialogue_portrait(self, g, ctx, left_actor, x + 44, y + 42, 128, active_side == "left")
+  draw_dialogue_portrait(self, g, ctx, right_actor, x + w - 172, y + 42, 128, active_side == "right")
+
+  -- Dialogue box at bottom of modal
+  local bx, by, bw, bh = x + 16, y + 198, w - 32, 148
+  g.fill(bx, by, bw, bh, COL_PANEL_ALT)
+  g.rect(bx, by, bw, bh, COL_GOLD)
+  g.rect(bx + 2, by + 2, bw - 4, bh - 4, COL_BORDER)
+
+  -- Active speaker name header
+  g.text(bx + 14, by + 10, u8sub(active_name, 10), COL_GOLD)
+  if #lines > 1 then
+    g.text(bx + bw - 56, by + 10, string.format("%d/%d", idx, #lines), COL_MUTED)
+  end
+  g.line(bx + 10, by + 30, bx + bw - 10, by + 30, COL_BORDER)
+
+  -- Wrapped dialogue lines (~30 chars/line)
+  local has_choices = (type(dlg.choices) == "table" and #dlg.choices > 0 and idx >= math.max(1, #lines))
+  local max_text_lines = has_choices and 2 or 4
+  local wrapped = wrap_u8(line_text, 30, max_text_lines)
+  local ty = by + 38
+  for i = 1, #wrapped do
+    g.text(bx + 16, ty, wrapped[i], COL_TEXT)
+    ty = ty + 20
+  end
+
+  -- Choices or blinking continue indicator
+  if has_choices then
+    local cidx = ((math.floor(tonumber(dlg.choice_idx) or 1) - 1) % #dlg.choices) + 1
+    local cy = by + 84
+    for i = 1, math.min(#dlg.choices, 3) do
+      local ch = dlg.choices[i]
+      local clabel = type(ch) == "table" and (ch.label or ch.text or ch.id) or tostring(ch)
+      local is_sel = (i == cidx)
+      if is_sel then
+        g.fill(bx + 14, cy - 2, bw - 28, 18, "#2a3548")
+        g.rect(bx + 14, cy - 2, bw - 28, 18, COL_GOLD)
+      end
+      g.text(bx + 22, cy, (is_sel and "▶ " or "  ") .. u8sub(clabel, 28), is_sel and COL_GOLD or COL_TEXT)
+      cy = cy + 20
+    end
+  else
+    local blink_on = (math.floor((tonumber(ctx and ctx.anim_t) or 0) * 2) % 2) == 0
+    if blink_on then
+      g.text(bx + bw - 168, by + bh - 22, "▼ 계속 (Enter/Space)", COL_GOLD)
+    else
+      g.text(bx + bw - 168, by + bh - 22, "  계속 (Enter/Space)", COL_MUTED)
+    end
+  end
+end
+
 function M:render(ctx)
   local g = self.game
   if not g then return end
@@ -1298,7 +1492,17 @@ function M:render(ctx)
     return
   end
 
-  -- Map-backed screens: map, attack_select, detail, help, gameover
+  if mode == "dialogue" and not ctx.st then
+    g.clear(COL_BG)
+    self:render_dialogue(g, ctx)
+    g.clip()
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.present()
+    return
+  end
+
+  -- Map-backed screens: map, attack_select, detail, help, gameover, dialogue
   g.clear(COL_BG)
   draw_hud(g, self.engine, ctx)
 
@@ -1343,6 +1547,8 @@ function M:render(ctx)
     draw_help_modal(g)
   elseif mode == "gameover" then
     draw_gameover_modal(g, ctx)
+  elseif mode == "dialogue" then
+    self:render_dialogue(g, ctx)
   end
 
   g.clip()

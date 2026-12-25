@@ -453,6 +453,11 @@ step("multi-turn & repeated [6]출진 attacks (capture / general move / empty ci
     end
   end
   for round = 1, 15 do
+    if ctx.mode == "dialogue" then
+      dispatch_frame(1/30)
+      dispatch_key("Escape", false, false, false, true)
+      dispatch_frame(1/30)
+    end
     local pcs = app._input.player_cities(ctx)
     if #pcs == 0 then break end
     for i = 1, #pcs do

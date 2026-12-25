@@ -21,6 +21,8 @@ local trade = require("engine.trade")
 local ok_sc, scenarios = pcall(require, "data.scenarios")
 local ok_pers, personality = pcall(require, "engine.personality")
 local ok_tr, traits = pcall(require, "data.traits")
+local ok_dlg, dialogue = pcall(require, "engine.dialogue")
+local ok_dlgs, dialogues = pcall(require, "data.dialogues")
 
 local M = {
   version = "0.1.0",
@@ -45,6 +47,8 @@ local M = {
   scenarios = (ok_sc and type(scenarios) == "table") and scenarios or {},
   personality = (ok_pers and type(personality) == "table") and personality or nil,
   traits = (ok_tr and type(traits) == "table") and traits or nil,
+  dialogue = (ok_dlg and type(dialogue) == "table") and dialogue or nil,
+  dialogues = (ok_dlgs and type(dialogues) == "table") and dialogues or {},
 }
 
 function M.new(opts)

@@ -133,6 +133,14 @@ function M.end_turn(st)
   -- 4. Check victory / defeat
   check_end_condition(st)
 
+  -- P2: Optional character dialogue event on turn end (skipped if already active or gameover)
+  if st.status == "playing" and not st.active_dialogue then
+    local okdl, dlg = pcall(require, "engine.dialogue")
+    if okdl and dlg.roll_event then
+      dlg.roll_event(st, "turn")
+    end
+  end
+
   state.log(st, string.format("%d년 %d월 시작 (AI 행동 %d건)", st.year, st.month, ai_actions))
   return true, {
     events = fired,

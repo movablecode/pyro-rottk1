@@ -1,0 +1,443 @@
+-- data/dialogues.lua — Character dialogue library for ROTTK-1 (P2, v0.122.1)
+-- Entry schema:
+--   id, speaker (name or "*"), listener (optional), context, min_year, max_year,
+--   trait_cond (optional { axis, min, max }), title, lines = { { speaker, text }, ... },
+--   choices (optional { { label, effect = { loyalty, ambition, ... } }, ... })
+
+return {
+  -- === Famous Characters (20 unique entries) ===
+  {
+    id = "dlg_liubei_benevolence_01",
+    speaker = "유비",
+    listener = "관우",
+    context = "turn",
+    min_year = 184, max_year = 240,
+    trait_cond = { axis = "benevolence", min = 80 },
+    title = "백성을 향한 뜻",
+    lines = {
+      { speaker = "유비", text = "천하가 어지러울수록 백성의 눈물부터 닦아주어야 하오." },
+      { speaker = "관우", text = "형님의 뜻이라면 이 목숨 아끼지 않겠습니다." },
+    },
+    choices = {
+      { label = "민심을 돌본다", effect = { loyalty = 2, benevolence = 2 } },
+      { label = "군비를 먼저 챙긴다", effect = { ambition = 2, valor = 1 } },
+    },
+  },
+  {
+    id = "dlg_guanyu_loyalty_01",
+    speaker = "관우",
+    listener = "유비",
+    context = "encounter",
+    min_year = 184, max_year = 235,
+    trait_cond = { axis = "loyalty", min = 90 },
+    title = "의리의 맹세",
+    lines = {
+      { speaker = "관우", text = "황금이 산처럼 쌓여도 이 몸의 의리는 흔들리지 않습니다." },
+      { speaker = "유비", text = "운장이 있어 천 군 만 마가 부럽지 않소." },
+    },
+    choices = {
+      { label = "함께 술잔을 나눈다", effect = { loyalty = 3, benevolence = 1 } },
+      { label = "변방 수비를 맡긴다", effect = { valor = 2, ambition = 1 } },
+    },
+  },
+  {
+    id = "dlg_zhangfei_valor_01",
+    speaker = "장비",
+    listener = "조운",
+    context = "battle",
+    min_year = 184, max_year = 235,
+    trait_cond = { axis = "valor", min = 85 },
+    title = "장판파의 기세",
+    lines = {
+      { speaker = "장비", text = "적놈들 몇 놈이 오든 내 장팔사모 한 자루면 충분하다!" },
+      { speaker = "조운", text = "용맹도 좋으나 진형을 잃지 마시오, 익덕." },
+    },
+    choices = {
+      { label = "선봉으로 돌격하라", effect = { valor = 2, ambition = 1 } },
+      { label = "신중히 진형을 유지한다", effect = { cunning = 2, loyalty = 1 } },
+    },
+  },
+  {
+    id = "dlg_zhuge_cunning_01",
+    speaker = "제갈량",
+    listener = "유비",
+    context = "turn",
+    min_year = 190, max_year = 240,
+    trait_cond = { axis = "cunning", min = 90 },
+    title = "천하의 계책",
+    lines = {
+      { speaker = "제갈량", text = "큰 싸움은 칼이 아니라 형세와 인심에서 이미 갈립니다." },
+      { speaker = "유비", text = "공명의 지혜를 들으니 앞길이 훤히 트이는구려." },
+    },
+    choices = {
+      { label = "내정과 외교를 다진다", effect = { cunning = 2, benevolence = 1 } },
+      { label = "북벌 준비를 서두른다", effect = { ambition = 2, loyalty = 1 } },
+    },
+  },
+  {
+    id = "dlg_caocao_scheme_01",
+    speaker = "조조",
+    listener = "순욱",
+    context = "turn",
+    min_year = 184, max_year = 235,
+    trait_cond = { axis = "scheme", min = 85 },
+    title = "난세의 간웅",
+    lines = {
+      { speaker = "조조", text = "세상이 나를 어찌 부르든 상관없다. 천하를 안정시킬 자는 나뿐이다." },
+      { speaker = "순욱", text = "주공의 패도에도 한실의 대의만은 잊지 마소서." },
+    },
+    choices = {
+      { label = "패도를 밀고 나간다", effect = { ambition = 2, scheme = 2 } },
+      { label = "대의명분을 세운다", effect = { benevolence = 2, loyalty = 1 } },
+    },
+  },
+  {
+    id = "dlg_simayi_scheme_01",
+    speaker = "사마의",
+    listener = "조조",
+    context = "encounter",
+    min_year = 195, max_year = 245,
+    trait_cond = { axis = "scheme", min = 85 },
+    title = "때를 기다리는 늑대",
+    lines = {
+      { speaker = "사마의", text = "강한 자가 이기는 것이 아니라, 끝까지 버틴 자가 이깁니다." },
+      { speaker = "조조", text = "중달의 눈빛은 언제 보아도 깊이 헤아리기 어렵군." },
+    },
+    choices = {
+      { label = "더 낮추고 관망한다", effect = { scheme = 2, cunning = 2 } },
+      { label = "병권을 적극 청한다", effect = { ambition = 3 } },
+    },
+  },
+  {
+    id = "dlg_sunquan_ambition_01",
+    speaker = "손권",
+    listener = "주유",
+    context = "turn",
+    min_year = 195, max_year = 245,
+    trait_cond = { axis = "ambition", min = 75 },
+    title = "강동의 주인",
+    lines = {
+      { speaker = "손권", text = "장강을 등진 이상, 어느 제후 앞에서도 고개 숙이지 않겠소." },
+      { speaker = "주유", text = "수군만 굳건히 지켜도 천하의 절반은 우리 것입니다." },
+    },
+    choices = {
+      { label = "수군을 증강한다", effect = { valor = 1, cunning = 2 } },
+      { label = "교역으로 국고를 채운다", effect = { benevolence = 1, ambition = 1 } },
+    },
+  },
+  {
+    id = "dlg_zhouyu_cunning_01",
+    speaker = "주유",
+    listener = "손권",
+    context = "battle",
+    min_year = 195, max_year = 235,
+    trait_cond = { axis = "cunning", min = 85 },
+    title = "바람이 부는 날",
+    lines = {
+      { speaker = "주유", text = "동남풍이 불면 저들의 거대한 함선도 한 줌 재에 불과합니다." },
+      { speaker = "손권", text = "공근의 계책에 강동의 명운을 맡기겠소." },
+    },
+    choices = {
+      { label = "화공을 결행한다", effect = { cunning = 2, scheme = 1 } },
+      { label = "방어선을 굳힌다", effect = { loyalty = 2, valor = 1 } },
+    },
+  },
+  {
+    id = "dlg_lubu_ambition_01",
+    speaker = "여포",
+    listener = nil,
+    context = "turn",
+    min_year = 184, max_year = 220,
+    trait_cond = { axis = "valor", min = 90 },
+    title = "무쌍의 오만",
+    lines = {
+      { speaker = "여포", text = "적토마와 방천화극이 내 손에 있는데, 누구 밑에 머리를 숙인단 말이냐!" },
+    },
+    choices = {
+      { label = "독자 세력을 꿈꾼다", effect = { ambition = 3, loyalty = -2 } },
+      { label = "잠시 힘을 감춘다", effect = { scheme = 2, loyalty = 1 } },
+    },
+  },
+  {
+    id = "dlg_zhaoyun_loyalty_01",
+    speaker = "조운",
+    listener = "유비",
+    context = "crisis",
+    min_year = 190, max_year = 240,
+    trait_cond = { axis = "loyalty", min = 90 },
+    title = "단기필마의 충정",
+    lines = {
+      { speaker = "조운", text = "아무리 적진이 깊어도 주군의 뜻과 백성은 제가 지켜내겠습니다." },
+      { speaker = "유비", text = "자룡은 온몸이 담력뿐이라더니 과연 그렇구려." },
+    },
+    choices = {
+      { label = "후위를 맡긴다", effect = { loyalty = 2, valor = 1 } },
+      { label = "휴식을 명한다", effect = { benevolence = 2, loyalty = 1 } },
+    },
+  },
+  {
+    id = "dlg_machao_valor_01",
+    speaker = "마초",
+    listener = nil,
+    context = "battle",
+    min_year = 190, max_year = 235,
+    trait_cond = { axis = "valor", min = 85 },
+    title = "서량의 창",
+    lines = {
+      { speaker = "마초", text = "서량의 사내들은 물러설 줄 모른다! 오늘 끝장을 보자!" },
+    },
+    choices = {
+      { label = "기병 돌격을 명한다", effect = { valor = 2, ambition = 1 } },
+      { label = "적의 허점을 노린다", effect = { cunning = 2 } },
+    },
+  },
+  {
+    id = "dlg_huangzhong_valor_01",
+    speaker = "황충",
+    listener = "관우",
+    context = "domestic",
+    min_year = 190, max_year = 235,
+    trait_cond = { axis = "valor", min = 85 },
+    title = "노익장의 활시위",
+    lines = {
+      { speaker = "황충", text = "수염은 희어졌어도 이 활시위는 젊은이 못지않다오!" },
+      { speaker = "관우", text = "노장의 투지에 절로 경의가 생기는군요." },
+    },
+    choices = {
+      { label = "궁수대를 훈련시킨다", effect = { valor = 1, loyalty = 2 } },
+      { label = "전열을 함께 점검한다", effect = { benevolence = 1, cunning = 1 } },
+    },
+  },
+  {
+    id = "dlg_guojia_cunning_01",
+    speaker = "곽가",
+    listener = "조조",
+    context = "turn",
+    min_year = 190, max_year = 225,
+    trait_cond = { axis = "cunning", min = 90 },
+    title = "십승십패의 안목",
+    lines = {
+      { speaker = "곽가", text = "병법의 묘미는 싸우기 전에 적의 마음을 먼저 흔드는 데 있습니다." },
+      { speaker = "조조", text = "봉효가 있는 한 걱정이 없구나." },
+    },
+    choices = {
+      { label = "이간책을 준비한다", effect = { scheme = 2, cunning = 1 } },
+      { label = "기동전을 계획한다", effect = { valor = 1, ambition = 1 } },
+    },
+  },
+  {
+    id = "dlg_xunyu_loyalty_01",
+    speaker = "순욱",
+    listener = "조조",
+    context = "domestic",
+    min_year = 190, max_year = 225,
+    trait_cond = { axis = "loyalty", min = 85 },
+    title = "왕좌의 재목",
+    lines = {
+      { speaker = "순욱", text = "군량이 넉넉해야 싸울 수 있고, 법도가 서야 백성이 따릅니다." },
+      { speaker = "조조", text = "문약의 말은 언제나 내 뒤를 든든히 받쳐주는군." },
+    },
+    choices = {
+      { label = "법도와 행정을 정비한다", effect = { benevolence = 2, cunning = 1 } },
+      { label = "전시 체제를 강화한다", effect = { ambition = 2 } },
+    },
+  },
+  {
+    id = "dlg_luxun_cunning_01",
+    speaker = "육손",
+    listener = "손권",
+    context = "battle",
+    min_year = 200, max_year = 245,
+    trait_cond = { axis = "cunning", min = 85 },
+    title = "참을 줄 아는 불길",
+    lines = {
+      { speaker = "육손", text = "기세에 취한 적은 반드시 빈틈을 보입니다. 그때를 기다리십시오." },
+      { speaker = "손권", text = "백언의 침착함이 강동을 살릴 것이오." },
+    },
+    choices = {
+      { label = "적을 깊숙이 유인한다", effect = { cunning = 2, scheme = 1 } },
+      { label = "장수들을 설득해 단합한다", effect = { benevolence = 2, loyalty = 1 } },
+    },
+  },
+  {
+    id = "dlg_jiangwei_loyalty_01",
+    speaker = "강유",
+    listener = "제갈량",
+    context = "turn",
+    min_year = 215, max_year = 250,
+    trait_cond = { axis = "loyalty", min = 85 },
+    title = "이어받는 북벌의 뜻",
+    lines = {
+      { speaker = "강유", text = "승상의 뜻이 꺾이지 않는 한, 이 강유도 끝까지 북으로 가겠습니다." },
+      { speaker = "제갈량", text = "그대의 기상이라면 훗날 촉한의 기둥이 될 것이오." },
+    },
+    choices = {
+      { label = "군략을 전수한다", effect = { cunning = 2, loyalty = 1 } },
+      { label = "무리하지 말고 내정을 권한다", effect = { benevolence = 2 } },
+    },
+  },
+  {
+    id = "dlg_pangtong_scheme_01",
+    speaker = "방통",
+    listener = "유비",
+    context = "encounter",
+    min_year = 195, max_year = 235,
+    trait_cond = { axis = "scheme", min = 80 },
+    title = "봉추의 직언",
+    lines = {
+      { speaker = "방통", text = "어지러운 세상에서는 너무 착한 법보다 빠른 결단이 약입니다." },
+      { speaker = "유비", text = "사원의 말이 쓰지만 약이 되는구려." },
+    },
+    choices = {
+      { label = "과감한 계책을 채택한다", effect = { scheme = 2, ambition = 1 } },
+      { label = "인의의 길을 고수한다", effect = { benevolence = 2, loyalty = 1 } },
+    },
+  },
+  {
+    id = "dlg_zhangliao_valor_01",
+    speaker = "장료",
+    listener = nil,
+    context = "victory",
+    min_year = 190, max_year = 240,
+    trait_cond = { axis = "valor", min = 85 },
+    title = "합비의 수호자",
+    lines = {
+      { speaker = "장료", text = "적의 수가 많다고 겁먹으면 이미 진 싸움이다. 먼저 기선을 제압하라!" },
+    },
+    choices = {
+      { label = "성벽과 군율을 점검한다", effect = { loyalty = 2, valor = 1 } },
+      { label = "추격전을 준비한다", effect = { ambition = 2, valor = 1 } },
+    },
+  },
+  {
+    id = "dlg_sunce_ambition_01",
+    speaker = "손책",
+    listener = "주유",
+    context = "turn",
+    min_year = 190, max_year = 220,
+    trait_cond = { axis = "ambition", min = 80 },
+    title = "소패왕의 질주",
+    lines = {
+      { speaker = "손책", text = "강동 땅이 좁다고들 하지만, 우리에겐 시작일 뿐이지!" },
+      { speaker = "주유", text = "그대의 패기라면 못 이룰 일이 없소." },
+    },
+    choices = {
+      { label = "남쪽으로 진군한다", effect = { ambition = 2, valor = 2 } },
+      { label = "호족들과 손을 잡는다", effect = { benevolence = 1, cunning = 2 } },
+    },
+  },
+  {
+    id = "dlg_dongzhuo_ambition_01",
+    speaker = "동탁",
+    listener = nil,
+    context = "crisis",
+    min_year = 184, max_year = 210,
+    trait_cond = { axis = "ambition", min = 85 },
+    title = "폭정의 그림자",
+    lines = {
+      { speaker = "동탁", text = "두려움이야말로 제후들을 묶어두는 가장 단단한 사슬이다." },
+    },
+    choices = {
+      { label = "위세로 억누른다", effect = { ambition = 2, scheme = 1 } },
+      { label = "금품을 풀어 달랜다", effect = { benevolence = 1, loyalty = 1 } },
+    },
+  },
+
+  -- === Generic 6-Axis Trait Dialogues (for any living officer, incl. procedural) ===
+  {
+    id = "dlg_generic_ambition_01",
+    speaker = "*",
+    listener = nil,
+    context = "turn",
+    min_year = 184, max_year = 260,
+    trait_cond = { axis = "ambition", min = 65 },
+    title = "높은 뜻",
+    lines = {
+      { speaker = "*", text = "이 난세에 이름 하나 남기지 못한다면 사나이로 태어난 보람이 없지." },
+    },
+    choices = {
+      { label = "공적을 세우라 격려한다", effect = { ambition = 1, loyalty = 1 } },
+      { label = "차분히 기다리라 이른다", effect = { cunning = 1, loyalty = 2 } },
+    },
+  },
+  {
+    id = "dlg_generic_loyalty_01",
+    speaker = "*",
+    listener = nil,
+    context = "domestic",
+    min_year = 184, max_year = 260,
+    trait_cond = { axis = "loyalty", min = 70 },
+    title = "변치 않는 충심",
+    lines = {
+      { speaker = "*", text = "맡겨주신 성은 제가 마지막 숨을 거두는 날까지 지켜내겠습니다." },
+    },
+    choices = {
+      { label = "신뢰를 표한다", effect = { loyalty = 2, benevolence = 1 } },
+      { label = "포상을 내린다", effect = { loyalty = 1, ambition = 1 } },
+    },
+  },
+  {
+    id = "dlg_generic_valor_01",
+    speaker = "*",
+    listener = nil,
+    context = "battle",
+    min_year = 184, max_year = 260,
+    trait_cond = { axis = "valor", min = 65 },
+    title = "칼을 벼르는 아침",
+    lines = {
+      { speaker = "*", text = "병사들의 사기가 하늘을 찌릅니다. 출진 명령만 내려주십시오!" },
+    },
+    choices = {
+      { label = "사기를 치하한다", effect = { valor = 2, loyalty = 1 } },
+      { label = "훈련을 더 이어간다", effect = { cunning = 1, valor = 1 } },
+    },
+  },
+  {
+    id = "dlg_generic_cunning_01",
+    speaker = "*",
+    listener = nil,
+    context = "turn",
+    min_year = 184, max_year = 260,
+    trait_cond = { axis = "cunning", min = 65 },
+    title = "지세와 시기",
+    lines = {
+      { speaker = "*", text = "이웃 성의 군량과 동향을 살펴보니 지금이 움직일 적기입니다." },
+    },
+    choices = {
+      { label = "첩보를 더 모은다", effect = { cunning = 2, scheme = 1 } },
+      { label = "방어부터 강화한다", effect = { loyalty = 1, benevolence = 1 } },
+    },
+  },
+  {
+    id = "dlg_generic_benevolence_01",
+    speaker = "*",
+    listener = nil,
+    context = "domestic",
+    min_year = 184, max_year = 260,
+    trait_cond = { axis = "benevolence", min = 65 },
+    title = "민생 보고",
+    lines = {
+      { speaker = "*", text = "곡식을 조금 풀어주니 백성들의 얼굴에 웃음꽃이 피었습니다." },
+    },
+    choices = {
+      { label = "계속 구휼에 힘쓴다", effect = { benevolence = 2, loyalty = 1 } },
+      { label = "군량 비축을 우선한다", effect = { ambition = 1, cunning = 1 } },
+    },
+  },
+  {
+    id = "dlg_generic_scheme_01",
+    speaker = "*",
+    listener = nil,
+    context = "encounter",
+    min_year = 184, max_year = 260,
+    trait_cond = { axis = "scheme", min = 65 },
+    title = "은밀한 진언",
+    lines = {
+      { speaker = "*", text = "칼로 베는 것보다 한 줄의 서신이 적진에 더 큰 균열을 낼 것입니다." },
+    },
+    choices = {
+      { label = "은밀히 진행하라", effect = { scheme = 2, cunning = 1 } },
+      { label = "정면으로 승부하겠다", effect = { valor = 1, loyalty = 1 } },
+    },
+  },
+}
