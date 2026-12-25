@@ -1787,9 +1787,22 @@ function M:render_dialogue(g, ctx)
     local sw, sh = 256, 144
     local sx = x + math.floor((w - sw) / 2)
     local sy = y + 40
+    -- Outer backdrop + subtle 1px frame border around the 256x144 illustration
     g.fill(sx - 2, sy - 2, sw + 4, sh + 4, COL_BG)
     g.rect(sx - 2, sy - 2, sw + 4, sh + 4, is_novel and COL_PLAYER or COL_GOLD)
+    g.rect(sx - 1, sy - 1, sw + 2, sh + 2, is_novel and COL_GOLD or COL_BORDER)
     pcall(g.sprite, scene_handle, sx, sy)
+    -- S12: Short one-line scene caption bar under the illustration
+    local cap_title = nil
+    local ok_sa_cap, sa_cap = pcall(require, "data.scene_art")
+    if ok_sa_cap and type(sa_cap) == "table" and type(sa_cap.TITLES) == "table" then
+      cap_title = sa_cap.TITLES[scene_key]
+    end
+    cap_title = cap_title or dlg.title or tostring(scene_key or "")
+    local cy = sy + sh + 1
+    g.fill(sx - 1, cy, sw + 2, 13, COL_PANEL_ALT)
+    g.rect(sx - 1, cy, sw + 2, 13, COL_BORDER)
+    g.text(sx + 6, cy + 1, u8sub(cap_title, 22), is_novel and COL_PLAYER or COL_GOLD)
     -- Compact side actor badges so both participants remain clear
     local ltag = u8sub(left_actor.name or "화자", 6)
     local rtag = u8sub(right_actor.name or "청자", 6)
