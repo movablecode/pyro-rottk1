@@ -49,19 +49,41 @@ def list_png_keys(directory):
 def read_mapped_keys(path):
     mapped = set()
     event_count = 0
+    counts = {
+        "M.SCENES": 0,
+        "M.PAIR_SCENES": 0,
+        "M.DOMESTIC_SCENES": 0,
+        "M.EMERGENT_SCENES": 0,
+        "M.TITLES": 0,
+    }
     if not os.path.isfile(path):
-        return mapped, event_count
+        return mapped, event_count, counts
+    sec_pat = re.compile(r'^(M\.[A-Z_]+)\s*=\s*\{')
     pat = re.compile(r'\["[^"]+"\]\s*=\s*"([^"]+)"')
+    section = None
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             s = line.strip()
             if s.startswith("--"):
                 continue
+            sm = sec_pat.match(s)
+            if sm:
+                section = sm.group(1)
+                continue
+            if section and s == "}":
+                section = None
+                continue
+            if not section:
+                continue
             m = pat.search(s)
-            if m:
+            if not m:
+                continue
+            if section in counts:
+                counts[section] += 1
+            if section != "M.TITLES":
                 event_count += 1
                 mapped.add(m.group(1))
-    return mapped, event_count
+    return mapped, event_count, counts
 
 
 def main(argv=None):
@@ -76,7 +98,7 @@ def main(argv=None):
     prompt_set = set(prompt_keys)
     raw_keys = list_png_keys(args.raw_dir)
     asset_keys = list_png_keys(args.assets_dir)
-    mapped_keys, event_count = read_mapped_keys(args.map_file)
+    mapped_keys, event_count, counts = read_mapped_keys(args.map_file)
 
     unmapped_assets = sorted(asset_keys - mapped_keys)
     missing_assets_for_mapped = sorted(mapped_keys - asset_keys)
@@ -86,7 +108,12 @@ def main(argv=None):
     print(f"Prompt keys total:         {len(prompt_keys)}")
     print(f"Raw PNGs present:          {len(raw_keys)} (in prompt list: {len(raw_keys & prompt_set)})")
     print(f"Asset PNGs present:        {len(asset_keys)} (in prompt list: {len(asset_keys & prompt_set)})")
-    print(f"Mapped scene keys:         {len(mapped_keys)} (across {event_count} event mappings)")
+    print(
+        f"Mapped scene keys:         {len(mapped_keys)} (across {event_count} mappings: "
+        f"novel={counts['M.SCENES']}, pair={counts['M.PAIR_SCENES']}, "
+        f"dom={counts['M.DOMESTIC_SCENES']}, emg={counts['M.EMERGENT_SCENES']}, "
+        f"titles={counts['M.TITLES']})"
+    )
     print(f"Assets NOT mapped:         {len(unmapped_assets)}")
     if unmapped_assets:
         print("  -> " + ", ".join(unmapped_assets))
