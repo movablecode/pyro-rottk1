@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.163 — 2026-12-25 (P225: `1,838 / 1,526 / 1,846`)
+- **P225 Content Expansion (`total_texts = 30,672`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,828 → **1,838** unique pairs (+10, `run_p15_encounters`: **3,715 passed**).
+  - `data/novel_events.lua`: 1,518 → **1,526** scenes (+8, `run_p3_novel`: **14,834 passed**).
+  - `data/dialogues.lua`: 1,836 → **1,846** dialogues (+10, `run_p2_dialogue`: **17,289 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 45** (only 7 left at 45: 감택, 공손찬, 곽회, 동윤, 미축, 사마소, 악진).
+- **Full Suite Verification (`127/127` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.162 — 2026-12-25 (S88 Dialogue Dedup + P223: `1,828 / 1,518 / 1,836`)
 - **S88 Dialogue Deduplication (`af5081e`)**:
   - Deduplicated remaining 60 exact duplicate lines in `data/dialogues.lua`.
