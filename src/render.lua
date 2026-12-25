@@ -3049,7 +3049,7 @@ function M:render_gallery(g, ctx)
       g.text(sx + 200, sy + 136, "삽화 불러오기 실패", COL_MUTED)
     end
 
-    -- Event summary panel
+    -- S18/S23: Event title + 1-2 line Korean flavor blurb panel
     local bx, by, bw, bh = 24, 344, 592, 92
     g.fill(bx, by, bw, bh, COL_PANEL_ALT)
     g.rect(bx, by, bw, bh, COL_GOLD)
@@ -3058,7 +3058,8 @@ function M:render_gallery(g, ctx)
       g.text(bx + bw - 220, by + 8, "사건: " .. u8sub(tostring(cur_meta.event_id), 22), COL_MUTED)
     end
     g.line(bx + 10, by + 26, bx + bw - 10, by + 26, COL_BORDER)
-    local sum_lines = wrap_u8(cur_meta.summary or cur_meta.hint or "", 46, 2)
+    local blurb_txt = cur_meta.blurb or cur_meta.summary or cur_meta.hint or ""
+    local sum_lines = wrap_u8(blurb_txt, 46, 2)
     for si = 1, #sum_lines do
       g.text(bx + 14, by + 34 + (si - 1) * 20, sum_lines[si], COL_TEXT)
     end
