@@ -1,5 +1,20 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.276 — 2026-12-26 (P451: `2,968 / 2,430 / 2,976` — `129/129 ≥ 94` + T5 B2/B3/B4 Fixes!)
+- **T5 Fixes (B2–B4)**:
+  - **B2**: Upgraded `tools/gen_world_map.py` and regenerated `assets/tiles/world_map.png` (`432×352`, `291,807 bytes`) with NW hillshading, Gobi desert dunes, ~340 sculpted peaks, ~1,150+ layered trees, spline rivers with dual banks, 4 lakes, bathymetry/surf/waves, Great Wall watchtowers, and subtle dotted province borders.
+  - **B3**: Added non-blocking multi-key text command line (`cmd` mode triggered by `/` or `:`) in `src/input.lua` and prompt rendering in `src/render.lua` (`pcall`-wrapped execution, letters/digits/`Space`/`Backspace`/`Enter`/`Escape`).
+  - **B4**: Added `read_plugin_version` in `src/render.lua` displaying `v<version>` bottom-right of `draw_start` only (not on the map HUD).
+  - Regression suite: `tests/run_t5_fixes.lua` (**17 passed, 0 failed**).
+- **P451 Content Expansion (`total_texts = 48,978`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 395`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 2,958 → **2,968** unique pairs (+10, `run_p15_encounters`: **5,975 passed**).
+  - `data/novel_events.lua`: 2,422 → **2,430** scenes (+8, `run_p3_novel`: **23,874 passed**).
+  - `data/dialogues.lua`: 2,966 → **2,976** dialogues (+10, `run_p2_dialogue`: **28,589 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 94**.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.276.tar.gz`.
+- **Full Suite Verification (`128/128` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.275 — 2026-12-26 (P449: `2,958 / 2,422 / 2,966`)
 - **P449 Content Expansion (`total_texts = 48,816`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 389`)**:
   - `data/encounter_lines.lua` `PAIRS`: 2,948 → **2,958** unique pairs (+10, `run_p15_encounters`: **5,955 passed**).
