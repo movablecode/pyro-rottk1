@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.162 — 2026-12-25 (S88 Dialogue Dedup + P223: `1,828 / 1,518 / 1,836`)
+- **S88 Dialogue Deduplication (`af5081e`)**:
+  - Deduplicated remaining 60 exact duplicate lines in `data/dialogues.lua`.
+- **P223 Content Expansion (`total_texts = 30,510`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,818 → **1,828** unique pairs (+10, `run_p15_encounters`: **3,695 passed**).
+  - `data/novel_events.lua`: 1,510 → **1,518** scenes (+8, `run_p3_novel`: **14,754 passed**).
+  - `data/dialogues.lua`: 1,826 → **1,836** dialogues (+10, `run_p2_dialogue`: **17,189 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 45**.
+- **Full Suite Verification (`127/127` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.161 — 2026-12-25 (P221: `1,818 / 1,510 / 1,826` — All `129/129 ≥ 45` & `17k+` P2!)
 - **P221 Content Expansion (`total_texts = 30,348`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,808 → **1,818** unique pairs (+10, `run_p15_encounters`: **3,675 passed**).
