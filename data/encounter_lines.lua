@@ -4061,6 +4061,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("하후연", "황충")] = {
+    title = "정군산의 숙명",
+    kind = "power_clash",
+    lines = {
+      { speaker = "하후연", text = "산 아래를 내리꽂는 내 기세에 백발이 감당할 수 있겠느냐!" },
+      { speaker = "황충", text = "활시위는 나이가 아니라 눈빛으로 당기는 법이오!" },
+    },
+  },
+  [pair_key("조홍", "하후돈")] = {
+    title = "오랜 종친의 의리",
+    kind = "banquet",
+    lines = {
+      { speaker = "조홍", text = "험한 세월을 주공 곁에서 함께 건너오니 감회가 깊소." },
+      { speaker = "하후돈", text = "자네가 건넨 그날의 백마를 온 가문이 잊지 않고 있네." },
+    },
+  },
+  [pair_key("관흥", "요화")] = {
+    title = "후계와 노병",
+    kind = "banquet",
+    lines = {
+      { speaker = "관흥", text = "형주의 이야기를 들려주시니 아버님의 숨결이 느껴지는 듯합니다." },
+      { speaker = "요화", text = "그 변치 않는 충절을 이어 촉의 기치를 지켜 주십시오." },
+    },
+  },
+  [pair_key("육항", "정봉")] = {
+    title = "강동의 마지막 전선",
+    kind = "banquet",
+    lines = {
+      { speaker = "육항", text = "노장군의 기백이 살아 있는 한 동오의 강물은 결코 얼지 않소." },
+      { speaker = "정봉", text = "젊은 도독의 침착한 안목이야말로 강동의 희망이오." },
+    },
+  },
+  [pair_key("서성", "여몽")] = {
+    title = "강변의 두 지장",
+    kind = "banquet",
+    lines = {
+      { speaker = "서성", text = "도독의 가르침대로 허와 실을 섞어 적선을 돌려보냈습니다." },
+      { speaker = "여몽", text = "자네의 담대한 기지가 강동을 크게 지켜 주었구려." },
+    },
+  },
+  [pair_key("우금", "장료")] = {
+    title = "기율과 돌파",
+    kind = "banquet",
+    lines = {
+      { speaker = "우금", text = "합비의 성문을 지키는 기세와 내 엄격한 군율이 서로를 받쳐 주오." },
+      { speaker = "장료", text = "기본이 단단한 군대야말로 가장 무섭다는 것을 잘 아오." },
+    },
+  },
+  [pair_key("우금", "서황")] = {
+    title = "두 엄격한 지휘관",
+    kind = "banquet",
+    lines = {
+      { speaker = "우금", text = "전장이 소란스러울수록 지휘관의 목소리는 낮고 단단해야 합니다." },
+      { speaker = "서황", text = "규율이 선 진영은 어떤 폭풍에도 무너지지 않지요." },
+    },
+  },
+  [pair_key("조창", "조비")] = {
+    title = "무와 문의 형제",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "조창", text = "창을 들고 북방을 평정하는 것이 사내의 큰 공로입니다." },
+      { speaker = "조비", text = "제국을 오래 지키는 것은 법도와 문치 또한 마찬가지이니라." },
+    },
+  },
+  [pair_key("조예", "사마의")] = {
+    title = "어린 황제와 태위",
+    kind = "banquet",
+    lines = {
+      { speaker = "조예", text = "서쪽 전선의 안위를 믿고 맡길 사람은 오직 태위뿐이오." },
+      { speaker = "사마의", text = "폐하께서 편안히 정사를 돌보실 수 있도록 굳건히 지키겠습니다." },
+    },
+  },
+  [pair_key("조예", "진군")] = {
+    title = "제도와 조정",
+    kind = "banquet",
+    lines = {
+      { speaker = "조예", text = "인재 선발의 틀이 바로 서니 조정의 기강도 한결 맑아졌습니다." },
+      { speaker = "진군", text = "법도가 흔들리지 않도록 꾸준히 보좌하겠습니다." },
+    },
+  },
+  [pair_key("사마사", "가규")] = {
+    title = "운하와 질서",
+    kind = "banquet",
+    lines = {
+      { speaker = "사마사", text = "회남의 새 물길 덕분에 군량 수송이 한결 수월해졌습니다." },
+      { speaker = "가규", text = "낙양의 법도와 변경의 보급이 함께 맞물려 돌아가는 것이지요." },
+    },
+  },
+  [pair_key("사마소", "종회")] = {
+    title = "젊은 두 야심가",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "사마소", text = "재주가 날카로운 만큼 큰 판을 읽는 인내도 함께 기르시오." },
+      { speaker = "종회", text = "기회가 열린다면 한 치도 망설이지 않겠습니다." },
+    },
+  },
+  [pair_key("사마소", "등애")] = {
+    title = "서방 원정의 눈",
+    kind = "banquet",
+    lines = {
+      { speaker = "사마소", text = "험한 산맥을 넘어 길을 낼 수 있는 장수는 그대뿐이오." },
+      { speaker = "등애", text = "보급과 지도를 모두 준비해 둔다면 불가능한 길은 없습니다." },
+    },
+  },
+  [pair_key("이엄", "왕평")] = {
+    title = "보급과 산길",
+    kind = "banquet",
+    lines = {
+      { speaker = "이엄", text = "산길의 역참을 정비해 두었으니 전선 군량은 걱정 마시오." },
+      { speaker = "왕평", text = "이엄 장군의 보급 덕분에 병사들도 안심하고 진영을 지킵니다." },
+    },
+  },
+  [pair_key("이엄", "장완")] = {
+    title = "촉의 안살림",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "이엄", text = "전선으로 보내는 곡식 수레의 무게를 가벼이 보지 마시오." },
+      { speaker = "장완", text = "그러니 백성의 부담도 함께 헤아리며 균형을 잡아야지요." },
+    },
+  },
+  [pair_key("관흥", "조운")] = {
+    title = "선대의 인연",
+    kind = "banquet",
+    lines = {
+      { speaker = "관흥", text = "아버님과 함께 수많은 전장을 누비신 자룡 장군을 뵙습니다." },
+      { speaker = "조운", text = "운장 공의 맑은 기개를 그대로 물려받은 젊은 장수로구려." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

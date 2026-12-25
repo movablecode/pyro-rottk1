@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.64 — 2026-12-25 (P62/P63a: Voice Pools Runtime Audit & Authentic Historical Narrative 516/380/532)
+- Added `tests/run_p63_voice_pools.lua` (**69th suite**, `18 passed, 0 failed`): verifies all **129/129** `FAMOUS` officers across `dialogue_hooks` (`387` lines), `emergent_lines` (`405` lines), and `domestic_lines` (`387` lines) — **0** orphans/empty/broken UTF-8/placeholders, live APIs (`dh.on_battle`, `em.pick_axis`, `em.pick_combo`) succeed cleanly, 100% read-only traits.
+- Expanded authentic historical narrative content (`8,633` strings scanned, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 500 → **516** pairs (distinct **160**, `run_p15_encounters`: **1,071 passed**).
+  - `data/novel_events.lua`: 364 → **380** scenes (distinct **116**, `run_p3_novel`: **3,441 passed**).
+  - `data/dialogues.lua`: 516 → **532** dialogues (distinct **130**, `run_p2_dialogue`: **4,265 passed**).
+- Updated `README.md` with **69** test suites and narrative counts.
+- All **69 test suites green** (`18,439+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.63 — 2026-12-25 (P61/P62a: 500 Encounter Pairs Milestone, 528/528 Portrait PNG Audit & 500/364/516)
 - **Milestones achieved** (`8,377` narrative strings scanned, `0` empty / `0` broken UTF-8 / `0` placeholders):
   - `data/encounter_lines.lua` `PAIRS`: 480 → **500** pairs (**500 ENCOUNTER PAIRS MILESTONE!**, authentic historical figures, distinct **159**, `run_p15_encounters`: **1,039 passed**).
