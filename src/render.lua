@@ -3132,6 +3132,19 @@ function M:render_gallery(g, ctx)
   -- Header
   g.text(32, 50, "삽화 도감", COL_GOLD)
   g.text(124, 50, string.format("해금 %d / %d", unlocked_count, total), COL_TEXT)
+  -- S56: Compact stats summary (total unlocks, % complete, categories fully unlocked)
+  local full_cats, total_cats = 0, 0
+  for _, cat in ipairs(cats) do
+    if cat.id ~= "all" then
+      total_cats = total_cats + 1
+      local cs = cat_stats[cat.id]
+      if cs and cs.total > 0 and cs.unlocked >= cs.total then
+        full_cats = full_cats + 1
+      end
+    end
+  end
+  local pct = (all_stats.total > 0) and math.floor(all_stats.unlocked * 100 / all_stats.total + 0.5) or 0
+  g.text(230, 50, string.format("총 %d/%d (%d%%) · 완료분류 %d/%d", all_stats.unlocked, all_stats.total, pct, full_cats, total_cats), COL_PLAYER)
   local page_size = (ctx and tonumber(ctx.gallery_page_size)) or 12
   local idx = (total > 0) and (((tonumber(ctx and ctx.gallery_idx) or 1) - 1) % total + 1) or 1
   local page = math.floor((idx - 1) / page_size) + 1
@@ -3298,7 +3311,10 @@ function M:render_gallery(g, ctx)
 
   -- Footer
   g.line(28, 408, 612, 408, COL_BORDER)
-  g.text(32, 418, string.format("[↑/↓]이동 [←/→]쪽 [Tab]분류 [V]삽화:%s [Enter]감상 [ESC]복귀", art_on and "ON" or "OFF"), COL_MUTED)
+  g.text(32, 416, string.format("[↑/↓]이동 [←/→]쪽 [Tab]분류 [V]삽화:%s [Enter]감상 [ESC]복귀", art_on and "ON" or "OFF"), COL_MUTED)
+  if not art_on then
+    g.text(32, 432, "[주의] 삽화 표시가 꺼져 있습니다 ([V]로 켜기)", COL_ENEMY)
+  end
 end
 
 return M
