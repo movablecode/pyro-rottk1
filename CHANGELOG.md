@@ -1,10 +1,19 @@
 # CHANGELOG — ROTTK-1
 
-## Unreleased (S32 Diplomacy/Trade + S34 Officer/Detail Scene Art)
+## v0.122.132 — 2026-12-25 (P163: `1,528 / 1,278 / 1,536` — All `129/129 ≥ 35` + S32/S34/S35)
 - **Officer & Personnel Screen Scene Art (S34)**:
   - Wired shared `draw_scene_event_overlay` into `bio` (`ctx.bio_event`/`ctx.officer_event`, `[인물 일화]`) and `detail` (`ctx.detail_event`/`ctx.officer_event`, `[인사 회고]`) screens (`6fd7504`, `run_s34_officer_scene`: **10 passed, 0 failed**).
 - **Diplomacy & Trade Panel Scene Art (S32)**:
   - Extracted shared `draw_scene_event_overlay` helper and wired `relations` (`[외교 회고]`) and `policy` (`[교역·외교]`) screens with lazy caching and unlock tracking (`9b835ca`, `run_s32_diplomacy_scene`: **10 passed, 0 failed**).
+- **P163 Content Expansion (`total_texts = 25,639`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,518 → **1,528** unique pairs (+10, `run_p15_encounters`: **3,095 passed**).
+  - `data/novel_events.lua`: 1,270 → **1,278** scenes (+8, `run_p3_novel`: **12,353 passed**).
+  - `data/dialogues.lua`: 1,526 → **1,536** dialogues (+10, `run_p2_dialogue`: **14,169 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 35**.
+- **Scene Art Docs Sync (S35)**:
+  - Synced S17–S34 scene art updates in `README.md` and `CHANGELOG.md` (`5cfb4c3`).
+- **Full Suite Verification (`119/119` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
 
 ## v0.122.131 — 2026-12-25 (P161: `1,518 / 1,270 / 1,526`)
 - **P161 Content Expansion (`total_texts = 25,477`, `empty = 0`, `bad_utf8 = 0`)**:
