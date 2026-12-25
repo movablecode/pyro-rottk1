@@ -331,6 +331,20 @@ function M.tick_turn(st)
     elseif stab <= -2 and st.rng and st.rng:float() < 0.20 then
       M.adjust_legitimacy(st, f.id, -1)
     end
+    -- Gentle AI stability stabilization when holding a large, authoritative realm
+    -- (prevents AI from being permanently stuck at stab=0 and locked out of 칭제).
+    if f.id ~= st.player_faction and stab < M.MIN_STABILITY then
+      local cities_n = #state.faction_cities(st, f.id)
+      if cities_n >= M.MIN_CITIES and M.compute_authority(st, f.id) >= 75 then
+        if st.rng and st.rng:float() < 0.10 then
+          local okp, pol = pcall(require, "engine.policy")
+          if okp and type(pol) == "table" and type(pol.adjust_stability) == "function" then
+            pcall(pol.adjust_stability, st, f.id, 1)
+            stab = get_stability(st, f.id)
+          end
+        end
+      end
+    end
     -- Gentle AI imperial claim attempt if fully qualified
     if f.id ~= st.player_faction and not st.imperial.claimants[f.id] then
       local ok = M.can_claim(st, f.id)

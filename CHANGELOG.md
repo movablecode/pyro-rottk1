@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.49 — 2026-12-25 (P47: AI Imperial Claim Deadlock Fix, Balance Audit & 200 Novel Scenes Milestone)
+- **Bug Fix (`engine/imperial.lua`)**: Fixed silent AI `stab=0` imperial claim deadlock where AI factions (e.g., `wu`/`wei` holding 16–21 cities with `authority=100`, `legitimacy=84..100`) stayed permanently stuck at `stability=0` and blocked by `MIN_STABILITY=1` from claiming Emperor across all 6 scenarios. Large authoritative AI realms (`cities >= MIN_CITIES`, `authority >= 75`) now have a gentle 10% monthly chance to stabilize `+1` (e.g., `s220 T45 emperor=wu`).
+- Added `tests/run_p47_balance_bugs.lua` (**53rd suite**, `29 passed, 0 failed`): cross-scenario audit of economy, food, loyalty, active plots, ideas unlock pacing, foreign policy trait variance, battle/capture rates, and AI imperial claim fix.
+- Updated `README.md` with **53** test suites and **200** novel events milestone.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 256 → **272** iconic pairs (`run_p15_encounters`: **583 passed**).
+  - `data/novel_events.lua`: 192 → **200** scenes — **200 scenes milestone** (`run_p3_novel`: **1,821 passed**).
+  - `data/dialogues.lua`: 272 → **288** dialogues (`run_p2_dialogue`: **2,313 passed**).
+- All **53 test suites green** (`14,066+` checks, 0 failed). Determinism (`run_p41_determinism`: 21 passed exact match) & strictly read-only traits.
+
 ## v0.122.48 — 2026-12-25 (P46: Performance Benchmark Suite & Narrative 256/192/272)
 - Added `tests/run_p46_perf_bench.lua` (**52nd suite**, `8 passed, 0 failed`): benchmarks 30 live turns on `s190` (`0.475s`, ~15.8 ms/turn, threshold `< 5.0s`) and 100 full render frames across `map`/`policy`/`log`/`help` (`0.010s`, ~0.10 ms/frame, threshold `< 2.0s`), asserting bounded queues/logs and 100% read-only traits.
 - Updated `README.md` with **52** test suites.

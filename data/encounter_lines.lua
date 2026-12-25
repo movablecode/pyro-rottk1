@@ -2094,6 +2094,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("법정", "서황")] = {
+    title = "결단과 규율",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "법정", text = "때로는 과감한 승부수가 모든 법도를 앞섭니다." },
+      { speaker = "서황", text = "그럼에도 무너지지 않는 진형이 마지막에 남습니다." },
+    },
+  },
+  [pair_key("법정", "조인")] = {
+    title = "공격과 수성",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "법정", text = "아무리 견고해도 틈은 반드시 열리는 법이오." },
+      { speaker = "조인", text = "그 틈을 내주지 않으려고 밤낮으로 성을 지키지." },
+    },
+  },
+  [pair_key("법정", "하후돈")] = {
+    title = "직선과 곡선",
+    kind = "banquet",
+    lines = {
+      { speaker = "법정", text = "곧은 충절로 나라를 지탱하는 힘이 부럽구려." },
+      { speaker = "하후돈", text = "효직 선생의 예리한 판단력 또한 귀한 재목이오." },
+    },
+  },
+  [pair_key("법정", "곽가")] = {
+    title = "쌍벽의 예리함",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "법정", text = "적의 계산보다 한 수 먼저 치는 맛이 제일이오." },
+      { speaker = "곽가", text = "그 한 수가 천하의 흐름을 단숨에 바꾸는 법이지요." },
+    },
+  },
+  [pair_key("법정", "순욱")] = {
+    title = "실리와 도리",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "법정", text = "난세에 살아남으려면 때론 날 선 수도 필요합니다." },
+      { speaker = "순욱", text = "그래도 명분의 줄을 놓아서는 천하의 마음을 얻지 못합니다." },
+    },
+  },
+  [pair_key("법정", "장합")] = {
+    title = "예측 불허의 수",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "법정", text = "적의 의표를 찌르는 감각이 실로 닮았구려." },
+      { speaker = "장합", text = "기동으로 흐름을 흔드는 맛은 서로 잘 아는 법이지요." },
+    },
+  },
+  [pair_key("서서", "장료")] = {
+    title = "지혜와 돌파",
+    kind = "banquet",
+    lines = {
+      { speaker = "서서", text = "합비의 수호자는 칼끝만큼이나 마음도 곧으시군요." },
+      { speaker = "장료", text = "원직 선생의 맑은 식견 또한 깊이 존중합니다." },
+    },
+  },
+  [pair_key("서서", "서황")] = {
+    title = "원칙의 공명",
+    kind = "banquet",
+    lines = {
+      { speaker = "서서", text = "군율과 도리를 지키는 모습이 한결같구려." },
+      { speaker = "서황", text = "바른 원칙이 결국 가장 오래 남는 법이지요." },
+    },
+  },
+  [pair_key("서서", "조인")] = {
+    title = "흔들림 없는 충절",
+    kind = "banquet",
+    lines = {
+      { speaker = "서서", text = "어려운 성을 묵묵히 지키는 뚝심이 돋보입니다." },
+      { speaker = "조인", text = "제 자리를 지킬 뿐, 칭찬받을 일은 아닙니다." },
+    },
+  },
+  [pair_key("서서", "하후돈")] = {
+    title = "묵묵한 길",
+    kind = "banquet",
+    lines = {
+      { speaker = "서서", text = "전장과 백성을 함께 돌보는 마음이 귀하구려." },
+      { speaker = "하후돈", text = "서로 다른 자리에서도 할 일은 매한가지 아니겠소." },
+    },
+  },
+  [pair_key("서서", "장합")] = {
+    title = "진법과 기동",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "서서", text = "빠르게 변하는 진형도 중심을 잃지 않는 법이 중요합니다." },
+      { speaker = "장합", text = "선생의 깊은 눈으로 보니 기동도 한층 날카로워지는구려." },
+    },
+  },
+  [pair_key("서서", "가후")] = {
+    title = "침묵의 문답",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "서서", text = "말을 아낄수록 그 뒤의 뜻이 무거워지는 법이지요." },
+      { speaker = "가후", text = "원직 선생이야말로 소란 속에서도 핵심을 보시는군요." },
+    },
+  },
+  [pair_key("주유", "서황")] = {
+    title = "기세와 절제",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "주유", text = "강동의 불길은 적의 빈틈을 놓치지 않소." },
+      { speaker = "서황", text = "그럼에도 규율이 선 진영은 쉽게 흔들리지 않습니다." },
+    },
+  },
+  [pair_key("주유", "조인")] = {
+    title = "남군의 기억",
+    kind = "power_clash",
+    lines = {
+      { speaker = "주유", text = "남군의 성벽을 둘러싼 밤이 아직도 생생하구려." },
+      { speaker = "조인", text = "끝까지 문턱을 지킨 기억은 나 또한 잊지 않았소." },
+    },
+  },
+  [pair_key("주유", "하후돈")] = {
+    title = "강동과 중원",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "주유", text = "먼 길 달려오느라 북방의 병사들이 지쳤을 것이오." },
+      { speaker = "하후돈", text = "강바람이 거세도 조조군의 기개는 꺾이지 않는다." },
+    },
+  },
+  [pair_key("주유", "곽가")] = {
+    title = "두 천재의 공명",
+    kind = "banquet",
+    lines = {
+      { speaker = "주유", text = "한 시대를 가르는 안목을 지닌 벗을 만났구려." },
+      { speaker = "곽가", text = "공근 도독이야말로 천하가 아끼는 기재이지요." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

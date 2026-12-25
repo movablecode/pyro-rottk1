@@ -3076,4 +3076,132 @@ return {
       { label = "방어선과 민생을 굳힌다", effect = { defense = 7, order = 5 } },
     },
   },
+  {
+    id = "nov_xunyu_ye_lantern",
+    title = "허창의 깊은 밤",
+    min_year = 204, max_year = 212,
+    required_generals = { "조조", "순욱" },
+    speaker = "순욱",
+    listener = "조조",
+    lines = {
+      { speaker = "순욱", text = "바깥의 싸움이 커질수록 조정의 예법과 백성의 안위를 먼저 살펴 주십시오." },
+      { speaker = "조조", text = "문약의 곧은 뜻이 있었기에 이 난세에 질서가 설 수 있었소." },
+    },
+    choices = {
+      { label = "행정과 민생을 크게 다진다", effect = { order = 8, gold = 600 } },
+      { label = "충성심과 기강을 굳힌다", effect = { loyalty = 7, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_zhangliao_xiaoyao_dawn",
+    title = "합비의 붉은 새벽",
+    min_year = 215, max_year = 220,
+    required_generals = { "장료", "손권" },
+    speaker = "장료",
+    listener = "손권",
+    lines = {
+      { speaker = "장료", text = "안개 속에서 깃발을 높이 들어 강동 대군의 허점을 정면으로 가른다!" },
+      { speaker = "손권", text = "장료의 용맹 앞에 삼군이 잠시 흔들렸구나! 질서를 지켜 후퇴하라!" },
+    },
+    choices = {
+      { label = "기병의 기세로 사기를 높인다", effect = { troops = 850, loyalty = 6 } },
+      { label = "수비 진영을 굳건히 다진다", effect = { defense = 8, order = 5 } },
+    },
+  },
+  {
+    id = "nov_machao_western_wind",
+    title = "서량의 거친 바람",
+    min_year = 211, max_year = 216,
+    required_generals = { "마초", "장합" },
+    speaker = "마초",
+    listener = "장합",
+    lines = {
+      { speaker = "마초", text = "아버님의 원한을 잊지 않고 이 창을 들어 서량의 기개를 보이리라!" },
+      { speaker = "장합", text = "거센 돌격일수록 진형을 쪼개어 흘려보내면 틈이 보입니다." },
+    },
+    choices = {
+      { label = "정예 기병대를 확충한다", effect = { troops = 850, loyalty = 5 } },
+      { label = "방어 진형과 군량을 다진다", effect = { defense = 7, food = 600 } },
+    },
+  },
+  {
+    id = "nov_huangzhong_dingjun_echo",
+    title = "정군산의 메아리",
+    min_year = 218, max_year = 221,
+    required_generals = { "황충", "법정" },
+    speaker = "법정",
+    listener = "황충",
+    lines = {
+      { speaker = "법정", text = "기세가 가장 높이 솟은 지금이 바로 산 아래로 내리칠 순간입니다!" },
+      { speaker = "황충", text = "효직의 신호가 떨어졌으니 이 백발의 칼날이 앞장서겠소!" },
+    },
+    choices = {
+      { label = "공세 병력과 사기를 끌어올린다", effect = { troops = 900, loyalty = 6 } },
+      { label = "한중 방비와 보급을 굳힌다", effect = { defense = 7, food = 600 } },
+    },
+  },
+  {
+    id = "nov_lumeng_scholar_lamp",
+    title = "강동의 등불 공부",
+    min_year = 210, max_year = 218,
+    required_generals = { "여몽", "노숙" },
+    speaker = "노숙",
+    listener = "여몽",
+    lines = {
+      { speaker = "노숙", text = "오랜만에 이야기를 나누니 자명의 안목이 놀라울 만큼 트였구려!" },
+      { speaker = "여몽", text = "주공과 선배님의 가르침 덕분에 이제는 전장 전체가 보입니다." },
+    },
+    choices = {
+      { label = "질서와 국고를 크게 높인다", effect = { order = 7, gold = 650 } },
+      { label = "수군과 방비를 강화한다", effect = { troops = 700, defense = 6 } },
+    },
+  },
+  {
+    id = "nov_taishici_donglai_oath",
+    title = "신의를 지킨 활시위",
+    min_year = 195, max_year = 204,
+    required_generals = { "태사자", "손권" },
+    speaker = "태사자",
+    listener = "손권",
+    lines = {
+      { speaker = "태사자", text = "옛 주군과의 약속을 지킨 뒤에도 강동의 깃발 아래 흔들림 없이 서겠습니다." },
+      { speaker = "손권", text = "신의 깊은 무장을 얻었으니 강동은 어떤 바람도 견딜 수 있소." },
+    },
+    choices = {
+      { label = "궁병 정예와 충성을 높인다", effect = { troops = 800, loyalty = 7 } },
+      { label = "성곽 수비와 민생을 다진다", effect = { defense = 7, order = 5 } },
+    },
+  },
+  {
+    id = "nov_lubu_xiaopei_night",
+    title = "소패의 긴 밤",
+    min_year = 195, max_year = 199,
+    required_generals = { "여포", "초선" },
+    speaker = "초선",
+    listener = "여포",
+    lines = {
+      { speaker = "초선", text = "가장 강한 장수일수록 곁에서 진심으로 걱정하는 목소리에 귀를 기울이셔야 합니다." },
+      { speaker = "여포", text = "어지러운 세상에서 내 마음을 알아주는 이는 그대뿐이로구나." },
+    },
+    choices = {
+      { label = "화합과 사기를 다진다", effect = { loyalty = 6, order = 5 } },
+      { label = "군비를 점검해 위세를 높인다", effect = { troops = 850, gold = 400 } },
+    },
+  },
+  {
+    id = "nov_two_hundred_chronicle",
+    title = "천년의 영웅전",
+    min_year = 230, max_year = 265,
+    required_generals = { "제갈량", "사마의" },
+    speaker = "제갈량",
+    listener = "사마의",
+    lines = {
+      { speaker = "제갈량", text = "수많은 영웅이 웃고 울며 지나간 자리에 백성의 삶과 이름만 남는 법이오." },
+      { speaker = "사마의", text = "그 치열했던 세월이 있어 비로소 다음 시대의 문이 열릴 것이오." },
+    },
+    choices = {
+      { label = "역사의 질서와 민심을 빛낸다", effect = { order = 9, food = 800 } },
+      { label = "국고와 국방을 든든히 세운다", effect = { gold = 750, defense = 8 } },
+    },
+  },
 }
