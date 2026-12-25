@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.72 — 2026-12-25 (P74: 11,000+ Narrative Strings Milestone, Policy/Economy Audit & 664/532/680)
+- **11,000+ Total Narrative Strings Milestone** (**`total_texts = 11,197`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 648 → **664** pairs (distinct **160**, `run_p15_encounters`: **1,367 passed**).
+  - `data/novel_events.lua`: 516 → **532** scenes (distinct **119**, `run_p3_novel`: **4,893 passed**).
+  - `data/dialogues.lua`: 664 → **680** dialogues (distinct **131**, `run_p2_dialogue`: **5,609 passed**).
+- Added `tests/run_p74_policy_economy.lua` (**78th suite**, `16 passed, 0 failed`): exercises all **4 decisions** (`hold_festival`, `emergency_tax`, `imperial_reform`, `relief_grain`) + **2 policies** + 20 live turns on `s190`, confirming bounded economy/stability/legitimacy, zero dead-officer loyalty mutations, and 100% read-only traits.
+- Updated `README.md` with **78** test suites and **664 / 532 / 680** narrative counts.
+- All **78 test suites green** (`21,686+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.71 — 2026-12-25 (P73: Modal UX Edge Audit & Narrative 648/516/664)
 - Added `tests/run_p73_modal_ux.lua` (**77th suite**, `12 passed, 0 failed`): verifies `detail` (mixed high/low loyalty + dead excluded + trait tags in bounds), `bio` (`생존`), `relations` (retired officer), and `tactics` (turn 1 units/terrain/controls inside `640×480`), zero broken UTF-8, and 100% read-only traits.
 - Expanded authentic historical narrative content (**`total_texts = 10,909`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
