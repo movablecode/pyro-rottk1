@@ -105,7 +105,7 @@ check(has_text("전체 1/100"), "renders all tab count")
 check(has_text("소설 1/100"), "renders novel tab count")
 check(has_text(string.format("내정 1/%d", #dom_keys)), "renders domestic tab count")
 check(has_text("다음 미해금:"), "renders next-locked hint line")
-check(has_text("[Tab] 분류"), "renders Tab category hint in footer")
+check(has_text("[Tab]분류"), "renders Tab category hint in footer")
 check(loads == 1, "lazy loads only 1 unlocked PNG")
 
 -- Fully unlocked domestic category -> completion message
