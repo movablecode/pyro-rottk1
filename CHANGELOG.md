@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.130 — 2026-12-25 (S31 Battle Debrief Scene Art + P159: `1,508 / 1,262 / 1,516` — `1,500+` Pairs & Dialogues)
+- **Battle Debrief Scene Art (S31)**:
+  - Shown mapped scene art in battle debrief overlay with unlock tracking (`0cc5904`).
+- **P159 Content Expansion (`total_texts = 25,315`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,498 → **1,508** unique pairs (+10, `run_p15_encounters`: **3,055 passed** — **1,500+ pairs!**).
+  - `data/novel_events.lua`: 1,254 → **1,262** scenes (+8, `run_p3_novel`: **12,193 passed**).
+  - `data/dialogues.lua`: 1,506 → **1,516** dialogues (+10, `run_p2_dialogue`: **13,969 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 34**.
+- **Full Suite Verification (`116/116` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.129 — 2026-12-25 (S29 Unlock Milestones + P157: `1,498 / 1,254 / 1,506` — `1,500+` Dialogues & `25k+` Texts)
 - **Scene Unlock Milestone Notices (S29)**:
   - Added scene unlock milestone notices (`25/50/75/100`) with save persistence (`a3f5ee8`, `engine/save.lua`, `src/render.lua`, `tests/run_s29_unlock_milestones.lua`).
