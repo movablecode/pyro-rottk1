@@ -550,6 +550,12 @@ local function handle_gallery_key(ctx, key)
     if idx > total then idx = 1 end
     ctx.gallery_idx = idx
     ctx.dirty = true
+  elseif key == "Home" then
+    ctx.gallery_idx = 1
+    ctx.dirty = true
+  elseif key == "End" then
+    ctx.gallery_idx = total
+    ctx.dirty = true
   elseif key == "Escape" or key == "q" or key == "Backspace" then
     ctx.mode = "start"
     ctx.start_step = "menu"
@@ -1310,9 +1316,96 @@ function M.on_key(ctx, key, mods, pressed)
   return true
 end
 
+-- S37: Gallery mouse wheel & click handler (tabs, list rows, preview card, detail exit)
+local function handle_gallery_mouse(ctx, x, y, button)
+  local btn = tostring(button or "")
+  if btn == "wheel_up" or btn == "scroll_up" then
+    handle_gallery_key(ctx, "ArrowUp")
+    return true
+  elseif btn == "wheel_down" or btn == "scroll_down" then
+    handle_gallery_key(ctx, "ArrowDown")
+    return true
+  end
+  if btn ~= "left" then
+    return false
+  end
+  if ctx.gallery_detail then
+    ctx.gallery_detail = false
+    ctx.dirty = true
+    return true
+  end
+
+  local mx = tonumber(x) or -1
+  local my = tonumber(y) or -1
+  local cats = { "all", "novel", "pair", "domestic", "emergent" }
+
+  -- 1. Category tabs row (y=68..86, tx=28, tw=114, gap=4)
+  if my >= 68 and my <= 86 then
+    local tx = 28
+    for _, cid in ipairs(cats) do
+      if mx >= tx and mx < tx + 114 then
+        ctx.gallery_cat = cid
+        ctx.gallery_idx = 1
+        ctx.dirty = true
+        return true
+      end
+      tx = tx + 118
+    end
+  end
+
+  -- Resolve active filtered key list
+  local keys = nil
+  local total = 100
+  local ok_sa, sa = pcall(require, "data.scene_art")
+  if ok_sa and type(sa) == "table" and type(sa.list_keys_by_category) == "function" then
+    keys = sa.list_keys_by_category(ctx.gallery_cat or "all")
+    if type(keys) == "table" and #keys > 0 then total = #keys end
+  end
+  local page_size = tonumber(ctx.gallery_page_size) or 12
+  local cur_idx = (total > 0) and (((tonumber(ctx.gallery_idx) or 1) - 1) % total + 1) or 1
+  local page = math.floor((cur_idx - 1) / page_size) + 1
+  local first = (page - 1) * page_size + 1
+  local seen = (type(ctx.st) == "table" and type(ctx.st.seen_scenes) == "table") and ctx.st.seen_scenes
+    or (type(ctx.seen_scenes) == "table" and ctx.seen_scenes or {})
+
+  -- 2. Left list rows (x=28..328, ly=96 + row*23, height=20)
+  if mx >= 28 and mx <= 328 and my >= 95 then
+    local row = math.floor((my - 95) / 23)
+    local target = first + row
+    if row >= 0 and row < page_size and target >= 1 and target <= total then
+      local tkey = keys and keys[target] or nil
+      if target == cur_idx and tkey and seen[tkey] == true then
+        ctx.gallery_detail = true
+      else
+        ctx.gallery_idx = target
+      end
+      ctx.dirty = true
+      return true
+    end
+  end
+
+  -- 3. Right preview card (x=348..604, y=92..236) opens detail view if unlocked
+  if mx >= 348 and mx <= 604 and my >= 92 and my <= 236 then
+    local ckey = keys and keys[cur_idx] or nil
+    if ckey and seen[ckey] == true then
+      ctx.gallery_detail = true
+      ctx.dirty = true
+      return true
+    end
+  end
+
+  return false
+end
+
 -- pyro.game.on_mouse(x, y, button, pressed, renderer) adapter
 function M.on_mouse(ctx, x, y, button, pressed, renderer)
-  if not ctx or pressed == false or button ~= "left" then
+  if not ctx or pressed == false then
+    return false
+  end
+  if ctx.mode == "gallery" then
+    return handle_gallery_mouse(ctx, x, y, button)
+  end
+  if button ~= "left" then
     return false
   end
   if ctx.mode == "help" then
