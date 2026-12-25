@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.140 — 2026-12-25 (P179: `1,608 / 1,342 / 1,616` — `1,600+` Pairs & Dialogues)
+- **P179 Content Expansion (`total_texts = 26,946`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,598 → **1,608** unique pairs (+10, `run_p15_encounters`: **3,255 passed** — **1,600+ pairs!**).
+  - `data/novel_events.lua`: 1,334 → **1,342** scenes (+8, `run_p3_novel`: **12,994 passed**).
+  - `data/dialogues.lua`: 1,606 → **1,616** dialogues (+10, `run_p2_dialogue`: **14,989 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 37** (**128/129 ≥ 38**).
+- **Full Suite Verification (`122/122` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.139 — 2026-12-25 (S47 Content Dedup + P177: `1,598 / 1,334 / 1,606` — `1,600+` Dialogues)
 - **Content Dedup & Short-Entry Fix (S47)**:
   - Eliminated exact duplicate lines and extended 11 `<2-line` entries (`682e202`, `repeated_3plus`: **270 → 248**).
