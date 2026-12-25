@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.91 — 2026-12-25 (P94: 900+ Novel Scenes, 18k+ Strings, 129/129 `>= 12` & Encounter Guards)
+- **900+ NOVEL SCENES, 18,000+ STRINGS & 129/129 `>= 12` MILESTONES (`1,084 / 912 / 1,092`, `total_texts = 18,349`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,056 → **1,084** unique pairs (+28, `source_dups=0`, `run_p15_encounters`: **2,207 passed**).
+  - `data/novel_events.lua`: 888 → **912** scenes (+24, **900+ NOVEL SCENES MILESTONE!**, distinct **131**, `run_p3_novel`: **8,693 passed**).
+  - `data/dialogues.lua`: 1,068 → **1,092** dialogues (+24, distinct **135**, `run_p2_dialogue`: **9,729 passed**).
+  - P93 bottom-10 officers (`이엄·장제·화타·마속·안량·왕윤·유기·축융·고순·괴량`) lifted — **every curated officer (129/129) now has `total >= 12` entries!**
+- **Minimal Guards in `engine/encounters.lua`**:
+  - `M.classify_pair` & `M.build_encounter` reject dead officers (`alive == false`) and self-pairs (`ga.id == gb.id`).
+  - Added `tests/run_p94_hooks_emergent_edges.lua` (**98th suite, 27 passed, 0 failed**): verified all 1,179 strings across `dialogue_hooks`, `emergent_lines`, and `domestic_lines` (`missing=0`, `empty=0`, `bad_utf8=0`, `placeholders=0`).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.90 — 2026-12-25 (P93: 129/129 Curated Officers `>= 10` Entries Milestone & Event Queue Bounds Audit)
 - **ROSTER COVERAGE MILESTONE: ALL 129/129 CURATED OFFICERS NOW HAVE `total >= 10`!** (`1,056 / 888 / 1,068`, `total_texts = 17,905`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders):
   - `data/encounter_lines.lua` `PAIRS`: 1,030 → **1,056** unique pairs (+26, `source_dups=0`, `run_p15_encounters`: **2,151 passed**).

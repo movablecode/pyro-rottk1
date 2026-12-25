@@ -35,7 +35,7 @@ end
 
 -- Classify encounter type between two alive officers in the same city.
 function M.classify_pair(st, ga, gb)
-  if not ga or not gb or ga.id == gb.id then return nil end
+  if not ga or not gb or ga.id == gb.id or ga.alive == false or gb.alive == false then return nil end
   local rel = get_rel(st, ga, gb)
   local fkey = pair_name_key(ga.name, gb.name)
   local fp = enc_data.FAMOUS_PAIRS[fkey]
@@ -68,7 +68,7 @@ function M.classify_pair(st, ga, gb)
 end
 
 function M.build_encounter(st, ga, gb, kind, famous_override)
-  if not st or not ga or not gb then return nil end
+  if not st or not ga or not gb or ga.id == gb.id or ga.alive == false or gb.alive == false then return nil end
   local spec = enc_data.BY_TYPE[kind] or enc_data.BY_TYPE.banquet
   local title = (famous_override and famous_override.title) or spec.title
   local rel_delta = spec.rel_delta or 0
