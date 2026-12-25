@@ -138,7 +138,7 @@ r:render(ctx)
 local has_fp, has_c_hint = false, false
 for _, s in ipairs(texts) do
   if s:find("외교성향:", 1, true) then has_fp = true end
-  if s:find("[C] 칭제", 1, true) then has_c_hint = true end
+  if s:find("[C] 칭제", 1, true) or s:find("[C]칭제", 1, true) then has_c_hint = true end
 end
 check("draw_policy_view renders 외교성향", has_fp)
 check("draw_policy_view renders [C] 칭제 hint", has_c_hint)

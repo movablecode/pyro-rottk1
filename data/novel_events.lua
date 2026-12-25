@@ -1252,4 +1252,100 @@ return {
       { label = "군량을 아끼며 장기전에 대비한다", effect = { food = 700, order = 4 } },
     },
   },
+  {
+    id = "nov_liubei_xuzhou_relief",
+    title = "서주 구원 출병",
+    min_year = 193, max_year = 196,
+    required_generals = { "유비", "관우" },
+    speaker = "유비",
+    listener = "관우",
+    lines = {
+      { speaker = "유비", text = "조조군이 서주를 압박하니 적은 병력이나마 의리를 위해 달려가야 하오!" },
+      { speaker = "관우", text = "형님의 뜻이 곧 저희 형제의 뜻입니다. 당장 출진하겠습니다!" },
+    },
+    choices = {
+      { label = "백성을 구해 명성을 드높인다", effect = { order = 6, loyalty = 5 } },
+      { label = "군비를 챙겨 신중히 움직인다", effect = { troops = 700, food = 500 } },
+    },
+  },
+  {
+    id = "nov_caocao_guandu_letters",
+    title = "관도의 서신 소각",
+    min_year = 200, max_year = 203,
+    required_generals = { "조조", "곽가" },
+    speaker = "곽가",
+    listener = "조조",
+    lines = {
+      { speaker = "곽가", text = "원소에게 몰래 서신을 보낸 자들의 명단을 찾아냈습니다." },
+      { speaker = "조조", text = "모두 불태워라. 원소가 강할 때는 나조차 스스로를 믿지 못했다." },
+    },
+    choices = {
+      { label = "관용으로 내부 결속을 다진다", effect = { loyalty = 7, order = 5 } },
+      { label = "재정을 정비해 반격을 준비한다", effect = { gold = 600, troops = 600 } },
+    },
+  },
+  {
+    id = "nov_sunquan_chibi_sword",
+    title = "탁자를 벤 결단",
+    min_year = 208, max_year = 210,
+    required_generals = { "손권", "주유" },
+    speaker = "손권",
+    listener = "주유",
+    lines = {
+      { speaker = "손권", text = "다시는 항복을 입에 올리지 마라! 이 탁자처럼 두 동강 나리라!" },
+      { speaker = "주유", text = "주공의 굳은 결단에 강동의 삼군이 하나로 뭉쳤습니다!" },
+    },
+    choices = {
+      { label = "수군 총공세를 선포한다", effect = { troops = 900, loyalty = 5 } },
+      { label = "교역과 방비를 함께 굳힌다", effect = { gold = 500, defense = 7 } },
+    },
+  },
+  {
+    id = "nov_zhugeliang_five_roads",
+    title = "오로침촉 파훼",
+    min_year = 223, max_year = 226,
+    required_generals = { "제갈량", "손권" },
+    speaker = "제갈량",
+    listener = "손권",
+    lines = {
+      { speaker = "제갈량", text = "다섯 갈래 침공을 막는 열쇠는 먼저 동오와의 우의를 되살리는 것입니다." },
+      { speaker = "손권", text = "등지의 정직한 설득에 마음이 움직였소. 동맹을 복원하겠소!" },
+    },
+    choices = {
+      { label = "오촉 동맹을 굳건히 맺는다", effect = { relation = 20, order = 5 } },
+      { label = "방어 요새를 보강한다", effect = { defense = 8, food = 500 } },
+    },
+  },
+  {
+    id = "nov_sima_wuzhang_dress",
+    title = "여인의 의복 도발",
+    min_year = 233, max_year = 235,
+    required_generals = { "제갈량", "사마의" },
+    speaker = "제갈량",
+    listener = "사마의",
+    lines = {
+      { speaker = "제갈량", text = "끝내 싸우려 들지 않으니 비단으로 지은 여인의 옷을 보내노라!" },
+      { speaker = "사마의", text = "허허, 부하들이 분노해도 나는 결코 진영 밖으로 나가지 않는다." },
+    },
+    choices = {
+      { label = "인내로 장기전을 밀어붙인다", effect = { defense = 8, food = 600 } },
+      { label = "전선 압박을 한층 높인다", effect = { troops = 700, loyalty = 4 } },
+    },
+  },
+  {
+    id = "nov_luxun_shiting_trap",
+    title = "석정의 거짓 항복",
+    min_year = 227, max_year = 230,
+    required_generals = { "육손", "손권" },
+    speaker = "육손",
+    listener = "손권",
+    lines = {
+      { speaker = "육손", text = "파양 태수 주방이 거짓으로 투항해 위나라 대군을 협곡으로 끌어들였습니다!" },
+      { speaker = "손권", text = "적의 욕심을 역이용해 또 한 번 강동의 위엄을 떨치었구나!" },
+    },
+    choices = {
+      { label = "포위 섬멸로 전과를 거둔다", effect = { troops = 800, gold = 600 } },
+      { label = "안정적으로 방비를 굳힌다", effect = { defense = 8, order = 5 } },
+    },
+  },
 }

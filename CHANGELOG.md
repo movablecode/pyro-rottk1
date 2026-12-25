@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.30 — 2026-12-25 (P28: Interactive Ideas Unlock UI & Narrative 108/84/128)
+- Added interactive EU4 **Ideas unlock UI** inside `mode == "policy"` (`src/input.lua`, `src/render.lua`): `Tab` toggles focus between `정책` and `▶ 세력 아이디어`, `↑/↓` scrolls across 6 ideas, `Enter`/`Space` calls `engine.ideas.unlock` safely with cost (`금N`) / `[개방]` display and Korean status feedback.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 100 → **108** iconic pairs.
+  - `data/novel_events.lua`: 78 → **84** scenes.
+  - `data/dialogues.lua`: 120 → **128** dialogues.
+- Added `tests/run_p28_ideas_ui.lua` (`20 passed, 0 failed`); all **34 test suites green** (`11,000+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.29 — 2026-12-25 (P27: Ideas Modifiers Live Wiring & 100 Encounter Pairs Milestone)
 - Wired `engine/ideas.lua` modifiers safely into live gameplay (strictly read-only traits):
   - `engine/battle.lua`: applies `atk_mult` / `def_mult` to `att_power` / `def_power` (clamped `>= 0.5x`).

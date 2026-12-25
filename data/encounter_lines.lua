@@ -827,6 +827,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("유비", "서황")] = {
+    title = "절도 있는 명장",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "진영이 흐트러짐 없으니 과연 옛 명장의 풍모로구려." },
+      { speaker = "서황", text = "현덕 공의 덕망 또한 전장에 널리 알려져 있습니다." },
+    },
+  },
+  [pair_key("유비", "조인")] = {
+    title = "번성의 강자",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유비", text = "포위 속에서도 흔들리지 않는 수비, 대단한 뚝심이오." },
+      { speaker = "조인", text = "성을 지키는 것은 장수의 첫 번째 도리입니다." },
+    },
+  },
+  [pair_key("유비", "하후돈")] = {
+    title = "둔전의 의지",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유비", text = "전장뿐 아니라 백성의 밭까지 직접 챙긴다는 말을 들었소." },
+      { speaker = "하후돈", text = "살아남아 다시 싸우려면 군량이 우선 아니겠소." },
+    },
+  },
+  [pair_key("유비", "장료")] = {
+    title = "합비의 맹장",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유비", text = "문원의 용맹과 예의는 적장으로서도 깊이 존중하오." },
+      { speaker = "장료", text = "현덕 공의 인덕 또한 천하의 귀감이오." },
+    },
+  },
+  [pair_key("유비", "장합")] = {
+    title = "유연한 지장",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유비", text = "험한 지형을 손바닥 보듯 다루는 솜씨가 놀랍소." },
+      { speaker = "장합", text = "형세를 읽을 뿐, 특별할 것은 없습니다." },
+    },
+  },
+  [pair_key("관우", "조인")] = {
+    title = "번성 공방의 호적수",
+    kind = "power_clash",
+    lines = {
+      { speaker = "관우", text = "굳센 방패로군. 이 언월도로 정면에서 가르리다." },
+      { speaker = "조인", text = "성이 무너질 때까지 한 걸음도 물러서지 않겠다." },
+    },
+  },
+  [pair_key("관우", "하후돈")] = {
+    title = "오관의 재회",
+    kind = "spar",
+    lines = {
+      { speaker = "관우", text = "한 눈을 잃고도 흔들림 없는 눈빛, 경의를 표하오." },
+      { speaker = "하후돈", text = "운장 공의 칼솜씨와 다시 겨루어 보고 싶었소." },
+    },
+  },
+  [pair_key("관우", "전위")] = {
+    title = "쌍극과 언월도",
+    kind = "spar",
+    lines = {
+      { speaker = "관우", text = "주공을 향한 충심이 칼끝에 고스란히 실려 있구려." },
+      { speaker = "전위", text = "이 쌍극이 있는 한 누구도 막아 내리라!" },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

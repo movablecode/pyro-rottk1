@@ -242,6 +242,8 @@ function M.new_ctx(opts)
     rel_idx = 1,
     bio_idx = 1,
     policy_idx = 1,
+    policy_section = "policies",
+    idea_idx = 1,
     log_scroll = 0,
     log_tab = 1,
     msg = "NEW GAME / LOAD GAME 을 선택하세요.",
@@ -1052,6 +1054,56 @@ local function handle_policy_key(ctx, key)
       set_msg(ctx, "칭제 모듈을 사용할 수 없습니다.", "err")
     end
     ctx.dirty = true
+    return
+  elseif key == "Tab" then
+    if ctx.policy_section == "ideas" then
+      ctx.policy_section = "policies"
+      set_msg(ctx, "영역 전환: 정책/디시전", "info")
+    else
+      ctx.policy_section = "ideas"
+      ctx.idea_idx = math.max(1, tonumber(ctx.idea_idx) or 1)
+      set_msg(ctx, "영역 전환: 세력 아이디어", "info")
+    end
+    ctx.dirty = true
+    return
+  end
+  if ctx.policy_section == "ideas" then
+    local idea_mod = ctx.engine and ctx.engine.ideas
+    if not idea_mod then
+      local ok, mod = pcall(require, "engine.ideas")
+      if ok and type(mod) == "table" then idea_mod = mod end
+    end
+    local idea_list = {}
+    if idea_mod and type(idea_mod.list) == "function" and ctx.st then
+      local ok, res = pcall(idea_mod.list, ctx.st, ctx.st.player_faction)
+      if ok and type(res) == "table" then idea_list = res end
+    end
+    local n_i = #idea_list
+    if n_i == 0 then return end
+    if key == "ArrowUp" or key == "k" or key == "w" then
+      local cur = tonumber(ctx.idea_idx) or 1
+      ctx.idea_idx = ((cur - 2) % n_i) + 1
+      ctx.dirty = true
+    elseif key == "ArrowDown" or key == "j" or key == "s" then
+      local cur = tonumber(ctx.idea_idx) or 1
+      ctx.idea_idx = (cur % n_i) + 1
+      ctx.dirty = true
+    elseif key == "Enter" or key == "Space" then
+      local idx = ((math.floor(tonumber(ctx.idea_idx) or 1) - 1) % n_i) + 1
+      local it = idea_list[idx]
+      if it and idea_mod and type(idea_mod.unlock) == "function" and ctx.st then
+        local ok, ok_u, res = pcall(idea_mod.unlock, ctx.st, ctx.st.player_faction, it.id)
+        if ok and ok_u then
+          set_msg(ctx, "아이디어 개방: " .. tostring(it.name or it.id), "ok")
+        else
+          local reason = (not ok and ok_u) or res or "조건 미달"
+          set_msg(ctx, "개방 불가: " .. tostring(reason), "err")
+        end
+      else
+        set_msg(ctx, "아이디어 모듈을 사용할 수 없습니다.", "err")
+      end
+      ctx.dirty = true
+    end
     return
   end
   local items = build_policy_items(ctx)

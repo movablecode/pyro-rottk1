@@ -2119,10 +2119,12 @@ local function draw_policy_view(self, g, ctx, cur)
   g.text(hx + 392, hy + 6, string.format("안정도:%d", stab), stab_col)
   g.text(hx + 492, hy + 6, "[P/Esc] 지도", COL_MUTED)
 
+  local sec = (ctx and ctx.policy_section == "ideas") and "ideas" or "policies"
+
   -- Left column: Policies & Decisions list
   local lx, ly, lw, lh = 12, 70, 344, 342
   g.fill(lx, ly, lw, lh, COL_PANEL)
-  g.rect(lx, ly, lw, lh, COL_BORDER)
+  g.rect(lx, ly, lw, lh, (sec == "policies") and COL_GOLD or COL_BORDER)
 
   local items = {}
   if pol_data then
@@ -2149,7 +2151,7 @@ local function draw_policy_view(self, g, ctx, cur)
     local y = ly + 10
     for i = 1, math.min(n, 14) do
       local it = items[i]
-      local is_sel = (i == sel)
+      local is_sel = (sec == "policies" and i == sel)
       if is_sel then
         g.fill(lx + 6, y - 2, lw - 12, 20, COL_PANEL_ALT)
         g.rect(lx + 6, y - 2, lw - 12, 20, COL_GOLD)
@@ -2207,9 +2209,9 @@ local function draw_policy_view(self, g, ctx, cur)
   end
   g.text(rx + 12, ry + 150, "외교성향: " .. u8sub(fp_arch or "균형형", 6), COL_PLAYER)
 
-  -- P25: Faction Ideas section (unlocked / locked, effect summary, nil-safe)
-  g.line(rx + 8, ry + 170, rx + rw - 8, ry + 170, COL_BORDER)
-  g.text(rx + 12, ry + 176, "세력 아이디어", COL_GOLD)
+  -- P25/P28: Faction Ideas section (interactive selection with Tab focus, cost/unlocked status)
+  g.line(rx + 8, ry + 170, rx + rw - 8, ry + 170, (sec == "ideas") and COL_GOLD or COL_BORDER)
+  g.text(rx + 12, ry + 176, (sec == "ideas") and "▶ 세력 아이디어" or "세력 아이디어", (sec == "ideas") and COL_GOLD or COL_MUTED)
   local idea_list = {}
   local idea_mod = self.engine and self.engine.ideas
   if not idea_mod then
@@ -2231,15 +2233,25 @@ local function draw_policy_view(self, g, ctx, cur)
       { name = "역참 확충", effect = "수입+8%", unlocked = false },
     }
   end
+  local ni = #idea_list
+  local isel = (ni > 0) and (((math.floor(tonumber(ctx and ctx.idea_idx) or 1) - 1) % ni) + 1) or 1
+  local start_i = (isel > 3) and math.min(ni - 2, isel - 1) or 1
+  if start_i < 1 then start_i = 1 end
   local iy = ry + 194
-  for i = 1, math.min(#idea_list, 3) do
+  for i = start_i, math.min(ni, start_i + 2) do
     local id_it = idea_list[i]
     if type(id_it) == "table" then
       local is_open = (id_it.unlocked == true or id_it.active == true)
-      local tag = is_open and "개방" or "미개"
-      local tcol = is_open and COL_GREEN or COL_MUTED
-      g.text(rx + 12, iy, string.format("[%s] %s", tag, u8sub(id_it.name or id_it.id or "?", 6)), tcol)
-      g.text(rx + 148, iy, u8sub(id_it.effect or id_it.desc or "-", 10), is_open and COL_TEXT or COL_MUTED)
+      local is_cur_idea = (sec == "ideas" and i == isel)
+      if is_cur_idea then
+        g.fill(rx + 6, iy - 1, rw - 12, 17, COL_PANEL_ALT)
+        g.rect(rx + 6, iy - 1, rw - 12, 17, COL_GOLD)
+      end
+      local badge = is_open and "[개방]" or (id_it.cost and string.format("금%d", math.floor(id_it.cost)) or "[미개]")
+      local tcol = is_cur_idea and COL_GOLD or (is_open and COL_GREEN or COL_MUTED)
+      g.text(rx + 12, iy, u8sub(id_it.name or id_it.id or "?", 6), tcol)
+      g.text(rx + 108, iy, u8sub(id_it.effect or id_it.desc or "-", 8), is_open and COL_TEXT or COL_MUTED)
+      g.text(rx + rw - 54, iy, u8sub(badge, 6), is_open and COL_GREEN or COL_PLAYER)
       iy = iy + 18
     end
   end
@@ -2273,7 +2285,7 @@ local function draw_policy_view(self, g, ctx, cur)
     local mc = (ctx.msg_kind == "err") and COL_ENEMY or ((ctx.msg_kind == "ok") and COL_GREEN or COL_TEXT)
     g.text(14, 428, u8sub(ctx.msg, 44), mc)
   end
-  g.text(14, 452, "[↑/↓] 선택   [Enter] 정책/디시전   [C] 칭제   [Esc/P] 지도", COL_MUTED)
+  g.text(14, 452, "[Tab]영역 [↑↓]선택 [Enter]실행 [C]칭제 [Esc]지도", COL_MUTED)
 end
 
 -- P18: Chronicle / Event Log Viewer screen (640x480)
