@@ -165,6 +165,15 @@ M.SCENES = {
   ["nov_zhuge_shu_justice"]           = "seven_reforms",
   ["nov_liubei_jing_south_pacify"]    = "three_captures",
   ["nov_caocao_ye_autumn_banquet"]    = "wcc_chu_table",
+
+  -- S4 Cycle 3 additions
+  ["nov_p64_zhaoyun_bow_rain"]        = "empty_strategy",
+  ["nov_p101_jiakui_manchong_wall"]   = "jiangwan_defense",
+  ["nov_p108_menghuo_masu_nanman"]    = "naiman_cavalry",
+  ["nov_p97_xiahouba_jiangwei_pass"]  = "suplai_defection",
+  ["nov_p113_zhangyi_madai_north"]    = "wei_yan_sprint",
+  ["nov_p68_simashi_manchong_east"]   = "yanghugu_defense",
+  ["nov_p57_gongsun_zan_tower"]       = "zhaoren_death",
 }
 
 function M.lookup(event_id, pair_key)
