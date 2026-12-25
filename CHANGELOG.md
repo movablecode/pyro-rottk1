@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.95 — 2026-12-25 (P98: ALL 3 POOLS 1,000+, 20,005 STRINGS & 129/129 `>= 19` GRAND MILESTONES!)
+- **ALL 3 CORE NARRATIVE POOLS 1,000+ & 20,000+ TOTAL STRINGS (`1,180 / 1,000 / 1,188`, `total_texts = 20,005`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,152 → **1,180** unique pairs (+28, `source_dups=0`, `run_p15_encounters`: **2,399 passed**).
+  - `data/novel_events.lua`: 976 → **1,000** scenes (+24, **1,000 NOVEL SCENES GRAND MILESTONE!**, distinct **131**, `run_p3_novel`: **9,573 passed**).
+  - `data/dialogues.lua`: 1,160 → **1,188** dialogues (+28, distinct **135**, `run_p2_dialogue`: **10,689 passed**).
+  - P97 bottom-10 officers (`주창·제갈각·정욱·이각·유언·마속·고순·초선·장포·장임`) lifted — **every curated officer (129/129) now has `total >= 19` entries!**
+- **Final UI/Gameplay Tally (`tests/run_p98_final_tally.lua`, 102nd suite, 16 passed, 0 failed)**:
+  - All 8 major screens (`map`, `detail`, `policy`, `diplomacy`, `bio`, `relations`, `save_load`, `dialogue`) render cleanly on an active 6-turn campaign state (`543` text calls, `0` nil texts, `0` errors).
+  - Repository tally: `lua_files=54`, `test_suites=102`, `portraits=528/528`, `curated_traits=129`.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.94 — 2026-12-25 (P97: 101 Suites, Manifest/Docs Sync & 19.5k Strings, 129/129 `>= 18`)
 - **Narrative Expansion (`1,152 / 976 / 1,160`, `total_texts = 19,537`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,128 → **1,152** unique pairs (+24, `source_dups=0`, `run_p15_encounters`: **2,343 passed**).
