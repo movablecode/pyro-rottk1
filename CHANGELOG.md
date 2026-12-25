@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.154 — 2026-12-25 (P207: `1,748 / 1,454 / 1,756`)
+- **P207 Content Expansion (`total_texts = 29,214`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,738 → **1,748** unique pairs (+10, `run_p15_encounters`: **3,535 passed**).
+  - `data/novel_events.lua`: 1,446 → **1,454** scenes (+8, `run_p3_novel`: **14,114 passed**).
+  - `data/dialogues.lua`: 1,746 → **1,756** dialogues (+10, `run_p2_dialogue`: **16,389 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 42** (only 7 left at 42: 감택, 공손찬, 곽회, 동윤, 미축, 악진, 안량).
+- **Full Suite Verification (`126/126` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.153 — 2026-12-25 (P205: `1,738 / 1,446 / 1,746` + S74 Proposal)
 - **S74 Scene Art Expansion Proposal (`c6cf3e7`)**:
   - Added proposal doc for 30 new scene art illustrations filling gap categories.
