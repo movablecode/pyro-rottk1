@@ -1,5 +1,18 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.114 — 2026-12-25 (P127: `1,348 / 1,134 / 1,356` — `22,723` Strings)
+- **P127 Content Expansion (`total_texts = 22,723`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,338 → **1,348** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,735 passed**).
+  - `data/novel_events.lua`: 1,126 → **1,134** scenes (+8, `distinct=132`, `run_p3_novel`: **10,913 passed**).
+  - `data/dialogues.lua`: 1,346 → **1,356** dialogues (+10, `distinct=135`, `run_p2_dialogue`: **12,369 passed**).
+- **Full Suite Verification (`106/106` suites green, `run_strict`: 0 failures)**:
+  - `run_p91_roster_coverage`: **8 passed, 0 failed** (`curated=129, pairs=1348, nov=1134, dlg=1356`)
+  - `run_p56_narrative_quality`: **9 passed, 0 failed** (`total_texts=22723`)
+  - `run_s1_scene_art`: **364 passed, 0 failed** (`mapped=174`)
+  - `run_s7_gallery`: **35 passed, 0 failed**
+  - `run_s8_pair_scenes`: **14 passed, 0 failed** (`pair_scenes=46`)
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.113 — 2026-12-25 (S7 Scene Gallery 삽화 도감 + S8 46 Pair Scenes + P125 `1,338 / 1,126 / 1,346`)
 - **Scene Gallery (S7)**:
   - Lazy-loading `삽화 도감` modal with unlock persistence (`d084e51`, `run_s7_gallery`: **35 passed, 0 failed**).
