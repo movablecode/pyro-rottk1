@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.12 — 2026-12-25 (P10: Officer Lifecycle — Age, Lifespan, Retirement & Succession)
+- Added `engine/lifecycle.lua`:
+  - `HISTORICAL_LIFE` birth/death years covering all 32 core famous generals (`g001..g032`).
+  - `M.init(st)` initializes `age`, `alive=true`, `death_year` while preserving existing values.
+  - `M.tick_year(st)` increments age every January, handles deterministic 60+ retirement/death rolls and `death_year` checks with farewell narrative logs, preserves ≥1 officer per faction, and triggers `engine.intrigue.handle_succession` on ruler death/retirement.
+  - `M.alive_generals(st, faction_id)` and `M.bio_summary(g)` (Korean one-line age/status/dominant trait summary).
+  - Strictly read-only traits (zero mutations).
+- Wired `lifecycle.init` in `engine/state.lua`, `lifecycle.tick_year` in `engine/turn.lua` (January wrap), and exposed `M.lifecycle` in `engine/init.lua`.
+- Added `tests/run_p10_lifecycle.lua` (`1,674 passed, 0 failed`); all 14 test suites green (`7,373+` checks, 0 failed).
+
 ## v0.122.11 — 2026-12-25 (P9b: Expanded Dialogues, Novel Events, Emergent Lines & Queue Badge)
 - Expanded `data/emergent_lines.lua`: `BY_AXIS` 18 → **36** lines (6 per axis), `FAMOUS` 9 → **24** heroes.
 - Expanded `data/novel_events.lua`: 10 → **16** scenes (장판교의 일갈, 화용도의 의리, 계륵의 탄식, 공성계, 칠종칠금, 십면매복).

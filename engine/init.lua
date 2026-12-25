@@ -36,6 +36,7 @@ local ok_eco, economy = pcall(require, "engine.economy")
 local ok_gds, goods = pcall(require, "data.goods")
 local ok_emg, emergent = pcall(require, "engine.emergent")
 local ok_emgl, emergent_lines = pcall(require, "data.emergent_lines")
+local ok_lc, lifecycle = pcall(require, "engine.lifecycle")
 
 local M = {
   version = "0.1.0",
@@ -75,6 +76,7 @@ local M = {
   goods = (ok_gds and type(goods) == "table") and goods or nil,
   emergent = (ok_emg and type(emergent) == "table") and emergent or nil,
   emergent_lines = (ok_emgl and type(emergent_lines) == "table") and emergent_lines or nil,
+  lifecycle = (ok_lc and type(lifecycle) == "table") and lifecycle or nil,
 }
 
 function M.new(opts)

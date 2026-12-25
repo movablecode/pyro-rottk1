@@ -199,6 +199,9 @@ function M.new(opts)
   -- P7: Victoria regional economy init
   local okeco, eco = pcall(require, "engine.economy")
   if okeco and eco.init then eco.init(st) end
+  -- P10: Officer lifecycle (age, alive, death_year) init
+  local oklc, lc = pcall(require, "engine.lifecycle")
+  if oklc and lc.init then lc.init(st) end
 
   local pf = M.get_faction(st, player_faction)
   if sc and sc.name then

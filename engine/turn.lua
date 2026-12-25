@@ -151,6 +151,11 @@ function M.end_turn(st)
   if st.month > 12 then
     st.month = 1
     st.year = st.year + 1
+    -- P10: Annual officer age & retirement/succession tick every January
+    local oklc, lc = pcall(require, "engine.lifecycle")
+    if oklc and lc.tick_year then
+      lc.tick_year(st)
+    end
   end
   st.turn_count = st.turn_count + 1
 
