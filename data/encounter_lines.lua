@@ -1282,6 +1282,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("유표", "황충")] = {
+    title = "장사의 노장",
+    kind = "banquet",
+    lines = {
+      { speaker = "유표", text = "형주의 남쪽을 묵묵히 지켜 주는 노장군의 충의가 고맙소." },
+      { speaker = "황충", text = "주군께서 맡기신 땅이니 끝까지 지켜 내겠소." },
+    },
+  },
+  [pair_key("유표", "위연")] = {
+    title = "기개의 젊은 무장",
+    kind = "power_clash",
+    lines = {
+      { speaker = "유표", text = "눈빛이 사나우나 쓰기 나름이라면 든든한 칼날이 될 것이오." },
+      { speaker = "위연", text = "전장에만 내보내 주신다면 공으로 답하겠습니다!" },
+    },
+  },
+  [pair_key("맹획", "조운")] = {
+    title = "남방의 존경",
+    kind = "banquet",
+    lines = {
+      { speaker = "맹획", text = "백마를 타고 진영을 가르는 솜씨가 과연 하늘을 찌르는구려!" },
+      { speaker = "조운", text = "남방의 굳센 의리 또한 깊이 존중합니다." },
+    },
+  },
+  [pair_key("등애", "곽가")] = {
+    title = "보급과 결단의 문답",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "등애", text = "긴 원정은 곡식과 길에서 승부가 납니다." },
+      { speaker = "곽가", text = "그 길이 열렸을 때 지체 없이 치는 것이 승리의 비결이지요." },
+    },
+  },
+  [pair_key("종회", "곽가")] = {
+    title = "젊은 재사의 대화",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "종회", text = "큰 판을 단숨에 뒤집는 안목을 배우고 싶습니다." },
+      { speaker = "곽가", text = "욕심을 잠시 내려놓을 때 비로소 수가 선명히 보이지요." },
+    },
+  },
+  [pair_key("원소", "관우")] = {
+    title = "백마의 위엄",
+    kind = "banquet",
+    lines = {
+      { speaker = "원소", text = "운장 공의 명성이 과연 하늘을 찌르는구려." },
+      { speaker = "관우", text = "하북의 대군이 흔들리지 않기를 바라오." },
+    },
+  },
+  [pair_key("원소", "장비")] = {
+    title = "연인의 호통",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "명문의 예를 알지 못하는 거친 목소리로구나." },
+      { speaker = "장비", text = "예법이 밥 먹여 주나! 칼과 창으로 말하자구!" },
+    },
+  },
+  [pair_key("원술", "여포")] = {
+    title = "변덕과 힘의 교차",
+    kind = "power_clash",
+    lines = {
+      { speaker = "원술", text = "내 군량으로 배불리 먹고도 등을 돌리겠다는 말이냐!" },
+      { speaker = "여포", text = "약속을 먼저 어긴 건 그쪽이다!" },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

@@ -1924,4 +1924,100 @@ return {
       { label = "성곽 방비와 군량을 다진다", effect = { defense = 7, food = 600 } },
     },
   },
+  {
+    id = "nov_liubei_bowang_retreat",
+    title = "신야성의 결의",
+    min_year = 204, max_year = 208,
+    required_generals = { "유비", "서서" },
+    speaker = "서서",
+    listener = "유비",
+    lines = {
+      { speaker = "서서", text = "작은 고을 신야이지만 민심이 하나로 뭉치면 대군도 막아 낼 수 있습니다." },
+      { speaker = "유비", text = "선생의 지혜 덕분에 백성들이 처음으로 안심하고 잠을 잡니다." },
+    },
+    choices = {
+      { label = "민생과 방비를 함께 다진다", effect = { order = 7, defense = 5 } },
+      { label = "정예 군세를 키워 대비한다", effect = { troops = 750, food = 500 } },
+    },
+  },
+  {
+    id = "nov_caocao_ye_capital",
+    title = "업성의 새 도읍",
+    min_year = 204, max_year = 208,
+    required_generals = { "조조", "곽가" },
+    speaker = "조조",
+    listener = "곽가",
+    lines = {
+      { speaker = "조조", text = "기주를 평정했으니 업성을 북방의 중심으로 세워 천하를 도모하겠네." },
+      { speaker = "곽가", text = "농정과 법도를 함께 다지면 북방은 흔들리지 않는 반석이 될 것입니다." },
+    },
+    choices = {
+      { label = "국고와 교역을 크게 일으킨다", effect = { gold = 750, order = 5 } },
+      { label = "병력과 둔전을 확충한다", effect = { troops = 700, food = 700 } },
+    },
+  },
+  {
+    id = "nov_sunquan_danyang_recruit",
+    title = "단양 정예의 결집",
+    min_year = 200, max_year = 206,
+    required_generals = { "손권", "정보" },
+    speaker = "정보",
+    listener = "손권",
+    lines = {
+      { speaker = "정보", text = "산악 지형에서 단련된 단양의 용사들이 강동 수군의 든든한 뼈대입니다." },
+      { speaker = "손권", text = "노장군의 안목 덕분에 젊은 군주가 큰 힘을 얻었소." },
+    },
+    choices = {
+      { label = "정예 병력을 대거 징집한다", effect = { troops = 850, loyalty = 5 } },
+      { label = "수군 요새와 군량을 다진다", effect = { defense = 7, food = 600 } },
+    },
+  },
+  {
+    id = "nov_zhuge_longzhong_map",
+    title = "융중의 지도",
+    min_year = 206, max_year = 209,
+    required_generals = { "제갈량", "유비" },
+    speaker = "제갈량",
+    listener = "유비",
+    lines = {
+      { speaker = "제갈량", text = "형주와 익주의 산하를 잇는 순간 비로소 천하를 겨눌 판이 완성됩니다." },
+      { speaker = "유비", text = "선생과 함께라면 그 먼 길도 한 걸음씩 밟아 갈 수 있소." },
+    },
+    choices = {
+      { label = "외교와 내정의 큰 그림을 세운다", effect = { relation = 18, order = 6 } },
+      { label = "군량과 병력을 비축한다", effect = { food = 750, troops = 650 } },
+    },
+  },
+  {
+    id = "nov_sima_chang_an_watch",
+    title = "장안의 고요한 밤",
+    min_year = 229, max_year = 234,
+    required_generals = { "사마의", "장합" },
+    speaker = "사마의",
+    listener = "장합",
+    lines = {
+      { speaker = "사마의", text = "촉군이 산길을 넘어오면 우리는 성을 굳히고 보급선이 마르길 기다린다." },
+      { speaker = "장합", text = "조급한 마음을 눌러 두는 것이 가장 무서운 무기입니다." },
+    },
+    choices = {
+      { label = "장기 방어선을 완벽히 다진다", effect = { defense = 9, food = 600 } },
+      { label = "기동 반격대를 정비한다", effect = { troops = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_luxun_wu_prosperity",
+    title = "강동의 풍요로운 가을",
+    min_year = 225, max_year = 236,
+    required_generals = { "육손", "손권" },
+    speaker = "육손",
+    listener = "손권",
+    lines = {
+      { speaker = "육손", text = "전쟁이 멎은 계절에 백성과 상인을 보살펴야 다음 시련을 이겨 냅니다." },
+      { speaker = "손권", text = "강동의 황금빛 들판이 곧 우리 제국의 힘이로구려." },
+    },
+    choices = {
+      { label = "교역과 국고를 더욱 키운다", effect = { gold = 750, order = 5 } },
+      { label = "곡식과 방비를 함께 쌓는다", effect = { food = 750, defense = 5 } },
+    },
+  },
 }

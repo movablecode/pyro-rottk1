@@ -19,9 +19,13 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - **Character Dialogues & Hooks**: Contextual reaction hooks wired into live battle, diplomacy, and domestic assignments.
 - **Officer Lifecycle**: Historical birth/death ages, annual aging, retirement/farewell narratives, and automatic ruler succession.
 - **CK Intrigue**: Officer relation network (`sworn`/`friend`/`rival`/`grudge`), plot/rebellion evaluation with cooldown, and narrative logging (`source="intrigue"`).
+- **Imperial & Legitimacy System**: Claim Emperor (`C` in policy view), legitimacy (`0..100`), authority checks, diplomatic backlash, alliance crises, rebel risk & diplomacy modifiers, and historical events (`engine/imperial.lua`).
+- **Trait-Driven Foreign Policy**: Faction leader 6-axis traits shape aggression, betrayal risk, honor, opportunism, and alliance acceptance/breakups (`engine/foreign_policy.lua`).
+- **EU4 Faction Ideas**: 6 unlockable faction ideas (`농정혁신`, `병법수련`, `상업진흥`, `축성강화`, `외교술`, `민심안정`) wired into battle, economy, and diplomacy (`engine/ideas.lua`).
 - **EU4 Policies & Decisions**: National policies, one-shot decisions, and stability (`engine/policies.lua`, `engine/policy.lua`).
+- **Manual Tactical Combat**: Turn-based 12×8 grid battles (`Enter` from attack select, `1..5` direct unit select, `Tab` cycle, arrows/`hjkl` move, `Enter` attack, `Space` end turn with AI defender, `Esc`/`f` retreat, `a` legacy auto-resolve) with post-battle dialogue hooks.
 - **Victoria Regional Economy**: City infrastructure (`road`, `irrigation`, `market`, `academy`), pop strata, tax rates, regional goods, and seasonal market prices (`engine/economy.lua`, `data/goods.lua`).
-- **Unified Event Queue**: Bounded FIFO `st.event_queue` (`MAX_QUEUE = 12`, `MAX_PER_TURN = 4`) preventing dropped events across turns, with full save/load persistence and legacy save compatibility.
+- **Chronicle & Unified Event Queue**: Bounded FIFO `st.event_queue` (`MAX_QUEUE = 12`, `MAX_PER_TURN = 4`), live campaign stats (`전투 N · 점령 M (아군 K)`), and full save/load persistence with legacy save compatibility (`engine/save.lua`).
 
 ## Controls
 | Screen | Key / Input | Action |
@@ -45,29 +49,30 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 | Map | `L` / `l` | Chronicle / Event Log Viewer (`log`) |
 | Map | `Space` / `n` | End turn |
 | Map | `Enter` / `i` | City detail & officer portraits |
-| Map | `?` / `g` | Help modal |
+| Map | `?` / `g` / `H` / `h` | Help modal |
 | Map | `Esc` / `q` | Close window |
 | Relations / Bio | `←`/`→`/`↑`/`↓`/`Tab` · `R`/`B` · `Esc` | Select officer · Switch view · Back to map |
-| Policy | `↑`/`↓` · `Enter` · `Esc`/`P` | Select policy/decision · Enact · Back to map |
-| Log Viewer | `Tab`/`←`/`→` · `↑`/`↓` · `Esc`/`L` | Filter (`전체`/`조우`/`기질`/`기록`) · Scroll · Back |
-| Attack Select | `←`/`→`/`Tab` · `Enter` · `Esc` | Cycle target · Attack · Cancel |
-| Battle | `Tab` · Arrows · `Enter` · `Space` · `Esc`/`f` | Unit · Move · Attack · Turn · Retreat |
+| Policy | `Tab` · `↑`/`↓` · `Enter` · `C` · `Esc`/`P` | Switch `정책`/`아이디어` · Select · Enact/Unlock · Claim Emperor · Back |
+| Log Viewer | `Tab`/`←`/`→` · `↑`/`↓` · `Esc`/`L` | Filter (`전체`/`조우`/`기질`/`기록`, shows `전투`/`점령`/`아군`) · Scroll · Back |
+| Attack Select | `←`/`→`/`Tab` · `Enter` · `a`/`A` · `Esc` | Cycle target · Tactical Battle · Auto-resolve · Cancel |
+| Battle | `1..5`/`Tab` · Arrows/`hjkl` · `Enter` · `Space` · `Esc`/`f` | Select unit · Move · Attack · Turn (AI def) · Retreat |
 
 ## Structure
 - `pyro-plugin.moon` — plugin manifest (`rottk-1`, command `rottk1:play`, `standalone: true`)
 - `init.lua` — thin `pyro.game` plugin glue (`640×480`, `30 fps`, lazy init)
 - `src/render.lua` — 2D pixel renderer (tilemap, sprites, blend/alpha, portraits w/ missing warning, bitmap font, `relations`/`bio`/`policy`/`log` screens)
 - `src/input.lua` — state machine & keyboard/mouse/frame input handler
-- `engine/` — pure-Lua simulation modules (`state`, `commands`, `battle`, `tactics`, `ai`, `diplomacy`, `events`, `save`, `personality`, `dialogue`, `dialogue_hooks`, `novel_events`, `assign`, `assignments`, `intrigue`, `policies`, `policy`, `economy`, `emergent`, `lifecycle`, `encounters`, `event_queue`)
+- `engine/` — pure-Lua simulation modules (`state`, `commands`, `battle`, `tactics`, `ai_tactics`, `ai`, `ai_policy`, `diplomacy`, `foreign_policy`, `imperial`, `ideas`, `events`, `save`, `personality`, `dialogue`, `dialogue_hooks`, `novel_events`, `assign`, `assignments`, `intrigue`, `policies`, `policy`, `economy`, `emergent`, `lifecycle`, `encounters`, `event_queue`)
 - `data/` — factions, 36 cities, 528 generals, 6 scenarios, 129 curated traits & voices, goods, policies, dialogues, novel/encounter/emergent/domestic pools
 - `assets/tiles/world_tiles.png` — world map pixel tileset
 - `assets/portraits/` — 528 64×64 PNG portraits
-- `tests/` — headless unit, UI, strict mock, invariants, and soak test suites
+- `tests/` — **41** headless unit, UI, strict mock, invariants, and soak test suites
 
 ## Test
 ```bash
 luajit tests/run_g6.lua
 luajit tests/run_strict.lua
 luajit tests/run_p20_invariants.lua
-luajit tests/run_p19_deep_soak.lua
+luajit tests/run_p33_full_regression.lua
+luajit tests/run_p35_soak_all.lua
 ```

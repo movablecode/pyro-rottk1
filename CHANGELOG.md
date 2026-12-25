@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.37 — 2026-12-25 (P35: All-6-Scenario 30-Turn Grand Soak, README Refresh & Narrative 164/126/184)
+- Added `tests/run_p35_soak_all.lua` (`48 passed, 0 failed`): 30-turn live campaign soak across ALL 6 scenarios (`s184` 93/37, `s190` 95/42, `s200` 41/16, `s208` 62/20, `s220` 55/25, `s234` 55/19), zero errors/NaN/inf, bounded queues/logs, and 100% read-only traits.
+- Refreshed `README.md` with current features, controls, module list, and **41** test suites.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 156 → **164** iconic pairs.
+  - `data/novel_events.lua`: 120 → **126** scenes.
+  - `data/dialogues.lua`: 176 → **184** dialogues.
+- All **41 test suites green** (**12,088+ checks**, 0 failed). Strictly read-only traits.
+
 ## v0.122.36 — 2026-12-25 (P34: Chronicle Campaign Stats HUD & Narrative 156/120/176)
 - Added compact live campaign stats (`전투 N · 점령 M (아군 K)`) to `draw_log_view` in `src/render.lua` (nil-safe defaults to `0`, `u8sub` UTF-8 safe, zero overlap).
 - Expanded narrative content (zero orphans, zero trait mutations):
