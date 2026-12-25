@@ -232,6 +232,86 @@ M.PAIRS = {
       { speaker = "마초", text = "과연 천하의 호걸이구나. 피가 끓어오른다!" },
     },
   },
+  [pair_key("제갈량", "강유")] = {
+    title = "병법의 전수",
+    kind = "banquet",
+    lines = {
+      { speaker = "제갈량", text = "백약, 급한 공세보다 먼저 군량과 백성의 숨을 살펴라." },
+      { speaker = "강유", text = "승상의 가르침을 가슴 깊이 새겨 따르겠습니다." },
+    },
+  },
+  [pair_key("손권", "감녕")] = {
+    title = "강동의 칼날",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "조조에게 장료가 있다면 나에겐 흥패가 있소!" },
+      { speaker = "감녕", text = "언제든 명만 내리시면 적진을 갈라 놓겠소!" },
+    },
+  },
+  [pair_key("조조", "허저")] = {
+    title = "호후의 맹세",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "조조", text = "호후, 오늘도 내 곁을 지켜 주어 고맙네." },
+      { speaker = "허저", text = "주공이 계신 곳이 곧 신이 지킬 자리입니다!" },
+    },
+  },
+  [pair_key("조조", "하후돈")] = {
+    title = "형제의 신의",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "조조", text = "원양, 자네가 있어 북방 전선이 언제나 든든하군." },
+      { speaker = "하후돈", text = "맹덕의 대업이 끝나는 날까지 함께하겠네." },
+    },
+  },
+  [pair_key("제갈량", "마속")] = {
+    title = "산 위와 물길",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "지형을 잘 살피라 했거늘, 병법은 책 속에만 있지 않소." },
+      { speaker = "마속", text = "소생의 판단으로 반드시 승리해 보이겠습니다." },
+    },
+  },
+  [pair_key("유비", "제갈량")] = {
+    title = "수어지교",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "유비", text = "공명이 곁에 있어 물고기가 물을 만난 듯하오." },
+      { speaker = "제갈량", text = "주공의 인덕이 있기에 신의 계책도 빛납니다." },
+    },
+  },
+  [pair_key("사마의", "사마소")] = {
+    title = "조용한 계승",
+    kind = "banquet",
+    lines = {
+      { speaker = "사마의", text = "서두르지 말고 때가 무르익을 때까지 숨을 죽여라." },
+      { speaker = "사마소", text = "아버님의 뜻을 이어 흐름을 지켜보겠습니다." },
+    },
+  },
+  [pair_key("관우", "관평")] = {
+    title = "부자의 의리",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "관우", text = "평아, 무예보다 먼저 마음을 곧게 다듬어야 한다." },
+      { speaker = "관평", text = "아버님의 가르침을 평생 잊지 않겠습니다." },
+    },
+  },
+  [pair_key("조조", "전위")] = {
+    title = "악래의 충혼",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "전위", text = "주공께서 편안히 쉬실 수 있다면 이 성문 앞은 제가 지키겠습니다!" },
+      { speaker = "조조", text = "고마우이, 전위. 자네가 있어 밤잠을 편히 자네." },
+    },
+  },
+  [pair_key("황충", "엄안")] = {
+    title = "백발의 쌍벽",
+    kind = "spar",
+    lines = {
+      { speaker = "황충", text = "우리 늙은이들이 앞장서면 젊은이들도 분발할 것이오!" },
+      { speaker = "엄안", text = "하하, 백발의 기백이 아직 살아 있음을 보여 줍시다!" },
+    },
+  },
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

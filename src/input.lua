@@ -242,6 +242,8 @@ function M.new_ctx(opts)
     rel_idx = 1,
     bio_idx = 1,
     policy_idx = 1,
+    log_scroll = 0,
+    log_tab = 1,
     msg = "NEW GAME / LOAD GAME 을 선택하세요.",
     msg_kind = "info",
     portrait_warn = nil,
@@ -585,10 +587,15 @@ local function handle_map_key(ctx, key)
     ctx.sel = ctx.sel - 1
     clamp_sel(ctx)
     ctx.dirty = true
-  elseif key == "ArrowRight" or key == "l" or key == "Tab" then
+  elseif key == "ArrowRight" or key == "Tab" then
     ctx.sel = ctx.sel + 1
     clamp_sel(ctx)
     ctx.dirty = true
+  elseif key == "l" or key == "L" then
+    ctx.mode = "log"
+    ctx.log_scroll = 0
+    ctx.log_tab = 1
+    set_msg(ctx, "연대기 · 기록 (Tab 분류, ↑/↓ 스크롤, ESC 지도)", "info")
   elseif key == "1" or key == "d" then
     M.exec_action(ctx, "develop")
   elseif key == "2" or key == "c" then
@@ -878,6 +885,29 @@ local function handle_policy_key(ctx, key)
   end
 end
 
+local function handle_log_key(ctx, key)
+  if key == "Escape" or key == "l" or key == "L" then
+    ctx.mode = "map"
+    ctx.dirty = true
+  elseif key == "Tab" or key == "ArrowRight" then
+    ctx.log_tab = ((tonumber(ctx.log_tab) or 1) % 4) + 1
+    ctx.log_scroll = 0
+    ctx.dirty = true
+  elseif key == "ArrowLeft" then
+    ctx.log_tab = (((tonumber(ctx.log_tab) or 1) - 2) % 4) + 1
+    ctx.log_scroll = 0
+    ctx.dirty = true
+  elseif key == "ArrowUp" or key == "k" then
+    ctx.log_scroll = math.max(0, (tonumber(ctx.log_scroll) or 0) - 1)
+    ctx.dirty = true
+  elseif key == "ArrowDown" or key == "j" then
+    ctx.log_scroll = math.max(0, (tonumber(ctx.log_scroll) or 0) + 1)
+    ctx.dirty = true
+  elseif key == "q" then
+    M.exec_action(ctx, "quit")
+  end
+end
+
 local function handle_gameover_key(ctx, key)
   if key == "r" or key == "Enter" then
     ctx.mode = "start"
@@ -916,6 +946,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_bio_key(ctx, k)
   elseif ctx.mode == "policy" then
     handle_policy_key(ctx, k)
+  elseif ctx.mode == "log" then
+    handle_log_key(ctx, k)
   elseif ctx.mode == "battle" then
     handle_battle_key(ctx, k)
   elseif ctx.mode == "help" then

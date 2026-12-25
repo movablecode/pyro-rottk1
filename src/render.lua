@@ -2084,6 +2084,100 @@ local function draw_policy_view(self, g, ctx, cur)
   g.text(14, 452, "[↑/↓] 선택   [Enter] 정책 채택/디시전 발동   [Esc/P] 지도", COL_MUTED)
 end
 
+-- P18: Chronicle / Event Log Viewer screen (640x480)
+local function draw_log_view(self, g, ctx, _cur)
+  g.clear(COL_BG)
+  draw_hud(g, self.engine, ctx)
+
+  local st = ctx and ctx.st
+  local tab = math.floor(tonumber(ctx and ctx.log_tab) or 1)
+  if tab < 1 or tab > 4 then tab = 1 end
+  local scroll = math.max(0, math.floor(tonumber(ctx and ctx.log_scroll) or 0))
+
+  -- Top header & filter tabs
+  local hx, hy, hw, hh = 12, 36, 616, 30
+  g.fill(hx, hy, hw, hh, COL_PANEL)
+  g.rect(hx, hy, hw, hh, COL_GOLD)
+  g.text(hx + 10, hy + 7, "연대기 / 기록", COL_GOLD)
+
+  local tab_labels = { "전체", "조우", "기질", "기록" }
+  local tx = hx + 150
+  for i, lbl in ipairs(tab_labels) do
+    local is_act = (i == tab)
+    local tw = 56
+    g.fill(tx, hy + 4, tw, 22, is_act and COL_PANEL_ALT or COL_BTN_BG)
+    g.rect(tx, hy + 4, tw, 22, is_act and COL_GOLD or COL_BORDER)
+    g.text(tx + 12, hy + 7, lbl, is_act and COL_GOLD or COL_MUTED)
+    tx = tx + tw + 6
+  end
+  g.text(hx + 454, hy + 7, "[L/Esc] 지도", COL_MUTED)
+
+  -- Collect reverse-chronological entries for selected tab
+  local entries = {}
+  if st then
+    if (tab == 1 or tab == 2) and type(st.encounter_log) == "table" then
+      for i = #st.encounter_log, 1, -1 do
+        local ev = st.encounter_log[i]
+        if type(ev) == "table" then
+          local txt = string.format("[%d.%02d] %s (%s×%s)",
+            ev.year or 0, ev.month or 0, tostring(ev.title or "조우"),
+            tostring(ev.actor_name or "?"), tostring(ev.peer_name or "?"))
+          entries[#entries + 1] = { tag = "[조우]", color = "#ffd400", text = txt }
+        end
+      end
+    end
+    if (tab == 1 or tab == 3) and type(st.emergent_log) == "table" then
+      for i = #st.emergent_log, 1, -1 do
+        local ev = st.emergent_log[i]
+        if type(ev) == "table" and ev.line then
+          local txt = string.format("[%d.%02d] %s: %s",
+            ev.year or 0, ev.month or 0, tostring(ev.general_name or "?"), tostring(ev.line))
+          entries[#entries + 1] = { tag = "[기질]", color = "#56d364", text = txt }
+        end
+      end
+    end
+    if (tab == 1 or tab == 4) and type(st.logs) == "table" then
+      for i = #st.logs, 1, -1 do
+        local ln = st.logs[i]
+        if type(ln) == "string" and ln ~= "" then
+          entries[#entries + 1] = { tag = "[기록]", color = COL_TEXT, text = ln }
+        end
+      end
+    end
+  end
+
+  -- Main log panel
+  local lx, ly, lw, lh = 12, 72, 616, 344
+  g.fill(lx, ly, lw, lh, COL_PANEL)
+  g.rect(lx, ly, lw, lh, COL_BORDER)
+
+  local total = #entries
+  local per_page = 15
+  local max_scroll = math.max(0, total - per_page)
+  if scroll > max_scroll then scroll = max_scroll end
+
+  if total == 0 then
+    g.text(lx + 18, ly + 24, "기록된 항목이 없습니다.", COL_MUTED)
+  else
+    local y = ly + 10
+    for i = scroll + 1, math.min(total, scroll + per_page) do
+      local e = entries[i]
+      if i % 2 == 1 then
+        g.fill(lx + 6, y - 1, lw - 12, 20, COL_PANEL_ALT)
+      end
+      g.text(lx + 12, y, e.tag, e.color)
+      g.text(lx + 68, y, u8sub(e.text, 44), COL_TEXT)
+      y = y + 22
+    end
+  end
+
+  -- Footer
+  g.fill(0, 422, M.W, 58, COL_PANEL)
+  g.line(0, 422, M.W - 1, 422, COL_BORDER)
+  g.text(14, 430, string.format("항목 %d건   위치 %d/%d", total, total > 0 and (scroll + 1) or 0, total), COL_MUTED)
+  g.text(14, 452, "[Tab/←/→] 분류   [↑/↓] 스크롤   [Esc/L] 지도", COL_MUTED)
+end
+
 function M:render(ctx)
   local g = self.game
   if not g then return end
@@ -2145,6 +2239,16 @@ function M:render(ctx)
   if mode == "policy" then
     local cur = selected_city(self.engine, ctx)
     draw_policy_view(self, g, ctx, cur)
+    g.clip()
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.present()
+    return
+  end
+
+  if mode == "log" then
+    local cur = selected_city(self.engine, ctx)
+    draw_log_view(self, g, ctx, cur)
     g.clip()
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(1.0) end

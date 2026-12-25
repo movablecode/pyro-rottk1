@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.20 — 2026-12-25 (P18: Chronicle / Event Log Viewer & 129/129 Hero Voice Completion)
+- Added interactive **Chronicle / Event Log Viewer** (`L` key) in `src/input.lua` and `src/render.lua` (`draw_log_view`: `[전체] [조우] [기질] [기록]` filter tabs, reverse-chronological order, `u8sub` UTF-8 safe, scroll/pagination).
+- Completed **129/129** curated Romance character voice coverage (zero orphans vs `data/generals.lua`, strictly read-only traits):
+  - `data/dialogue_hooks.lua` `FAMOUS`: 90 → **129** heroes (3 unique lines each).
+  - `data/emergent_lines.lua` `FAMOUS`: 90 → **129** heroes.
+  - `data/domestic_lines.lua` `FAMOUS`: 60 → **80** heroes.
+  - `data/encounter_lines.lua` `PAIRS`: 28 → **36** iconic pairs.
+- Added `tests/run_p18_log_ui.lua` (`16 passed, 0 failed`); all **24 test suites green** (`9,483+` checks, 0 failed).
+
 ## v0.122.19 — 2026-12-25 (P17: Full Save/Load Persistence Audit, Queue Hardening & Deep Roster Voices)
 - Hardened `engine/save.lua` with backward-compatible load defaults (`event_queue`, `encounter_log`, `emergent_log`, `seen_dialogues`, `seen_novel_events`, `officer_relations`, `active_plots`, `logs`) and safe subsystem re-initialization preserving all existing values and strict trait immutability.
 - Hardened `engine/event_queue.lua` `ensure_queue` to recover gracefully from non-table queues and NaN/non-numeric turn counts.
