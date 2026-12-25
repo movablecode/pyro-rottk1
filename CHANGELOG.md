@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.142 — 2026-12-25 (P183: `1,628 / 1,358 / 1,636`)
+- **P183 Content Expansion (`total_texts = 27,270`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,618 → **1,628** unique pairs (+10, `run_p15_encounters`: **3,295 passed**).
+  - `data/novel_events.lua`: 1,350 → **1,358** scenes (+8, `run_p3_novel`: **13,154 passed**).
+  - `data/dialogues.lua`: 1,626 → **1,636** dialogues (+10, `run_p2_dialogue`: **15,189 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 38**.
+- **Full Suite Verification (`123/123` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.141 — 2026-12-25 (S52 Scene Art Toggle + P181: `1,618 / 1,350 / 1,626` — `27k+` Texts & All `129/129 ≥ 38`)
 - **Persisted Scene Art Toggle (S52)**:
   - Added persisted `'삽화 표시'` toggle (default ON) preserving unlock tracking (`a5d75d0`).
