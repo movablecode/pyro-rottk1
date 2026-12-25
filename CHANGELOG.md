@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.45 — 2026-12-25 (P43: Save/Load Continuity Determinism, README & Narrative 232/174/248)
+- Added `tests/run_p43_save_stress.lua` (`21 passed, 0 failed`): **EXACT MATCH** comparing 30 uninterrupted turns vs `15t → save → load → 15t` across `s184`, `s190`, `s208` (`seed=20261225`, zero RNG/state drift, 100% read-only traits).
+- Updated `README.md` with current counts and **49** test suites.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 224 → **232** iconic pairs (`run_p15_encounters`: **503 passed**).
+  - `data/novel_events.lua`: 168 → **174** scenes (`run_p3_novel`: **1,587 passed**).
+  - `data/dialogues.lua`: 240 → **248** dialogues (`run_p2_dialogue`: **1,993 passed**).
+- All **49 test suites green** (`13,368+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.44 — 2026-12-25 (P42: Full Tactical Combat E2E & Narrative 224/168/240)
 - Added `tests/run_p42_tactics_e2e.lua` (`20 passed, 0 failed`): full `s190` tactical combat E2E covering manual flow (`6 → Enter → render → 1..5 → Tab → move → attack → Space AI → Escape`), auto-resolve (`6 → A`), `emergent_log` post-battle hook, `stats.battles`, and 100% read-only traits.
 - Expanded narrative content (zero orphans, zero trait mutations):

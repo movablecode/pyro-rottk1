@@ -2692,4 +2692,100 @@ return {
       { label = "교역과 국고를 키운다", effect = { gold = 750, food = 500 } },
     },
   },
+  {
+    id = "nov_liubei_jincheng_peace",
+    title = "서변의 화합",
+    min_year = 217, max_year = 222,
+    required_generals = { "유비", "마초" },
+    speaker = "마초",
+    listener = "유비",
+    lines = {
+      { speaker = "마초", text = "서량의 기병들도 이제는 촉의 깃발 아래 백성을 지키고 있습니다." },
+      { speaker = "유비", text = "멀리서 온 호걸들이 한마음으로 모였으니 든든하구려." },
+    },
+    choices = {
+      { label = "기병 정예와 사기를 높인다", effect = { troops = 850, loyalty = 6 } },
+      { label = "민생과 질서를 함께 다진다", effect = { order = 7, food = 600 } },
+    },
+  },
+  {
+    id = "nov_caocao_hefei_wall",
+    title = "합비의 높은 성벽",
+    min_year = 216, max_year = 220,
+    required_generals = { "조조", "장료" },
+    speaker = "장료",
+    listener = "조조",
+    lines = {
+      { speaker = "장료", text = "동남 전선의 성벽과 수로를 모두 정비해 강동의 침공에 대비했습니다." },
+      { speaker = "조조", text = "문원이 지키는 합비는 내 중원의 가장 든든한 방패요." },
+    },
+    choices = {
+      { label = "성곽 수비를 극대화한다", effect = { defense = 9, order = 5 } },
+      { label = "기동 병력과 군량을 보강한다", effect = { troops = 750, food = 600 } },
+    },
+  },
+  {
+    id = "nov_sunquan_wu_trade",
+    title = "강동의 항구 번영",
+    min_year = 224, max_year = 234,
+    required_generals = { "손권", "육손" },
+    speaker = "손권",
+    listener = "육손",
+    lines = {
+      { speaker = "손권", text = "장강 하구의 포구마다 배들이 가득 차니 국고가 날로 풍요롭소." },
+      { speaker = "육손", text = "교역의 이익을 수군과 민생에 고르게 나누면 나라가 굳건해집니다." },
+    },
+    choices = {
+      { label = "교역과 국고를 크게 키운다", effect = { gold = 800, order = 6 } },
+      { label = "수군과 방비를 함께 확충한다", effect = { troops = 700, defense = 6 } },
+    },
+  },
+  {
+    id = "nov_zhuge_shu_justice",
+    title = "촉한의 엄정한 법도",
+    min_year = 226, max_year = 233,
+    required_generals = { "제갈량", "조운" },
+    speaker = "제갈량",
+    listener = "조운",
+    lines = {
+      { speaker = "제갈량", text = "상벌이 공정해야 백성과 장수가 모두 나라를 믿고 따릅니다." },
+      { speaker = "조운", text = "승상의 청렴한 본보기 덕분에 성도 전체가 맑아졌습니다." },
+    },
+    choices = {
+      { label = "질서와 충성심을 크게 높인다", effect = { order = 8, loyalty = 6 } },
+      { label = "군량과 국고를 비축한다", effect = { food = 750, gold = 500 } },
+    },
+  },
+  {
+    id = "nov_sima_guanzhong_watch",
+    title = "관중의 가을 경계",
+    min_year = 231, max_year = 235,
+    required_generals = { "사마의", "장합" },
+    speaker = "장합",
+    listener = "사마의",
+    lines = {
+      { speaker = "장합", text = "서쪽 산길의 봉화대가 하루도 쉬지 않고 하늘을 살피고 있습니다." },
+      { speaker = "사마의", text = "흔들리지 않는 경계가 바로 가장 강력한 승리요." },
+    },
+    choices = {
+      { label = "방어 진영과 보급을 굳힌다", effect = { defense = 9, food = 600 } },
+      { label = "정예 기병대를 정비한다", effect = { troops = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_guanyu_jiangling_autumn",
+    title = "형주의 맑은 달",
+    min_year = 215, max_year = 219,
+    required_generals = { "관우", "조운" },
+    speaker = "관우",
+    listener = "조운",
+    lines = {
+      { speaker = "관우", text = "강물 위에 비친 달빛처럼 우리의 의리도 한결같구려." },
+      { speaker = "조운", text = "서로의 등을 믿고 맡길 수 있는 동지가 있어 든든합니다." },
+    },
+    choices = {
+      { label = "사기와 충성을 크게 높인다", effect = { loyalty = 7, troops = 750 } },
+      { label = "방어선과 민생을 다진다", effect = { defense = 7, order = 6 } },
+    },
+  },
 }

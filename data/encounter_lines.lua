@@ -1834,6 +1834,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("황충", "조인")] = {
+    title = "노장과 철벽",
+    kind = "power_clash",
+    lines = {
+      { speaker = "황충", text = "화살 한 발로 그대의 방패를 시험해 보겠소." },
+      { speaker = "조인", text = "번성의 성벽은 쉽게 열리지 않습니다." },
+    },
+  },
+  [pair_key("황충", "장합")] = {
+    title = "백발의 눈빛",
+    kind = "spar",
+    lines = {
+      { speaker = "황충", text = "움직임이 빨라도 활시위의 눈은 속일 수 없소." },
+      { speaker = "장합", text = "노장군의 연륜이 실로 놀랍군요." },
+    },
+  },
+  [pair_key("황충", "전위")] = {
+    title = "호위와 궁장",
+    kind = "spar",
+    lines = {
+      { speaker = "황충", text = "멀리서 쏘나 가까이서 맞서나 물러설 생각은 없소." },
+      { speaker = "전위", text = "든든한 노장님과 겨루니 흥이 나는구려!" },
+    },
+  },
+  [pair_key("황충", "허저")] = {
+    title = "산과 시위",
+    kind = "spar",
+    lines = {
+      { speaker = "황충", text = "그대의 큰 어깨도 내 과녁 안에 들어와 있소." },
+      { speaker = "허저", text = "크하하, 노장님 활솜씨라면 인정하겠소!" },
+    },
+  },
+  [pair_key("황충", "곽가")] = {
+    title = "연륜과 통찰",
+    kind = "banquet",
+    lines = {
+      { speaker = "황충", text = "백발이 되어도 승부의 흐름은 눈에 보이오." },
+      { speaker = "곽가", text = "노장군의 담대한 기백을 높이 삽니다." },
+    },
+  },
+  [pair_key("황충", "순욱")] = {
+    title = "노장의 품격",
+    kind = "banquet",
+    lines = {
+      { speaker = "황충", text = "나이가 들어도 지킬 의리와 도리는 변하지 않소." },
+      { speaker = "순욱", text = "그런 충심이 곧 나라의 든든한 뿌리입니다." },
+    },
+  },
+  [pair_key("황충", "가후")] = {
+    title = "노회한 눈빛",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "황충", text = "소리 없이 움직이는 계책에도 대비가 되어 있소." },
+      { speaker = "가후", text = "노장군의 경계심이 실로 날카롭구려." },
+    },
+  },
+  [pair_key("위연", "서황")] = {
+    title = "돌격과 진형",
+    kind = "spar",
+    lines = {
+      { speaker = "위연", text = "내 기세를 막아 낼 수 있는지 어디 시험해 보자!" },
+      { speaker = "서황", text = "흔들리지 않는 진형은 쉽게 무너지지 않습니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
