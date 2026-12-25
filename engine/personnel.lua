@@ -8,6 +8,8 @@ local state = require("engine.state")
 local M = {}
 
 local function clamp(v, lo, hi)
+  v = tonumber(v) or lo
+  if v ~= v then return lo end
   if v < lo then return lo end
   if v > hi then return hi end
   return v
@@ -100,7 +102,8 @@ function M.tick(st)
           target = clamp(math.floor(target + 0.5), 32, 95)
         end
 
-        local loy = g.loyalty or 70
+        local loy = tonumber(g.loyalty) or 70
+        if loy ~= loy then loy = 70; g.loyalty = 70 end
         if loy < target - 3 then
           if st.rng and st.rng:float() < 0.35 then
             g.loyalty = clamp(loy + 1, 0, 100)

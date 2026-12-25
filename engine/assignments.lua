@@ -44,7 +44,7 @@ function M.assign(st, city_id, task, general_id)
     return false, "존재하지 않는 도시입니다."
   end
   local gen = state.get_general(st, general_id)
-  if not gen or gen.city_id ~= city_id or gen.faction_id ~= city.faction_id then
+  if not gen or gen.alive == false or gen.city_id ~= city_id or gen.faction_id ~= city.faction_id then
     return false, "해당 도시에 소속된 장수가 아닙니다."
   end
 
@@ -77,7 +77,7 @@ function M.get_city_assignments(st, city_id)
     local gid = city.assignments[task]
     if gid then
       local g = state.get_general(st, gid)
-      if g and g.city_id == city_id and g.faction_id == city.faction_id then
+      if g and g.alive ~= false and g.city_id == city_id and g.faction_id == city.faction_id then
         out[#out + 1] = {
           task = task,
           label = M.LABELS[task],

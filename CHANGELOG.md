@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.83 — 2026-12-25 (P86: 90th Suite, 900+ Dialogues & 15k+ Strings Milestones + Assignment/Personnel Fixes)
+- **900+ DIALOGUES & 15,000+ NARRATIVE STRINGS MILESTONES (`884 / 736 / 904`, `total_texts = 15,037`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 864 → **884** pairs (+20, distinct **165**, `run_p15_encounters`: **1,807 passed**).
+  - `data/novel_events.lua`: 720 → **736** scenes (+16, distinct **131**, `run_p3_novel`: **6,933 passed**).
+  - `data/dialogues.lua`: 884 → **904** dialogues (+20, **900+ DIALOGUES MILESTONE!**, distinct **135**, `run_p2_dialogue`: **7,849 passed**).
+- **Real Bug Fixes in `engine/assignments.lua` & `engine/personnel.lua`**:
+  - `engine/assignments.lua`: `M.assign` rejects `gen.alive == false`; `M.get_city_assignments` filters `g.alive ~= false`.
+  - `engine/personnel.lua`: added NaN guard to `clamp`; `M.tick` sanitizes NaN loyalty to `70`.
+  - Added `tests/run_p86_personnel_lifecycle_edges.lua` (**90th test suite, 20 passed, 0 failed**).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.82 — 2026-12-25 (P85: Economy & Policy NaN/Defeated-Realm Fixes + 14.7k Narrative Strings)
 - **Real Bug Fixes in `engine/economy.lua` & `engine/policy.lua`**:
   - `engine/economy.lua`: added NaN guard (`if v ~= v then return lo end`) to `clamp`, and nil `st`/ID guards to `M.set_tax_rate` and `M.build_infra`.
