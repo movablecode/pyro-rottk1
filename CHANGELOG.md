@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.126 — 2026-12-25 (P151: `1,468 / 1,230 / 1,476` — All `129/129 ≥ 33`)
+- **P151 Content Expansion (`total_texts = 24,667`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,458 → **1,468** unique pairs (+10, `run_p15_encounters`: **2,975 passed**).
+  - `data/novel_events.lua`: 1,222 → **1,230** scenes (+8, `run_p3_novel`: **11,873 passed**).
+  - `data/dialogues.lua`: 1,466 → **1,476** dialogues (+10, `run_p2_dialogue`: **13,569 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 33**.
+- **Full Suite Verification (`114/114` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.125 — 2026-12-25 (S21 Menu Unlock Stats + P149: `1,458 / 1,222 / 1,466`)
 - **Main Menu Scene Unlock Stats (S21)**:
   - Added compact `'삽화 해금 현황'` line to the main menu start screen (`8544991`).
