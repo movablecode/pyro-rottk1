@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.134 — 2026-12-25 (P167: `1,548 / 1,294 / 1,556`)
+- **P167 Content Expansion (`total_texts = 25,963`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,538 → **1,548** unique pairs (+10, `run_p15_encounters`: **3,135 passed**).
+  - `data/novel_events.lua`: 1,286 → **1,294** scenes (+8, `run_p3_novel`: **12,513 passed**).
+  - `data/dialogues.lua`: 1,546 → **1,556** dialogues (+10, `run_p2_dialogue`: **14,369 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 35** (**123/129 ≥ 36**).
+- **Full Suite Verification (`120/120` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.133 — 2026-12-25 (P165: `1,538 / 1,286 / 1,546` + S37 Gallery Input Polish)
 - **Gallery Input Polish (S37)**:
   - Added gallery `Home`/`End` keys and mouse wheel/click navigation (`9f4fe4b`, `src/input.lua`, `tests/run_s37_gallery_input.lua`).
