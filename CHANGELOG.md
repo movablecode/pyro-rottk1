@@ -1,6 +1,11 @@
 # CHANGELOG — ROTTK-1
 
-## Unreleased (S9 Quality Audit + S10 Domestic/Emergent Scene Art Reach)
+## v0.122.115 — 2026-12-25 (S10 Scene Art Reach: `34` Domestic/Emergent Events + P129 `1,358 / 1,142 / 1,366`)
+- **P129 Content Expansion (`total_texts = 22,885`, `min_cov = 29`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,348 → **1,358** unique pairs (+10, `run_p15_encounters`: **2,755 passed**).
+  - `data/novel_events.lua`: 1,134 → **1,142** scenes (+8, `run_p3_novel`: **10,993 passed**).
+  - `data/dialogues.lua`: 1,356 → **1,366** dialogues (+10, `run_p2_dialogue`: **12,469 passed**).
+  - **ALL 129/129 curated officers now `>= 29` entries**, **ALL TOP-10 `>= 111` entries**.
 - **Scene Art Reach Extension (S10)**:
   - Added `M.DOMESTIC_SCENES` (**18**: 6 tasks, 6 axes, 6 `task:axis` pairings) and `M.EMERGENT_SCENES` (**16**: 10 `action_kind` keys, 6 axes) to `data/scene_art.lua` (`ac1c585`, total `34` new mappings).
   - Wired `src/render.lua` to pass `{ kind, task, axis, action_kind }` into `sa.lookup(...)` with gallery unlock (`seen_scenes`) and silent 2-portrait fallback.
