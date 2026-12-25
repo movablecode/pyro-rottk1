@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.102 — 2026-12-25 (P105/P106: `21,103` Strings & Full Suite Release Seal)
+- **Full Suite Verification (`103/103` suites green, `run_strict`: 0 failures)**:
+  - `run_p15_encounters`: **2,535 passed, 0 failed** (`pairs=1,248`)
+  - `run_p3_novel`: **10,113 passed, 0 failed** (`novel=1,054`)
+  - `run_p2_dialogue`: **11,369 passed, 0 failed** (`dialogues=1,256`)
+  - `run_p91_roster_coverage`: **8 passed, 0 failed** (`curated=129, pairs=1248, nov=1054, dlg=1256`)
+  - `run_p100_centennial_seal`: **47 passed, 0 failed**
+  - `run_strict`: **0 failure(s), presents=166, texts=9854, sprites=108, tiles=109, alerts=1**
+- **Release**: Tagged `v0.122.102` with `dist/rottk-1-0.122.102.tar.gz` (P105 `data/*.lua` content already committed in `9bcf63d`; zero `data/*.lua` edits in this release commit).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.101 — 2026-12-25 (P104: `run_p3_novel` 10,053 Assertions & 129/129 `>= 24` Entries! — `1,240 / 1,048 / 1,248`)
 - **FINAL MICRO BATCH (`1,240 / 1,048 / 1,248`, `total_texts = 20,977`, `min_cov = 24`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,232 → **1,240** unique pairs (+8, `source_dups=0`, `run_p15_encounters`: **2,519 passed**).
