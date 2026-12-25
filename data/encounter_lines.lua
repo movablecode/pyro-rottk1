@@ -2481,6 +2481,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("주태", "조인")] = {
+    title = "성벽과 친위",
+    kind = "banquet",
+    lines = {
+      { speaker = "주태", text = "성문을 지키는 마음과 주군을 지키는 마음은 하나입니다." },
+      { speaker = "조인", text = "오늘 밤은 조용히 잔을 나누고 싶구려." },
+    },
+  },
+  [pair_key("주태", "하후돈")] = {
+    title = "오랜 흉터의 기억",
+    kind = "banquet",
+    lines = {
+      { speaker = "주태", text = "몸에 새긴 상처는 모두 지켜 낸 사람들의 이름이지요." },
+      { speaker = "하후돈", text = "옳은 말씀이오. 그만큼 뜻도 단단해지는 법이지." },
+    },
+  },
+  [pair_key("주태", "장합")] = {
+    title = "굳건함과 유연함",
+    kind = "spar",
+    lines = {
+      { speaker = "주태", text = "한 걸음도 물러서지 않는 방어도 전술의 한 길입니다." },
+      { speaker = "장합", text = "움직이는 창과 움직이지 않는 방패의 좋은 겨룸이군요." },
+    },
+  },
+  [pair_key("주태", "허저")] = {
+    title = "묵묵한 두 호위",
+    kind = "banquet",
+    lines = {
+      { speaker = "주태", text = "말을 아끼고 주군을 지키는 사내끼리는 통하는 게 있소." },
+      { speaker = "허저", text = "크하하, 오늘 밤은 주공 대신 둘이서 한잔합시다!" },
+    },
+  },
+  [pair_key("황개", "장료")] = {
+    title = "두 전선의 호걸",
+    kind = "spar",
+    lines = {
+      { speaker = "황개", text = "적벽의 불꽃을 본 노장이 아직도 건재하오!" },
+      { speaker = "장료", text = "문원 또한 노장군의 투지를 깊이 존중합니다." },
+    },
+  },
+  [pair_key("황개", "서황")] = {
+    title = "노장과 규율",
+    kind = "banquet",
+    lines = {
+      { speaker = "황개", text = "불같이 싸우고 물처럼 차분히 정비하는 법이오." },
+      { speaker = "서황", text = "노장군의 연륜에서 큰 가르침을 얻습니다." },
+    },
+  },
+  [pair_key("황개", "조인")] = {
+    title = "수성과 화공",
+    kind = "power_clash",
+    lines = {
+      { speaker = "황개", text = "아무리 높은 성벽도 불바람을 막진 못할 것이오." },
+      { speaker = "조인", text = "물을 끌어들이고 모래를 쌓아 끝내 버티겠소." },
+    },
+  },
+  [pair_key("황개", "전위")] = {
+    title = "괴력의 두 사내",
+    kind = "spar",
+    lines = {
+      { speaker = "황개", text = "등에 난 상처쯤은 웃으며 털어 내는 게 사내지!" },
+      { speaker = "전위", text = "하하, 노장님과 힘겨루기라면 언제든 환영이오!" },
+    },
+  },
+  [pair_key("황개", "허저")] = {
+    title = "바위와 불꽃",
+    kind = "spar",
+    lines = {
+      { speaker = "황개", text = "늙었다고 얕보았다간 수염까지 그을릴 것이오!" },
+      { speaker = "허저", text = "호후 허저가 피할 리가 있소!" },
+    },
+  },
+  [pair_key("정보", "장료")] = {
+    title = "연륜과 기세",
+    kind = "banquet",
+    lines = {
+      { speaker = "정보", text = "합비의 맹장은 젊은 날의 손견 공을 떠올리게 하오." },
+      { speaker = "장료", text = "원로 장군님의 과분한 말씀에 몸 둘 바를 모르겠소." },
+    },
+  },
+  [pair_key("정보", "조인")] = {
+    title = "두 수호자",
+    kind = "banquet",
+    lines = {
+      { speaker = "정보", text = "오래된 나라를 지키는 어깨의 무게는 서로 같지요." },
+      { speaker = "조인", text = "오늘만큼은 칼을 내려놓고 이야기를 나누고 싶소." },
+    },
+  },
+  [pair_key("정보", "하후돈")] = {
+    title = "원로의 눈빛",
+    kind = "banquet",
+    lines = {
+      { speaker = "정보", text = "한 세대를 건너온 장수끼리는 침묵도 대화가 됩니다." },
+      { speaker = "하후돈", text = "강동의 기둥이신 노장님께 예를 표하오." },
+    },
+  },
+  [pair_key("정보", "장합")] = {
+    title = "노련함과 변화",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "정보", text = "기교도 좋으나 끝까지 남는 것은 기본의 무게요." },
+      { speaker = "장합", text = "어르신의 충언을 마음에 새기며 진형을 다듬겠습니다." },
+    },
+  },
+  [pair_key("태사자", "장료")] = {
+    title = "명궁과 맹장",
+    kind = "spar",
+    lines = {
+      { speaker = "태사자", text = "활시위와 창끝이 맞서는 날이 드디어 왔구려!" },
+      { speaker = "장료", text = "좋은 승부가 되겠소. 결코 방심하지 않겠소!" },
+    },
+  },
+  [pair_key("태사자", "서황")] = {
+    title = "신중한 승부",
+    kind = "spar",
+    lines = {
+      { speaker = "태사자", text = "예리한 시선으로 빈틈을 찾는 솜씨가 대단하오." },
+      { speaker = "서황", text = "명궁의 화살 앞에서 흐트러진 진형은 설 곳이 없지요." },
+    },
+  },
+  [pair_key("태사자", "조인")] = {
+    title = "신뢰와 수비",
+    kind = "banquet",
+    lines = {
+      { speaker = "태사자", text = "약속을 지키는 장수와 맞서는 일은 늘 뜻깊습니다." },
+      { speaker = "조인", text = "나 또한 신의 있는 무장을 깊이 존중하오." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

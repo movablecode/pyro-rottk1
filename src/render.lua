@@ -1136,13 +1136,15 @@ local function draw_detail_modal(self, g, ctx, cur)
   for i = 1, math.min(#gens, max_show) do
     local gen = gens[i]
     local gs = gen.stats or {}
-    local line = string.format("%-4s  무%2d 지%2d 정%2d 통%2d 매%2d 충%2d",
+    local loy = tonumber(gen.loyalty) or 0
+    local line = string.format("%-4s  무%2d 지%2d 정%2d 통%2d 매%2d 충%2d%s",
       u8sub(gen.name or "?", 4),
-      gs.war or 0, gs.int or 0, gs.pol or 0, gs.ldr or 0, gs.cha or 0, gen.loyalty or 0)
+      gs.war or 0, gs.int or 0, gs.pol or 0, gs.ldr or 0, gs.cha or 0, loy,
+      (loy < 50) and " !" or "")
     if i % 2 == 1 then
       g.fill(x + 16, gy - 1, w - 32, row_h - 1, COL_PANEL_ALT)
     end
-    g.text(x + 22, gy, line, COL_TEXT)
+    g.text(x + 22, gy, line, (loy < 50) and COL_ENEMY or COL_TEXT)
     gy = gy + row_h
   end
   if #gens == 0 then

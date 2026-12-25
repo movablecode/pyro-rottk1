@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.52 — 2026-12-25 (P50: Low-Loyalty Warning UI Polish & Narrative 320/232/336)
+- **UX Polish (`src/render.lua`)**: Officers with `loyalty < 50` in `draw_detail_modal` now highlight in `COL_ENEMY` with a compact `" !"` warning marker (`충42 !`), complementing P48's trait-driven loyalty equilibrium.
+- Added `tests/run_p50_ui_polish.lua` (**56th suite**, `15 passed, 0 failed`): verifies low-loyalty warning marker/color, populated Chronicle Log tabs (all 4), Policy/Help clean rendering, and 100% read-only traits.
+- Updated `README.md` with **56** test suites and narrative counts.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 304 → **320** iconic pairs (`run_p15_encounters`: **679 passed**).
+  - `data/novel_events.lua`: 220 → **232** scenes (`run_p3_novel`: **2,109 passed**).
+  - `data/dialogues.lua`: 320 → **336** dialogues (`run_p2_dialogue`: **2,697 passed**).
+- All **56 test suites green** (`14,881+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.51 — 2026-12-25 (P49: 300 Encounter Pairs Milestone, 60-Turn Economy/Variety Audit & Narrative 304/220/320)
 - Added `tests/run_p49_narrative_economy.lua` (**55th suite**, `18 passed, 0 failed`): 60-turn post-P48 audit confirming zero unfair `loy==0`, zero ruler defections, healthy seasonal rice prices (`8..12`), `emergent_log` variety (`max 5%` per line, zero empties), `encounter_log` diversity (3–4 distinct kinds), and low-vs-high loyalty shifting `intrigue.eval_plots` risk.
 - Updated `README.md` with **55** test suites and **304** curated encounter pairs.
