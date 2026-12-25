@@ -15,6 +15,7 @@ end
 
 -- Free officers currently in a city.
 function M.free_officers(st, city_id)
+  if not st or not st.generals or not city_id then return {} end
   local out = {}
   for _, g in ipairs(st.generals) do
     if g.alive ~= false and g.city_id == city_id and g.faction_id == nil then
@@ -27,8 +28,12 @@ end
 -- Try to recruit a free officer into the city's faction.
 -- Success = 35 + (ruler cha - 50)/2 + loyalty/4, clamped 10..90 (seeded roll).
 function M.recruit(st, general_id, faction_id)
+  if not st or not general_id then return false, "잘못된 요청입니다." end
   local g = state.get_general(st, general_id)
-  if not g then return false, "인물이 없습니다." end
+  if not g or g.alive == false then return false, "인물이 없습니다." end
+  if faction_id ~= nil and not state.get_faction(st, faction_id) then
+    return false, "존재하지 않는 세력입니다."
+  end
   if g.faction_id then return false, "이미 다른 세력에 소속되어 있습니다." end
   local city = state.get_city(st, g.city_id)
   if not city or not city.faction_id then return false, "무주지의 인물은 등용할 수 없습니다." end
@@ -63,6 +68,7 @@ end
 -- Monthly loyalty drift: equilibrium shaped by read-only 6-axis traits & imperial legitimacy.
 -- Prevents unconditional +1/mo inflation to 99 while keeping devoted retainers loyal.
 function M.tick(st)
+  if not st or not st.generals then return end
   local okp, pers = pcall(require, "engine.personality")
   local has_pers = okp and type(pers) == "table" and type(pers.get) == "function"
   local okimp, imp = pcall(require, "engine.imperial")

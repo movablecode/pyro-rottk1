@@ -129,7 +129,11 @@ local function fire_dip_hook(st, fid, kind)
 end
 
 function M.propose_alliance(st, a, b)
+  if not st or not a or not b then return false, "잘못된 요청입니다." end
   if a == b then return false, "자기 세력과는 동맹할 수 없습니다." end
+  if not state.get_faction(st, a) or not state.get_faction(st, b) then
+    return false, "존재하지 않는 세력입니다."
+  end
   if (a == st.player_faction or b == st.player_faction) then
     local other = (a == st.player_faction) and b or a
     if not M.ai_accepts(st, st.player_faction, other, "alliance") then
@@ -168,7 +172,11 @@ function M.send_gift(st, a, b, amount)
 end
 
 function M.propose_truce(st, a, b)
+  if not st or not a or not b then return false, "잘못된 요청입니다." end
   if a == b then return false, "자기 세력과는 휴전할 수 없습니다." end
+  if not state.get_faction(st, a) or not state.get_faction(st, b) then
+    return false, "존재하지 않는 세력입니다."
+  end
   if (a == st.player_faction or b == st.player_faction) then
     local other = (a == st.player_faction) and b or a
     if not M.ai_accepts(st, st.player_faction, other, "truce") then

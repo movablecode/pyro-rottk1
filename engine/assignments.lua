@@ -60,6 +60,7 @@ function M.assign(st, city_id, task, general_id)
 end
 
 function M.unassign(st, city_id, task)
+  if not st or not city_id or not task then return false end
   local city = state.get_city(st, city_id)
   if not city or not city.assignments then return false end
   if city.assignments[task] == nil then return false end
@@ -68,6 +69,7 @@ function M.unassign(st, city_id, task)
 end
 
 function M.get_city_assignments(st, city_id)
+  if not st or not city_id then return {} end
   local city = state.get_city(st, city_id)
   if not city or not city.assignments then return {} end
   local out = {}

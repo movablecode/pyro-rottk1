@@ -21,6 +21,7 @@ end
 
 -- M90: rough win probability for an attack (0..100) for UI display
 function M.estimate(st, from_city_id, to_city_id, troops, attacker_general_id)
+  if not st or not from_city_id or not to_city_id then return 50 end
   local from_c = state.get_city(st, from_city_id)
   local to_c = state.get_city(st, to_city_id)
   if not from_c or not to_c then return 50 end
@@ -36,8 +37,14 @@ end
 
 function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opts)
   opts = opts or {}
+  if not st then
+    return false, "잘못된 요청입니다."
+  end
   if st.status ~= "playing" then
     return false, "게임이 이미 종료되었습니다."
+  end
+  if from_city_id == to_city_id then
+    return false, "같은 도시는 공격할 수 없습니다."
   end
 
   local from_c = state.get_city(st, from_city_id)

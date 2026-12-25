@@ -1,5 +1,19 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.75 — 2026-12-25 (P77/P78a: 12,000+ Narrative Strings Milestone, 4-Module Input Validation Hardening & 716/580/732)
+- **12,000+ Total Narrative Strings Milestone!** (**`total_texts = 12,097`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 700 → **716** pairs (distinct **160**, `run_p15_encounters`: **1,471 passed**).
+  - `data/novel_events.lua`: 564 → **580** scenes (distinct **119**, `run_p3_novel`: **5,373 passed**).
+  - `data/dialogues.lua`: 716 → **732** dialogues (distinct **131**, `run_p2_dialogue`: **6,129 passed**).
+- **Input Validation Hardening (4 engine modules)**:
+  - `engine/diplomacy.lua`: `propose_alliance` and `propose_truce` now safely reject `nil`/nonexistent faction IDs.
+  - `engine/battle.lua`: `estimate` and `attack` now safely reject `nil` `st`/IDs and explicit self-attack (`from == to`).
+  - `engine/assignments.lua`: `unassign` and `get_city_assignments` now safely reject `nil` args.
+  - `engine/personnel.lua`: `free_officers`, `recruit` (also rejects dead officers & bogus `faction_id`), and `tick` now safely reject `nil` args.
+- Added `tests/run_p77_foreign_policy.lua` (**81st suite**, `63 passed, 0 failed`) & `tests/run_p78_input_guards.lua` (**82nd suite**, `28 passed, 0 failed`).
+- Updated `README.md` with **82** test suites and **716 / 580 / 732** narrative counts.
+- All **82 test suites green** (`22,968+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.74 — 2026-12-25 (P76: 80th Test Suite & 700 Encounter Pairs Milestone — 700/564/716!)
 - **700 Encounter Pairs Milestone!** (**`total_texts = 11,809`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
   - `data/encounter_lines.lua` `PAIRS`: 680 → **700** pairs (**700 PAIRS MILESTONE!**, distinct **160**, `run_p15_encounters`: **1,439 passed**).

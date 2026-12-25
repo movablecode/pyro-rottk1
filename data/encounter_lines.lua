@@ -5673,6 +5673,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("조운", "왕평")] = {
+    title = "성실한 두 수호자",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "한중의 험한 성벽을 묵묵히 지키는 모습에서 큰 믿음이 느껴지오." },
+      { speaker = "왕평", text = "자룡 장군의 군율을 거울삼아 밤낮으로 성문을 살피겠습니다." },
+    },
+  },
+  [pair_key("조운", "강유")] = {
+    title = "북벌의 뜻을 잇는 계승",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "젊은 도독의 눈빛 속에 선대의 맑은 뜻이 살아 있구나." },
+      { speaker = "강유", text = "자룡 장군의 용기와 신중함을 함께 배우며 북쪽을 바라보겠습니다." },
+    },
+  },
+  [pair_key("조운", "미축")] = {
+    title = "오랜 세월의 묵묵한 의리",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "가장 힘들던 시절부터 가산을 털어 준 은혜가 큽니다." },
+      { speaker = "미축", text = "장군께서 백성과 주공을 지켜 주신 덕에 오늘이 있습니다." },
+    },
+  },
+  [pair_key("조운", "손건")] = {
+    title = "사신과 호위장의 차 한 잔",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "먼 길마다 신의를 전해 준 공유의 노고를 깊이 아오." },
+      { speaker = "손건", text = "자룡 장군께서 뒤를 지켜 주시니 사신 길도 든든했습니다." },
+    },
+  },
+  [pair_key("조운", "간옹")] = {
+    title = "탁현 시절의 맑은 웃음",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "전쟁터에서도 웃음을 잃지 않는 여유가 참으로 귀하구려." },
+      { speaker = "간옹", text = "자룡 장군 앞에서는 저도 다리를 조금만 뻗어야지요!" },
+    },
+  },
+  [pair_key("조운", "위연")] = {
+    title = "단정함과 거침없음의 조화",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "조운", text = "날카로운 기습도 병사의 안전과 군율 위에 서야 빛나는 법이오." },
+      { speaker = "위연", text = "자룡 장군의 곧은 충언을 깊이 새겨 두겠습니다." },
+    },
+  },
+  [pair_key("조운", "법정")] = {
+    title = "촉 땅의 신중함과 결단",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "조운", text = "서둘러 얻은 땅보다 백성이 기뻐하는 땅이 오래가는 법이지요." },
+      { speaker = "법정", text = "때로는 매서운 결단이 백성의 피를 더 빨리 멈추기도 합니다." },
+    },
+  },
+  [pair_key("조운", "방통")] = {
+    title = "봉추와 상산의 짧은 대화",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "기발한 안목이 촉의 앞길을 활짝 열어 주었습니다." },
+      { speaker = "방통", text = "자룡 장군의 굳은 절개야말로 촉한이 잃지 말아야 할 뿌리지요." },
+    },
+  },
+  [pair_key("조운", "관평")] = {
+    title = "두 세대의 맑은 충심",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "부친의 기개를 닮아 언제나 단정하고 굳세구나." },
+      { speaker = "관평", text = "자룡 장군의 침착한 창법을 본받고 싶습니다." },
+    },
+  },
+  [pair_key("조운", "주창")] = {
+    title = "험한 산길의 든든한 동행",
+    kind = "banquet",
+    lines = {
+      { speaker = "조운", text = "묵묵히 짐을 나누어 지는 충심이 참으로 미덥구려." },
+      { speaker = "주창", text = "자룡 장군과 함께라면 천 리 산길도 가볍게 넘겠습니다!" },
+    },
+  },
+  [pair_key("마초", "왕평")] = {
+    title = "서량 기병과 한중 방패",
+    kind = "banquet",
+    lines = {
+      { speaker = "마초", text = "성문을 묵묵히 지키는 장수가 있어 기병도 마음껏 달릴 수 있소." },
+      { speaker = "왕평", text = "장군의 위엄이 국경 밖까지 울려 퍼져 큰 힘이 됩니다." },
+    },
+  },
+  [pair_key("마초", "요화")] = {
+    title = "노병과 서량 맹장의 인사",
+    kind = "banquet",
+    lines = {
+      { speaker = "마초", text = "오랜 세월 한결같이 창을 들어 온 충절을 존경하오." },
+      { speaker = "요화", text = "장군의 호쾌한 기백이 젊은 장수들의 사기를 띄워 줍니다." },
+    },
+  },
+  [pair_key("마초", "강유")] = {
+    title = "서량과 천수의 두 창",
+    kind = "banquet",
+    lines = {
+      { speaker = "마초", text = "양주 출신의 젊은 도독을 보니 내 고향 바람이 생각나는구려." },
+      { speaker = "강유", text = "선배님의 굳은 기개를 이어 받아 북방을 지켜 내겠습니다." },
+    },
+  },
+  [pair_key("마초", "장완")] = {
+    title = "재상과 맹장의 조용한 화답",
+    kind = "banquet",
+    lines = {
+      { speaker = "마초", text = "후방의 곡식을 챙겨 주신 덕분에 기병도 굶지 않았소." },
+      { speaker = "장완", text = "장군께서 서방을 굳게 지켜 주시니 백성이 안심합니다." },
+    },
+  },
+  [pair_key("마초", "비의")] = {
+    title = "부드러운 사신과 금마초",
+    kind = "banquet",
+    lines = {
+      { speaker = "마초", text = "말씨가 부드러워도 속에 단단한 심지가 느껴지는구려." },
+      { speaker = "비의", text = "장군의 호탕한 기세가 촉한의 기둥을 받쳐 주고 있습니다." },
+    },
+  },
+  [pair_key("마초", "엄안")] = {
+    title = "노장과 서량 맹장의 비무",
+    kind = "spar",
+    lines = {
+      { speaker = "마초", text = "어르신의 활시위가 여전히 매섭구려!" },
+      { speaker = "엄안", text = "서량 제일의 창끝을 마주하니 피가 끓어오르는군!" },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
