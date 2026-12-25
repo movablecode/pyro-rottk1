@@ -3,7 +3,7 @@
   version: "0.121.0"
   description: "ROTTK-1: Three Kingdoms 2D grand strategy game (pyro.game 640x480 pixel renderer)"
   author: "movablecode"
-  min_pyro: "0.8.3"
+  min_pyro: "0.8.4"
   entry: "init.lua"
   vm: "main"
   standalone: true
