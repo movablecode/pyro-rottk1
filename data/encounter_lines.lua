@@ -3513,6 +3513,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("감택", "주유")] = {
+    title = "거짓 항서의 필적",
+    kind = "banquet",
+    lines = {
+      { speaker = "감택", text = "황개 장군의 항서를 조조가 믿게 만들 문장을 다듬었습니다." },
+      { speaker = "주유", text = "그 붓끝이 적벽의 불길을 여는 첫 번째 열쇠가 될 것이오." },
+    },
+  },
+  [pair_key("반장", "서성")] = {
+    title = "강변의 두 방패",
+    kind = "spar",
+    lines = {
+      { speaker = "반장", text = "밤안개 속에서도 적의 퇴로를 끊는 건 내 몫이지!" },
+      { speaker = "서성", text = "앞뒤로 강을 막아 서면 어떤 대군도 빠져나가지 못하오." },
+    },
+  },
+  [pair_key("동윤", "비의")] = {
+    title = "성도의 두 기둥",
+    kind = "banquet",
+    lines = {
+      { speaker = "동윤", text = "곧은 간언으로 궁중의 기강을 바로잡아 두었습니다." },
+      { speaker = "비의", text = "자네의 엄정함이 있어 내가 밖에서 웃으며 사신을 맞을 수 있소." },
+    },
+  },
+  [pair_key("한수", "마등")] = {
+    title = "서량의 오랜 의리",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "한수", text = "거친 모래바람 속에서 함께 지켜 온 서량 땅 아니겠소!" },
+      { speaker = "마등", text = "뜻이 흔들리지 않는 한 우리의 말발굽도 멈추지 않을 것이오." },
+    },
+  },
+  [pair_key("왕윤", "초선")] = {
+    title = "연환의 밤",
+    kind = "banquet",
+    lines = {
+      { speaker = "왕윤", text = "한실의 마지막 등불을 지키기 위해 무거운 짐을 맡겼구나." },
+      { speaker = "초선", text = "소녀가 할 수 있는 일이라면 달빛 아래서라도 기꺼이 감당하겠습니다." },
+    },
+  },
+  [pair_key("가규", "만총")] = {
+    title = "회남의 두 기둥",
+    kind = "banquet",
+    lines = {
+      { speaker = "가규", text = "수로를 정비하고 보급선을 이어 두었으니 안심하시오." },
+      { speaker = "만총", text = "동남 전선의 성벽과 군율이 함께 서니 중원이 든든하오." },
+    },
+  },
+  [pair_key("사마사", "사마소")] = {
+    title = "부자의 뒤를 잇다",
+    kind = "power_clash",
+    lines = {
+      { speaker = "사마사", text = "형님이 큰 법도를 세우시면, 나는 밖의 균형을 잡겠습니다." },
+      { speaker = "사마소", text = "조급히 움직이지 말고 아버님처럼 때를 기다리자꾸나." },
+    },
+  },
+  [pair_key("공손찬", "공융")] = {
+    title = "북방의 두 제후",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "공손찬", text = "변방을 지키는 힘은 결국 정예 기병의 기개에서 나오오." },
+      { speaker = "공융", text = "백성의 마음을 모으는 덕치 또한 무력 못지않게 중합니다." },
+    },
+  },
+  [pair_key("괴량", "괴월")] = {
+    title = "형주의 두 형제",
+    kind = "banquet",
+    lines = {
+      { speaker = "괴량", text = "형주의 안정을 위해 먼저 안팎의 호족을 어루만져야 하오." },
+      { speaker = "괴월", text = "형님의 큰 그림을 따라 실무를 빈틈없이 챙기겠소." },
+    },
+  },
+  [pair_key("유기", "유종")] = {
+    title = "형주 형제의 갈림길",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유기", text = "강을 지켜 아버님의 유업을 잇는 것이 옳은 길이오." },
+      { speaker = "유종", text = "전란을 피하고 백성의 안위를 먼저 생각하고 싶습니다." },
+    },
+  },
+  [pair_key("장굉", "제갈근")] = {
+    title = "강동의 문치",
+    kind = "banquet",
+    lines = {
+      { speaker = "장굉", text = "자장 공의 깊은 문장이 강동의 기틀을 세워 주셨소." },
+      { speaker = "제갈근", text = "자유 공의 너그러운 인품이 있어 외교도 평온한 법이지요." },
+    },
+  },
+  [pair_key("마량", "마속")] = {
+    title = "백미와 젊은 아우",
+    kind = "banquet",
+    lines = {
+      { speaker = "마량", text = "흰 눈썹이라는 칭찬보다 백성의 신뢰가 더 귀한 법이다." },
+      { speaker = "마속", text = "형님의 가르침을 잊지 않고 병법의 기본부터 익히겠습니다." },
+    },
+  },
+  [pair_key("미축", "간옹")] = {
+    title = "탁현의 두 동지",
+    kind = "banquet",
+    lines = {
+      { speaker = "미축", text = "가산을 다 털어 도왔던 그날의 초심을 아직도 기억하오." },
+      { speaker = "간옹", text = "하하, 덕분에 지금도 주공 곁에서 편히 웃으며 지내지 않소!" },
+    },
+  },
+  [pair_key("양수", "조식")] = {
+    title = "영리함의 그림자",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "양수", text = "지나치게 날카로운 눈은 때로 스스로를 다치게 합니다." },
+      { speaker = "조식", text = "그럼에도 마음이 흐르는 시 한 줄만큼은 숨기기 어렵구려." },
+    },
+  },
+  [pair_key("왕랑", "한복")] = {
+    title = "유학자와 태수",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "왕랑", text = "난세에 고을을 지키려면 명분과 실리를 함께 따져야 하오." },
+      { speaker = "한복", text = "결단이 늦어질수록 큰 흐름은 남의 손으로 넘어가더군요." },
+    },
+  },
+  [pair_key("채모", "황조")] = {
+    title = "형주 수군의 경계",
+    kind = "banquet",
+    lines = {
+      { speaker = "채모", text = "장강 수군의 훈련을 마쳤으니 어떤 침입도 막아 낼 것이오." },
+      { speaker = "황조", text = "하구의 파도 위에서 강동 놈들이 얼씬거리지 못하게 하겠소." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.60 — 2026-12-25 (P58/P59a: 109 Distinct Pair Officers, Succession Audit & 448/328/464)
+- Added `tests/run_p59_succession_audit.lua` (**65th suite**, `12 passed, 0 failed`): long-era lifecycle/succession audit on `s190` (69t) & `s208` (61t, 15 retired/dead, 1 clean live succession) confirming **0** dead rulers, **0** headless factions, **0** orphan officers, and 100% read-only traits.
+- Updated `README.md` with **65** test suites and narrative counts.
+- Widened **distinct officer voices** wave 2 (`7,673` strings scanned, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 432 → **448** pairs (**distinct officers 86 → 109**, `run_p15_encounters`: **935 passed**).
+  - `data/novel_events.lua`: 316 → **328** scenes (**distinct speakers 69 → 81**, `run_p3_novel`: **2,973 passed**).
+  - `data/dialogues.lua`: 448 → **464** dialogues (**distinct speakers 81 → 97**, `run_p2_dialogue`: **3,721 passed**).
+- All **65 test suites green** (`17,168+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.59 — 2026-12-25 (P57: Wider Distinct Officer Voices, Reachability/Battle-Summary Audits & 432/316/448)
 - Added `tests/run_p57_pool_reachability.lua` (**63rd suite**, `9 passed, 0 failed`): verifies zero hardcoded narrative pool index caps and clean 640×480 modal rendering of the longest narrative line (`114B`) and choice label (`52B`).
 - Added `tests/run_p58_battle_summary.lua` (**64th suite**, `17 passed, 0 failed`): verifies clean `ctx.battle` cleanup, finite non-negative troops, non-empty Korean battle logs, and safe `on_battle` dialogue hooks after auto-battle, officerless capture, tactical retreat, and tactical victory.
