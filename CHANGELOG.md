@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.153 — 2026-12-25 (P205: `1,738 / 1,446 / 1,746` + S74 Proposal)
+- **S74 Scene Art Expansion Proposal (`c6cf3e7`)**:
+  - Added proposal doc for 30 new scene art illustrations filling gap categories.
+- **P205 Content Expansion (`total_texts = 29,052`, `29k+` milestone, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,728 → **1,738** unique pairs (+10, `run_p15_encounters`: **3,515 passed**, **`3.5k+` milestone**).
+  - `data/novel_events.lua`: 1,438 → **1,446** scenes (+8, `run_p3_novel`: **14,034 passed**, **`14k+` milestone**).
+  - `data/dialogues.lua`: 1,736 → **1,746** dialogues (+10, `run_p2_dialogue`: **16,289 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 42**.
+- **Full Suite Verification (`126/126` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.152 — 2026-12-25 (P203: `1,728 / 1,438 / 1,736`)
 - **P203 Content Expansion (`total_texts = 28,890`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,718 → **1,728** unique pairs (+10, `run_p15_encounters`: **3,495 passed**).
