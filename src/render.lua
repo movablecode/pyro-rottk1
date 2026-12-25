@@ -418,6 +418,7 @@ function M.new(opts)
     asset_root = trim_slash(opts.asset_root or "."),
     tileset_handle = nil,
     tilemap_handle = nil,
+    world_map_handle = nil,
     tiles_err = nil,
     assets_initialized = false,
     terrain = nil,
@@ -439,6 +440,14 @@ function M:init_assets()
   if not g then
     self.tiles_err = "no game api"
     return false, self.tiles_err
+  end
+
+  local world_map_path = join_path(self.asset_root, "assets/tiles/world_map.png")
+  if type(g.load_sprite) == "function" then
+    local wm_h = g.load_sprite(world_map_path)
+    if wm_h then
+      self.world_map_handle = wm_h
+    end
   end
 
   local tile_path = join_path(self.asset_root, "assets/tiles/world_tiles.png")
@@ -622,12 +631,16 @@ function M:dispose()
     if self.tileset_handle then
       pcall(g.free_sprite, self.tileset_handle)
     end
+    if self.world_map_handle then
+      pcall(g.free_sprite, self.world_map_handle)
+    end
   end
   self:clear_gallery_cache()
   self.portraits = {}
   self.scenes = {}
   self.tileset_handle = nil
   self.tilemap_handle = nil
+  self.world_map_handle = nil
   self.assets_initialized = false
 end
 
@@ -690,6 +703,11 @@ local function draw_tilemap_bg(self, g)
 
   if self.tilemap_handle and type(g.tiles) == "function" then
     g.tiles(self.tilemap_handle, self.terrain, -mr.x, -mr.y)
+    if self.world_map_handle and type(g.sprite) == "function" then
+      g.sprite(self.world_map_handle, mr.x, mr.y)
+    end
+  elseif self.world_map_handle and type(g.sprite) == "function" then
+    g.sprite(self.world_map_handle, mr.x, mr.y)
   else
     -- Procedural dithered fallback when PNG tileset cannot be opened (no flat squares)
     local ts = M.TILE_SIZE
@@ -762,17 +780,18 @@ local function draw_map_view(self, g, ctx, cur, targets_map, active_target)
       end
     end
 
-    -- 4. City markers
+    -- 4. City markers (per-faction colors from FACTION_COLORS, fallback for unknown factions)
     for _, c in ipairs(st.cities) do
       local cx, cy = self:city_pos(c)
       local color = COL_NEUTRAL
-      if c.faction_id == st.player_faction then
-        color = COL_PLAYER
-      elseif c.faction_id then
-        color = COL_ENEMY
+      if c.faction_id then
+        color = FACTION_COLORS[c.faction_id] or COL_ENEMY
       end
       g.fill_circle(cx, cy, 5, color)
       g.circle(cx, cy, 6, COL_BG)
+      if c.faction_id == st.player_faction then
+        g.circle(cx, cy, 7, COL_PLAYER)
+      end
       if is_capital(st, c) then
         g.circle(cx, cy, 8, COL_GOLD)
       end

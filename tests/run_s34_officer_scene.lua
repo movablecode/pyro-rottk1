@@ -18,6 +18,7 @@ local engine = require("engine.init")
 local texts = {}
 local sprites = {}
 local scene_loads = {}
+local scene_handles = {}
 local next_id = 1
 local g = {
   clear = function() end, fill = function() end, rect = function() end, line = function() end,
@@ -29,11 +30,16 @@ local g = {
     local h = next_id; next_id = next_id + 1
     if path:find("assets/scenes/", 1, true) then
       scene_loads[#scene_loads + 1] = path
+      scene_handles[h] = true
     end
     return h, 256, 144
   end,
   free_sprite = function() end,
-  sprite = function(h, x, y) sprites[#sprites + 1] = { h = h, x = x, y = y } end,
+  sprite = function(h, x, y)
+    if scene_handles[h] then
+      sprites[#sprites + 1] = { h = h, x = x, y = y }
+    end
+  end,
 }
 local function has_text(needle)
   for _, t in ipairs(texts) do
