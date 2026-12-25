@@ -1,10 +1,20 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.157 — 2026-12-25 (P213: `1,778 / 1,478 / 1,786`)
+- **P213 Content Expansion (`total_texts = 29,700`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,768 → **1,778** unique pairs (+10, `run_p15_encounters`: **3,595 passed**).
+  - `data/novel_events.lua`: 1,470 → **1,478** scenes (+8, `run_p3_novel`: **14,354 passed**).
+  - `data/dialogues.lua`: 1,776 → **1,786** dialogues (+10, `run_p2_dialogue`: **16,689 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 43**.
+- **Full Suite Verification (`126/126` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.156 — 2026-12-25 (P211: `1,768 / 1,470 / 1,776` + S78: 30 New Scene Illustrations, Total **130**)
 - **S78 Scene Art Expansion (`b8511ae`)**:
   - Added **30** new scene illustrations (`100 → 130` unique PNG assets, `370` total mappings: `novel=204`, `pair=100`, `dom=36`, `emg=30`, `titles=130`, `blurbs=130`).
   - `python3 tools/audit_scene_quality.py`: **130/130 passed** (`0` flagged, avg `26,498 B`, avg `64.0` unique colors).
   - Updated exact-count test assertions across 9 gallery/scene suites and regenerated `docs/scene-quality.md`.
+  - **S80 Docs Sync**: Updated `README.md` and `docs/scene-art.md` to reflect all **130** scene illustrations (**370** mappings, **130** titles/blurbs, `3.44 MB`).
 - **P211 Content Expansion (`total_texts = 29,538`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,758 → **1,768** unique pairs (+10, `run_p15_encounters`: **3,575 passed**).
   - `data/novel_events.lua`: 1,462 → **1,470** scenes (+8, `run_p3_novel`: **14,274 passed**).

@@ -14,7 +14,7 @@ AI 원본 생성 (16:9 / 임의 해상도)
 ```
 
 ### 단계별 상세
-1. **프롬프트 목록**: `/tmp/mgr/rottk1_grand/scene_prompts.txt`에 `<key>|<prompt>` 형식으로 총 **100개** 장면 키가 정의되어 있습니다.
+1. **프롬프트 목록**: `/tmp/mgr/rottk1_grand/scene_prompts.txt`에 `<key>|<prompt>` 형식으로 총 **130개** 장면 키가 정의되어 있습니다(기존 100 + S78 Batch 2 30종).
 2. **원본 보관**: 생성된 AI 원본 이미지는 `/tmp/mgr/rottk1_grand/scenes_raw/<key>.png`에 저장합니다(레포 외부 임시 경로).
 3. **픽셀 아트 변환 (`tools/gen_scenes.py`)**:
    - `ImageOps.fit(..., (256, 144), LANCZOS, centering=(0.5, 0.5))`로 16:9 중앙 커버 크롭 및 축소.
@@ -48,17 +48,19 @@ AI 원본 생성 (16:9 / 임의 해상도)
    python3 tools/audit_scenes.py
    ```
 
-## 3. 현재 커버리지 현황 (`python3 tools/audit_scenes.py` 실측)
+## 3. 현재 커버리지 현황 (`python3 tools/audit_scenes.py` 실측, S78 완료)
 
 | 항목 | 수치 |
 |---|---:|
-| 프롬프트 키 전체 (`scene_prompts.txt`) | **100** |
-| 원본 PNG 보유 (`scenes_raw/*.png`) | **43** (프롬프트 내 43) |
-| 변환 에셋 PNG 보유 (`assets/scenes/*.png`) | **37** (프롬프트 내 37) |
-| 매핑된 장면 키 (`data/scene_art.lua`) | **76** (이벤트 매핑 **150건**) |
+| 프롬프트 키 전체 (`scene_prompts.txt`) | **130** |
+| 원본 PNG 보유 (`scenes_raw/*.png`) | **130** (프롬프트 내 130) |
+| 변환 에셋 PNG 보유 (`assets/scenes/*.png`) | **130** (프롬프트 내 130) |
+| 매핑된 장면 키 (`data/scene_art.lua`) | **130** (총 **370건**: `novel=204`, `pair=100`, `dom=36`, `emg=30`) |
+| 한국어 제목 / 짧은 해설 (`M.TITLES` / `M.BLURBS`) | **130** / **130** |
 | 미매핑 에셋 (`Assets NOT mapped`) | **0** |
-| 에셋 미보유 매핑 키 (`Mapped keys NO asset`) | **39** |
-| 원본 PNG 미생성 프롬프트 | **57** |
-| 에셋 PNG 미생성 프롬프트 | **63** |
+| 에셋 미보유 매핑 키 (`Mapped keys NO asset`) | **0** |
+| 원본 PNG 미생성 프롬프트 | **0** |
+| 에셋 PNG 미생성 프롬프트 | **0** |
+| 품질 감사 (`tools/audit_scene_quality.py`) | **130 / 130 통과** (플래그 `0`, 총 `3,444,709 B`, 평균 `26,498 B`) |
 
-> `Assets NOT mapped == 0`이므로 현재 `assets/scenes/`에 존재하는 **37개** 일러스트는 전부 `data/scene_art.lua`를 통해 연결되어 있습니다. 나머지 39개 매핑 키는 런타임에 2인 초상화 레이아웃으로 자동 폴백됩니다.
+> `130 / 130` 전 에셋이 `data/scene_art.lua`에 매핑·제목·해설까지 완비되어 있으며, 미매핑 또는 누락된 이벤트는 런타임에 2인 초상화 레이아웃으로 자동 폴백됩니다.
