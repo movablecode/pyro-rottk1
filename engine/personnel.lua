@@ -60,27 +60,61 @@ function M.recruit(st, general_id, faction_id)
   return true, { general_id = g.id, name = g.name, msg = string.format("%s 등용 실패", g.name) }
 end
 
--- Monthly loyalty drift: low-loyalty officers may defect to a neighbor faction.
+-- Monthly loyalty drift: equilibrium shaped by read-only 6-axis traits & imperial legitimacy.
+-- Prevents unconditional +1/mo inflation to 99 while keeping devoted retainers loyal.
 function M.tick(st)
+  local okp, pers = pcall(require, "engine.personality")
+  local has_pers = okp and type(pers) == "table" and type(pers.get) == "function"
+  local okimp, imp = pcall(require, "engine.imperial")
+  local has_imp = okimp and type(imp) == "table" and type(imp.get_legitimacy) == "function"
+  local leg_cache = {}
+
   for _, g in ipairs(st.generals) do
     if g.faction_id then
       local f = state.get_faction(st, g.faction_id)
-      if f then
-        -- rulers never defect
-        if f.ruler_id ~= g.id then
-          g.loyalty = clamp((g.loyalty or 70) + 1, 0, 100)
-          if g.loyalty < 30 and st.rng:float() < 0.05 then
-            local city = state.get_city(st, g.city_id)
-            local neighbors = city and state.neighbors(st, city.id) or {}
-            for _, nb in ipairs(neighbors) do
-              if nb.faction_id and nb.faction_id ~= g.faction_id then
-                local old = g.faction_id
-                g.faction_id = nb.faction_id
-                g.city_id = nb.id
-                g.loyalty = 50
-                state.log(st, string.format("%s 가 %s 로 이탈", g.name, nb.faction_id))
-                break
-              end
+      if f and f.ruler_id ~= g.id then
+        local leg = leg_cache[g.faction_id]
+        if leg == nil then
+          leg = 50
+          if has_imp then
+            local okl, v = pcall(imp.get_legitimacy, st, g.faction_id)
+            if okl and type(v) == "number" and v == v then leg = v end
+          end
+          leg_cache[g.faction_id] = leg
+        end
+
+        local target = 70
+        if has_pers then
+          local t = pers.get(g)
+          target = 68
+            + ((t.principle or 50) - 50) * 0.35
+            - ((t.suspicion or 50) - 50) * 0.25
+            - ((t.dominance or 50) - 50) * 0.18
+            + (leg - 50) * 0.15
+          target = clamp(math.floor(target + 0.5), 32, 95)
+        end
+
+        local loy = g.loyalty or 70
+        if loy < target - 3 then
+          if st.rng and st.rng:float() < 0.35 then
+            g.loyalty = clamp(loy + 1, 0, 100)
+          end
+        elseif loy > target + 3 then
+          if st.rng and st.rng:float() < 0.25 then
+            g.loyalty = clamp(loy - 1, 0, 100)
+          end
+        end
+
+        if g.loyalty < 30 and st.rng:float() < 0.05 then
+          local city = state.get_city(st, g.city_id)
+          local neighbors = city and state.neighbors(st, city.id) or {}
+          for _, nb in ipairs(neighbors) do
+            if nb.faction_id and nb.faction_id ~= g.faction_id then
+              g.faction_id = nb.faction_id
+              g.city_id = nb.id
+              g.loyalty = 50
+              state.log(st, string.format("%s 가 %s 로 이탈", g.name, nb.faction_id))
+              break
             end
           end
         end

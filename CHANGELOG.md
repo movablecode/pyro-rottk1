@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.50 — 2026-12-25 (P48: Loyalty Equilibrium Fix, Live Systems Audit & 300 Dialogues Milestone)
+- **Balance/Bug Fix (`engine/personnel.lua`)**: Replaced unconditional `+1/mo` loyalty inflation (which saturated every officer to `98.8–99.0` by T30 and made defection dead code) with a read-only 6-axis trait & imperial legitimacy equilibrium (`target = clamp(68 + (principle-50)*0.35 - (suspicion-50)*0.25 - (dominance-50)*0.18 + (legitimacy-50)*0.15, 32, 95)`).
+  - `s190` avg loyalty: `99.0` → **`76.9`** (`37..100`, devoted **`84.7`** vs suspicious **`69.6`**, **+15.1 gap**).
+  - `s208` avg loyalty: `98.9` → **`76.7`** (`55..100`, devoted **`84.8`** vs suspicious **`70.8`**, **+14.0 gap**).
+- Added `tests/run_p48_loyalty_audit.lua` (**54th suite**, `14 passed, 0 failed`): verifies realistic loyalty spread, devoted > suspicious gap, live subsystem firing (`encounters`, `emergent`, `plots`, `lifecycle`, `strata`, `market_prices`), and 100% read-only traits.
+- Updated `README.md` with **54** test suites and **304** character dialogues.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 272 → **288** iconic pairs (`run_p15_encounters`: **615 passed**).
+  - `data/novel_events.lua`: 200 → **210** scenes (`run_p3_novel`: **1,911 passed**).
+  - `data/dialogues.lua`: 288 → **304** dialogues — **300 dialogues milestone** (`run_p2_dialogue`: **2,441 passed**).
+- All **54 test suites green** (`14,330+` checks, 0 failed). Determinism (`run_p41_determinism`: 21 passed exact match) & strictly read-only traits.
+
 ## v0.122.49 — 2026-12-25 (P47: AI Imperial Claim Deadlock Fix, Balance Audit & 200 Novel Scenes Milestone)
 - **Bug Fix (`engine/imperial.lua`)**: Fixed silent AI `stab=0` imperial claim deadlock where AI factions (e.g., `wu`/`wei` holding 16–21 cities with `authority=100`, `legitimacy=84..100`) stayed permanently stuck at `stability=0` and blocked by `MIN_STABILITY=1` from claiming Emperor across all 6 scenarios. Large authoritative AI realms (`cities >= MIN_CITIES`, `authority >= 75`) now have a gentle 10% monthly chance to stabilize `+1` (e.g., `s220 T45 emperor=wu`).
 - Added `tests/run_p47_balance_bugs.lua` (**53rd suite**, `29 passed, 0 failed`): cross-scenario audit of economy, food, loyalty, active plots, ideas unlock pacing, foreign policy trait variance, battle/capture rates, and AI imperial claim fix.

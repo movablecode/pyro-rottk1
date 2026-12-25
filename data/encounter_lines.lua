@@ -2223,6 +2223,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("주유", "순욱")] = {
+    title = "예와 기세",
+    kind = "banquet",
+    lines = {
+      { speaker = "주유", text = "재주와 예를 함께 지닌 선비가 있으니 중원이 든든하오." },
+      { speaker = "순욱", text = "강동의 맑은 기풍 또한 오래도록 빛날 것입니다." },
+    },
+  },
+  [pair_key("주유", "가후")] = {
+    title = "빛과 그림자",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "주유", text = "화려한 화공 뒤에도 보이지 않는 수가 숨어 있소." },
+      { speaker = "가후", text = "조용한 수 하나가 거대한 불꽃을 끄기도 하지요." },
+    },
+  },
+  [pair_key("육손", "장료")] = {
+    title = "세대의 교차",
+    kind = "banquet",
+    lines = {
+      { speaker = "육손", text = "합비의 전설 앞에 서니 감회가 새롭습니다." },
+      { speaker = "장료", text = "젊은 도독의 침착한 눈빛이 장강의 미래로구려." },
+    },
+  },
+  [pair_key("육손", "서황")] = {
+    title = "인내와 규율",
+    kind = "banquet",
+    lines = {
+      { speaker = "육손", text = "기다릴 줄 아는 자가 끝내 승기를 잡습니다." },
+      { speaker = "서황", text = "규율과 인내가 만날 때 진정한 강군이 되지요." },
+    },
+  },
+  [pair_key("육손", "조인")] = {
+    title = "공방의 연륜",
+    kind = "banquet",
+    lines = {
+      { speaker = "육손", text = "강한 성을 지켜 낸 노련함을 높이 평가합니다." },
+      { speaker = "조인", text = "이릉의 불길을 다스린 침착함 또한 인상적이오." },
+    },
+  },
+  [pair_key("육손", "하후돈")] = {
+    title = "강동과 중원의 원로",
+    kind = "banquet",
+    lines = {
+      { speaker = "육손", text = "오래도록 나라를 지킨 발자취에 경의를 표합니다." },
+      { speaker = "하후돈", text = "젊은 도독이 있으니 오나라도 쉽게 흔들리지 않겠구려." },
+    },
+  },
+  [pair_key("육손", "장합")] = {
+    title = "유연한 두 지장",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "육손", text = "길고 지루한 대치에서도 틈은 반드시 보입니다." },
+      { speaker = "장합", text = "변화를 멈추지 않는 진형으로 그 틈을 메우겠소." },
+    },
+  },
+  [pair_key("육손", "곽가")] = {
+    title = "결단과 인내",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "육손", text = "속전만이 답은 아닙니다. 지치는 쪽이 먼저 무너집니다." },
+      { speaker = "곽가", text = "기회가 열렸을 때는 지체 없는 결단이 필요하지요." },
+    },
+  },
+  [pair_key("육손", "순욱")] = {
+    title = "정치와 균형",
+    kind = "banquet",
+    lines = {
+      { speaker = "육손", text = "문무와 외교가 고르게 섰을 때 백성이 편안합니다." },
+      { speaker = "순욱", text = "대국의 도량을 지닌 젊은 기둥을 뵙게 되어 반갑소." },
+    },
+  },
+  [pair_key("육손", "가후")] = {
+    title = "고요한 승부수",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "육손", text = "소리 없이 판을 흔드는 솜씨가 서로 닮았군요." },
+      { speaker = "가후", text = "자칫 방심하면 불길이 아니라 안개에 갇힐 수도 있지요." },
+    },
+  },
+  [pair_key("여몽", "장료")] = {
+    title = "두 전선의 호적수",
+    kind = "spar",
+    lines = {
+      { speaker = "여몽", text = "합비의 문원 장군과 장강에서 만나니 감회가 깊소." },
+      { speaker = "장료", text = "자명의 식견과 용기가 날로 깊어진다는 소문을 들었소." },
+    },
+  },
+  [pair_key("여몽", "서황")] = {
+    title = "변신과 정석",
+    kind = "banquet",
+    lines = {
+      { speaker = "여몽", text = "배움에는 늦은 때가 없다는 것을 몸소 깨달았습니다." },
+      { speaker = "서황", text = "기본을 지키는 자에게 배움이 더해지면 가장 무섭지요." },
+    },
+  },
+  [pair_key("여몽", "조인")] = {
+    title = "형주와 번성",
+    kind = "power_clash",
+    lines = {
+      { speaker = "여몽", text = "형주의 봉화대가 꺼진 밤을 잊지 않으셨겠지요." },
+      { speaker = "조인", text = "끝까지 성벽을 지켜 낸 기억 역시 내 가슴에 남아 있소." },
+    },
+  },
+  [pair_key("여몽", "하후돈")] = {
+    title = "변화와 한결같음",
+    kind = "banquet",
+    lines = {
+      { speaker = "여몽", text = "한결같은 충심이 곧 가장 든든한 방패구려." },
+      { speaker = "하후돈", text = "그 방패를 뚫으려면 더 깊이 읽고 생각해야 하겠지요." },
+    },
+  },
+  [pair_key("여몽", "곽가")] = {
+    title = "은밀한 기동",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "여몽", text = "백의도강처럼 적은 늘 믿던 곳에서 무너집니다." },
+      { speaker = "곽가", text = "그 빈틈을 보는 눈이야말로 지장의 참모습이지요." },
+    },
+  },
+  [pair_key("여몽", "순욱")] = {
+    title = "글 읽는 무장",
+    kind = "banquet",
+    lines = {
+      { speaker = "여몽", text = "전장에서도 밤마다 등불을 밝히고 책을 폈습니다." },
+      { speaker = "순욱", text = "그런 무장이 있는 나라는 결코 얕볼 수 없소." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
