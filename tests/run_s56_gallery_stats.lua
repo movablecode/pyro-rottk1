@@ -60,14 +60,14 @@ for _, k in ipairs(all_keys) do all_seen[k] = true end
 reset()
 ctx.st = { seen_scenes = all_seen, settings = { scene_art = true } }
 r:render(ctx)
-check(has_text("총 100/100 (100%) · 완료분류 4/4"), "gallery shows 100% and 4/4 completed categories")
+check(has_text("총 130/130 (100%) · 완료분류 4/4"), "gallery shows 100% and 4/4 completed categories")
 
 -- 3. scene_art toggle OFF -> shows notice
 reset()
 ctx.st.settings.scene_art = false
 r:render(ctx)
 check(has_text("[주의] 삽화 표시가 꺼져 있습니다"), "gallery shows notice when scene_art toggle is OFF")
-check(has_text("총 100/100 (100%) · 완료분류 4/4"), "stats line still accurate when scene_art is OFF")
+check(has_text("총 130/130 (100%) · 완료분류 4/4"), "stats line still accurate when scene_art is OFF")
 
 r:dispose()
 

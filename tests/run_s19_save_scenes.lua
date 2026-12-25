@@ -64,7 +64,7 @@ check(st_mixed.seen_scenes["bad_false"] == nil, "false entry dropped")
 check(st_mixed.seen_scenes[""] == nil, "empty string key dropped")
 check(count_keys(st_mixed.seen_scenes) == 3, "exact normalized count is 3")
 
--- 4. Large save with >100 unlocked scenes (all 100 real keys + 50 extra = 150) round-trips cleanly
+-- 4. Large save with >100 unlocked scenes (all 130 real keys + 50 extra = 180) round-trips cleanly
 local large_st = { seed = 999, year = 220, month = 6, factions = {}, cities = {}, generals = {}, seen_scenes = {} }
 local real_keys = sa.list_keys()
 for _, k in ipairs(real_keys) do
@@ -73,20 +73,20 @@ end
 for i = 1, 50 do
   large_st.seen_scenes[string.format("extra_scene_%03d", i)] = true
 end
-check(count_keys(large_st.seen_scenes) == 150, "prepared 150 unlocked scenes (>100)")
+check(count_keys(large_st.seen_scenes) == 180, "prepared 180 unlocked scenes (>100)")
 
 local dumped, d_err = save.dumps(large_st)
-check(type(dumped) == "string" and not d_err, "save.dumps succeeds for 150 unlocked scenes")
+check(type(dumped) == "string" and not d_err, "save.dumps succeeds for 180 unlocked scenes")
 local reloaded, r_err = save.loads(dumped)
-check(reloaded ~= nil and not r_err, "save.loads succeeds for 150 unlocked scenes")
-check(count_keys(reloaded.seen_scenes) == 150, "round-trip preserves all 150 unlocked scenes")
+check(reloaded ~= nil and not r_err, "save.loads succeeds for 180 unlocked scenes")
+check(count_keys(reloaded.seen_scenes) == 180, "round-trip preserves all 180 unlocked scenes")
 check(reloaded.seen_scenes["lübu_falling"] == true, "unicode key 'lübu_falling' round-trips intact")
 check(reloaded.seen_scenes["extra_scene_050"] == true, "extra_scene_050 round-trips intact")
 
 -- Double round-trip stability
 local dumped2 = save.dumps(reloaded)
 local reloaded2 = save.loads(dumped2)
-check(count_keys(reloaded2.seen_scenes) == 150, "double round-trip keeps exact 150 count")
+check(count_keys(reloaded2.seen_scenes) == 180, "double round-trip keeps exact 180 count")
 
 r:dispose()
 

@@ -30,7 +30,7 @@ for _, k in ipairs(keys) do
     end
   end
 end
-check(#keys == 100 and title_count == 100, "M.TITLES covers all 100 scene keys (got " .. tostring(title_count) .. ")")
+check(#keys == 130 and title_count == 130, "M.TITLES covers all 130 scene keys (got " .. tostring(title_count) .. ")")
 check(#missing == 0, "no missing titles in M.TITLES (" .. table.concat(missing, ",") .. ")")
 check(#mismatch == 0, "M.meta(k).title matches M.TITLES[k] for all 100 keys")
 

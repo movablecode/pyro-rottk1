@@ -30,7 +30,7 @@ local pair_keys = sa.list_keys_by_category("pair")
 local dom_keys = sa.list_keys_by_category("domestic")
 local emg_keys = sa.list_keys_by_category("emergent")
 
-check(#all_keys == 100 and #novel_keys == 100, "all and novel categories cover 100 unique keys")
+check(#all_keys == 130 and #novel_keys == 130, "all and novel categories cover 130 unique keys")
 check(#pair_keys >= 25, "pair category has unique scene keys (got " .. tostring(#pair_keys) .. ")")
 check(#dom_keys >= 8, "domestic category has unique scene keys (got " .. tostring(#dom_keys) .. ")")
 check(#emg_keys >= 10, "emergent category has unique scene keys (got " .. tostring(#emg_keys) .. ")")
@@ -101,8 +101,8 @@ ctx.gallery_cat = "domestic"
 ctx.gallery_idx = 1
 ctx.st = { seen_scenes = { [dom_keys[1]] = true } }
 r:render(ctx)
-check(has_text("전체 1/100"), "renders all tab count")
-check(has_text("소설 1/100"), "renders novel tab count")
+check(has_text("전체 1/130"), "renders all tab count")
+check(has_text("소설 1/130"), "renders novel tab count")
 check(has_text(string.format("내정 1/%d", #dom_keys)), "renders domestic tab count")
 check(has_text("다음 미해금:"), "renders next-locked hint line")
 check(has_text("[Tab]분류"), "renders Tab category hint in footer")

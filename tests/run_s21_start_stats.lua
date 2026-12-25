@@ -55,14 +55,14 @@ local ctx = input.new_ctx({ engine = engine, skip_start = false, start_grace = 0
 ctx.mode = "start"
 ctx.start_step = "menu"
 r:render(ctx)
-check(has_text("삽화 해금 현황: 해금 0/100"), "main menu shows 0/100 when nothing unlocked")
-check(has_text("총 100종"), "main menu shows total scene key count")
+check(has_text("삽화 해금 현황: 해금 0/130"), "main menu shows 0/130 when nothing unlocked")
+check(has_text("총 130종"), "main menu shows total scene key count")
 
 -- 2. Main menu with partial unlocks from ctx.st.seen_scenes
 reset_texts()
 ctx.st = { seen_scenes = { [keys[1]] = true, [keys[2]] = true, [keys[3]] = true } }
 r:render(ctx)
-check(has_text("삽화 해금 현황: 해금 3/100"), "main menu reflects st.seen_scenes count (3/100)")
+check(has_text("삽화 해금 현황: 해금 3/130"), "main menu reflects st.seen_scenes count (3/130)")
 
 -- 3. Map HUD shows NOTHING extra about scene art unlocks
 reset_texts()

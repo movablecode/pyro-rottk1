@@ -66,7 +66,7 @@ check(ctx.gallery_celebrate == true, "pressing 'g' at 100/100 opens celebration 
 reset()
 r:render(ctx)
 check(has_text("삽화 도감 완전 제패"), "celebration screen displays title")
-check(has_text("100 / 100"), "celebration screen displays 100 / 100 count")
+check(has_text("130 / 130"), "celebration screen displays 130 / 130 count")
 check(has_text("축하합니다! 모든 삽화를 감상했습니다."), "celebration screen displays congratulation text")
 check(has_text("[Enter / ESC / 클릭] 도감으로 복귀"), "celebration screen displays return hint")
 

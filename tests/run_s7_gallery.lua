@@ -66,7 +66,7 @@ end
 -- 1. data.scene_art helpers
 local sa = require("data.scene_art")
 local keys = sa.list_keys()
-check(type(keys) == "table" and #keys == 100, "list_keys returns all 100 unique scene keys (got " .. tostring(keys and #keys) .. ")")
+check(type(keys) == "table" and #keys == 130, "list_keys returns all 130 unique scene keys (got " .. tostring(keys and #keys) .. ")")
 local seen_unique = {}
 local all_have_meta = true
 for _, k in ipairs(keys) do
@@ -153,7 +153,7 @@ gctx.gallery_idx = 3 -- locked entry!
 r:render(gctx)
 check(#log.loads == 0, "locked gallery entry loads 0 PNGs lazily (got " .. tostring(#log.loads) .. ")")
 check(log.has_text("삽화 도감"), "gallery header renders '삽화 도감'")
-check(log.has_text("해금 2 / 100"), "gallery shows unlocked count '해금 2 / 100'")
+check(log.has_text("해금 2 / 130"), "gallery shows unlocked count '해금 2 / 130'")
 check(log.has_text("미해금 삽화"), "locked gallery entry shows silhouette label")
 check(log.has_text("해금 힌트"), "locked gallery entry shows hint label")
 

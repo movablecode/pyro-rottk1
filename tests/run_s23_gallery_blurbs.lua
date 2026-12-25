@@ -32,7 +32,7 @@ for _, k in ipairs(keys) do
     end
   end
 end
-check(#keys == 100 and count == 100, "M.BLURBS covers all 100 scene keys (got " .. tostring(count) .. ")")
+check(#keys == 130 and count == 130, "M.BLURBS covers all 130 scene keys (got " .. tostring(count) .. ")")
 check(#missing == 0, "no missing/empty blurbs (" .. table.concat(missing, ",") .. ")")
 check(#mismatch == 0, "M.meta(k).blurb matches M.BLURBS[k] for all 100 keys")
 

@@ -27,7 +27,7 @@ check(ctx.gallery_idx == 13, "PageDown advances +12 to 13")
 input.on_key(ctx, "PageUp", {}, true)
 check(ctx.gallery_idx == 1, "PageUp returns -12 to 1")
 input.on_key(ctx, "End", {}, true)
-check(ctx.gallery_idx == 100, "End jumps to last entry (100)")
+check(ctx.gallery_idx == 130, "End jumps to last entry (130)")
 input.on_key(ctx, "Home", {}, true)
 check(ctx.gallery_idx == 1, "Home jumps to first entry (1)")
 
