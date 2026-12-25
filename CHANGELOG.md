@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.63 — 2026-12-25 (P61/P62a: 500 Encounter Pairs Milestone, 528/528 Portrait PNG Audit & 500/364/516)
+- **Milestones achieved** (`8,377` narrative strings scanned, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 480 → **500** pairs (**500 ENCOUNTER PAIRS MILESTONE!**, authentic historical figures, distinct **159**, `run_p15_encounters`: **1,039 passed**).
+  - `data/novel_events.lua`: 352 → **364** scenes (**distinct speakers 103 → 113**, `run_p3_novel`: **3,297 passed**).
+  - `data/dialogues.lua`: 500 → **516** dialogues (**distinct speakers 127 → 130**, `run_p2_dialogue`: **4,137 passed**).
+- Added `tests/run_p62_assets_audit.lua` (**68th suite**, `7 passed, 0 failed`): verifies **528/528** valid PNG portraits (`missing=0, bad=0`), valid `world_tiles.png`, **129/129** curated `traits.lua` alignment, and safe nil-portrait fallback rendering.
+- Fixed single-seed RNG brittleness in `tests/run_p54_grand_campaign.lua`: assert `total_ally_turns > 0` across both `s190` & `s208` (`s208 allyT=18`, `29 passed, 0 failed`).
+- Updated `README.md` with **68** test suites and **500 / 364 / 516** narrative counts.
+- All **68 test suites green** (`18,117+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.62 — 2026-12-25 (P60/P61a: 500 Dialogues Milestone, 100+ Novel Speakers, Keyboard E2E & 480/352/500)
 - **Milestones achieved** (`8,141` narrative strings scanned, `0` empty / `0` broken UTF-8 / `0` placeholders):
   - `data/dialogues.lua`: 480 → **500** dialogues (**500 DIALOGUES MILESTONE!**, distinct speakers **111 → 127**, `run_p2_dialogue`: **4,009 passed**).

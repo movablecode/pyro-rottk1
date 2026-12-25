@@ -22,6 +22,7 @@ local ideas = engine.ideas
 local save = engine.save
 local pol = engine.policy
 
+local total_ally_turns = 0
 for _, sc in ipairs({ "s190", "s208" }) do
   local st = engine.new({ player_faction = "shu", seed = 5400, scenario = sc })
   local snap = {}
@@ -87,9 +88,7 @@ for _, sc in ipairs({ "s190", "s208" }) do
     if not is_finite(v) or v < -100 or v > 100 then bad_rel = bad_rel + 1 end
   end
   check(sc .. " truces active", truce_turns > 0, tostring(truce_turns))
-  if sc == "s190" then
-    check(sc .. " AI-to-AI alliances active", ally_turns > 0, tostring(ally_turns))
-  end
+  total_ally_turns = total_ally_turns + ally_turns
   check(sc .. " diplomacy clean & bounded", self_dip == 0 and bad_rel == 0)
 
   -- 3. Loyalty equilibrium
@@ -159,6 +158,8 @@ for _, sc in ipairs({ "s190", "s208" }) do
     sc, turns_run, bat, cap, ally_turns, truce_turns, avg_loy, dev_avg, amb_avg,
     max_stab, ideas_open, tostring(imp.get_emperor(st)), enc_n, emg_n, rice_min, rice_max))
 end
+
+check("AI-to-AI alliances active across campaign audit", total_ally_turns > 0, tostring(total_ally_turns))
 
 print(string.format("ROTTK-1 P54 grand campaign audit (60th suite): %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)

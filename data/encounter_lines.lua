@@ -3900,6 +3900,167 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("유비", "황보숭")] = {
+    title = "한실의 두 기둥",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "황건의 불길을 막으신 노장군의 공로를 천하가 잊지 않을 것이오." },
+      { speaker = "황보숭", text = "어려운 시국에도 백성을 아끼는 현덕 공의 뜻이 참으로 귀하구려." },
+    },
+  },
+  [pair_key("조조", "황보숭")] = {
+    title = "노장과 젊은 패왕",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "조조", text = "기강을 세우신 노장군의 안목을 존경하오." },
+      { speaker = "황보숭", text = "난세를 다스리려거든 힘보다 먼저 법도와 신의를 세우시오." },
+    },
+  },
+  [pair_key("조조", "노식")] = {
+    title = "스승의 곧은 회초리",
+    kind = "banquet",
+    lines = {
+      { speaker = "조조", text = "어려운 때에도 흔들리지 않는 선비의 기개를 뵙습니다." },
+      { speaker = "노식", text = "나라를 쥐는 자일수록 백성의 고통을 가벼이 여기지 마시오." },
+    },
+  },
+  [pair_key("손견", "황보숭")] = {
+    title = "황건 토벌의 동지",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "손견", text = "노장군과 함께 전선을 지키며 큰 공을 세웠소!" },
+      { speaker = "황보숭", text = "강동의 호랑이처럼 용맹한 무장이 있어 든든했구려." },
+    },
+  },
+  [pair_key("손견", "노식")] = {
+    title = "충절의 예우",
+    kind = "banquet",
+    lines = {
+      { speaker = "손견", text = "조정의 간신들이 충신을 모함하니 통탄스럽습니다." },
+      { speaker = "노식", text = "장군의 곧은 충정이 살아 있는 한 한실에도 희망이 있소." },
+    },
+  },
+  [pair_key("손견", "유비")] = {
+    title = "반동탁 선봉의 만남",
+    kind = "banquet",
+    lines = {
+      { speaker = "손견", text = "낙양을 향해 함께 달릴 수 있어 참으로 기쁘오!" },
+      { speaker = "유비", text = "손견 공의 호방한 기개가 제후들 가운데 가장 빛나구려." },
+    },
+  },
+  [pair_key("손견", "조조")] = {
+    title = "두 영웅의 출발점",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "손견", text = "난세의 역적을 치는 데 무슨 계산이 그리 많소!" },
+      { speaker = "조조", text = "때와 보급을 살펴 움직여야 끝내 웃는 법이오." },
+    },
+  },
+  [pair_key("손견", "원술")] = {
+    title = "끊어진 군량선",
+    kind = "power_clash",
+    lines = {
+      { speaker = "손견", text = "선봉에서 피 흘리는 군사에게 어째서 군량을 끊었소!" },
+      { speaker = "원술", text = "주변의 시기와 소문이 있어 잠시 살폈을 뿐이오." },
+    },
+  },
+  [pair_key("관우", "황보숭")] = {
+    title = "한실 노장께 올리는 예",
+    kind = "banquet",
+    lines = {
+      { speaker = "관우", text = "충신의 이름으로 한실을 지키신 발자취를 본받겠습니다." },
+      { speaker = "황보숭", text = "운장 공의 곧은 의리가 훗날의 등불이 될 것이오." },
+    },
+  },
+  [pair_key("조운", "유선")] = {
+    title = "아두를 지킨 맹세",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "조운", text = "장판교에서 품에 안아 드렸던 그날의 마음을 평생 지키겠습니다." },
+      { speaker = "유선", text = "자룡 장군의 은혜 덕분에 오늘의 성도가 평온합니다." },
+    },
+  },
+  [pair_key("제갈량", "화타")] = {
+    title = "생명을 살리는 지혜",
+    kind = "banquet",
+    lines = {
+      { speaker = "제갈량", text = "군사를 움직이는 일보다 사람을 살리는 의술이 더 숭고합니다." },
+      { speaker = "화타", text = "승상의 백성을 아끼는 마음 또한 최고의 약과 다름없습니다." },
+    },
+  },
+  [pair_key("조조", "화타")] = {
+    title = "의원과 군주의 경계",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "조조", text = "아픈 곳을 고치는 데 무슨 까다로운 절차가 그리 많으냐." },
+      { speaker = "화타", text = "의술은 임금의 권세보다 환자의 생명을 먼저 따르는 법입니다." },
+    },
+  },
+  [pair_key("사마의", "종요")] = {
+    title = "관중의 선배와 후배",
+    kind = "banquet",
+    lines = {
+      { speaker = "사마의", text = "공달의 법도와 필력이 관중을 굳건히 지켜 주셨소." },
+      { speaker = "종요", text = "태위의 깊은 인내가 훗날 중원의 큰 기둥이 될 것이오." },
+    },
+  },
+  [pair_key("사마의", "진군")] = {
+    title = "제도와 권력의 조화",
+    kind = "banquet",
+    lines = {
+      { speaker = "사마의", text = "구품관인법이 자리 잡아 조정의 질서가 한층 맑아졌습니다." },
+      { speaker = "진군", text = "제도가 흔들리지 않도록 힘써 뒷받침해 주십시오." },
+    },
+  },
+  [pair_key("사마의", "화흠")] = {
+    title = "고요한 조정",
+    kind = "banquet",
+    lines = {
+      { speaker = "사마의", text = "큰 변화 속에서도 백성이 놀라지 않게 하는 것이 가장 중요하오." },
+      { speaker = "화흠", text = "어려운 시기마다 침착히 균형을 잡아 주셔서 든든하구려." },
+    },
+  },
+  [pair_key("유비", "조식")] = {
+    title = "맑은 문장에 담긴 뜻",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "형제 간의 아픔을 글로 승화한 그 마음이 참으로 깊구려." },
+      { speaker = "조식", text = "현덕 공의 따뜻한 인덕이 백성의 눈물을 닦아 주길 바랍니다." },
+    },
+  },
+  [pair_key("제갈량", "진군")] = {
+    title = "법도와 인재의 문답",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "제갈량", text = "인재를 추천하는 제도가 공정할수록 나라도 맑아집니다." },
+      { speaker = "진군", text = "승상의 엄정한 상벌과도 같은 맥락에 있는 뜻이지요." },
+    },
+  },
+  [pair_key("손권", "화타")] = {
+    title = "강동의 의술 교류",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "수군의 열병을 막을 처방을 강동에도 널리 전해 주시오." },
+      { speaker = "화타", text = "물이 많은 땅이니 위생과 약재를 미리 챙기시면 큰 도움이 됩니다." },
+    },
+  },
+  [pair_key("주유", "채옹")] = {
+    title = "거문고와 오래된 악보",
+    kind = "banquet",
+    lines = {
+      { speaker = "주유", text = "어르신의 기록 속에 담긴 옛 가락이 참으로 맑습니다." },
+      { speaker = "채옹", text = "공근 도독의 귀는 작은 음의 흔들림까지 놓치지 않는구려." },
+    },
+  },
+  [pair_key("노숙", "미축")] = {
+    title = "두 나라의 든든한 곳간",
+    kind = "banquet",
+    lines = {
+      { speaker = "노숙", text = "아낌없이 베풀며 대업을 돕는 마음이 실로 닮았소." },
+      { speaker = "미축", text = "오촉의 백성이 함께 숨을 돌릴 수 있다면 더 바랄 게 없습니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
