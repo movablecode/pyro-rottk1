@@ -502,6 +502,71 @@ function M.list_keys()
   return _keys_cache
 end
 
+-- S17: Gallery category tabs & filter helpers computed from scene_art tables
+M.CATEGORIES = {
+  { id = "all",      label = "전체" },
+  { id = "novel",    label = "소설" },
+  { id = "pair",     label = "조우" },
+  { id = "domestic", label = "내정" },
+  { id = "emergent", label = "창발" },
+}
+
+local _cat_keys_cache = nil
+
+local function unique_sorted_values(tbl)
+  local seen_k = {}
+  local out = {}
+  if type(tbl) == "table" then
+    for _, v in pairs(tbl) do
+      if type(v) == "string" and v ~= "" and not seen_k[v] then
+        seen_k[v] = true
+        out[#out + 1] = v
+      end
+    end
+  end
+  table.sort(out)
+  return out
+end
+
+function M.list_keys_by_category(cat_id)
+  if not _cat_keys_cache then
+    _cat_keys_cache = {
+      all      = M.list_keys(),
+      novel    = unique_sorted_values(M.SCENES),
+      pair     = unique_sorted_values(M.PAIR_SCENES),
+      domestic = unique_sorted_values(M.DOMESTIC_SCENES),
+      emergent = unique_sorted_values(M.EMERGENT_SCENES),
+    }
+  end
+  local cid = (cat_id and _cat_keys_cache[cat_id]) and cat_id or "all"
+  return _cat_keys_cache[cid]
+end
+
+function M.category_stats(seen)
+  seen = type(seen) == "table" and seen or {}
+  local stats = {}
+  for _, cat in ipairs(M.CATEGORIES) do
+    local list = M.list_keys_by_category(cat.id)
+    local unlocked = 0
+    for _, k in ipairs(list) do
+      if seen[k] then unlocked = unlocked + 1 end
+    end
+    stats[cat.id] = { unlocked = unlocked, total = #list }
+  end
+  return stats
+end
+
+function M.next_locked(cat_id, seen)
+  seen = type(seen) == "table" and seen or {}
+  local list = M.list_keys_by_category(cat_id)
+  for _, k in ipairs(list) do
+    if not seen[k] then
+      return k
+    end
+  end
+  return nil
+end
+
 function M.event_for_key(scene_key)
   build_key_index()
   return _first_event_cache[scene_key]

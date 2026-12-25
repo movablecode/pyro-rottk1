@@ -2915,13 +2915,19 @@ function M:render_event_stage(g, ctx, scene_handle, scene_key, dlg, active_name,
   g.text(24, 462, hint, COL_MUTED)
 end
 
--- S7: Scene Gallery ('삽화 도감') — lazy PNG loading, silhouette + hint for locked entries
+-- S7/S17: Scene Gallery ('삽화 도감') — category filter tabs, per-category counts, next-locked hint, lazy PNG loading
 function M:render_gallery(g, ctx)
   g.clear(COL_BG)
   draw_hud(g, nil, ctx)
 
   local ok_sa, sa = pcall(require, "data.scene_art")
-  local keys = (ok_sa and type(sa.list_keys) == "function") and sa.list_keys() or {}
+  local cat_id = (ctx and ctx.gallery_cat) or "all"
+  local keys = {}
+  if ok_sa and type(sa.list_keys_by_category) == "function" then
+    keys = sa.list_keys_by_category(cat_id) or {}
+  elseif ok_sa and type(sa.list_keys) == "function" then
+    keys = sa.list_keys() or {}
+  end
   local total = #keys
   local seen = (ctx and type(ctx.st) == "table" and type(ctx.st.seen_scenes) == "table") and ctx.st.seen_scenes
     or (ctx and type(ctx.seen_scenes) == "table" and ctx.seen_scenes or {})
@@ -2931,39 +2937,55 @@ function M:render_gallery(g, ctx)
     if seen[k] then unlocked_count = unlocked_count + 1 end
   end
 
+  local cats = (ok_sa and type(sa.CATEGORIES) == "table") and sa.CATEGORIES or { { id = "all", label = "전체" } }
+  local cat_stats = (ok_sa and type(sa.category_stats) == "function") and sa.category_stats(seen) or {}
+
   -- Outer frame
   g.fill(16, 40, 608, 408, COL_PANEL)
   g.rect(16, 40, 608, 408, COL_GOLD)
   g.rect(20, 44, 600, 400, COL_BORDER)
 
   -- Header
-  g.text(32, 54, "삽화 도감", COL_GOLD)
-  g.text(124, 54, string.format("해금 %d / %d", unlocked_count, total), COL_TEXT)
+  g.text(32, 50, "삽화 도감", COL_GOLD)
+  g.text(124, 50, string.format("해금 %d / %d", unlocked_count, total), COL_TEXT)
   local page_size = (ctx and tonumber(ctx.gallery_page_size)) or 12
   local idx = (total > 0) and (((tonumber(ctx and ctx.gallery_idx) or 1) - 1) % total + 1) or 1
   local page = math.floor((idx - 1) / page_size) + 1
   local total_pages = math.max(1, math.ceil(total / page_size))
-  g.text(510, 54, string.format("%d / %d쪽", page, total_pages), COL_MUTED)
-  g.line(28, 74, 612, 74, COL_BORDER)
+  g.text(510, 50, string.format("%d / %d쪽", page, total_pages), COL_MUTED)
+
+  -- S17: Category tabs with per-category unlock counts
+  local tx = 28
+  for _, cat in ipairs(cats) do
+    local is_active = (cat.id == cat_id)
+    local st_info = cat_stats[cat.id] or { unlocked = 0, total = 0 }
+    local lbl = string.format("%s %d/%d", cat.label, st_info.unlocked, st_info.total)
+    local tw = 114
+    g.fill(tx, 68, tw, 18, is_active and COL_PANEL_ALT or COL_BG)
+    g.rect(tx, 68, tw, 18, is_active and COL_GOLD or COL_BORDER)
+    g.text(tx + 6, 70, lbl, is_active and COL_GOLD or COL_MUTED)
+    tx = tx + tw + 4
+  end
+  g.line(28, 88, 612, 88, COL_BORDER)
 
   -- Left column: paginated list of scene keys
   local first = (page - 1) * page_size + 1
   local last = math.min(total, first + page_size - 1)
-  local ly = 84
+  local ly = 96
   for i = first, last do
     local skey = keys[i]
     local is_sel = (i == idx)
     local is_unlocked = (seen[skey] == true)
     local meta = (ok_sa and type(sa.meta) == "function") and sa.meta(skey) or { key = skey, title = skey, hint = "" }
     if is_sel then
-      g.fill(28, ly - 2, 300, 22, COL_PANEL_ALT)
-      g.rect(28, ly - 2, 300, 22, COL_GOLD)
+      g.fill(28, ly - 1, 300, 20, COL_PANEL_ALT)
+      g.rect(28, ly - 1, 300, 20, COL_GOLD)
     end
     local mark = is_unlocked and "★ " or "· "
     local label = is_unlocked and u8sub(meta.title or skey, 12) or "???"
     local num = string.format("%03d ", i)
     g.text(34, ly + 2, num .. mark .. label, is_sel and COL_GOLD or (is_unlocked and COL_TEXT or COL_MUTED))
-    ly = ly + 26
+    ly = ly + 23
   end
 
   -- Right column: preview card (256x144 illustration or dark silhouette + hint)
@@ -3018,9 +3040,18 @@ function M:render_gallery(g, ctx)
     end
   end
 
+  -- S17: Next locked hint line
+  local next_key = (ok_sa and type(sa.next_locked) == "function") and sa.next_locked(cat_id, seen) or nil
+  if next_key then
+    local nmeta = (ok_sa and type(sa.meta) == "function") and sa.meta(next_key) or { hint = "" }
+    g.text(32, 384, "다음 미해금: " .. u8sub(nmeta.hint or next_key, 42), COL_PLAYER)
+  else
+    g.text(32, 384, "다음 미해금: 모든 삽화 해금 완료!", COL_GOLD)
+  end
+
   -- Footer
   g.line(28, 408, 612, 408, COL_BORDER)
-  g.text(32, 418, "[↑/↓] 이동   [←/→] 페이지   [ESC/Q] 메인 메뉴", COL_MUTED)
+  g.text(32, 418, "[↑/↓] 이동   [←/→] 페이지   [Tab] 분류   [ESC/Q] 메인 메뉴", COL_MUTED)
 end
 
 return M

@@ -226,6 +226,7 @@ function M.new_ctx(opts)
     start_step = "menu", -- "menu" | "scenario" | "faction"
     title_idx = 1,       -- 1 = NEW GAME, 2 = LOAD GAME, 3 = 삽화 도감
     gallery_idx = 1,     -- 1..N selected scene entry in gallery
+    gallery_cat = "all", -- "all" | "novel" | "pair" | "domestic" | "emergent"
     gallery_page_size = 12,
     scenario_idx = 2,    -- default s190 (동탁의 난)
     save_slot_idx = 1,   -- 1..3 manual, 4 autosave
@@ -485,16 +486,33 @@ end
 
 local function handle_gallery_key(ctx, key)
   local total = 100
+  local cats = { "all", "novel", "pair", "domestic", "emergent" }
   local ok_sa, sa = pcall(require, "data.scene_art")
-  if ok_sa and type(sa) == "table" and type(sa.list_keys) == "function" then
-    local keys = sa.list_keys()
-    if type(keys) == "table" and #keys > 0 then
-      total = #keys
+  if ok_sa and type(sa) == "table" then
+    if type(sa.list_keys_by_category) == "function" then
+      local keys = sa.list_keys_by_category(ctx.gallery_cat or "all")
+      if type(keys) == "table" and #keys > 0 then
+        total = #keys
+      end
+    elseif type(sa.list_keys) == "function" then
+      local keys = sa.list_keys()
+      if type(keys) == "table" and #keys > 0 then
+        total = #keys
+      end
     end
   end
   local page = tonumber(ctx.gallery_page_size) or 12
   local idx = tonumber(ctx.gallery_idx) or 1
-  if key == "ArrowUp" or key == "w" or key == "k" then
+  if key == "Tab" or key == "c" or key == "C" or key == "f" or key == "F" then
+    local cur = ctx.gallery_cat or "all"
+    local cidx = 1
+    for i, cid in ipairs(cats) do
+      if cid == cur then cidx = i; break end
+    end
+    ctx.gallery_cat = cats[(cidx % #cats) + 1]
+    ctx.gallery_idx = 1
+    ctx.dirty = true
+  elseif key == "ArrowUp" or key == "w" or key == "k" then
     idx = ((idx - 2) % total) + 1
     ctx.gallery_idx = idx
     ctx.dirty = true
