@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.98 — 2026-12-25 (P101: ALL 129/129 Curated Officers `>= 21` Entries! — `1,212 / 1,026 / 1,220`)
+- **ALL 129/129 CURATED OFFICERS `>= 21` ENTRIES MILESTONE (`min_cov = 21`, `total_texts = 20,527`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,200 → **1,212** unique pairs (+12, `source_dups=0`, `run_p15_encounters`: **2,463 passed**).
+  - `data/novel_events.lua`: 1,016 → **1,026** scenes (+10, distinct **131**, `run_p3_novel`: **9,833 passed**).
+  - `data/dialogues.lua`: 1,208 → **1,220** dialogues (+12, distinct **135**, `run_p2_dialogue`: **11,009 passed**).
+- **Final Verification & Docs Wrap-up (`run_p97_manifest_sync`: 13/13, `run_p100_centennial_seal`: 47/47, `min_cov=21`)**:
+  - Verified `README.md`, `docs/design.md`, and `CHANGELOG.md` carry zero stale version or suite-count numbers.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.97 — 2026-12-25 (P100: Centennial Seal Verification Suite — 103 Suites Green & Final Data Audit)
 - **P100 Centennial Seal Suite (`tests/run_p100_centennial_seal.lua`, 103rd suite, 47 passed, 0 failed, `634.5ms`)**:
   - Verified all 6 scenarios (`s184~s234`): boot → 10 turns → save/load round-trip → zero NaN/negative city resources, zero dead-ruler leaks, loyalty/legitimacy in `[0, 100]`, zero trait mutations.
