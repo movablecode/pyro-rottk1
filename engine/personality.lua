@@ -1,4 +1,4 @@
--- engine/personality.lua — 6-axis personality trait engine (P1, v0.122.0)
+-- engine/personality.lua — MBTI-style 6-axis personality engine & derived tendencies (v0.122.7)
 
 local traits_data = require("data.traits")
 
@@ -6,7 +6,20 @@ local M = {}
 
 M.AXES = traits_data.AXES
 M.LABELS = traits_data.LABELS
-M.HANJA = traits_data.HANJA
+M.POLES = traits_data.POLES
+
+-- Backward-compatible mapping when legacy callers invoke adjust() with old axis names.
+local LEGACY_TO_NEW = {
+  loyalty     = { axis = "principle", sign = 1 },
+  ambition    = { axis = "dominance", sign = 1 },
+  benevolence = { axis = "social",    sign = 1 },
+  scheme      = { axis = "suspicion", sign = 1 },
+  valor       = { axis = "daring",    sign = 1 },
+  cunning     = { axis = "cold",      sign = 1 },
+}
+
+local VALID_AXIS = {}
+for _, a in ipairs(M.AXES) do VALID_AXIS[a] = true end
 
 local function clamp(v, lo, hi)
   v = tonumber(v) or lo
@@ -21,21 +34,22 @@ end
 
 local function default_traits()
   return {
-    ambition    = 50,
-    loyalty     = 50,
-    valor       = 50,
-    cunning     = 50,
-    benevolence = 50,
-    scheme      = 50,
+    social    = 50,
+    daring    = 50,
+    cold      = 50,
+    principle = 50,
+    dominance = 50,
+    suspicion = 50,
   }
 end
 
--- Assign g.traits to all generals lacking them (preserves existing traits).
+-- Assign g.traits to all generals lacking them (preserves existing new-axis traits).
 function M.init_traits(st)
   if not st or type(st.generals) ~= "table" then return 0 end
   local count = 0
   for _, g in ipairs(st.generals) do
-    if type(g.traits) ~= "table" then
+    local has_new = type(g.traits) == "table" and g.traits.social ~= nil and g.traits.principle ~= nil
+    if not has_new then
       g.traits = traits_data.assign(g, st.rng)
       count = count + 1
     else
@@ -59,23 +73,41 @@ function M.get(g)
   return out
 end
 
--- Adjust a single trait axis clamped to [0, 100].
+-- Compute derived classic Three Kingdoms tendencies (0..100) from the 6 MBTI-like axes.
+function M.derived(g)
+  local t = M.get(g)
+  return {
+    loyalty     = clamp_trait(0.45 * t.principle + 0.30 * (100 - t.suspicion) + 0.25 * (100 - t.dominance)),
+    ambition    = clamp_trait(0.60 * t.dominance + 0.40 * t.daring),
+    benevolence = clamp_trait(0.40 * t.social + 0.35 * t.principle + 0.25 * (100 - t.cold)),
+    scheme      = clamp_trait(0.40 * t.cold + 0.35 * t.suspicion + 0.25 * (100 - t.principle)),
+    valor       = clamp_trait(0.60 * t.daring + 0.40 * (100 - t.cold)),
+    cunning     = clamp_trait(0.55 * t.cold + 0.45 * t.suspicion),
+  }
+end
+
+-- [DEV/TEST ONLY] Adjust a trait axis clamped to [0, 100].
+-- Owner rule (v0.122.7+): Traits are READ-ONLY during gameplay.
+-- Game logic, events, dialogues, and turn ticks MUST NOT call adjust().
 function M.adjust(g, axis, delta)
   if not g then return nil end
-  local valid = false
-  for _, a in ipairs(M.AXES) do
-    if a == axis then valid = true; break end
+  local target_axis = axis
+  local sign = 1
+  if not VALID_AXIS[target_axis] then
+    local mapped = LEGACY_TO_NEW[axis]
+    if not mapped then return nil end
+    target_axis = mapped.axis
+    sign = mapped.sign
   end
-  if not valid then return nil end
   if type(g.traits) ~= "table" then
     g.traits = traits_data.assign(g, nil)
   end
-  local nv = clamp_trait((tonumber(g.traits[axis]) or 50) + (tonumber(delta) or 0))
-  g.traits[axis] = nv
+  local nv = clamp_trait((tonumber(g.traits[target_axis]) or 50) + (tonumber(delta) or 0) * sign)
+  g.traits[target_axis] = nv
   return nv
 end
 
--- Return dominant axis, Korean label, and value.
+-- Return dominant axis, Korean label, and value among the 6 new axes.
 function M.dominant(g)
   local t = M.get(g)
   local best_axis = M.AXES[1]
@@ -91,30 +123,23 @@ function M.dominant(g)
   return best_axis, M.LABELS[best_axis] or best_axis, best_val
 end
 
--- Map 6-axis traits into gameplay behavior tendencies.
--- Formulas:
---   rebel_risk         = clamp((ambition - loyalty * 0.8 + scheme * 0.35) / 100, 0, 1)
---   domestic_bonus     = clamp((benevolence * 0.5 + cunning * 0.35 + loyalty * 0.15 - 50) / 200, -0.25, 0.25)
---   battle_bonus       = clamp((valor * 0.55 + cunning * 0.30 + ambition * 0.15 - 50) / 200, -0.25, 0.25)
---   loyalty_drift      = clamp(math.floor(((loyalty - ambition * 0.55 - scheme * 0.35) + 15) / 30), -3, 3)
---   public_order_bonus = clamp(math.floor((benevolence - 45) / 15), -3, 4)
---   speech_tone        = dominant personality archetype string
+-- Map derived tendencies into gameplay behavior modifiers (backward-compatible return keys).
 function M.tendencies(g)
-  local t = M.get(g)
-  local rebel_risk = clamp((t.ambition - t.loyalty * 0.8 + t.scheme * 0.35) / 100, 0, 1)
-  local domestic_bonus = clamp((t.benevolence * 0.5 + t.cunning * 0.35 + t.loyalty * 0.15 - 50) / 200, -0.25, 0.25)
-  local battle_bonus = clamp((t.valor * 0.55 + t.cunning * 0.30 + t.ambition * 0.15 - 50) / 200, -0.25, 0.25)
-  local loyalty_drift = clamp(math.floor(((t.loyalty - t.ambition * 0.55 - t.scheme * 0.35) + 15) / 30), -3, 3)
-  local public_order_bonus = clamp(math.floor((t.benevolence - 45) / 15), -3, 4)
+  local d = M.derived(g)
+  local rebel_risk = clamp((d.ambition - d.loyalty * 0.8 + d.scheme * 0.35) / 100, 0, 1)
+  local domestic_bonus = clamp((d.benevolence * 0.5 + d.cunning * 0.35 + d.loyalty * 0.15 - 50) / 200, -0.25, 0.25)
+  local battle_bonus = clamp((d.valor * 0.55 + d.cunning * 0.30 + d.ambition * 0.15 - 50) / 200, -0.25, 0.25)
+  local loyalty_drift = clamp(math.floor(((d.loyalty - d.ambition * 0.55 - d.scheme * 0.35) + 15) / 30), -3, 3)
+  local public_order_bonus = clamp(math.floor((d.benevolence - 45) / 15), -3, 4)
 
   local dom_axis = M.dominant(g)
   local tone_map = {
-    ambition    = "ambitious",
-    loyalty     = "honorable",
-    valor       = "bold",
-    cunning     = "calculating",
-    benevolence = "kind",
-    scheme      = "scheming",
+    social    = "warm",
+    daring    = "bold",
+    cold      = "calculating",
+    principle = "honorable",
+    dominance = "ambitious",
+    suspicion = "guarded",
   }
 
   return {
@@ -127,32 +152,10 @@ function M.tendencies(g)
   }
 end
 
--- Deterministic small emergent drift each turn (uses st.rng).
-function M.drift_turn(st)
-  if not st or type(st.generals) ~= "table" or not st.rng then
-    return 0
-  end
-  local rng = st.rng
-  local changed = 0
-  for _, g in ipairs(st.generals) do
-    if type(g.traits) ~= "table" then
-      g.traits = traits_data.assign(g, rng)
-    end
-    -- ~8% of officers experience a subtle ±1..2 shift on one trait axis per turn
-    if rng:float() < 0.08 then
-      local axis_idx = math.floor(rng:float() * #M.AXES) + 1
-      if axis_idx > #M.AXES then axis_idx = #M.AXES end
-      local axis = M.AXES[axis_idx]
-      local mag = (rng:float() < 0.7) and 1 or 2
-      local sign = (rng:float() < 0.5) and -1 or 1
-      local before = g.traits[axis]
-      local after = M.adjust(g, axis, sign * mag)
-      if after ~= before then
-        changed = changed + 1
-      end
-    end
-  end
-  return changed
+-- [READ-ONLY] Traits are fixed at character creation and never drift during gameplay.
+-- Emergent variety comes from action probabilities, dialogue choices, and tendencies — not mutating traits.
+function M.drift_turn(_st)
+  return 0
 end
 
 return M

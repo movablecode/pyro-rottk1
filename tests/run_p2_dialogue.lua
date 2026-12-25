@@ -100,7 +100,7 @@ local st2 = engine.new({ seed = 2002, scenario = "s190" })
 local liubei = nil
 for _, g in ipairs(st2.generals) do if g.name == "유비" then liubei = g; break end end
 liubei.loyalty = 90
-local before_bene = liubei.traits.benevolence
+local before_social = liubei.traits.social
 local before_loy = liubei.loyalty
 
 local active = dlg_mod.trigger_by_id(st2, "dlg_liubei_benevolence_01")
@@ -113,8 +113,8 @@ local ok_ch, ch = dlg_mod.choose(st2, 1)
 check("choose(1) succeeds", ok_ch == true and ch ~= nil)
 check("active_dialogue cleared after choose", st2.active_dialogue == nil)
 check("seen_dialogues recorded after choose", st2.seen_dialogues["dlg_liubei_benevolence_01"] == true)
-check("trait increased after choose", liubei.traits.benevolence == before_bene + 2,
-  liubei.traits.benevolence .. " vs " .. before_bene)
+check("trait unchanged after choose (read-only)", liubei.traits.social == before_social,
+  tostring(liubei.traits.social) .. " vs " .. tostring(before_social))
 check("loyalty increased after choose", liubei.loyalty == before_loy + 2,
   liubei.loyalty .. " vs " .. before_loy)
 

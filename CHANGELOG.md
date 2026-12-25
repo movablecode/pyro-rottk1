@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.7 — 2026-12-25 (MBTI 6-Axis Read-Only Personality Traits)
+- Replaced the 6 personality axes in `data/traits.lua` and `engine/personality.lua` with MBTI-style trait axes completely decoupled from abilities: `social`(사교: 외향↔내향), `daring`(대담: 모험↔신중), `cold`(냉철: 이성↔감정), `principle`(원칙: 원칙↔기회주의), `dominance`(지배욕: 권력↔복종), `suspicion`(의심: 의심↔신뢰).
+- **Read-only traits during gameplay**: `drift_turn` is now a no-op, zero `personality.adjust` callers exist in game logic, and dialogue/novel event choices only modify loyalty/resources/relations.
+- Added `personality.derived(g)` computing `loyalty`, `ambition`, `benevolence`, `scheme`, `valor`, and `cunning` from the 6 axes for backward compatibility.
+- Updated `data/dialogues.lua`, `data/novel_events.lua`, `data/domestic_lines.lua`, `engine/intrigue.lua`, `engine/novel_events.lua`, `engine/assignments.lua`, `src/render.lua`, and all affected tests (`3,746` trait checks; all 10 suites green).
+
 ## v0.122.6 — 2026-12-25 (P7: Victoria Regional Economy, Specialties & Infrastructure)
 - Added `data/goods.lua` (5 specialties: 쌀/소금/비단/철/말, region mappings, 4 infra types: 도로망/관개/시장/서원) and `engine/economy.lua` (`init`, `set_tax_rate`, `build_infra`, `calc_trade_income`, `update_prices`, `tick_turn`).
 - Added specialty/infra/tax summary in `src/render.lua` detail modal.

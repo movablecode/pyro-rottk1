@@ -113,7 +113,7 @@ function M.eval_plots(st)
       local f = state.get_faction(st, g.faction_id)
       local is_ruler = f and f.ruler_id == g.id
       if not is_ruler then
-        local t = pers.get(g)
+        local d = pers.derived(g)
         local tend = pers.tendencies(g)
         local loy = tonumber(g.loyalty) or 70
         local risk = (tend.rebel_risk or 0) * 0.70 + ((100 - loy) / 100) * 0.45
@@ -131,7 +131,7 @@ function M.eval_plots(st)
         end
 
         risk = clamp(risk, 0, 1)
-        if risk >= 0.55 and (t.ambition >= 65 or t.scheme >= 65 or loy <= 50) then
+        if risk >= 0.55 and (d.ambition >= 65 or d.scheme >= 65 or loy <= 50) then
           plots[#plots + 1] = {
             leader_id = g.id,
             leader_name = g.name,
@@ -185,9 +185,9 @@ function M.handle_succession(st, faction_id)
   local candidates = {}
   for _, g in ipairs(st.generals) do
     if g.faction_id == faction_id and g.id ~= f.ruler_id then
-      local t = pers.get(g)
+      local d = pers.derived(g)
       local ldr = (g.stats and g.stats.ldr) or 50
-      local score = ldr * 0.45 + (g.loyalty or 70) * 0.30 + t.ambition * 0.25
+      local score = ldr * 0.45 + (g.loyalty or 70) * 0.30 + d.ambition * 0.25
       candidates[#candidates + 1] = { gen = g, score = score }
     end
   end

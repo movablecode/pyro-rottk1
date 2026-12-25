@@ -6,12 +6,12 @@ local M = {}
 
 -- Base silence probability per dominant personality axis (0.0..0.8)
 M.SILENCE_CHANCE = {
-  ambition    = 0.22,
-  loyalty     = 0.20,
-  valor       = 0.35,
-  cunning     = 0.18,
-  benevolence = 0.20,
-  scheme      = 0.28,
+  dominance    = 0.22,
+  principle     = 0.20,
+  daring       = 0.35,
+  cold     = 0.18,
+  social = 0.20,
+  suspicion      = 0.28,
 }
 
 -- Character-specific domestic lines for 20 famous generals
@@ -120,32 +120,32 @@ M.FAMOUS = {
 
 -- Generic 6-axis personality lines for procedural officers
 M.BY_AXIS = {
-  ambition = {
+  dominance = {
     success  = "제 공적이 또 하나 늘었습니다. 주군께서도 흡족하시겠지요.",
     fail     = "기회를 놓쳐 아쉽습니다. 다음에는 반드시 성과를 내겠습니다.",
     followup = "지난달의 실적에 이어 이번에도 제 역량을 증명해 보이겠습니다.",
   },
-  loyalty = {
+  principle = {
     success  = "주군의 은혜에 보답하고자 최선을 다해 마쳤습니다.",
     fail     = "송구합니다. 제 성의가 부족하여 뜻대로 되지 않았습니다.",
     followup = "지난달 맡겨주신 임무의 뒤처리까지 말끔히 끝냈습니다.",
   },
-  valor = {
+  daring = {
     success  = "땀 흘려 뛰니 못 할 일이 없더군요! 결과는 보시는 대로입니다.",
     fail     = "힘만으로는 풀리지 않는 일도 있군요. 아쉽습니다.",
     followup = "지난달 다져둔 기세로 이번에도 거침없이 밀어붙였습니다.",
   },
-  cunning = {
+  cold = {
     success  = "장부와 지세를 대조해 효율을 극대화했습니다.",
     fail     = "변수 계산이 어긋났습니다. 다음엔 확률을 더 높이겠습니다.",
     followup = "지난달 조정한 수치가 이제 본격적으로 효과를 내고 있습니다.",
   },
-  benevolence = {
+  social = {
     success  = "백성들이 고맙다며 손을 잡아주었습니다. 참 보람찬 날입니다.",
     fail     = "어려운 백성이 아직 많습니다. 다음 달에 더 살펴야겠습니다.",
     followup = "지난달 돌본 민심이 이제 따뜻한 신뢰로 돌아왔습니다.",
   },
-  scheme = {
+  suspicion = {
     success  = "겉은 조용해도 실속은 우리가 다 챙겼습니다.",
     fail     = "누군가 중간에서 훼방을 놓은 듯합니다. 곧 밝혀내겠습니다.",
     followup = "지난달 은밀히 심어둔 장치가 이제 빛을 보고 있습니다.",

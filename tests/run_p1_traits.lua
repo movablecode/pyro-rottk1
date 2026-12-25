@@ -1,4 +1,4 @@
--- tests/run_p1_traits.lua — P1 (v0.122.0) 6-axis personality traits tests
+-- tests/run_p1_traits.lua — v0.122.7 MBTI-style 6-axis personality traits tests
 package.path = "./?/init.lua;./?.lua;" .. package.path
 
 local pass, fail = 0, 0
@@ -15,14 +15,21 @@ local engine = require("engine")
 local traits = require("data.traits")
 local pers = require("engine.personality")
 
--- 1. Module exports
+-- 1. New 6 axes, labels, poles
 check("engine.personality exposed", engine.personality == pers)
 check("engine.traits exposed", engine.traits == traits)
 check("6 axes defined", #pers.AXES == 6)
 
+local expected_axes = { "social", "daring", "cold", "principle", "dominance", "suspicion" }
+for i, a in ipairs(expected_axes) do
+  check("axis[" .. i .. "] == " .. a, pers.AXES[i] == a, tostring(pers.AXES[i]))
+  check("label exists: " .. a, type(pers.LABELS[a]) == "string" and #pers.LABELS[a] > 0)
+  check("pole exists: " .. a, type(pers.POLES[a]) == "string" and #pers.POLES[a] > 0)
+end
+
 local famous_count = 0
 for _ in pairs(traits.FAMOUS) do famous_count = famous_count + 1 end
-check("FAMOUS >= 30", famous_count >= 30, tostring(famous_count))
+check("FAMOUS >= 32", famous_count >= 32, tostring(famous_count))
 
 -- 2. All 528 generals initialized with integer 0..100 traits
 local st = engine.new({ seed = 20261225 })
@@ -40,75 +47,81 @@ for _, g in ipairs(st.generals) do
   end
 end
 
--- 3. Famous historical trait ordering
+-- 3. Famous historical personality profiles
 local liubei = by_name["유비"]
 local caocao = by_name["조조"]
 local guanyu = by_name["관우"]
+local zhangfei = by_name["장비"]
 local zhuge  = by_name["제갈량"]
-local lubu   = by_name["여포"]
 local simayi = by_name["사마의"]
+local lubu   = by_name["여포"]
 
-check("유비 인덕 > 조조 인덕", liubei.traits.benevolence > caocao.traits.benevolence,
-  liubei.traits.benevolence .. " vs " .. caocao.traits.benevolence)
-check("조조 권모 > 유비 권모", caocao.traits.scheme > liubei.traits.scheme,
-  caocao.traits.scheme .. " vs " .. liubei.traits.scheme)
-check("조조 야심 > 유비 야심", caocao.traits.ambition > liubei.traits.ambition)
-check("관우 충의 >= 95", guanyu.traits.loyalty >= 95, tostring(guanyu.traits.loyalty))
-check("제갈량 지략 >= 95", zhuge.traits.cunning >= 95, tostring(zhuge.traits.cunning))
-check("여포 충의 <= 30", lubu.traits.loyalty <= 30, tostring(lubu.traits.loyalty))
-check("여포 무용 >= 95", lubu.traits.valor >= 95, tostring(lubu.traits.valor))
-check("사마의 권모 >= 95", simayi.traits.scheme >= 95, tostring(simayi.traits.scheme))
+check("조조 suspicion > 유비 suspicion", caocao.traits.suspicion > liubei.traits.suspicion)
+check("조조 dominance > 유비 dominance", caocao.traits.dominance > liubei.traits.dominance)
+check("조조 cold > 유비 cold", caocao.traits.cold > liubei.traits.cold)
+check("관우 principle >= 90", guanyu.traits.principle >= 90, tostring(guanyu.traits.principle))
+check("장비 daring >= 90", zhangfei.traits.daring >= 90, tostring(zhangfei.traits.daring))
+check("제갈량 cold >= 90 and principle >= 90", zhuge.traits.cold >= 90 and zhuge.traits.principle >= 90)
+check("사마의 suspicion >= 90 and cold >= 90", simayi.traits.suspicion >= 90 and simayi.traits.cold >= 90)
+check("여포 principle <= 20 and daring >= 90 and dominance >= 90",
+  lubu.traits.principle <= 20 and lubu.traits.daring >= 90 and lubu.traits.dominance >= 90)
 
--- 4. dominant() & tendencies()
+-- 4. Derived tendency formulas
+local d_lb = pers.derived(liubei)
+local d_cc = pers.derived(caocao)
+local d_gy = pers.derived(guanyu)
+local d_lb_manual = math.floor(0.45 * liubei.traits.principle + 0.30 * (100 - liubei.traits.suspicion) + 0.25 * (100 - liubei.traits.dominance) + 0.5)
+check("derived loyalty formula exact", d_lb.loyalty == d_lb_manual, d_lb.loyalty .. " vs " .. d_lb_manual)
+check("유비 benevolence > 조조 benevolence", d_lb.benevolence > d_cc.benevolence, d_lb.benevolence .. " vs " .. d_cc.benevolence)
+check("조조 scheme > 유비 scheme", d_cc.scheme > d_lb.scheme, d_cc.scheme .. " vs " .. d_lb.scheme)
+check("조조 ambition > 유비 ambition", d_cc.ambition > d_lb.ambition)
+check("관우 loyalty > 여포 loyalty", d_gy.loyalty > pers.derived(lubu).loyalty)
+
+-- 5. Backward-compatible tendencies() keys & legacy adjust()
+local tend_lb = pers.tendencies(liubei)
+for _, k in ipairs({ "rebel_risk", "domestic_bonus", "battle_bonus", "loyalty_drift", "public_order_bonus", "speech_tone" }) do
+  check("tendencies has key: " .. k, tend_lb[k] ~= nil)
+end
+
 local dom_axis, dom_label, dom_val = pers.dominant(zhuge)
-check("제갈량 dominant is cunning/지략", dom_axis == "cunning" and dom_label == "지략" and dom_val == 99,
+check("제갈량 dominant is cold/냉철", dom_axis == "cold" and dom_label == "냉철" and dom_val == 94,
   tostring(dom_axis) .. "/" .. tostring(dom_label) .. "/" .. tostring(dom_val))
 
-local tend_lb = pers.tendencies(liubei)
-local tend_cc = pers.tendencies(caocao)
-local tend_lubu = pers.tendencies(lubu)
-check("tendencies rebel_risk in 0..1", tend_lubu.rebel_risk >= 0 and tend_lubu.rebel_risk <= 1)
-check("여포 rebel_risk > 관우 rebel_risk", tend_lubu.rebel_risk > pers.tendencies(guanyu).rebel_risk)
-check("유비 public_order_bonus > 조조", tend_lb.public_order_bonus > tend_cc.public_order_bonus)
-check("speech_tone populated", type(tend_lb.speech_tone) == "string" and #tend_lb.speech_tone > 0)
-
--- 5. get() fallback & adjust() clamp
 local default_t = pers.get(nil)
-check("pers.get(nil) returns 50 default", default_t.ambition == 50 and default_t.loyalty == 50)
+check("pers.get(nil) returns 50 default", default_t.social == 50 and default_t.suspicion == 50)
 
-local dummy = { id = "g_test", name = "무명", stats = { war = 50, int = 50, pol = 50, ldr = 50, cha = 50 }, loyalty = 50 }
-dummy.traits = { ambition = 50, loyalty = 50, valor = 50, cunning = 50, benevolence = 50, scheme = 50 }
-check("adjust clamp upper 100", pers.adjust(dummy, "ambition", 999) == 100)
-check("adjust clamp lower 0", pers.adjust(dummy, "ambition", -999) == 0)
+local dummy = { id = "g_test", name = "무명", traits = { social = 50, daring = 50, cold = 50, principle = 50, dominance = 50, suspicion = 50 } }
+check("adjust clamp upper 100", pers.adjust(dummy, "dominance", 999) == 100)
+check("adjust clamp lower 0", pers.adjust(dummy, "dominance", -999) == 0)
+check("adjust legacy axis maps safely (loyalty -> principle)", pers.adjust(dummy, "loyalty", 15) == 65 and dummy.traits.principle == 65)
 check("adjust invalid axis returns nil", pers.adjust(dummy, "nonexistent", 10) == nil)
 
--- 6. init_traits preserves existing traits
-local st_keep = { generals = { dummy }, rng = engine.rng.new(1) }
-pers.adjust(dummy, "valor", 23) -- 73
-pers.init_traits(st_keep)
-check("init_traits preserves existing traits", dummy.traits.valor == 73, tostring(dummy.traits.valor))
-
--- 7. Deterministic drift_turn across 5 turns
-local st_a = engine.new({ seed = 99999 })
-local st_b = engine.new({ seed = 99999 })
-local total_changed = 0
-for _ = 1, 5 do
-  total_changed = total_changed + pers.drift_turn(st_a)
-  pers.drift_turn(st_b)
-end
-check("drift_turn produces emergent changes over 5 turns", total_changed > 0, tostring(total_changed))
-
-local mismatch = 0
-for i = 1, #st_a.generals do
+-- 6. Read-only invariant: traits MUST NOT change across drift_turn or end_turn
+local st_ro = engine.new({ seed = 99999 })
+local snapshot = {}
+for i, g in ipairs(st_ro.generals) do
+  snapshot[i] = {}
   for _, axis in ipairs(pers.AXES) do
-    local va = st_a.generals[i].traits[axis]
-    local vb = st_b.generals[i].traits[axis]
-    if va ~= vb or va < 0 or va > 100 then
-      mismatch = mismatch + 1
+    snapshot[i][axis] = g.traits[axis]
+  end
+end
+
+local drift_changed = 0
+for _ = 1, 5 do
+  drift_changed = drift_changed + pers.drift_turn(st_ro)
+  engine.end_turn(st_ro)
+end
+check("drift_turn is no-op (returns 0)", drift_changed == 0, tostring(drift_changed))
+
+local mutated = 0
+for i, g in ipairs(st_ro.generals) do
+  for _, axis in ipairs(pers.AXES) do
+    if g.traits[axis] ~= snapshot[i][axis] then
+      mutated = mutated + 1
     end
   end
 end
-check("drift_turn is deterministic & stays in 0..100", mismatch == 0, tostring(mismatch))
+check("all 528 generals traits remain strictly immutable across 5 turns", mutated == 0, tostring(mutated))
 
-print(string.format("ROTTK-1 P1 traits tests: %d passed, %d failed", pass, fail))
+print(string.format("ROTTK-1 v0.122.7 MBTI traits tests: %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)

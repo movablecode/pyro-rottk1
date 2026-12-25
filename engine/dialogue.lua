@@ -21,6 +21,10 @@ local function matches_trait_cond(g, cond)
   if not g then return false end
   local t = pers.get(g)
   local v = t[cond.axis]
+  if v == nil then
+    local d = pers.derived(g)
+    v = d[cond.axis]
+  end
   if v == nil then return false end
   if cond.min ~= nil and v < cond.min then return false end
   if cond.max ~= nil and v > cond.max then return false end
@@ -208,15 +212,9 @@ function M.choose(st, choice_idx)
 
   local sp_g = dlg.speaker_id and state.get_general(st, dlg.speaker_id) or nil
   local eff = ch.effect or {}
-  if sp_g then
-    for k, delta in pairs(eff) do
-      if k == "loyalty" then
-        sp_g.loyalty = math.max(0, math.min(100, math.floor((sp_g.loyalty or 70) + (tonumber(delta) or 0))))
-        pers.adjust(sp_g, "loyalty", delta)
-      else
-        pers.adjust(sp_g, k, delta)
-      end
-    end
+  -- Traits are READ-ONLY during gameplay (v0.122.7 owner rule): apply loyalty change only.
+  if sp_g and eff.loyalty then
+    sp_g.loyalty = math.max(0, math.min(100, math.floor((sp_g.loyalty or 70) + (tonumber(eff.loyalty) or 0))))
   end
 
   st.seen_dialogues = st.seen_dialogues or {}

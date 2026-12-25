@@ -111,16 +111,9 @@ function M.apply_choice(st, evt, choice_idx)
   local sp_g = evt.speaker_id and state.get_general(st, evt.speaker_id) or nil
   local ls_g = evt.listener_id and state.get_general(st, evt.listener_id) or nil
 
-  -- 1. Personality traits & loyalty
-  if sp_g then
-    for k, delta in pairs(eff) do
-      if k == "loyalty" then
-        sp_g.loyalty = math.max(0, math.min(100, math.floor((sp_g.loyalty or 70) + (tonumber(delta) or 0))))
-        pers.adjust(sp_g, "loyalty", delta)
-      elseif k == "ambition" or k == "valor" or k == "cunning" or k == "benevolence" or k == "scheme" then
-        pers.adjust(sp_g, k, delta)
-      end
-    end
+  -- 1. Loyalty only (traits are READ-ONLY during gameplay per v0.122.7 owner rule)
+  if sp_g and eff.loyalty then
+    sp_g.loyalty = math.max(0, math.min(100, math.floor((sp_g.loyalty or 70) + (tonumber(eff.loyalty) or 0))))
   end
 
   -- 2. City resources (apply to player's first city, fallback to speaker's city)

@@ -131,8 +131,8 @@ local st_hi = engine.new({ player_faction = "shu", seed = 88 })
 local st_lo = engine.new({ player_faction = "shu", seed = 88 })
 local g_hi = engine.state.get_general(st_hi, "g001")
 local g_lo = engine.state.get_general(st_lo, "g001")
-g_hi.traits = { ambition = 50, loyalty = 95, valor = 50, cunning = 95, benevolence = 95, scheme = 50 }
-g_lo.traits = { ambition = 50, loyalty = 10, valor = 50, cunning = 10, benevolence = 10, scheme = 50 }
+g_hi.traits = { social = 95, daring = 50, cold = 90, principle = 95, dominance = 20, suspicion = 15 }
+g_lo.traits = { social = 10, daring = 10, cold = 10, principle = 10, dominance = 95, suspicion = 95 }
 local _, r_hi = assign.run_city(st_hi, "c01", { task = "develop", general_id = g_hi.id, force_silent = true })
 local _, r_lo = assign.run_city(st_lo, "c01", { task = "develop", general_id = g_lo.id, force_silent = true })
 check("high trait yields larger bonus_delta than low trait", r_hi.bonus_delta > r_lo.bonus_delta,

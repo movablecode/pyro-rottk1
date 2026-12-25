@@ -108,17 +108,17 @@ local before_gold = city.gold
 local before_troops = city.troops
 local liubei = nil
 for _, g in ipairs(st_eff.generals) do if g.name == "유비" then liubei = g; break end end
-local before_valor = liubei.traits.valor
-local before_amb = liubei.traits.ambition
+local before_daring = liubei.traits.daring
+local before_dom = liubei.traits.dominance
 
--- Choice 2: valor +3, ambition +2, gold +300, troops +1200
+-- Choice 2: gold +300, troops +1200 (traits are read-only)
 local ok_c, ch = dlg.choose(st_eff, 2)
 check("dialogue.choose delegates novel event cleanly", ok_c == true and ch ~= nil)
 check("active_dialogue cleared after choose", st_eff.active_dialogue == nil)
 check("city gold increased by 300", city.gold == before_gold + 300, city.gold .. " vs " .. before_gold)
 check("city troops increased by 1200", city.troops == before_troops + 1200, city.troops .. " vs " .. before_troops)
-check("trait valor increased by 3", liubei.traits.valor == before_valor + 3, liubei.traits.valor .. " vs " .. before_valor)
-check("trait ambition increased by 2", liubei.traits.ambition == before_amb + 2, liubei.traits.ambition .. " vs " .. before_amb)
+check("trait daring unchanged (read-only)", liubei.traits.daring == before_daring, tostring(liubei.traits.daring) .. " vs " .. tostring(before_daring))
+check("trait dominance unchanged (read-only)", liubei.traits.dominance == before_dom, tostring(liubei.traits.dominance) .. " vs " .. tostring(before_dom))
 
 -- 4. Choice 1 loyalty + benevolence + troops
 local st_loy = engine.new({ scenario = "s208", player_faction = "shu", seed = 600 })

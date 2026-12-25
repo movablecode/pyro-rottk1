@@ -16,8 +16,8 @@ return {
       { speaker = "장비", text = "누구든 형님과 배신하는 놈이 있으면 이 장비의 창을 피하지 못할 거요!" },
     },
     choices = {
-      { label = "의형제의 맹세를 굳게 다진다", effect = { loyalty = 4, benevolence = 3, troops = 800, relation = 15 } },
-      { label = "의병을 크게 일으켜 군비를 모은다", effect = { valor = 3, ambition = 2, gold = 300, troops = 1200 } },
+      { label = "의형제의 맹세를 굳게 다진다", effect = { loyalty = 4, troops = 800, relation = 15 } },
+      { label = "의병을 크게 일으켜 군비를 모은다", effect = { gold = 300, troops = 1200 } },
     },
   },
   {
@@ -32,8 +32,8 @@ return {
       { speaker = "동탁", text = "반발하는 제후들이 있다면 서량의 철기로 짓밟아버려라." },
     },
     choices = {
-      { label = "엄격한 위세로 조정을 장악한다", effect = { ambition = 4, scheme = 3, gold = 500, loyalty = -2 } },
-      { label = "백성과 문신을 달래어 안정을 꾀한다", effect = { benevolence = 3, food = 600, defense = 5 } },
+      { label = "엄격한 위세로 조정을 장악한다", effect = { gold = 500, loyalty = -2 } },
+      { label = "백성과 문신을 달래어 안정을 꾀한다", effect = { food = 600, defense = 5 } },
     },
   },
   {
@@ -48,8 +48,8 @@ return {
       { speaker = "제갈량", text = "주공께서 세 번이나 찾아주신 정성에 보답하여 천하삼분지계를 아뢰겠습니다." },
     },
     choices = {
-      { label = "천하삼분지계를 받아들인다", effect = { cunning = 4, loyalty = 3, gold = 400, food = 600, relation = 20 } },
-      { label = "내정과 민생부터 굳건히 다진다", effect = { benevolence = 4, food = 900, defense = 6 } },
+      { label = "천하삼분지계를 받아들인다", effect = { loyalty = 3, gold = 400, food = 600, relation = 20 } },
+      { label = "내정과 민생부터 굳건히 다진다", effect = { food = 900, defense = 6 } },
     },
   },
   {
@@ -64,8 +64,8 @@ return {
       { speaker = "유비", text = "자룡이여, 그대의 충의는 천하가 모두 기억할 것이오!" },
     },
     choices = {
-      { label = "조운의 충절을 크게 포상한다", effect = { loyalty = 5, valor = 3, troops = 600, relation = 15 } },
-      { label = "군심을 추슬러 전열을 재정비한다", effect = { cunning = 3, defense = 8, food = 500 } },
+      { label = "조운의 충절을 크게 포상한다", effect = { loyalty = 5, troops = 600, relation = 15 } },
+      { label = "군심을 추슬러 전열을 재정비한다", effect = { defense = 8, food = 500 } },
     },
   },
   {
@@ -80,7 +80,7 @@ return {
       { speaker = "제갈량", text = "하늘도 뜻이 있으니, 이제 강동을 지킬 결정적 순간입니다." },
     },
     choices = {
-      { label = "화공을 전면 결행한다", effect = { cunning = 4, scheme = 3, troops = 1000, gold = 400 } },
+      { label = "화공을 전면 결행한다", effect = { troops = 1000, gold = 400 } },
       { label = "수군 방어선과 보급을 보전한다", effect = { loyalty = 3, defense = 8, food = 800 } },
     },
   },
@@ -96,7 +96,7 @@ return {
       { speaker = "조조", text = "기병을 뽑아 밤새 달려가라. 승패는 오늘 밤에 갈린다." },
     },
     choices = {
-      { label = "야간 기습으로 군량고를 불태운다", effect = { scheme = 4, ambition = 3, food = 900, troops = 700 } },
+      { label = "야간 기습으로 군량고를 불태운다", effect = { food = 900, troops = 700 } },
       { label = "정면 보루를 굳히며 지구전에 임한다", effect = { defense = 10, loyalty = 2, gold = 300 } },
     },
   },
@@ -112,8 +112,8 @@ return {
       { speaker = "관우", text = "의리는 천 리를 가도 변하지 않는 법이다." },
     },
     choices = {
-      { label = "의리를 높이 기려 사기를 북돋운다", effect = { loyalty = 5, valor = 3, troops = 600 } },
-      { label = "군수 물자를 보충해 행군을 돕는다", effect = { food = 700, gold = 300, benevolence = 2 } },
+      { label = "의리를 높이 기려 사기를 북돋운다", effect = { loyalty = 5, troops = 600 } },
+      { label = "군수 물자를 보충해 행군을 돕는다", effect = { food = 700, gold = 300 } },
     },
   },
   {
@@ -128,8 +128,8 @@ return {
       { speaker = "관우", text = "형주의 관문은 내가 온몸으로 지켜내리라." },
     },
     choices = {
-      { label = "수공을 펼쳐 적군을 격퇴한다", effect = { cunning = 4, valor = 3, troops = 800 } },
-      { label = "성벽을 보강하고 백성을 대피시킨다", effect = { benevolence = 4, defense = 10, food = 500 } },
+      { label = "수공을 펼쳐 적군을 격퇴한다", effect = { troops = 800 } },
+      { label = "성벽을 보강하고 백성을 대피시킨다", effect = { defense = 10, food = 500 } },
     },
   },
   {
@@ -144,8 +144,8 @@ return {
       { speaker = "제갈량", text = "선제의 유지를 받들어 이제 기산을 향해 출정할 때가 왔습니다." },
     },
     choices = {
-      { label = "전군을 북벌로 진격시킨다", effect = { loyalty = 4, ambition = 3, troops = 1200, food = 800 } },
-      { label = "병참과 내정을 먼저 탄탄히 한다", effect = { cunning = 3, gold = 600, food = 1000, defense = 5 } },
+      { label = "전군을 북벌로 진격시킨다", effect = { loyalty = 4, troops = 1200, food = 800 } },
+      { label = "병참과 내정을 먼저 탄탄히 한다", effect = { gold = 600, food = 1000, defense = 5 } },
     },
   },
   {
@@ -160,8 +160,8 @@ return {
       { speaker = "사마의", text = "천하의 기재를 상대로 한 긴 대치였다. 경의 지혜는 영원히 회자될 것이오." },
     },
     choices = {
-      { label = "끝까지 전선을 지키며 결의를 다진다", effect = { loyalty = 5, cunning = 3, defense = 10, troops = 800 } },
-      { label = "질서 있게 철수해 후일을 도모한다", effect = { scheme = 3, benevolence = 3, food = 900, gold = 500 } },
+      { label = "끝까지 전선을 지키며 결의를 다진다", effect = { loyalty = 5, defense = 10, troops = 800 } },
+      { label = "질서 있게 철수해 후일을 도모한다", effect = { food = 900, gold = 500 } },
     },
   },
 }

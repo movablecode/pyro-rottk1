@@ -731,22 +731,22 @@ local function draw_map_view(self, g, ctx, cur, targets_map, active_target)
   g.rect(mr.x, mr.y, mr.w, mr.h, COL_BORDER)
 end
 
-local TRAIT_AXES = { "ambition", "loyalty", "valor", "cunning", "benevolence", "scheme" }
+local TRAIT_AXES = { "social", "daring", "cold", "principle", "dominance", "suspicion" }
 local TRAIT_LABELS = {
-  ambition    = "야심",
-  loyalty     = "충의",
-  valor       = "무용",
-  cunning     = "지략",
-  benevolence = "인덕",
-  scheme      = "권모",
+  social    = "사교",
+  daring    = "대담",
+  cold      = "냉철",
+  principle = "원칙",
+  dominance = "지배욕",
+  suspicion = "의심",
 }
 local TRAIT_COLORS = {
-  ambition    = "#f85149",
-  loyalty     = "#56d364",
-  valor       = "#ffd400",
-  cunning     = "#7dd3fc",
-  benevolence = "#56d364",
-  scheme      = "#f85149",
+  social    = "#56d364",
+  daring    = "#ffd400",
+  cold      = "#7dd3fc",
+  principle = "#56d364",
+  dominance = "#f85149",
+  suspicion = "#f85149",
 }
 
 local function dominant_trait(engine, g)
@@ -1418,16 +1418,17 @@ local EFFECT_KEY_LABELS = {
   agri        = "농업",
   defense     = "방어",
   pop         = "인구",
-  loyalty     = "충의",
-  benevolence = "인덕",
-  ambition    = "야심",
-  valor       = "무용",
-  cunning     = "지략",
-  scheme      = "권모",
+  loyalty     = "충성",
+  social      = "사교",
+  daring      = "대담",
+  cold        = "냉철",
+  principle   = "원칙",
+  dominance   = "지배욕",
+  suspicion   = "의심",
 }
 local EFFECT_KEY_ORDER = {
-  "gold", "troops", "food", "loyalty", "benevolence", "valor",
-  "cunning", "ambition", "scheme", "dev", "commerce", "agri", "defense", "pop",
+  "gold", "troops", "food", "loyalty", "social", "daring",
+  "cold", "principle", "dominance", "suspicion", "dev", "commerce", "agri", "defense", "pop",
 }
 
 local function format_choice_effect(ch)
@@ -1582,6 +1583,317 @@ function M:render_dialogue(g, ctx)
   end
 end
 
+-- P8: Derive a crisp 1-line Korean personality summary from the 6 read-only MBTI axes
+local function trait_summary_sentence(gen)
+  local tr = gen and gen.traits
+  if type(tr) ~= "table" then
+    return "성향 정보 없음."
+  end
+  local phrases = {}
+  local function val(k) return tonumber(tr[k]) or 50 end
+  if val("cold") >= 68 then phrases[#phrases + 1] = "냉철하고"
+  elseif val("cold") <= 35 then phrases[#phrases + 1] = "감정적이고" end
+  if val("suspicion") >= 68 then phrases[#phrases + 1] = "의심이 많으며"
+  elseif val("suspicion") <= 35 then phrases[#phrases + 1] = "타인을 잘 믿으며" end
+  if val("daring") >= 68 then phrases[#phrases + 1] = "대담하게"
+  elseif val("daring") <= 35 then phrases[#phrases + 1] = "신중하게" end
+  if val("principle") >= 68 then phrases[#phrases + 1] = "원칙을 지키고"
+  elseif val("principle") <= 35 then phrases[#phrases + 1] = "기회에 밝고" end
+  if val("social") >= 68 then phrases[#phrases + 1] = "사교적이며"
+  elseif val("social") <= 35 then phrases[#phrases + 1] = "과묵하며" end
+  if val("dominance") >= 68 then phrases[#phrases + 1] = "권력을 좇는다."
+  elseif val("dominance") <= 35 then phrases[#phrases + 1] = "묵묵히 섬긴다."
+  else phrases[#phrases + 1] = "균형을 중시한다." end
+  if #phrases > 3 then
+    return table.concat({ phrases[1], phrases[2], phrases[#phrases] }, " ")
+  end
+  return table.concat(phrases, " ")
+end
+
+local function collect_scope_generals(engine, st, cur)
+  if not st then return {} end
+  local list = cur and city_generals(engine, st, cur.id, cur.faction_id) or {}
+  if #list == 0 and st.generals then
+    for _, gen in ipairs(st.generals) do
+      if gen.faction_id == st.player_faction then
+        list[#list + 1] = gen
+      end
+    end
+  end
+  if #list == 0 and st.generals then
+    for i = 1, math.min(#st.generals, 10) do
+      list[i] = st.generals[i]
+    end
+  end
+  return list
+end
+
+local function rel_style(kind, val)
+  local lk = tostring(kind or ""):lower()
+  local v = tonumber(val) or 0
+  if lk:find("sworn", 1, true) or lk:find("의형제", 1, true) or v >= 75 then
+    return "#ffd400", "의형제"
+  elseif lk:find("friend", 1, true) or lk:find("우정", 1, true) or v >= 30 then
+    return "#56d364", "우정"
+  elseif lk:find("grudge", 1, true) or lk:find("원한", 1, true) or v <= -50 then
+    return "#f85149", "원한"
+  elseif lk:find("rival", 1, true) or lk:find("라이벌", 1, true) or v <= -20 then
+    return "#ffa657", "라이벌"
+  end
+  return nil, nil
+end
+
+local function query_relation(engine, st, id_a, id_b)
+  if not engine or not engine.intrigue then return nil, nil end
+  if type(engine.intrigue.get_relation) == "function" then
+    local ok, val, kind = pcall(engine.intrigue.get_relation, st, id_a, id_b)
+    if ok and (val ~= nil or kind ~= nil) then
+      if type(val) == "table" then
+        return val.score or val.value or val.val or 0, val.kind or val.type or val.label
+      end
+      return tonumber(val) or 0, kind
+    end
+  end
+  return nil, nil
+end
+
+local function list_officer_relations(engine, st, officer_id, gens)
+  local out = {}
+  if not officer_id then return out end
+  if engine and engine.intrigue and type(engine.intrigue.get_officer_relations) == "function" then
+    local ok, rels = pcall(engine.intrigue.get_officer_relations, st, officer_id)
+    if ok and type(rels) == "table" then
+      for k, r in pairs(rels) do
+        local tid = (type(r) == "table" and (r.target_id or r.other_id or r.id)) or k
+        local score = (type(r) == "table" and (r.score or r.value or r.val)) or tonumber(r) or 0
+        local kind = (type(r) == "table" and (r.kind or r.type or r.label)) or nil
+        local col, lbl = rel_style(kind, score)
+        if col and tostring(tid) ~= tostring(officer_id) then
+          local tname = tostring(tid)
+          for _, gg in ipairs(gens or {}) do
+            if gg.id == tid then tname = gg.name or tname; break end
+          end
+          out[#out + 1] = { id = tid, name = tname, score = score, label = lbl, color = col }
+        end
+      end
+      return out
+    end
+  end
+  for _, gg in ipairs(gens or {}) do
+    if gg.id ~= officer_id then
+      local score, kind = query_relation(engine, st, officer_id, gg.id)
+      local col, lbl = rel_style(kind, score)
+      if col then
+        out[#out + 1] = { id = gg.id, name = gg.name or gg.id, score = score, label = lbl, color = col }
+      end
+    end
+  end
+  return out
+end
+
+-- P8: Officer relationship network screen (640x480)
+local function draw_relations_view(self, g, ctx, cur)
+  g.clear(COL_BG)
+  draw_hud(g, self.engine, ctx)
+
+  local st = ctx and ctx.st
+  local gens = collect_scope_generals(self.engine, st, cur)
+  local n = math.min(#gens, 10)
+  local sel = (n > 0) and (((math.floor(tonumber(ctx and ctx.rel_idx) or 1) - 1) % n) + 1) or 0
+
+  -- Graph panel on left
+  local gx, gy, gw, gh = 12, 40, 392, 340
+  g.fill(gx, gy, gw, gh, COL_PANEL)
+  g.rect(gx, gy, gw, gh, COL_BORDER)
+  g.text(gx + 12, gy + 8, "인물 관계망" .. (cur and (" · " .. u8sub(cur.name or "", 6)) or ""), COL_GOLD)
+
+  local cx, cy, rad = gx + 196, gy + 178, 114
+  local pos = {}
+  for i = 1, n do
+    local ang = ((i - 1) / math.max(1, n)) * math.pi * 2 - math.pi * 0.5
+    pos[i] = {
+      x = math.floor(cx + math.cos(ang) * rad + 0.5),
+      y = math.floor(cy + math.sin(ang) * rad + 0.5),
+    }
+  end
+
+  local edge_count = 0
+  for i = 1, n do
+    for j = i + 1, n do
+      local score, kind = query_relation(self.engine, st, gens[i].id, gens[j].id)
+      local col = rel_style(kind, score)
+      if col then
+        g.line(pos[i].x, pos[i].y, pos[j].x, pos[j].y, col)
+        edge_count = edge_count + 1
+      end
+    end
+  end
+
+  if n == 0 then
+    g.text(gx + 130, gy + 160, "표시할 장수가 없습니다", COL_MUTED)
+  elseif edge_count == 0 then
+    g.text(gx + 148, gy + 168, "관계 없음", COL_MUTED)
+  end
+
+  for i = 1, n do
+    local gen = gens[i]
+    local p = pos[i]
+    local is_sel = (i == sel)
+    g.fill_circle(p.x, p.y, is_sel and 16 or 13, is_sel and "#2a3548" or COL_PANEL_ALT)
+    g.circle(p.x, p.y, is_sel and 17 or 13, is_sel and COL_GOLD or COL_BORDER_HI)
+    g.text(p.x - 16, p.y - 7, u8sub(gen.name or "?", 2), is_sel and COL_GOLD or COL_TEXT)
+  end
+
+  -- Legend at bottom of graph panel
+  g.text(gx + 12, gy + gh - 22, "의형제", "#ffd400")
+  g.text(gx + 68, gy + gh - 22, "우정", "#56d364")
+  g.text(gx + 114, gy + gh - 22, "라이벌", "#ffa657")
+  g.text(gx + 170, gy + gh - 22, "원한", "#f85149")
+
+  -- Detail panel on right
+  local px, py, pw, ph = 414, 40, 214, 340
+  g.fill(px, py, pw, ph, COL_PANEL)
+  g.rect(px, py, pw, ph, COL_GOLD)
+
+  local active = (sel > 0) and gens[sel] or nil
+  if active then
+    g.text(px + 12, py + 10, u8sub(active.name or "?", 6), COL_GOLD)
+    g.line(px + 8, py + 32, px + pw - 8, py + 32, COL_BORDER)
+    local tr = active.traits or {}
+    local ty = py + 42
+    for _, ax in ipairs(TRAIT_AXES) do
+      local val = math.max(0, math.min(100, math.floor(tonumber(tr[ax]) or 0)))
+      local col = TRAIT_COLORS[ax] or COL_TEXT
+      g.text(px + 12, ty, u8sub(TRAIT_LABELS[ax] or ax, 2), COL_MUTED)
+      g.fill(px + 50, ty + 3, 118, 9, COL_BG)
+      local fw = math.floor(118 * val / 100)
+      if fw > 0 then g.fill(px + 50, ty + 3, fw, 9, col) end
+      g.rect(px + 50, ty + 3, 118, 9, COL_BORDER)
+      g.text(px + 174, ty, string.format("%3d", val), col)
+      ty = ty + 18
+    end
+    g.line(px + 8, ty + 4, px + pw - 8, ty + 4, COL_BORDER)
+    ty = ty + 12
+    g.text(px + 12, ty, "주요 관계", COL_GOLD)
+    ty = ty + 20
+    local rels = list_officer_relations(self.engine, st, active.id, gens)
+    if #rels == 0 then
+      g.text(px + 12, ty, "관계 없음", COL_MUTED)
+    else
+      for i = 1, math.min(#rels, 6) do
+        local r = rels[i]
+        g.text(px + 12, ty, u8sub(r.name, 4) .. " · " .. r.label, r.color)
+        ty = ty + 18
+      end
+    end
+  else
+    g.text(px + 12, py + 24, "관계 없음", COL_MUTED)
+  end
+
+  -- Bottom footer bar
+  g.fill(0, 396, M.W, 84, COL_PANEL)
+  g.line(0, 396, M.W - 1, 396, COL_BORDER)
+  if active then
+    g.text(14, 412, u8sub(trait_summary_sentence(active), 42), COL_TEXT)
+  end
+  g.text(14, 450, "[←/→/↑/↓] 장수 선택   [Enter] 인물 전기   [ESC/R] 복귀", COL_MUTED)
+end
+
+-- P8: Officer biography / narrative screen (640x480)
+local function draw_bio_view(self, g, ctx, cur)
+  g.clear(COL_BG)
+  draw_hud(g, self.engine, ctx)
+
+  local st = ctx and ctx.st
+  local gens = collect_scope_generals(self.engine, st, cur)
+  local n = #gens
+  local sel = (n > 0) and (((math.floor(tonumber(ctx and ctx.bio_idx) or 1) - 1) % n) + 1) or 0
+  local active = (sel > 0) and gens[sel] or nil
+
+  local x, y, w, h = 24, 44, 592, 392
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+
+  if not active then
+    g.text(x + 20, y + 24, "표시할 인물 정보가 없습니다.", COL_MUTED)
+    g.text(x + 20, y + h - 26, "[ESC/Enter] 복귀", COL_MUTED)
+    return
+  end
+
+  -- Header
+  local fac = get_faction(st, active.faction_id)
+  g.text(x + 18, y + 12, string.format("인물 전기  ·  %s (%d/%d)", u8sub(active.name or "?", 6), sel, n), COL_GOLD)
+  g.text(x + w - 160, y + 12, u8sub(fac and fac.name or "재야", 6), FACTION_COLORS[active.faction_id] or COL_MUTED)
+  g.line(x + 10, y + 36, x + w - 10, y + 36, COL_BORDER)
+
+  -- Left column: 128x128 portrait + core stats
+  draw_dialogue_portrait(self, g, ctx, active, x + 22, y + 50, 128, true)
+  local gs = active.stats or {}
+  g.text(x + 20, y + 210, string.format("무:%2d  지:%2d  정:%2d", gs.war or 0, gs.int or 0, gs.pol or 0), COL_TEXT)
+  g.text(x + 20, y + 230, string.format("통:%2d  매:%2d  충:%2d", gs.ldr or 0, gs.cha or 0, active.loyalty or 0), COL_MUTED)
+
+  -- Right column: personality summary + 6-axis trait bars
+  local rx = x + 178
+  g.text(rx, y + 48, u8sub(trait_summary_sentence(active), 30), COL_GOLD)
+  local tr = active.traits or {}
+  local ty = y + 74
+  for i, ax in ipairs(TRAIT_AXES) do
+    local val = math.max(0, math.min(100, math.floor(tonumber(tr[ax]) or 0)))
+    local col = TRAIT_COLORS[ax] or COL_TEXT
+    local ci = (i - 1) % 2
+    local ri = math.floor((i - 1) / 2)
+    local tx = rx + ci * 198
+    local py = ty + ri * 20
+    g.text(tx, py, u8sub(TRAIT_LABELS[ax] or ax, 2), COL_MUTED)
+    g.fill(tx + 38, py + 3, 114, 10, COL_BG)
+    local fw = math.floor(114 * val / 100)
+    if fw > 0 then g.fill(tx + 38, py + 3, fw, 10, col) end
+    g.rect(tx + 38, py + 3, 114, 10, COL_BORDER)
+    g.text(tx + 158, py, string.format("%3d", val), col)
+  end
+
+  -- Relationships section
+  g.line(rx, y + 142, x + w - 16, y + 142, COL_BORDER)
+  g.text(rx, y + 150, "관계", COL_GOLD)
+  local rels = list_officer_relations(self.engine, st, active.id, gens)
+  if #rels == 0 then
+    g.text(rx, y + 170, "관계 없음", COL_MUTED)
+  else
+    local ry = y + 170
+    for i = 1, math.min(#rels, 3) do
+      local r = rels[i]
+      g.text(rx, ry, u8sub(r.name, 5) .. " · " .. r.label .. string.format(" (%+d)", r.score), r.color)
+      ry = ry + 18
+    end
+  end
+
+  -- Recent logs / deeds matching officer name
+  g.line(x + 16, y + 256, x + w - 16, y + 256, COL_BORDER)
+  g.text(x + 20, y + 264, "최근 행적", COL_GOLD)
+  local deeds = {}
+  if st and type(st.logs) == "table" and active.name and active.name ~= "" then
+    for i = #st.logs, 1, -1 do
+      local entry = st.logs[i]
+      if type(entry) == "string" and entry:find(active.name, 1, true) then
+        deeds[#deeds + 1] = entry
+        if #deeds >= 3 then break end
+      end
+    end
+  end
+  if #deeds == 0 then
+    g.text(x + 20, y + 286, "기록된 행적 없음", COL_MUTED)
+  else
+    local dy = y + 286
+    for i = 1, #deeds do
+      g.text(x + 20, dy, u8sub(deeds[i], 46), COL_TEXT)
+      dy = dy + 18
+    end
+  end
+
+  g.text(x + 20, y + h - 26, "[↑/↓] 인물 전환   [R] 관계망   [ESC/Enter/B] 복귀", COL_MUTED)
+end
+
 function M:render(ctx)
   local g = self.game
   if not g then return end
@@ -1613,6 +1925,26 @@ function M:render(ctx)
 
   if mode == "battle" then
     draw_battle_view(g, ctx)
+    g.clip()
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.present()
+    return
+  end
+
+  if mode == "relations" then
+    local cur = selected_city(self.engine, ctx)
+    draw_relations_view(self, g, ctx, cur)
+    g.clip()
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.present()
+    return
+  end
+
+  if mode == "bio" then
+    local cur = selected_city(self.engine, ctx)
+    draw_bio_view(self, g, ctx, cur)
     g.clip()
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(1.0) end
