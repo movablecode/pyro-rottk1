@@ -191,7 +191,7 @@ function M.trigger_rebellion(st, faction_id, leader_id, city_id)
   end
   local city = state.get_city(st, city_id)
   local leader = state.get_general(st, leader_id)
-  if not city or not leader or city.faction_id ~= faction_id then
+  if not city or not leader or leader.alive == false or city.faction_id ~= faction_id or leader.faction_id ~= faction_id then
     return false, "invalid target"
   end
   local f = state.get_faction(st, faction_id)

@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.81 — 2026-12-25 (P84: 700 Novel Scenes & 14k+ Narrative Strings Milestones + Rebellion Bug Fix)
+- **700 NOVEL SCENES & 14,000+ STRINGS MILESTONES (`840 / 700 / 860`, `total_texts = 14,317`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 820 → **840** pairs (+20, distinct **165**, `run_p15_encounters`: **1,719 passed**).
+  - `data/novel_events.lua`: 676 → **700** scenes (+24, **700 NOVEL SCENES MILESTONE!**, distinct **131**, `run_p3_novel`: **6,573 passed**).
+  - `data/dialogues.lua`: 840 → **860** dialogues (+20, distinct **135**, `run_p2_dialogue`: **7,409 passed**).
+- **Real Bug Fix in `engine/intrigue.lua` (`M.trigger_rebellion`)**:
+  - Added `leader.alive == false` and `leader.faction_id ~= faction_id` checks so dead or captured/wrong-faction officers cannot trigger a rebellion in another faction's city.
+  - Added `tests/run_p84_diplo_intrigue_edges.lua` (**88th suite, 28 passed, 0 failed**).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.80 — 2026-12-25 (P83: Tactics `M.finish` Real Bug Fixes & 13.9k Narrative Strings)
 - **Real Bug Fixes in `engine/tactics.lua` (`M.finish`)**:
   - Guarded attacker unit officer move and M114 fallback officer check with `g.alive ~= false`.
