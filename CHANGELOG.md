@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.108 — 2026-12-25 (P115: `1,288 / 1,086 / 1,296` & Scene Art `143` Mapped)
+- **P115 Content Expansion (`total_texts = 21,751`, `min_cov = 26`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,278 → **1,288** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,615 passed**).
+  - `data/novel_events.lua`: 1,078 → **1,086** scenes (+8, `distinct=132`, `run_p3_novel`: **10,433 passed**).
+  - `data/dialogues.lua`: 1,286 → **1,296** dialogues (+10, `distinct=135`, `run_p2_dialogue`: **11,769 passed**).
+  - **ALL 129/129 curated officers now `>= 26` entries**, **ALL TOP-10 `>= 101` entries**.
+- **Scene Art (S4)**: 24 assets, `scene_art.lua` mapping **143** keys (`run_s1_scene_art`: **302 passed, 0 failed (`mapped=143`)**).
+- **Full Suite Verification (`104/104` suites green, `run_strict`: 0 failures)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.107 — 2026-12-25 (P113: `1,278 / 1,078 / 1,286` — `21,589` Strings)
 - **P113 Content Expansion (`total_texts = 21,589`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,268 → **1,278** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,595 passed**).
