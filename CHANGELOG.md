@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.21 — 2026-12-25 (P19: 129/129 Domestic Completion, Intrigue Narrative & 10-Year Deep Soak)
+- Wired CK intrigue narratives (`source="intrigue"`, capped at `<= 60`) in `engine/intrigue.lua` on rebellions, ruler successions, and plot rumors (strictly read-only traits).
+- Added `tests/run_p19_deep_soak.lua` (`18 passed, 0 failed`): **120-turn (10-year)** deep soak across `s184` and `s208` verifying zero Lua errors, zero NaN/inf, 100% trait immutability, bounded queues/logs, `>= 1` alive officer per living faction, and save/load round-trip.
+- Completed **129/129** `domestic_lines.FAMOUS` coverage (matching `dh=129`, `em=129`, `dm=129`, 0 orphans vs `data/generals.lua`):
+  - `data/domestic_lines.lua` `FAMOUS`: 80 → **129** heroes.
+  - `data/encounter_lines.lua` `PAIRS`: 36 → **44** iconic pairs.
+  - `data/novel_events.lua`: 30 → **36** scenes (`허창 천도`, `완성의 충혼`, `박망파의 화공`, `백의도강`, `고평릉의 변`, `음평의 험로`).
+  - `data/dialogues.lua`: 56 → **64** dialogues.
+- All **25 test suites green** (`9,733+` checks, 0 failed).
+
 ## v0.122.20 — 2026-12-25 (P18: Chronicle / Event Log Viewer & 129/129 Hero Voice Completion)
 - Added interactive **Chronicle / Event Log Viewer** (`L` key) in `src/input.lua` and `src/render.lua` (`draw_log_view`: `[전체] [조우] [기질] [기록]` filter tabs, reverse-chronological order, `u8sub` UTF-8 safe, scroll/pagination).
 - Completed **129/129** curated Romance character voice coverage (zero orphans vs `data/generals.lua`, strictly read-only traits):

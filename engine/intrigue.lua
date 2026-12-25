@@ -16,6 +16,27 @@ M.LABELS = {
 local VALID_KIND = {}
 for _, k in ipairs(M.KINDS) do VALID_KIND[k] = true end
 
+local MAX_EMERGENT_LOG = 60
+
+local function push_intrigue_log(st, g, line, action_kind, action_label)
+  if not st or not line then return end
+  st.emergent_log = st.emergent_log or {}
+  st.emergent_log[#st.emergent_log + 1] = {
+    year = st.year or 190,
+    month = st.month or 1,
+    turn = st.turn_count or 0,
+    general_id = g and g.id or nil,
+    general_name = g and g.name or "?",
+    action_kind = action_kind or "intrigue",
+    action_label = action_label or "음모",
+    source = "intrigue",
+    line = line,
+  }
+  while #st.emergent_log > MAX_EMERGENT_LOG do
+    table.remove(st.emergent_log, 1)
+  end
+end
+
 local function clamp(v, lo, hi)
   v = tonumber(v) or 0
   if v < lo then return lo end
@@ -173,6 +194,7 @@ function M.trigger_rebellion(st, faction_id, leader_id, city_id)
   local msg = string.format("[반란 징후] %s에서 %s의 모반! 병력 -%d, 불안 +20",
     city.name, leader.name, deserters)
   state.log(st, msg)
+  push_intrigue_log(st, leader, string.format("%s에서 모반을 일으켰다 (병력 -%d).", city.name, deserters), "rebellion", "모반")
   return true, { city_id = city_id, leader_id = leader_id, deserters = deserters, msg = msg }
 end
 
@@ -204,6 +226,7 @@ function M.handle_succession(st, faction_id)
   heir.loyalty = 100
   local msg = string.format("[계승] %s 세력의 새 군주로 %s(이)가 추대되었습니다.", f.name or faction_id, heir.name)
   state.log(st, msg)
+  push_intrigue_log(st, heir, string.format("%s 세력의 새 군주로 추대되었다.", f.name or faction_id), "succession", "계승")
   return heir, old_ruler
 end
 
@@ -233,6 +256,12 @@ function M.tick_turn(st)
         M.trigger_rebellion(st, p.faction_id, p.leader_id, p.city_id)
         break
       end
+    end
+    -- Occasional plot rumor entry (low rate to avoid log spam)
+    if rng:float() < 0.12 then
+      local p = plots[1]
+      local lg = p.leader_id and state.get_general(st, p.leader_id) or nil
+      push_intrigue_log(st, lg, string.format("%s의 야심 어린 움직임이 감지되었다.", p.leader_name or "?"), "plot", "음모 징후")
     end
   end
   return #plots

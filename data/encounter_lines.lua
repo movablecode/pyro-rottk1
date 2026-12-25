@@ -312,6 +312,70 @@ M.PAIRS = {
       { speaker = "엄안", text = "하하, 백발의 기백이 아직 살아 있음을 보여 줍시다!" },
     },
   },
+  [pair_key("원소", "조조")] = {
+    title = "옛 벗의 결별",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "본초, 자네는 지나치게 망설이다 큰 기회를 놓치오." },
+      { speaker = "조조", text = "맹덕이야말로 신의보다 권모만 앞세우는구나!" },
+    },
+  },
+  [pair_key("손권", "장소")] = {
+    title = "안팎의 기둥",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "자포 선생께서 계시니 강동의 내정이 흔들리지 않소." },
+      { speaker = "장소", text = "안정을 지키는 것이 장기전의 뿌리입니다." },
+    },
+  },
+  [pair_key("유비", "서서")] = {
+    title = "눈물의 천거",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "유비", text = "어머니를 위해 떠나야 하는 그대의 효심을 막지 않겠소." },
+      { speaker = "서서", text = "부디 와룡 제갈량을 세 번이라도 찾아 모시십시오." },
+    },
+  },
+  [pair_key("조조", "가후")] = {
+    title = "완성의 교훈",
+    kind = "banquet",
+    lines = {
+      { speaker = "조조", text = "지난날 나를 가장 곤혹스럽게 만든 책사가 자네일세." },
+      { speaker = "가후", text = "오직 살아남을 수를 두었을 뿐입니다, 승상." },
+    },
+  },
+  [pair_key("관우", "주창")] = {
+    title = "충직한 그림자",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "관우", text = "장군님께서 가시는 길이라면 끝까지 뒤를 따르겠습니다!" },
+      { speaker = "주창", text = "자네의 그 변치 않는 의리를 높이 사네." },
+    },
+  },
+  [pair_key("장비", "관흥")] = {
+    title = "호랑이의 계승",
+    kind = "spar",
+    lines = {
+      { speaker = "장비", text = "삼촌, 아버님과 나란히 선봉에 설 힘을 보여 드리겠습니다!" },
+      { speaker = "관흥", text = "좋아, 어디 그 기백을 한 번 겨뤄 보자꾸나!" },
+    },
+  },
+  [pair_key("맹획", "축융")] = {
+    title = "남방의 부부",
+    kind = "banquet",
+    lines = {
+      { speaker = "맹획", text = "불꽃 같은 그대가 곁에 있어 두려울 게 없구려!" },
+      { speaker = "축융", text = "누구든 남방을 넘보면 비도로 맞서 주겠소." },
+    },
+  },
+  [pair_key("강유", "등애")] = {
+    title = "서방의 맞수",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "강유", text = "승상의 유지가 있는 한 북벌은 멈추지 않는다!" },
+      { speaker = "등애", text = "서촉의 국력이 다할 때까지 나는 성문을 지키겠다." },
+    },
+  },
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

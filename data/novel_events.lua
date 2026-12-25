@@ -484,4 +484,100 @@ return {
       { label = "관문 방어와 보급을 굳힌다", effect = { defense = 8, food = 700 } },
     },
   },
+  {
+    id = "nov_xuchang_move",
+    title = "허창 천도",
+    min_year = 193, max_year = 202,
+    required_generals = { "조조", "순욱" },
+    speaker = "조조",
+    listener = "순욱",
+    lines = {
+      { speaker = "순욱", text = "천자를 허창으로 모시면 천하의 명분이 주공께 모입니다." },
+      { speaker = "조조", text = "그 명분으로 제후들을 호령하고 난세를 수습하겠다!" },
+    },
+    choices = {
+      { label = "정통성과 민심을 먼저 다진다", effect = { order = 5, gold = 400 } },
+      { label = "둔전과 병력을 함께 키운다", effect = { food = 700, troops = 800 } },
+    },
+  },
+  {
+    id = "nov_wancheng_escape",
+    title = "완성의 충혼",
+    min_year = 195, max_year = 202,
+    required_generals = { "전위", "조조" },
+    speaker = "전위",
+    listener = "조조",
+    lines = {
+      { speaker = "전위", text = "주공께서 빠져나가실 때까지 이 성문은 아무도 못 넘습니다!" },
+      { speaker = "조조", text = "악래의 충절을 내 평생 잊지 않으리라!" },
+    },
+    choices = {
+      { label = "전위의 기개를 전군에 기린다", effect = { loyalty = 5, troops = 700 } },
+      { label = "호위와 방어를 전면 개편한다", effect = { defense = 9 } },
+    },
+  },
+  {
+    id = "nov_bowang_fire",
+    title = "박망파의 화공",
+    min_year = 200, max_year = 208,
+    required_generals = { "제갈량", "하후돈" },
+    speaker = "제갈량",
+    listener = "하후돈",
+    lines = {
+      { speaker = "제갈량", text = "좁은 골짜기에 유인해 불을 놓으면 초전의 위엄이 섭니다." },
+      { speaker = "하후돈", text = "사방이 불바다구나! 전군 서둘러 물러나라!" },
+    },
+    choices = {
+      { label = "화공을 성공시켜 기세를 올린다", effect = { troops = 900, loyalty = 4 } },
+      { label = "퇴로를 지켜 병력을 보전한다", effect = { defense = 7, food = 500 } },
+    },
+  },
+  {
+    id = "nov_white_coat_cross",
+    title = "백의도강",
+    min_year = 216, max_year = 224,
+    required_generals = { "여몽", "관우" },
+    speaker = "여몽",
+    listener = "관우",
+    lines = {
+      { speaker = "여몽", text = "상인의 흰옷으로 강을 건너면 봉화대조차 눈치채지 못할 것입니다." },
+      { speaker = "관우", text = "등 뒤의 형주가 어찌 이리 쉽게 흔들렸단 말이냐!" },
+    },
+    choices = {
+      { label = "은밀히 거점을 확보한다", effect = { gold = 600, order = 4 } },
+      { label = "민심을 달래 질서를 잡는다", effect = { food = 700, loyalty = 3 } },
+    },
+  },
+  {
+    id = "nov_gaoping_incident",
+    title = "고평릉의 변",
+    min_year = 245, max_year = 255,
+    required_generals = { "사마의" },
+    speaker = "사마의",
+    listener = nil,
+    lines = {
+      { speaker = "사마의", text = "수십 년을 기다린 검을 오늘에야 조용히 뽑는다." },
+      { speaker = "사마의", text = "조정의 균형이 이제 내 손안으로 들어왔구나." },
+    },
+    choices = {
+      { label = "단호히 권력을 장악한다", effect = { gold = 700, troops = 900 } },
+      { label = "조정의 안정을 우선한다", effect = { order = 6, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_yinpings_trail",
+    title = "음평의 험로",
+    min_year = 258, max_year = 266,
+    required_generals = { "등애" },
+    speaker = "등애",
+    listener = nil,
+    lines = {
+      { speaker = "등애", text = "정면의 검각이 막혔다면 아무도 가지 않는 절벽을 넘으리라!" },
+      { speaker = "등애", text = "모포에 몸을 감싸 굴러서라도 성도 앞에 닿겠다!" },
+    },
+    choices = {
+      { label = "과감한 우회 기동을 감행한다", effect = { troops = 1000, loyalty = 4 } },
+      { label = "둔전과 보급을 보충한다", effect = { food = 800, defense = 5 } },
+    },
+  },
 }
