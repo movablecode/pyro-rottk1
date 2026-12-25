@@ -2029,6 +2029,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("강유", "가후")] = {
+    title = "인내와 침묵",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "강유", text = "험난한 시대에 끝까지 살아남아 뜻을 잇는 법이 무엇입니까." },
+      { speaker = "가후", text = "때로는 한 걸음 물러나는 용기가 전진을 부르지요." },
+    },
+  },
+  [pair_key("방통", "장료")] = {
+    title = "지모와 돌파",
+    kind = "banquet",
+    lines = {
+      { speaker = "방통", text = "과감한 돌격 뒤에 세밀한 계산이 숨어 있구려." },
+      { speaker = "장료", text = "서로의 장점이 합쳐지면 어떤 전선도 뚫을 수 있소." },
+    },
+  },
+  [pair_key("방통", "서황")] = {
+    title = "기책과 법도",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "방통", text = "예상치 못한 수가 진형을 흔들기도 합니다." },
+      { speaker = "서황", text = "그럼에도 끝까지 버티는 힘은 기본에서 나옵니다." },
+    },
+  },
+  [pair_key("방통", "조인")] = {
+    title = "번성의 견고함",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "방통", text = "단단한 방패일수록 안쪽의 보급을 먼저 보아야 합니다." },
+      { speaker = "조인", text = "경계심을 늦추지 않는 것이 수장의 본분입니다." },
+    },
+  },
+  [pair_key("방통", "하후돈")] = {
+    title = "현실의 안목",
+    kind = "banquet",
+    lines = {
+      { speaker = "방통", text = "전장과 둔전을 함께 살피시는 눈빛이 믿음직하구려." },
+      { speaker = "하후돈", text = "결국 살아남아 버티는 군대가 이기는 법 아니겠소." },
+    },
+  },
+  [pair_key("방통", "장합")] = {
+    title = "변화의 예술",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "방통", text = "형세를 따라 흐르는 용병이 실로 유연합니다." },
+      { speaker = "장합", text = "봉추 선생의 깊은 눈에도 그 흐름이 보이는구려." },
+    },
+  },
+  [pair_key("방통", "가후")] = {
+    title = "두 봉황과 그림자",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "방통", text = "가벼운 농담 속에 가장 무거운 계책이 숨어 있군요." },
+      { speaker = "가후", text = "그쪽이야말로 소리 없이 판을 흔드는 대가 아닙니까." },
+    },
+  },
+  [pair_key("법정", "장료")] = {
+    title = "기습과 돌파",
+    kind = "banquet",
+    lines = {
+      { speaker = "법정", text = "문원의 과감한 돌파는 내 기책과 짝을 이루는구려." },
+      { speaker = "장료", text = "기회를 놓치지 않는 안목이 참으로 날카롭습니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

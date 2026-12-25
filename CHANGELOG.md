@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.48 — 2026-12-25 (P46: Performance Benchmark Suite & Narrative 256/192/272)
+- Added `tests/run_p46_perf_bench.lua` (**52nd suite**, `8 passed, 0 failed`): benchmarks 30 live turns on `s190` (`0.475s`, ~15.8 ms/turn, threshold `< 5.0s`) and 100 full render frames across `map`/`policy`/`log`/`help` (`0.010s`, ~0.10 ms/frame, threshold `< 2.0s`), asserting bounded queues/logs and 100% read-only traits.
+- Updated `README.md` with **52** test suites.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 248 → **256** iconic pairs (`run_p15_encounters`: **551 passed**).
+  - `data/novel_events.lua`: 186 → **192** scenes (`run_p3_novel`: **1,749 passed**).
+  - `data/dialogues.lua`: 264 → **272** dialogues (`run_p2_dialogue`: **2,185 passed**).
+- All **52 test suites green** (`13,805+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.47 — 2026-12-25 (P45: Edge-Case Hardening Audit & Narrative 248/186/264)
 - Added `tests/run_p45_edge_cases.lua` (**51st suite**, `16 passed, 0 failed`): audits officerless city rendering/turn tick, zero-resource economy & attack safety, malformed/empty save strings, bogus `imperial.claim`/`ideas.unlock` rejection & double-unlock protection, solo-officer `encounters.tick_turn` no self-pairing, and 100% read-only traits.
 - Updated `README.md` with **51** test suites.

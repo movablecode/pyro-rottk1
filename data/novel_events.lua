@@ -2980,4 +2980,100 @@ return {
       { label = "교역과 수군 재정을 채운다", effect = { gold = 700, troops = 600 } },
     },
   },
+  {
+    id = "nov_liubei_chengdu_lanterns",
+    title = "성도의 등불 축제",
+    min_year = 217, max_year = 223,
+    required_generals = { "유비", "장비" },
+    speaker = "유비",
+    listener = "장비",
+    lines = {
+      { speaker = "유비", text = "오랜 전란을 딛고 백성이 거리에 등불을 밝혔구려." },
+      { speaker = "장비", text = "형님, 이 웃음 소리를 지키려고 우리가 싸워 온 거지요!" },
+    },
+    choices = {
+      { label = "민생과 질서를 크게 높인다", effect = { order = 8, loyalty = 6 } },
+      { label = "군량과 국고를 비축한다", effect = { food = 750, gold = 500 } },
+    },
+  },
+  {
+    id = "nov_caocao_ye_granary",
+    title = "업성의 큰 곳간",
+    min_year = 210, max_year = 219,
+    required_generals = { "조조", "하후돈" },
+    speaker = "하후돈",
+    listener = "조조",
+    lines = {
+      { speaker = "하후돈", text = "여러 해의 둔전 덕분에 북방의 곡식 창고가 빈틈없이 찼습니다." },
+      { speaker = "조조", text = "전장의 승리는 보이지 않는 곳간에서 이미 결정되는 법이지." },
+    },
+    choices = {
+      { label = "식량과 방비를 크게 다진다", effect = { food = 850, defense = 6 } },
+      { label = "병력과 사기를 끌어올린다", effect = { troops = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_sunquan_wu_diplomacy_hall",
+    title = "건업의 사신관",
+    min_year = 224, max_year = 236,
+    required_generals = { "손권", "육손" },
+    speaker = "손권",
+    listener = "육손",
+    lines = {
+      { speaker = "손권", text = "사방에서 사신과 상인이 찾아오니 동오의 위상이 날로 높소." },
+      { speaker = "육손", text = "유연한 외교와 튼튼한 수군이 함께 있을 때 천하가 우리를 존중합니다." },
+    },
+    choices = {
+      { label = "외교와 교역을 크게 넓힌다", effect = { relation = 20, gold = 700 } },
+      { label = "수군과 방비를 강화한다", effect = { troops = 700, defense = 6 } },
+    },
+  },
+  {
+    id = "nov_zhuge_shu_bridge",
+    title = "촉도의 돌다리",
+    min_year = 226, max_year = 233,
+    required_generals = { "제갈량", "조운" },
+    speaker = "조운",
+    listener = "제갈량",
+    lines = {
+      { speaker = "조운", text = "험한 협곡마다 보급로와 다리를 정비해 행군이 한결 수월해졌습니다." },
+      { speaker = "제갈량", text = "자룡의 세심한 보살핌 덕분에 병사와 백성이 모두 편히 오갑니다." },
+    },
+    choices = {
+      { label = "군량과 치안을 크게 높인다", effect = { food = 800, order = 6 } },
+      { label = "방어선과 병영을 보강한다", effect = { defense = 7, troops = 650 } },
+    },
+  },
+  {
+    id = "nov_sima_luoyang_watch",
+    title = "낙양의 사계절",
+    min_year = 236, max_year = 246,
+    required_generals = { "사마의", "사마사" },
+    speaker = "사마의",
+    listener = "사마사",
+    lines = {
+      { speaker = "사마의", text = "봄에 씨 뿌리고 가을에 거두듯, 권력도 때를 알고 움직여야 한다." },
+      { speaker = "사마사", text = "아버님의 가르침을 따라 한 걸음씩 기틀을 다지겠습니다." },
+    },
+    choices = {
+      { label = "치안과 국고를 크게 확충한다", effect = { order = 8, gold = 750 } },
+      { label = "정예 군세와 수비를 다진다", effect = { troops = 750, defense = 6 } },
+    },
+  },
+  {
+    id = "nov_guanyu_jing_banquet",
+    title = "형주의 전승 연회",
+    min_year = 214, max_year = 219,
+    required_generals = { "관우", "조운" },
+    speaker = "관우",
+    listener = "조운",
+    lines = {
+      { speaker = "관우", text = "험난한 전선을 함께 지켜 온 벗과 잔을 나누니 뜻이 깊구려." },
+      { speaker = "조운", text = "운장 장군의 의리가 삼군의 중심을 잡아 주고 있습니다." },
+    },
+    choices = {
+      { label = "사기와 충성을 크게 높인다", effect = { loyalty = 7, troops = 750 } },
+      { label = "방어선과 민생을 굳힌다", effect = { defense = 7, order = 5 } },
+    },
+  },
 }
