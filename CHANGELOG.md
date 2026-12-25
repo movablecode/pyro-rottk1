@@ -1,8 +1,19 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.149 — 2026-12-25 (S67 AI Guard Test + P197: `1,698 / 1,414 / 1,706` — `1,700+` Dialogues!)
+- **S67 AI Imperial Claim & `stab=0` Regression Guard (`ab2d77c`)**:
+  - Added `tests/run_s67_ai_imperial_guard.lua` (**11 passed, 0 failed**) guarding the S65 dominant AI balance fix (multi-seed `s220` + controlled RNG confirming small realms unchanged).
+- **P197 Content Expansion (`total_texts = 28,404`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,688 → **1,698** unique pairs (+10, `run_p15_encounters`: **3,435 passed**).
+  - `data/novel_events.lua`: 1,406 → **1,414** scenes (+8, `run_p3_novel`: **13,714 passed**).
+  - `data/dialogues.lua`: 1,696 → **1,706** dialogues (+10, milestone: **1,700+**, `run_p2_dialogue`: **15,889 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 40** (only 3 left at 40: 가규, 고순, 공융).
+- **Full Suite Verification (`126/126` modern suites green; legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.148 — 2026-12-25 (S65 AI Balance Fix + P195: `1,688 / 1,406 / 1,696` — `1,400+` Novel Events!)
 - **S65 Dominant AI Balance Fix (`9b753b2`)**:
-  - Sped dominant AI (`>= 10` cities) `stab=0` break and imperial claim progression (`run_p47_balance_bugs` back to green).
+  - Sped dominant AI (`>= 10` cities) `stab=0` break (`0.10→0.20`) and vacant-throne imperial claim (`0.08→0.15`) in `engine/imperial.lua` (`run_p47_balance_bugs`: **29 passed, 0 failed**, `run_p24_imperial`: **37 passed, 0 failed**).
 - **P195 Content Expansion (`total_texts = 28,242`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,678 → **1,688** unique pairs (+10, `run_p15_encounters`: **3,415 passed**).
   - `data/novel_events.lua`: 1,398 → **1,406** scenes (+8, milestone: **1,400+**, `run_p3_novel`: **13,634 passed**).
