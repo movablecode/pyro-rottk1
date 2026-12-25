@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.69 — 2026-12-25 (P71: 75th Test Suite Milestone, 8-View Render Bench & Narrative 616/484/632)
+- Added `tests/run_p71_perf_determinism.lua` (**75th test suite milestone!**, `10 passed, 0 failed`):
+  - **Strict determinism** (`seed=7100`, 30 turns): **EXACT MATCH** across `s190`, `s208`, and `s220` after all P65–P70 `g.alive ~= false` guards.
+  - **All-view render benchmark**: **200 full frames** across **8 views** (`map`, `detail`, `log`, `policy`, `ideas`, `help`, `bio`, `relations`) in **`30.7ms`** (~0.15 ms/frame, `29,250` calls, `0` OOB, `0` broken UTF-8).
+- Expanded authentic historical narrative content (**`total_texts = 10,333`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 600 → **616** pairs (distinct **160**, `run_p15_encounters`: **1,271 passed**).
+  - `data/novel_events.lua`: 464 → **484** scenes (distinct **119**, `run_p3_novel`: **4,413 passed**).
+  - `data/dialogues.lua`: 616 → **632** dialogues (distinct **131**, `run_p2_dialogue`: **5,129 passed**).
+- Updated `README.md` with **75** test suites and **616 / 484 / 632** narrative counts.
+- All **75 test suites green** (`20,583+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.68 — 2026-12-25 (P69/P70: 600 Encounter Pairs, 10,009 Narrative Strings & Full Engine Alive Sweep Complete)
 - **Milestones achieved** (**`total_texts = 10,009`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
   - `data/encounter_lines.lua` `PAIRS`: 580 → **600** pairs (**600 ENCOUNTER PAIRS MILESTONE!**, distinct **160**, `run_p15_encounters`: **1,239 passed**).
