@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.73 — 2026-12-25 (P75: 700 Dialogues Milestone, EU4 Ideas Audit & 680/548/700)
+- **700 Dialogues Milestone!** (**`total_texts = 11,509`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/dialogues.lua`: 680 → **700** dialogues (**700 DIALOGUES MILESTONE!**, distinct **131**, `run_p2_dialogue`: **5,809 passed**).
+  - `data/encounter_lines.lua` `PAIRS`: 664 → **680** pairs (distinct **160**, `run_p15_encounters`: **1,399 passed**).
+  - `data/novel_events.lua`: 532 → **548** scenes (distinct **119**, `run_p3_novel`: **5,053 passed**).
+- Added `tests/run_p75_ideas_audit.lua` (**79th suite**, `40 passed, 0 failed`): verifies all **6/6** EU4 ideas (unlock once, reject double-unlock/insufficient gold/bogus ID, exact `modifiers` totals, live effects in `economy`/`battle`/`diplomacy`, exact save/load round-trip, and 100% read-only traits).
+- Updated `README.md` with **79** test suites and **700** dialogues milestone.
+- All **79 test suites green** (`22,118+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.72 — 2026-12-25 (P74: 11,000+ Narrative Strings Milestone, Policy/Economy Audit & 664/532/680)
 - **11,000+ Total Narrative Strings Milestone** (**`total_texts = 11,197`**, `0` empty / `0` broken UTF-8 / `0` placeholders):
   - `data/encounter_lines.lua` `PAIRS`: 648 → **664** pairs (distinct **160**, `run_p15_encounters`: **1,367 passed**).
