@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.16 — 2026-12-25 (P14: Romance Roster Voice Expansion — 66/68/32 Famous Heroes)
+- Expanded `data/dialogue_hooks.lua` `FAMOUS`: 32 → **66** distinct historical heroes (+102 unique lines, 0 orphans vs `data/generals.lua`).
+- Expanded `data/emergent_lines.lua` `FAMOUS`: 42 → **68** distinct historical heroes (0 orphans vs `data/generals.lua`).
+- Expanded `data/domestic_lines.lua` `FAMOUS`: 20 → **32** distinct historical heroes (+36 lines: `success`/`fail`/`followup`).
+- Added `tests/run_p14_roster_lines.lua` (`447 passed, 0 failed`); all 19 test suites green (`8,365+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.15 — 2026-12-25 (P13: Live Dialogue Hook Wiring — Battle, Diplomacy & Domestic)
 - Wired `engine/dialogue_hooks.lua` safely into live gameplay (strictly read-only traits, `st.emergent_log` bounded at `<= 60`):
   - `engine/battle.lua`: `M.attack` triggers `on_battle` (`"capture"` | `"win"` | `"lose"`) and attaches optional `hook` field without altering battle math.
