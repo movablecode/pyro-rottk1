@@ -2739,6 +2739,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("여포", "사마의")] = {
+    title = "힘과 시간",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "여포", text = "창 하나로 다 베어 버릴 것을 왜 그리 오래 재고 있느냐!" },
+      { speaker = "사마의", text = "사나운 폭풍도 결국 시간이 지나면 잦아드는 법이지." },
+    },
+  },
+  [pair_key("여포", "장료")] = {
+    title = "옛 전우의 갈림길",
+    kind = "power_clash",
+    lines = {
+      { speaker = "여포", text = "네가 날 떠나 조조에게 갔어도 그 창끝은 인정한다!" },
+      { speaker = "장료", text = "무인의 길은 힘을 과시하는 것이 아니라 뜻을 지키는 것입니다." },
+    },
+  },
+  [pair_key("여포", "서황")] = {
+    title = "거침과 절도",
+    kind = "spar",
+    lines = {
+      { speaker = "여포", text = "네놈 도끼가 방천화극을 버틸 수 있겠느냐!" },
+      { speaker = "서황", text = "진형이 살아 있는 한 아무리 강한 장수도 뚫지 못한다." },
+    },
+  },
+  [pair_key("여포", "조인")] = {
+    title = "폭풍과 성벽",
+    kind = "power_clash",
+    lines = {
+      { speaker = "여포", text = "성문 따위는 적토마 한 번 뛰면 넘어 버릴 수 있다!" },
+      { speaker = "조인", text = "포위와 수비를 가벼이 여기는 자는 오래 버티지 못한다." },
+    },
+  },
+  [pair_key("여포", "하후돈")] = {
+    title = "천하무쌍과 선봉",
+    kind = "spar",
+    lines = {
+      { speaker = "여포", text = "덤빌 배짱이 있는 놈이 드디어 나왔구나!" },
+      { speaker = "하후돈", text = "주공을 위해서라면 그 누구와도 정면으로 맞서겠다!" },
+    },
+  },
+  [pair_key("여포", "장합")] = {
+    title = "괴력과 변화",
+    kind = "spar",
+    lines = {
+      { speaker = "여포", text = "이리저리 피하지 말고 정면에서 붙어 보자!" },
+      { speaker = "장합", text = "지형을 읽고 흐름을 타는 것도 엄연한 무예입니다." },
+    },
+  },
+  [pair_key("여포", "전위")] = {
+    title = "쌍극과 방천화극",
+    kind = "spar",
+    lines = {
+      { speaker = "여포", text = "호쾌한 힘장사로군! 제대로 한판 겨뤄 보자!" },
+      { speaker = "전위", text = "하하! 주공 앞을 지키는 한 발짝도 물러서지 않겠다!" },
+    },
+  },
+  [pair_key("여포", "허저")] = {
+    title = "호후와 비장",
+    kind = "spar",
+    lines = {
+      { speaker = "여포", text = "갑옷이 무거워 보이는데 내 창을 막을 수 있겠느냐!" },
+      { speaker = "허저", text = "허저에게 덤빈 놈들은 다 땅을 짚었다!" },
+    },
+  },
+  [pair_key("여포", "손권")] = {
+    title = "패기와 균형",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "여포", text = "강동의 젊은 애송이가 내 앞에서 기세를 세우는구나!" },
+      { speaker = "손권", text = "힘만 믿고 신의를 잃은 장수는 결국 홀로 남는 법이오." },
+    },
+  },
+  [pair_key("여포", "주유")] = {
+    title = "바람과 번개",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "여포", text = "화려한 거문고보다 화극 소리가 천하를 울리는 법이지!" },
+      { speaker = "주유", text = "거친 바람일수록 계책의 불길에 쉽게 휘말립니다." },
+    },
+  },
+  [pair_key("여포", "감녕")] = {
+    title = "야성과 무쌍",
+    kind = "spar",
+    lines = {
+      { speaker = "여포", text = "겁 없는 눈빛이로군! 어디 한번 붙어 보자!" },
+      { speaker = "감녕", text = "비장의 이름을 깨뜨려 볼 기회를 놓칠 순 없지!" },
+    },
+  },
+  [pair_key("여포", "태사자")] = {
+    title = "활과 화극",
+    kind = "spar",
+    lines = {
+      { speaker = "여포", text = "멀리서 쏘지 말고 가까이서 겨루어 보자!" },
+      { speaker = "태사자", text = "명궁은 거리도 타이밍도 스스로 정하는 법이오." },
+    },
+  },
+  [pair_key("원소", "사마의")] = {
+    title = "명문과 인내",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "사세삼공의 기틀이 하루아침에 무너질 줄 아느냐!" },
+      { speaker = "사마의", text = "오랜 가문이라도 결단이 흐려지면 세월이 기다려 주지 않습니다." },
+    },
+  },
+  [pair_key("원소", "장료")] = {
+    title = "하북과 합비",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "북방의 대군 앞에서 합비의 명성을 지켜 낼 수 있겠느냐?" },
+      { speaker = "장료", text = "병력의 수가 아니라 장수의 결심이 전장을 가릅니다." },
+    },
+  },
+  [pair_key("원소", "주유")] = {
+    title = "규모와 지모",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "하북의 대세는 강동의 작은 불꽃과 비교할 수 없소!" },
+      { speaker = "주유", text = "관도의 교훈을 잊지 않으셨다면 함부로 얕보지 않으실 것입니다." },
+    },
+  },
+  [pair_key("원소", "손권")] = {
+    title = "북과 남의 대조",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원소", text = "명문의 위엄이 아직도 중원을 울리고 있소." },
+      { speaker = "손권", text = "지금 시대는 이름이 아니라 실력과 결속으로 증명하는 때입니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

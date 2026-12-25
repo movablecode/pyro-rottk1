@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.54 — 2026-12-25 (P52: 250 Novel Scenes Milestone, Diplomacy/Intrigue Audit & Narrative 352/256/368)
+- Added `tests/run_p52_diplomacy_intrigue.lua` (**58th suite**, `14 passed, 0 failed`): 40-turn diplomacy & intrigue audit confirming zero self-alliances, symmetric bounded relations (`-100..100`), natural AI truces, well-formed plots, non-empty `source="intrigue"` logs, and 100% read-only traits.
+- Updated `README.md` with **58** test suites and **256** novel scenes.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 336 → **352** iconic pairs (`run_p15_encounters`: **743 passed**).
+  - `data/novel_events.lua`: 244 → **256** scenes — **250 scenes milestone** (`run_p3_novel`: **2,325 passed**).
+  - `data/dialogues.lua`: 352 → **368** dialogues (`run_p2_dialogue`: **2,953 passed**).
+- All **58 test suites green** (`15,436+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.53 — 2026-12-25 (P51: Officer Dominant Trait Tag UI & Narrative 336/244/352)
 - **UX Polish (`src/render.lua`)**: Added right-aligned read-only dominant trait tag (`[사교]`/`[대담]`/`[냉철]`/`[원칙]`/`[지배]`/`[의심]`) with `TRAIT_COLORS` on officer rows in `draw_detail_modal` (`x + w - 76`, zero overlap, UTF-8 safe).
 - Added `tests/run_p51_trait_ui.lua` (**57th suite**, `5 passed, 0 failed`): verifies dominant trait tags in `detail`, `외교성향:` in `policy`, and 100% read-only traits.
