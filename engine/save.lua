@@ -111,6 +111,10 @@ function M.loads(text)
     end
     st.seen_scenes = norm
   end
+  -- S29: Backward-compatible default & guard for announced scene unlock milestones (25/50/75/100)
+  if type(st.scene_milestones) ~= "table" then
+    st.scene_milestones = {}
+  end
   if type(st.officer_relations) ~= "table" then st.officer_relations = {} end
   if type(st.active_plots) ~= "table" then st.active_plots = {} end
   if type(st.logs) ~= "table" then st.logs = {} end

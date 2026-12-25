@@ -1784,11 +1784,33 @@ function M:render_dialogue(g, ctx)
   end
   if scene_key then
     scene_handle = self:load_scene_art(scene_key)
-    -- S7: Record seen scene illustration for gallery unlock persistence
+    -- S7/S29: Record seen scene illustration for gallery unlock persistence & milestone notices
     if ctx then
       if type(ctx.st) == "table" then
         if type(ctx.st.seen_scenes) ~= "table" then ctx.st.seen_scenes = {} end
+        local was_new = (ctx.st.seen_scenes[scene_key] ~= true)
         ctx.st.seen_scenes[scene_key] = true
+        if was_new then
+          if type(ctx.st.scene_milestones) ~= "table" then ctx.st.scene_milestones = {} end
+          local cnt = 0
+          for _, v in pairs(ctx.st.seen_scenes) do
+            if v then cnt = cnt + 1 end
+          end
+          local milestones = { 25, 50, 75, 100 }
+          for _, m in ipairs(milestones) do
+            if cnt >= m and not ctx.st.scene_milestones[m] then
+              ctx.st.scene_milestones[m] = true
+              local notice = (m == 100)
+                and "삽화 도감 100/100 해금! 모든 삽화를 감상했습니다"
+                or string.format("삽화 도감 %d/100 해금!", m)
+              ctx.msg = notice
+              ctx.msg_kind = "ok"
+              if type(ctx.st.logs) == "table" then
+                ctx.st.logs[#ctx.st.logs + 1] = notice
+              end
+            end
+          end
+        end
       else
         if type(ctx.seen_scenes) ~= "table" then ctx.seen_scenes = {} end
         ctx.seen_scenes[scene_key] = true
