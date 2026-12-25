@@ -97,8 +97,20 @@ function M.loads(text)
   if type(st.emergent_log) ~= "table" then st.emergent_log = {} end
   if type(st.seen_dialogues) ~= "table" then st.seen_dialogues = {} end
   if type(st.seen_novel_events) ~= "table" then st.seen_novel_events = {} end
-  -- S7: Backward-compatible default for unlocked scene art illustrations
-  if type(st.seen_scenes) ~= "table" then st.seen_scenes = {} end
+  -- S7/S19: Backward-compatible default & migration guard for unlocked scene art illustrations
+  if type(st.seen_scenes) ~= "table" then
+    st.seen_scenes = {}
+  else
+    local norm = {}
+    for k, v in pairs(st.seen_scenes) do
+      if type(k) == "string" and k ~= "" and v then
+        norm[k] = true
+      elseif type(k) == "number" and type(v) == "string" and v ~= "" then
+        norm[v] = true
+      end
+    end
+    st.seen_scenes = norm
+  end
   if type(st.officer_relations) ~= "table" then st.officer_relations = {} end
   if type(st.active_plots) ~= "table" then st.active_plots = {} end
   if type(st.logs) ~= "table" then st.logs = {} end
