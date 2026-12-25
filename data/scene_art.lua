@@ -1,0 +1,165 @@
+-- data/scene_art.lua — Event / Encounter -> Scene Art Key mapping (S1)
+-- Pure Lua 5.1. Maps novel_events.lua IDs (and optional encounter pair keys)
+-- to keys from /tmp/mgr/rottk1_grand/scene_prompts.txt (assets/scenes/<key>.png).
+-- If an illustration PNG is not yet generated on disk, src/render.lua silently
+-- falls back to the standard 2-portrait dialogue layout.
+
+local M = {}
+
+M.SCENES = {
+  -- Classic opening & Han twilight
+  ["nov_oath_peach_garden"]      = "peach_oath",
+  ["nov_yellow_turban"]          = "yellow_turbans",
+  ["nov_dongzhuo_luoyang"]       = "dong_zhuo_arrival",
+  ["nov_dongzhuo_deposition"]    = "dong_zhuo_fire",
+  ["nov_anti_dong_coalition"]    = "dong_zhuo_arrival",
+  ["nov_coalition_discord"]      = "dong_zhuo_fire",
+  ["nov_sishui_pass"]            = "lv_bu_fight",
+  ["nov_hulao_san_ying"]         = "lv_bu_fight",
+  ["nov_imperial_seal"]          = "dong_zhuo_fire",
+  ["nov_baimen_final"]           = "lübu_falling",
+  ["nov_lu_bu_yuan_shoot"]       = "lübu_falling",
+  ["nov_xuchang_move"]           = "cao_cao_counsel",
+  ["nov_caocao_xudu_hunt"]       = "cao_cao_counsel",
+  ["nov_wancheng_escape"]        = "wancheng_loss",
+  ["nov_caocao_nanyang_retreat"] = "wancheng_loss",
+  ["nov_caocao_xuzhou_aftermath"]= "yuzhou_betrayal",
+  ["nov_caocao_qingzhou_corps"]  = "yellow_turbans",
+  ["nov_xunyu_empty_box"]        = "cao_cao_counsel",
+  ["nov_caocao_bronze_sparrow"]  = "cao_cao_poem",
+  ["nov_caocao_short_song"]      = "cao_cao_poem",
+  ["nov_caocao_duke_wei"]        = "cao_cao_counsel",
+  ["nov_caocao_ye_capital"]      = "cao_cao_poem",
+  ["nov_caocao_ye_scholars"]     = "cao_cao_poem",
+  ["nov_caocao_luoyang_rebuild"] = "cao_cao_counsel",
+  ["nov_caocao_wu_huan"]         = "guandu_charge",
+  ["nov_caocao_north_peace"]     = "guandu_charge",
+  ["nov_caocao_hexin_code"]      = "cao_cao_counsel",
+
+  -- Guandu & Northern campaigns
+  ["nov_guandu_supply_burn"]     = "guandu_burn",
+  ["nov_wuchao_fire"]            = "guandu_burn",
+  ["nov_caocao_guan_du_grain"]   = "guandu_burn",
+  ["nov_guandu_victory"]         = "guandu_siege",
+  ["nov_caocao_guandu_letters"]  = "guandu_ravages",
+  ["nov_baima_duel"]             = "guandu_charge",
+  ["nov_guanyu_baima_slash"]     = "guandu_charge",
+  ["nov_caocao_baima_relief"]    = "guandu_charge",
+  ["nov_guanyu_yanliang_wenchou"]= "guandu_charge",
+
+  -- Three Visits, Longzhong, Jingzhou & Chibi
+  ["nov_three_visits"]           = "three_visits",
+  ["nov_zhuge_longzhong_map"]    = "longzhong_plan",
+  ["nov_tripartite_oath"]        = "longzhong_plan",
+  ["nov_xu_shu_farewell"]        = "longzhong_plan",
+  ["nov_bowang_fire"]            = "bowang_expulse",
+  ["nov_liubei_xinye_fire"]      = "bowang_expulse",
+  ["nov_liubei_bowang_retreat"]  = "bowang_expulse",
+  ["nov_changban_zhaoyun"]       = "chao_run",
+  ["nov_changban_bridge"]        = "hankui_bridge",
+  ["nov_zhangfei_dangyang_roar"] = "hankui_bridge",
+  ["nov_liubei_jingzhou_flight"] = "chaisang_river_escape",
+  ["nov_red_cliffs_fire"]        = "change_fire",
+  ["nov_zhouyu_chibi_feast"]     = "chibi_cliffs",
+  ["nov_huanggai_plan"]          = "change_fire",
+  ["nov_huarong_mercy"]          = "huarong_trail",
+  ["nov_guanyu_chibi_guard"]     = "huarong_trail",
+  ["nov_sunquan_chibi_sword"]    = "lu_su_negotiation",
+  ["nov_sunquan_zhuge_alliance"] = "lu_su_negotiation",
+  ["nov_single_blade"]           = "borrow_jingzhou",
+  ["nov_guanyu_single_blade"]    = "borrow_jingzhou",
+  ["nov_sunce_taishici"]         = "sunce_ferry",
+  ["nov_sunce_taishici_duel"]    = "sunce_ferry",
+  ["nov_sunce_jade_seal"]        = "sunce_unify",
+  ["nov_sunce_lujiang_oath"]     = "sunce_unify",
+  ["nov_zhouyu_nan_jun"]         = "chibi_cliffs",
+  ["nov_zhouyu_wu_training"]     = "sun_shu_water",
+  ["nov_lumeng_white_robe"]      = "white_clothes",
+  ["nov_white_coat_cross"]       = "white_clothes",
+  ["nov_luxun_shiting_trap"]     = "fire_island",
+  ["nov_hefei_800"]              = "feixin_bridge",
+  ["nov_sunquan_hefei_retreat"]  = "feixin_bridge",
+  ["nov_sunquan_hefei_gate"]     = "feixin_bridge",
+  ["nov_hefei_castle"]           = "feitang_siege",
+  ["nov_sunquan_nanjing_move"]   = "sunce_unify",
+  ["nov_sunquan_jiangdong_council"] = "lu_su_counsel",
+  ["nov_sunquan_wu_fleet"]       = "sun_shu_water",
+  ["nov_sunquan_river_watch"]    = "sun_shu_water",
+  ["nov_sunquan_danyang_recruit"]= "sunce_unify",
+  ["nov_wu_foundation"]          = "sunce_unify",
+
+  -- Guan Yu, Jingzhou & Yiling
+  ["nov_guanyu_thousand_li"]     = "chao_run",
+  ["nov_thousand_li_ride"]       = "chao_run",
+  ["nov_jingzhou_flood"]         = "fancheng_flood",
+  ["nov_guanyu_flood"]           = "fancheng_flood",
+  ["nov_fancheng_siege"]         = "guanyu_flood",
+  ["nov_guanyu_fancheng_siege"]  = "guanyu_flood",
+  ["nov_guanyu_scratch_bone"]    = "guanyu_arm",
+  ["nov_guanyu_xuzhou_guard"]    = "guanyu_end",
+  ["nov_guanyu_xiangyang_banner"]= "maicheng_escape",
+  ["nov_yiling_fire"]            = "yiling_fire",
+  ["nov_sunquan_yiling_victory"] = "yiling_fire",
+  ["nov_baidi_entrust"]          = "baidicheng_oath",
+  ["nov_zhuge_bai_di_legacy"]    = "baidicheng_oath",
+
+  -- Shu, Hanzhong, Nanman & Northern Campaigns
+  ["nov_liubei_enters_shu"]      = "bowang_expulse",
+  ["nov_luocheng_ambush"]        = "white_gate_avalanche",
+  ["nov_tongguan_chase"]         = "tong_pass",
+  ["nov_caocao_tong_pass_beard"] = "tong_pass",
+  ["nov_dingjunshan"]            = "dingjun_mountain",
+  ["nov_chicken_rib"]            = "dingjun_mountain",
+  ["nov_zhaoyun_han_river"]      = "empty_city",
+  ["nov_empty_fort"]             = "empty_city",
+  ["nov_seven_captures"]         = "seven_captures",
+  ["nov_zhuge_nanman_peace"]     = "seven_captures",
+  ["nov_zhuge_southern_campaign"]= "nanman_rebellion",
+  ["nov_zhuge_nanman_bridge"]    = "red_water",
+  ["nov_northern_memorial"]      = "zhuge_liang_fu",
+  ["nov_chushibiao_v2"]          = "zhuge_liang_fu",
+  ["nov_jieting_loss"]           = "jieting_loss",
+  ["nov_zhuge_jieting_lesson"]   = "jieting_loss",
+  ["nov_zhuge_wooden_ox"]        = "qishan_first",
+  ["nov_zhuge_liang_tactics_manual"] = "qishan_first",
+  ["nov_zhuge_wuzhang_rain"]     = "wuzhang_lantern",
+  ["nov_wuzhangyuan_star"]       = "wuzhang_lantern",
+  ["nov_zhuge_autumn_scroll"]    = "wuzhang_lantern",
+  ["nov_sima_wuzhang_dress"]     = "simayi_illness",
+  ["nov_ten_ambushes"]           = "white_gate_avalanche",
+
+  -- Late Era, Sima Clan & Fall of Shu
+  ["nov_jiangwei_north"]         = "jiang_wei_nine",
+  ["nov_jiangwei_nine_campaigns"]= "jiang_wei_nine",
+  ["nov_jiangwei_shu_twilight"]  = "wei_killing_shu",
+  ["nov_sword_pass"]             = "jiang_wei_nine",
+  ["nov_jiangwei_taozhou_stand"] = "jiang_wei_nine",
+  ["nov_yinpings_trail"]         = "wei_killing_shu",
+  ["nov_dengai_yinping"]         = "wei_killing_shu",
+  ["nov_dengai_chengdu_entry"]   = "chengdu_surrender",
+  ["nov_liubei_chengdu_relief"]  = "chengdu_surrender",
+  ["nov_gaoping_incident"]       = "simayi_coup",
+  ["nov_simayi_gaoping_tombs"]   = "simayi_coup",
+  ["nov_sima_wei_regency"]       = "simayi_family",
+  ["nov_simayi_liaodong_snow"]   = "gong_snow",
+  ["nov_liaodong_campaign"]      = "gong_snow",
+  ["nov_simayi_meng_da"]         = "jicheng_defense",
+  ["nov_sima_xincheng_raid"]     = "jicheng_defense",
+  ["nov_caopi_abdication"]       = "three_jin",
+  ["nov_three_kingdoms_finale"]  = "three_jin",
+  ["nov_liubei_hanzhong_king"]   = "dingjun_mountain",
+  ["nov_chengdu_emperor"]        = "chengdu_surrender",
+  ["nov_yuanshu_emperor"]        = "dong_zhuo_arrival",
+}
+
+function M.lookup(event_id, pair_key)
+  if event_id and M.SCENES[event_id] then
+    return M.SCENES[event_id]
+  end
+  if pair_key and M.SCENES[pair_key] then
+    return M.SCENES[pair_key]
+  end
+  return nil
+end
+
+return M
