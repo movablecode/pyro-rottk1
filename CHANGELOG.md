@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.121 — 2026-12-25 (P141: `1,418 / 1,190 / 1,426` + S17 Gallery Category Tabs)
+- **P141 Content Expansion (`total_texts = 23,857`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,408 → **1,418** unique pairs (+10, `run_p15_encounters`: **2,875 passed**).
+  - `data/novel_events.lua`: 1,182 → **1,190** scenes (+8, `run_p3_novel`: **11,473 passed**).
+  - `data/dialogues.lua`: 1,416 → **1,426** dialogues (+10, `run_p2_dialogue`: **13,069 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 31**.
+- **Scene Gallery Category Tabs & Filters (S17)**:
+  - Added gallery category tabs, per-category counts, and next-locked hint (`24ff199`, `data/scene_art.lua`, `src/input.lua`, `src/render.lua`, `tests/run_s17_gallery_filter.lua`).
+- **Full Suite Verification (`111/111` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.120 — 2026-12-25 (P139: `1,408 / 1,182 / 1,416` — All 129/129 ≥ 31 + S15/S16 Docs)
 - **P139 Content Expansion (`total_texts = 23,695`, `empty = 0`, `bad_utf8 = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,398 → **1,408** unique pairs (+10).
