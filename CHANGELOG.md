@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.118 — 2026-12-25 (S13 2× Big-Screen Event Stage + P135 `1,388 / 1,166 / 1,396`)
+- **Big-Screen Event Stage (S13)**:
+  - Dedicated 2× (`512×288`) big-screen event stage renderer (`4a11069`, `run_s13_event_stage`: **16 passed, 0 failed**).
+- **P135 Content Expansion (`total_texts = 23,371`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,378 → **1,388** unique pairs (+10, `run_p15_encounters`: **2,815 passed**).
+  - `data/novel_events.lua`: 1,158 → **1,166** scenes (+8, `run_p3_novel`: **11,233 passed**).
+  - `data/dialogues.lua`: 1,386 → **1,396** dialogues (+10, `run_p2_dialogue`: **12,769 passed**).
+- **Full Suite Verification (`109/109` suites green, `run_strict`: 0 failures)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.117 — 2026-12-25 (S12 Scene Captions/Titles + P133 `1,378 / 1,158 / 1,386` — ALL 129/129 `>= 30`!)
 - **Scene Art Polish (S12)**:
   - Added **100** Korean scene titles, 1px frame border, and caption bar (`0b86cbf`, `run_s12_scene_polish`: **8 passed, 0 failed (`titles=100`)**).
