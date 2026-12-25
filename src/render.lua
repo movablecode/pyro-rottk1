@@ -890,13 +890,23 @@ local function draw_command_bar(g, ctx, extra_hint)
     log2 = "경고: " .. u8sub(ctx.portrait_warn, 32)
   end
 
+  if st and type(st.last_assign_reports) == "table" and #st.last_assign_reports > 0 then
+    if not (ctx and ctx.portrait_warn) then
+      local rep = st.last_assign_reports[1]
+      local rtxt = (type(rep) == "table") and (rep.msg or rep.line or tostring(rep.officer or "")) or tostring(rep)
+      if rtxt ~= "" and rtxt ~= log1 then
+        log2 = rtxt
+      end
+    end
+  end
+
   local mcol = (ctx and ctx.msg_kind == "err") and COL_ENEMY
     or (ctx and ctx.msg_kind == "ok") and COL_GREEN
     or COL_TEXT
   g.text(10, 430, u8sub(log1, 44), mcol)
   g.text(10, 447, u8sub(log2, 44), COL_MUTED)
 
-  local hint = extra_hint or "←/→ 도시 | 1~6 명령 | Space 턴 | S 저장 | Enter 상세 | ? 도움말 | Q 종료"
+  local hint = extra_hint or "←/→ 도시 | 1~6 명령 | W 배정 | S 저장 | Space 턴 | Enter 상세 | ? 도움"
   g.text(10, 464, hint, COL_MUTED)
 end
 
@@ -1129,7 +1139,24 @@ local function draw_detail_modal(self, g, ctx, cur)
     g.text(x + 22, gy, "배치된 장수가 없습니다.", COL_MUTED)
   end
 
-  g.text(x + 18, y + h - 26, "[ESC/Enter] 닫기   클릭해도 닫힙니다", COL_MUTED)
+  -- P4: officer domestic assignment summary
+  local assign_line = nil
+  if st and self.engine and self.engine.assignments and type(self.engine.assignments.get_city_assignments) == "function" then
+    local ok, list = pcall(self.engine.assignments.get_city_assignments, st, cur.id)
+    if ok and type(list) == "table" and #list > 0 then
+      local parts = {}
+      for _, a in ipairs(list) do
+        local name = (a.general_name and a.general_name ~= "") and u8sub(a.general_name, 3) or "-"
+        parts[#parts + 1] = string.format("%s:%s", a.label or a.task or "?", name)
+      end
+      assign_line = table.concat(parts, " ")
+    end
+  end
+  if assign_line and assign_line ~= "" then
+    g.text(x + 18, y + h - 44, u8sub("내정담당 " .. assign_line, 56), COL_MUTED)
+  end
+
+  g.text(x + 18, y + h - 26, "[W] 자동 배정   [ESC/Enter] 닫기", COL_MUTED)
 end
 
 local function draw_battle_view(g, ctx)

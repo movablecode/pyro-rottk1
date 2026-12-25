@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.3 — 2026-12-25 (P4: Officer Domestic Assignments & Trait Lines)
+- Added `engine/assignments.lua` (6 tasks: `develop`, `commerce`, `agri`, `recruit`, `fortify`, `order`) with 1-officer-1-task enforcement, aptitude-based `auto_assign_faction`, and per-turn `resolve_turn` with trait-influenced reports.
+- Extended `data/dialogues.lua` with `DOMESTIC_LINES` (6 personality traits × 3+ contextual lines).
+- Wired into `engine/turn.lua`, `engine/init.lua`, `src/input.lua` (`[W]` auto-assign), and `src/render.lua` (assignment summary in detail modal + latest report in command bar).
+- Added `tests/run_p4_assign.lua` and verified all 7 suites green.
+
 ## v0.122.2 — 2026-12-25 (P3: Romance Novel Events)
 - Added `data/novel_events.lua` with 10+ conditional Romance of the Three Kingdoms events (도원결의, 십상시의 난, 삼고초려, 장판파의 조운, 적벽대전 화공, 관도대전 병량 소각, 천리주단기, 칠군 수몰, 출사표, 오장원의 별).
 - Added `engine/novel_events.lua` (`check`, `apply_choice`) integrated with `engine/turn.lua`, `engine/dialogue.lua`, and `engine/init.lua` (traits, loyalty, gold/food/troops/defense, bonds effects).

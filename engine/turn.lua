@@ -89,6 +89,14 @@ function M.end_turn(st)
     return false, "게임이 이미 종료되었습니다."
   end
 
+  -- 0. P4: Execute any assigned domestic tasks for player faction (no-op if none)
+  if st.assignments then
+    local okas, assign = pcall(require, "engine.assign")
+    if okas and assign.run_all then
+      assign.run_all(st, st.player_faction)
+    end
+  end
+
   -- 1. AI factions act (skip player)
   local ai_actions = 0
   for _, f in ipairs(state.alive_factions(st)) do
@@ -120,6 +128,12 @@ function M.end_turn(st)
   -- 2. Monthly settlement and reset acted flags
   for _, city in ipairs(st.cities) do
     settle_city(st, city)
+  end
+
+  -- 2b. P4: Resolve multi-task per-city officer assignments
+  local okasg, asgs = pcall(require, "engine.assignments")
+  if okasg and asgs.resolve_turn then
+    asgs.resolve_turn(st)
   end
 
   -- 3. Advance calendar

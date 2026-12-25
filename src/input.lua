@@ -602,6 +602,15 @@ local function handle_map_key(ctx, key)
     M.exec_action(ctx, "end_turn")
   elseif key == "s" then
     M.exec_action(ctx, "save")
+  elseif key == "w" then
+    local cur = M.cur_city(ctx)
+    local asgs = ctx.engine and ctx.engine.assignments
+    if cur and asgs and asgs.auto_assign_faction then
+      local n = asgs.auto_assign_faction(ctx.st, ctx.st.player_faction, { city_id = cur.id })
+      set_msg(ctx, string.format("%s 자동 담당 배정 (%d건)", cur.name, n), "ok")
+    else
+      set_msg(ctx, "담당 배정 기능을 사용할 수 없습니다.", "err")
+    end
   elseif key == "Enter" or key == "i" then
     M.exec_action(ctx, "detail")
   elseif key == "?" or key == "g" then

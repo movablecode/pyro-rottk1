@@ -25,6 +25,9 @@ local ok_dlg, dialogue = pcall(require, "engine.dialogue")
 local ok_dlgs, dialogues = pcall(require, "data.dialogues")
 local ok_nov, novel_events = pcall(require, "engine.novel_events")
 local ok_novd, novel_data = pcall(require, "data.novel_events")
+local ok_asg, assign = pcall(require, "engine.assign")
+local ok_asgs, assignments = pcall(require, "engine.assignments")
+local ok_dml, domestic_lines = pcall(require, "data.domestic_lines")
 
 local M = {
   version = "0.1.0",
@@ -53,6 +56,9 @@ local M = {
   dialogues = (ok_dlgs and type(dialogues) == "table") and dialogues or {},
   novel_events = (ok_nov and type(novel_events) == "table") and novel_events or nil,
   novel_data = (ok_novd and type(novel_data) == "table") and novel_data or {},
+  assign = (ok_asg and type(assign) == "table") and assign or nil,
+  assignments = (ok_asgs and type(assignments) == "table") and assignments or nil,
+  domestic_lines = (ok_dml and type(domestic_lines) == "table") and domestic_lines or nil,
 }
 
 function M.new(opts)
