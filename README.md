@@ -74,7 +74,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - **해금 마일스톤 알림 (S29)**: `seen_scenes`가 **25 / 50 / 75 / 100**에 최초 도달할 때 알림을 표시하고 `st.scene_milestones`로 저장하여 각 마일스톤이 1회만 발동합니다.
 - **도감 키·마우스 조작 확장 (S37)**: `PageUp/PageDown`, `Home/End`, 마우스 휠 이동, 탭·목록·미리보기 클릭 선택 및 상세 복귀를 지원합니다.
 - **100/100 완전 제패 기념 화면 (S40)**: 100종을 모두 해금하면 도감/상세 화면에서 `[G]`(또는 `R`)로 황금 테두리 `삽화 도감 완전 제패` 축하 화면(`100 / 100`)을 열 수 있습니다.
-- **삽화 표시 토글 (S52)**: 도감에서 `[V]`로 `st.settings.scene_art`(기본 `true`)를 켜고 끌 수 있습니다. 끄면 모든 화면이 초상화/기본 UI로 폴백하고 도감은 실루엣·힌트(`삽화 표시 꺼짐`)만 표시하지만, `seen_scenes` 해금 및 마일스톤 기록은 그대로 유지됩니다.
+- **삽화 표시 토글 (S52·S60)**: 도감에서 `[V]`로 `st.settings.scene_art`(기본 `true`)를 켜고 끌 수 있습니다. 끄면 대화·대화면·도감 목록/상세·전후 회고·외교·교역·인물 전기·상세·출진 전야 등 **10개 전 경로**가 초상화/실루엣(`삽화 표시 꺼짐`)으로 폴백하며 PNG를 로드하지 않지만, `seen_scenes` 해금 및 마일스톤 기록은 그대로 유지됩니다.
 - **서사 품질 중복 제거·재감사 (S47·S50)**: `tools/audit_content.py` 기반으로 완전 중복 대사 `0`건, `2줄 미만` 항목 `0`건, `<6자`/`>120자` 대사 `0`건을 확인했습니다(`docs/content-quality.md`).
 - **도감 통계 요약·꺼짐 안내 (S56)**: 도감 상단에 `총 X/100 (Y%) · 완료분류 Z/4`를 표시하고, `삽화 표시`가 꺼져 있으면 하단에 `[주의] 삽화 표시가 꺼져 있습니다 ([V]로 켜기)` 안내를 표시합니다.
 - **플러그인 인덱스 동기화 (S41·S55)**: `movablecode/pyro-plugin-index`를 `v0.122.142`(`18c7aa6`)로 갱신하고 Ed25519 minisig 서명 및 라이브 검증을 완료했습니다.
@@ -98,7 +98,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - `assets/tiles/world_tiles.png` — world map pixel tileset
 - `assets/portraits/` — 528 64×64 PNG portraits
 - `assets/scenes/` — 100 256×144 64-color scene art PNGs
-- `tests/` — **124** headless unit, UI, strict mock, invariants, and soak test suites (`124/124` modern suites passed, `0` failed; `27,432` narrative strings)
+- `tests/` — **125** headless unit, UI, strict mock, invariants, and soak test suites (`125/125` modern suites passed, `0` failed; `27,756` narrative strings)
 
 ## Test
 ```bash

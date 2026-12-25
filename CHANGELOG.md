@@ -1,5 +1,10 @@
 # CHANGELOG — ROTTK-1
 
+## Unreleased (S60 Toggle Consistency Across All 10 Scene Art Paths)
+- **Scene Art Toggle Consistency Fix & Audit (S60)**:
+  - Fixed `M:render_gallery` fullscreen detail view (`ctx.gallery_detail == true`) to check `scene_art_enabled(ctx)` before calling `load_gallery_art` (`1ae6937`).
+  - Added `tests/run_s60_toggle_consistency.lua` (**10 passed, 0 failed**) verifying all **10/10** scene art paths honor `st.settings.scene_art = false` (0 PNG loads) while still recording `seen_scenes`.
+
 ## v0.122.145 — 2026-12-25 (P189: `1,658 / 1,382 / 1,666`)
 - **P189 Content Expansion (`total_texts = 27,756`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 248`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,648 → **1,658** unique pairs (+10, `run_p15_encounters`: **3,355 passed**).
