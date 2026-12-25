@@ -3126,6 +3126,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("맹획", "마초")] = {
+    title = "남방과 서량",
+    kind = "spar",
+    lines = {
+      { speaker = "맹획", text = "정글의 사나이와 사막의 사내가 드디어 만났구나!" },
+      { speaker = "마초", text = "거친 땅에서 단련된 기개는 서로 알아보는 법이지!" },
+    },
+  },
+  [pair_key("맹획", "황충")] = {
+    title = "노장과 족장",
+    kind = "banquet",
+    lines = {
+      { speaker = "맹획", text = "백발의 활솜씨에 남방 전사들도 감탄하오!" },
+      { speaker = "황충", text = "그대의 굳센 의리 또한 실로 귀하구려." },
+    },
+  },
+  [pair_key("맹획", "손권")] = {
+    title = "남방과 강동",
+    kind = "banquet",
+    lines = {
+      { speaker = "맹획", text = "먼 강 건너 동쪽에도 사내다운 군주가 있다고 들었소!" },
+      { speaker = "손권", text = "신의를 지키는 호걸이라면 언제든 환영하겠소." },
+    },
+  },
+  [pair_key("맹획", "주유")] = {
+    title = "숲과 강물의 만남",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "맹획", text = "강동의 불길이라도 남방의 깊은 안개는 쉽게 못 태울걸!" },
+      { speaker = "주유", text = "자연과 지형을 읽는 자라면 어디서든 길을 찾는 법이지요." },
+    },
+  },
+  [pair_key("맹획", "조조")] = {
+    title = "야성과 법도",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "맹획", text = "쇠사슬로 묶는다고 남방의 혼이 꺾일 줄 아느냐!" },
+      { speaker = "조조", text = "규율 없이 버티는 부족은 결국 더 큰 파도에 삼켜질 뿐이지." },
+    },
+  },
+  [pair_key("등애", "유비")] = {
+    title = "둔전과 민생",
+    kind = "banquet",
+    lines = {
+      { speaker = "등애", text = "전란 속에서도 백성의 밭과 수로를 살리는 길이 가장 오래갑니다." },
+      { speaker = "유비", text = "군량과 백성을 함께 아끼는 그 안목이 실로 귀하구려." },
+    },
+  },
+  [pair_key("등애", "관우")] = {
+    title = "기습과 정면",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "등애", text = "아무리 굳센 장수라도 보급이 끊기면 흔들립니다." },
+      { speaker = "관우", text = "대의와 기강이 선 군대는 작은 고난에 꺾이지 않소." },
+    },
+  },
+  [pair_key("등애", "장비")] = {
+    title = "산길과 호통",
+    kind = "spar",
+    lines = {
+      { speaker = "등애", text = "험난한 산맥이라도 지도 하나면 열 길이 보입니다." },
+      { speaker = "장비", text = "크하하! 길 찾는 재주도 좋지만 정면 힘겨루기도 해 보자고!" },
+    },
+  },
+  [pair_key("등애", "조운")] = {
+    title = "조용한 두 명장",
+    kind = "banquet",
+    lines = {
+      { speaker = "등애", text = "말보다 준비로 주군을 돕는 길이 서로 닮았군요." },
+      { speaker = "조운", text = "사재 장군의 집요한 대비는 실로 본받을 만합니다." },
+    },
+  },
+  [pair_key("등애", "손권")] = {
+    title = "수로와 수군",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "등애", text = "땅을 가르는 수로와 강을 지배하는 수군은 닮은 구석이 많습니다." },
+      { speaker = "손권", text = "지형을 아군으로 삼는 안목은 어디서나 빛나는 법이오." },
+    },
+  },
+  [pair_key("등애", "주유")] = {
+    title = "준비된 승부",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "등애", text = "작은 틈 하나를 찾기 위해 계절을 건너며 지도를 봅니다." },
+      { speaker = "주유", text = "그 치밀한 인내가 가장 무서운 무기라는 걸 잘 아오." },
+    },
+  },
+  [pair_key("등애", "육손")] = {
+    title = "인내의 두 거목",
+    kind = "banquet",
+    lines = {
+      { speaker = "등애", text = "서두르지 않고 때를 기다리는 지혜에 경의를 표합니다." },
+      { speaker = "육손", text = "먼 앞날을 보는 눈을 가진 이와 나누는 대화가 참 반갑구려." },
+    },
+  },
+  [pair_key("종회", "유비")] = {
+    title = "야심과 인덕",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "종회", text = "인덕만으로 천하의 거친 판을 끝까지 쥘 수 있겠습니까?" },
+      { speaker = "유비", text = "사람의 마음을 잃은 야심은 결국 홀로 무너지는 법이오." },
+    },
+  },
+  [pair_key("종회", "제갈량")] = {
+    title = "다음 세대의 도발",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "종회", text = "승상의 명성이 높아도 판은 언제든 뒤집히는 법입니다." },
+      { speaker = "제갈량", text = "젊은 재기는 귀하나, 그 재기를 담을 그릇도 함께 키우시오." },
+    },
+  },
+  [pair_key("종회", "사마의")] = {
+    title = "스승과 야심가",
+    kind = "power_clash",
+    lines = {
+      { speaker = "종회", text = "태위의 길을 배우되, 내 판은 내 손으로 짜겠습니다." },
+      { speaker = "사마의", text = "발톱을 드러내기 전에 먼저 그 무게를 견딜 힘을 길러라." },
+    },
+  },
+  [pair_key("종회", "손권")] = {
+    title = "균형과 모험",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "종회", text = "안정만 찾다가는 큰 기회를 남에게 빼앗길 것입니다." },
+      { speaker = "손권", text = "큰 나라는 한 번의 도박이 아니라 백 년의 수성으로 지키는 법이오." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
