@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.94 — 2026-12-25 (P97: 101 Suites, Manifest/Docs Sync & 19.5k Strings, 129/129 `>= 18`)
+- **Narrative Expansion (`1,152 / 976 / 1,160`, `total_texts = 19,537`, `source_dups = 0`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,128 → **1,152** unique pairs (+24, `source_dups=0`, `run_p15_encounters`: **2,343 passed**).
+  - `data/novel_events.lua`: 952 → **976** scenes (+24, distinct **131**, `run_p3_novel`: **9,333 passed**).
+  - `data/dialogues.lua`: 1,136 → **1,160** dialogues (+24, distinct **135**, `run_p2_dialogue`: **10,409 passed**).
+  - P96 bottom-10 officers (`하후패·축융·채옹·조창·유종·유기·오의·곽사·한수·진궁`) lifted — **every curated officer (129/129) now has `total >= 18` entries!**
+- **Manifest, Docs & Test-Count Sync Verification (`tests/run_p97_manifest_sync.lua`, 101st suite, 13 passed, 0 failed)**:
+  - Verified `pyro-plugin.moon` matches `CHANGELOG.md` top version, `init.lua` exists, `README.md` valid UTF-8 with zero `pyro.tui` usage, and all `101/101` `tests/run_*.lua` suites compile cleanly via `loadfile`.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.93 — 2026-12-25 (P96: 100TH TEST SUITE, 19k+ STRINGS & 129/129 `>= 17` MILESTONES!)
 - **100TH TEST SUITE CAPSTONE (`tests/run_p96_century_capstone.lua`, 45 passed, 0 failed, `751.7ms`)**:
   - Unified repository contract check: 6/6 scenarios boot → 12 turns → save/load round-trip → zero NaN/negative city values, zero dead-ruler leaks, loyalty/legitimacy in `[0, 100]`, zero trait mutations; 129/129 hero voices across all 3 pools; 528/528 valid PNG portraits; `source_dups=0`.
