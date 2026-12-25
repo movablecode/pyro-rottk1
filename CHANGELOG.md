@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.36 — 2026-12-25 (P34: Chronicle Campaign Stats HUD & Narrative 156/120/176)
+- Added compact live campaign stats (`전투 N · 점령 M (아군 K)`) to `draw_log_view` in `src/render.lua` (nil-safe defaults to `0`, `u8sub` UTF-8 safe, zero overlap).
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 148 → **156** iconic pairs.
+  - `data/novel_events.lua`: 114 → **120** scenes (`run_p3_novel`: **1,101 passed**).
+  - `data/dialogues.lua`: 168 → **176** dialogues (`run_p2_dialogue`: **1,417 passed**).
+- Added `tests/run_p34_hud_stats.lua` (`7 passed, 0 failed`); all **40 test suites green** (`11,906+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.35 — 2026-12-25 (P33: 40-Turn Full Regression, `player_captures` Persistence & Narrative 148/114/168)
 - Hardened `engine/save.lua` with backward-compatible defaults and NaN guards for `st.stats` (`battles`, `captures`, `player_captures`, `losses`).
 - Added `tests/run_p33_full_regression.lua` (`30 passed, 0 failed`): 40-turn live campaign on `s190` (`110` battles, `44` captures, `6` alive) with save/load round-trips at turns 20 & 40, bounded queues/logs, zero NaN/inf, and 100% read-only trait immutability.

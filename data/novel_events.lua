@@ -1828,4 +1828,100 @@ return {
       { label = "방어 요새와 민생을 굳힌다", effect = { defense = 7, food = 600 } },
     },
   },
+  {
+    id = "nov_caocao_wu_huan",
+    title = "백랑산의 원정",
+    min_year = 206, max_year = 209,
+    required_generals = { "조조", "장료" },
+    speaker = "곽가",
+    listener = "조조",
+    lines = {
+      { speaker = "곽가", text = "군량을 뒤에 두고 가볍게 내달려 백랑산의 허점을 치십시오!" },
+      { speaker = "조조", text = "봉효의 뜻대로 기동전을 펼쳐 북방의 불안을 단숨에 끝내겠다!" },
+    },
+    choices = {
+      { label = "정예 기병으로 신속 돌파한다", effect = { troops = 850, gold = 500 } },
+      { label = "북방 보급선을 굳건히 다진다", effect = { food = 750, order = 4 } },
+    },
+  },
+  {
+    id = "nov_liubei_chengdu_relief",
+    title = "성도 개방의 약속",
+    min_year = 213, max_year = 216,
+    required_generals = { "유비", "법정" },
+    speaker = "법정",
+    listener = "유비",
+    lines = {
+      { speaker = "법정", text = "백성의 피를 더 흘리기 전에 유장의 항복을 관대히 받아들이십시오." },
+      { speaker = "유비", text = "좋소. 성도 백성의 재물과 질서를 한 치도 건드리지 마라!" },
+    },
+    choices = {
+      { label = "관용으로 익주 민심을 얻는다", effect = { order = 8, food = 700 } },
+      { label = "성도의 국고와 병영을 정비한다", effect = { gold = 700, troops = 600 } },
+    },
+  },
+  {
+    id = "nov_sunquan_nanjing_move",
+    title = "건업 천도의 기세",
+    min_year = 210, max_year = 215,
+    required_generals = { "손권", "노숙" },
+    speaker = "노숙",
+    listener = "손권",
+    lines = {
+      { speaker = "노숙", text = "말릉의 산세는 용이 똬리를 틀고 호랑이가 웅크린 천하의 명당입니다." },
+      { speaker = "손권", text = "그곳을 건업이라 이름 짓고 강동의 백년대계를 세우겠소!" },
+    },
+    choices = {
+      { label = "교역과 행정을 크게 일으킨다", effect = { gold = 700, order = 6 } },
+      { label = "수군 요새와 방비를 강화한다", effect = { defense = 8, troops = 600 } },
+    },
+  },
+  {
+    id = "nov_zhuge_southern_campaign",
+    title = "남정 출병의 서막",
+    min_year = 224, max_year = 227,
+    required_generals = { "제갈량", "조운" },
+    speaker = "제갈량",
+    listener = "조운",
+    lines = {
+      { speaker = "제갈량", text = "북벌에 앞서 후방 남방의 평화를 굳혀 두어야 마음이 놓이오." },
+      { speaker = "조운", text = "신이 선봉에서 병참과 민심을 함께 살피며 따르겠습니다." },
+    },
+    choices = {
+      { label = "남방의 질서와 화합을 다진다", effect = { order = 7, relation = 16 } },
+      { label = "원정 군비를 넉넉히 준비한다", effect = { troops = 800, food = 600 } },
+    },
+  },
+  {
+    id = "nov_simayi_meng_da",
+    title = "맹달의 토벌",
+    min_year = 227, max_year = 230,
+    required_generals = { "사마의", "장합" },
+    speaker = "사마의",
+    listener = "장합",
+    lines = {
+      { speaker = "사마의", text = "거짓 편지로 마음을 늦춘 뒤 단숨에 신성을 포위하면 끝이오." },
+      { speaker = "장합", text = "태위의 치밀한 속도전 앞에서는 반역도 발붙일 곳이 없습니다." },
+    },
+    choices = {
+      { label = "신속히 치안을 평정한다", effect = { order = 7, gold = 500 } },
+      { label = "기동 예비 병력을 키운다", effect = { troops = 800, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_guanyu_xiangyang_banner",
+    title = "양양성의 깃발",
+    min_year = 218, max_year = 221,
+    required_generals = { "관우", "방덕" },
+    speaker = "방덕",
+    listener = "관우",
+    lines = {
+      { speaker = "방덕", text = "폭우가 쏟아지는 성벽 위에서도 내 칼끝은 굽히지 않는다!" },
+      { speaker = "관우", text = "적장이지만 끝까지 절개를 지키는 기개는 실로 귀감이로다." },
+    },
+    choices = {
+      { label = "엄정한 군율과 사기를 세운다", effect = { loyalty = 6, troops = 800 } },
+      { label = "성곽 방비와 군량을 다진다", effect = { defense = 7, food = 600 } },
+    },
+  },
 }

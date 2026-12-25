@@ -2379,6 +2379,11 @@ local function draw_log_view(self, g, ctx, _cur)
   g.fill(0, 422, M.W, 58, COL_PANEL)
   g.line(0, 422, M.W - 1, 422, COL_BORDER)
   g.text(14, 430, string.format("항목 %d건   위치 %d/%d", total, total > 0 and (scroll + 1) or 0, total), COL_MUTED)
+  local stats = (st and type(st.stats) == "table") and st.stats or {}
+  local n_bat = math.max(0, math.floor(tonumber(stats.battles) or 0))
+  local n_cap = math.max(0, math.floor(tonumber(stats.captures) or 0))
+  local n_pcap = math.max(0, math.floor(tonumber(stats.player_captures) or 0))
+  g.text(320, 430, u8sub(string.format("전투 %d · 점령 %d (아군 %d)", n_bat, n_cap, n_pcap), 32), COL_PLAYER)
   g.text(14, 452, "[Tab/←/→] 분류   [↑/↓] 스크롤   [Esc/L] 지도", COL_MUTED)
 end
 

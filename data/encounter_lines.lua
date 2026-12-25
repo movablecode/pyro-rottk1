@@ -1217,6 +1217,71 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("유표", "손권")] = {
+    title = "장강의 경계선",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "유표", text = "형주의 물길은 누구도 함부로 넘볼 수 없소." },
+      { speaker = "손권", text = "강동 또한 오랜 원한과 국경을 가벼이 여기지 않겠소." },
+    },
+  },
+  [pair_key("맹획", "관우")] = {
+    title = "남방과 형주의 기개",
+    kind = "spar",
+    lines = {
+      { speaker = "맹획", text = "남방의 전사는 어떤 명장 앞에서도 물러서지 않는다!" },
+      { speaker = "관우", text = "굳센 기백이 실로 대단하구려. 예를 표하오." },
+    },
+  },
+  [pair_key("등애", "서황")] = {
+    title = "둔전과 군율",
+    kind = "banquet",
+    lines = {
+      { speaker = "등애", text = "병참과 도로가 튼튼해야 원정도 흔들리지 않습니다." },
+      { speaker = "서황", text = "규율과 보급을 함께 챙기는 안목이 돋보이는구려." },
+    },
+  },
+  [pair_key("동탁", "원소")] = {
+    title = "조정의 칼날",
+    kind = "power_clash",
+    lines = {
+      { speaker = "동탁", text = "천하의 칼자루를 쥔 것은 이 동탁이다!" },
+      { speaker = "원소", text = "사세삼공의 명문 앞에서 함부로 칼을 뽑지 마라!" },
+    },
+  },
+  [pair_key("동탁", "조조")] = {
+    title = "칠성도의 기억",
+    kind = "power_clash",
+    lines = {
+      { speaker = "동탁", text = "그날의 칼을 바친 눈빛을 아직 잊지 않았다!" },
+      { speaker = "조조", text = "난세를 끝낼 뜻이 있다면 두려울 것은 없다." },
+    },
+  },
+  [pair_key("원소", "손견")] = {
+    title = "반동탁의 맹주와 선봉",
+    kind = "banquet",
+    lines = {
+      { speaker = "원소", text = "선봉에서 화웅을 베어 준 공로가 크오!" },
+      { speaker = "손견", text = "군량만 제때 대어 주신다면 낙양 문도 열어 보이겠소." },
+    },
+  },
+  [pair_key("원술", "손권")] = {
+    title = "옛 거래의 그림자",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "원술", text = "형님의 시절과 달리 강동이 이제는 스스로 우뚝 섰구나." },
+      { speaker = "손권", text = "명분 없는 욕심은 결국 스스로를 무너뜨릴 뿐입니다." },
+    },
+  },
+  [pair_key("유표", "제갈량")] = {
+    title = "형주의 젊은 학사",
+    kind = "banquet",
+    lines = {
+      { speaker = "유표", text = "형주의 산하가 자네 같은 인재를 길러 낸 것이 자랑스럽소." },
+      { speaker = "제갈량", text = "은혜에 보답하듯 천하를 돌보는 큰 뜻을 펼치겠습니다." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
