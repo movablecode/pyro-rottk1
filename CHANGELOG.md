@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.129 — 2026-12-25 (S29 Unlock Milestones + P157: `1,498 / 1,254 / 1,506` — `1,500+` Dialogues & `25k+` Texts)
+- **Scene Unlock Milestone Notices (S29)**:
+  - Added scene unlock milestone notices (`25/50/75/100`) with save persistence (`a3f5ee8`, `engine/save.lua`, `src/render.lua`, `tests/run_s29_unlock_milestones.lua`).
+- **P157 Content Expansion (`total_texts = 25,153`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,488 → **1,498** unique pairs (+10, `run_p15_encounters`: **3,035 passed**).
+  - `data/novel_events.lua`: 1,246 → **1,254** scenes (+8, `run_p3_novel`: **12,113 passed**).
+  - `data/dialogues.lua`: 1,496 → **1,506** dialogues (+10, `run_p2_dialogue`: **13,869 passed** — **1,500+ dialogues!**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 34**.
+- **Full Suite Verification (`115/115` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.128 — 2026-12-25 (S27 Domestic/Emergent Coverage + P155: `1,488 / 1,246 / 1,496`)
 - **Domestic & Emergent Scene Art Coverage (S27)**:
   - Expanded `data/scene_art.lua` domestic mappings (18 → **36**) and emergent mappings (16 → **30**) (`a0c2535`).
