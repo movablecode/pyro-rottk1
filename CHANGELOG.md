@@ -1,5 +1,21 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.103 — 2026-12-25 (S1 Scene Art Pipeline — `104/104` Suites Green)
+- **Scene Art Pipeline (S1)**:
+  - `tools/gen_scenes.py`: 256×144 64-color scene art pipeline (`a57f874`).
+  - `data/scene_art.lua`: maps **132** novel events to scene keys (`1b90cbb`).
+  - `render_dialogue`: lazy scene art loading & silent portrait fallback (`6c99a8b`).
+  - `tests/run_s1_scene_art.lua`: **280 passed, 0 failed (`mapped=132`)** (`7cd4cb8`).
+- **Full Suite Verification (`104/104` suites green, `run_strict`: 0 failures)**:
+  - `run_s1_scene_art`: **280 passed, 0 failed** (`mapped=132`)
+  - `run_p15_encounters`: **2,535 passed, 0 failed**
+  - `run_p3_novel`: **10,113 passed, 0 failed**
+  - `run_p2_dialogue`: **11,369 passed, 0 failed**
+  - `run_p91_roster_coverage`: **8 passed, 0 failed**
+  - `run_p100_centennial_seal`: **47 passed, 0 failed**
+  - `run_strict`: **0 failure(s), presents=166, texts=9854, sprites=108, tiles=109, alerts=1**
+- **Release**: Tagged `v0.122.103` with `dist/rottk-1-0.122.103.tar.gz`. Zero `data/*.lua` edits in this release commit.
+
 ## v0.122.102 — 2026-12-25 (P105/P106: `21,103` Strings & Full Suite Release Seal)
 - **Full Suite Verification (`103/103` suites green, `run_strict`: 0 failures)**:
   - `run_p15_encounters`: **2,535 passed, 0 failed** (`pairs=1,248`)
