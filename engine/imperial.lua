@@ -333,10 +333,11 @@ function M.tick_turn(st)
     end
     -- Gentle AI stability stabilization when holding a large, authoritative realm
     -- (prevents AI from being permanently stuck at stab=0 and locked out of 칭제).
+    local cities_n = #state.faction_cities(st, f.id)
     if f.id ~= st.player_faction and stab < M.MIN_STABILITY then
-      local cities_n = #state.faction_cities(st, f.id)
       if cities_n >= M.MIN_CITIES and M.compute_authority(st, f.id) >= 75 then
-        if st.rng and st.rng:float() < 0.10 then
+        local stab_chance = (cities_n >= 10) and 0.20 or 0.10
+        if st.rng and st.rng:float() < stab_chance then
           local okp, pol = pcall(require, "engine.policy")
           if okp and type(pol) == "table" and type(pol.adjust_stability) == "function" then
             pcall(pol.adjust_stability, st, f.id, 1)
@@ -348,7 +349,8 @@ function M.tick_turn(st)
     -- Gentle AI imperial claim attempt if fully qualified
     if f.id ~= st.player_faction and not st.imperial.claimants[f.id] then
       local ok = M.can_claim(st, f.id)
-      if ok and st.rng and st.rng:float() < 0.08 then
+      local claim_chance = (not st.imperial.emperor and cities_n >= 10) and 0.15 or 0.08
+      if ok and st.rng and st.rng:float() < claim_chance then
         M.claim(st, f.id)
       end
     end
