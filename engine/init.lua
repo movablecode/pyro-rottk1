@@ -29,6 +29,11 @@ local ok_asg, assign = pcall(require, "engine.assign")
 local ok_asgs, assignments = pcall(require, "engine.assignments")
 local ok_dml, domestic_lines = pcall(require, "data.domestic_lines")
 local ok_int, intrigue = pcall(require, "engine.intrigue")
+local ok_pol, policies = pcall(require, "engine.policies")
+local ok_pold, policy_data = pcall(require, "data.policies")
+local ok_pol2, policy = pcall(require, "engine.policy")
+local ok_eco, economy = pcall(require, "engine.economy")
+local ok_gds, goods = pcall(require, "data.goods")
 
 local M = {
   version = "0.1.0",
@@ -61,6 +66,11 @@ local M = {
   assignments = (ok_asgs and type(assignments) == "table") and assignments or nil,
   domestic_lines = (ok_dml and type(domestic_lines) == "table") and domestic_lines or nil,
   intrigue = (ok_int and type(intrigue) == "table") and intrigue or nil,
+  policies = (ok_pol and type(policies) == "table") and policies or nil,
+  policy_data = (ok_pold and type(policy_data) == "table") and policy_data or nil,
+  policy = (ok_pol2 and type(policy) == "table") and policy or nil,
+  economy = (ok_eco and type(economy) == "table") and economy or nil,
+  goods = (ok_gds and type(goods) == "table") and goods or nil,
 }
 
 function M.new(opts)

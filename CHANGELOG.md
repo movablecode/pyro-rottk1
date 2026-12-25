@@ -1,5 +1,10 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.5 — 2026-12-25 (P6: EU4 National Policies, Decisions & Stability)
+- Added `data/policies.lua` (8 national policies, `MAX_SLOTS=3`, 6 one-shot decisions) and `engine/policies.lua` + `engine/policy.lua` (stability `-3..+3`, policy modifiers, decision prerequisites/effects, turn drift).
+- Wired into `engine/state.lua`, `engine/turn.lua`, and `engine/init.lua` (plus `src/render.lua` stability/policy HUD badge).
+- Added `tests/run_p6_eu4.lua` (`31 passed, 0 failed`) and verified all 9 test suites green.
+
 ## v0.122.4 — 2026-12-25 (P5: CK Relations, Plots, Rebellions & Succession)
 - Added `engine/intrigue.lua` with symmetric relationship graph (`sworn`, `friend`, `rival`, `grudge`, `-100..100`), historical seeds (도원결의 의형제, 유비-제갈량 우정, 조조-사마의/주유-제갈량 라이벌, 조조-원소 원한), trait-driven plot evaluation, cooldown-guarded rebellion events, and weighted succession (`handle_succession`).
 - Wired into `engine/state.lua`, `engine/turn.lua`, `engine/init.lua`, and plot warning indicator in `src/render.lua`.

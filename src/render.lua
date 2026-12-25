@@ -1167,6 +1167,15 @@ local function draw_detail_modal(self, g, ctx, cur)
     end
   end
 
+  -- P6: EU4 stability display
+  if st and self.engine and self.engine.policies and type(self.engine.policies.get_stability) == "function" then
+    local ok, stab = pcall(self.engine.policies.get_stability, st, cur.faction_id or st.player_faction)
+    if ok and stab ~= nil then
+      local scol = (stab > 0) and COL_GREEN or ((stab < 0) and COL_ENEMY or COL_MUTED)
+      g.text(x + w - 110, y + h - 62, string.format("안정도 %+d", stab), scol)
+    end
+  end
+
   g.text(x + 18, y + h - 26, "[W] 자동 배정   [ESC/Enter] 닫기", COL_MUTED)
 end
 

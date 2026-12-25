@@ -117,7 +117,7 @@ local save_io = {
 }
 
 -- 4. NEW -> scenario -> faction -> map flow with start_grace
-local ctx = input.new_ctx({ engine = engine, save_io = save_io, seed = 777 })
+local ctx = input.new_ctx({ engine = engine, save_io = save_io, seed = 777, no_dialogue = true })
 check("initial mode is start", ctx.mode == "start")
 check("initial start_step is menu", ctx.start_step == "menu")
 check("initial title_idx is 1", ctx.title_idx == 1)

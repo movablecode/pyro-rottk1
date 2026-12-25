@@ -117,6 +117,12 @@ function M.end_turn(st)
   if okpers and pers.drift_turn then pers.drift_turn(st) end
   local oki, intr = pcall(require, "engine.intrigue")
   if oki and intr.tick_turn then intr.tick_turn(st) end
+  local okpol, pol = pcall(require, "engine.policies")
+  if okpol and pol.tick_turn then pol.tick_turn(st) end
+  local okpol2, pol2 = pcall(require, "engine.policy")
+  if okpol2 and pol2.tick_turn then pol2.tick_turn(st) end
+  local okeco, eco = pcall(require, "engine.economy")
+  if okeco and eco.tick_turn then eco.tick_turn(st) end
   local okb2, bd = pcall(require, "engine.bonds")
   if okb2 and bd.tick then bd.tick(st) end
   local okm, dom = pcall(require, "engine.domain")
