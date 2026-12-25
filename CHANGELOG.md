@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.67 — 2026-12-25 (P68/P69a: 600 Dialogues Milestone, Root-Level Dead-Officer Guards & 580/448/600)
+- **Root-Level Dead-Officer Guards (`engine/state.lua`, `src/render.lua`)**:
+  - `engine/state.lua` (`city_generals`, `best_general`): filter `g.alive ~= false` by default (optional `include_dead` param), protecting `ai.lua`, `assignments.lua`, `tactics.lua`, `battle.lua`, and city detail modals from ever selecting dead officers.
+  - `src/render.lua`: pass `include_dead = true` ONLY in `collect_scope_generals` (`bio`/`relations` views) so historical `[사망]`/`[은퇴]` tags continue to render cleanly (`run_p11_ui`: `9/9`).
+- Added `tests/run_p69_ui_alive.lua` (**73rd suite**, `9 passed, 0 failed`): verifies dead officers are excluded from `state.city_generals`, `state.best_general`, `assignments.auto_assign_faction`, and `draw_detail_modal`, with 100% read-only traits.
+- **600 Dialogues Milestone!** (`9,709` strings clean, `0` empty / `0` broken UTF-8 / `0` placeholders):
+  - `data/encounter_lines.lua` `PAIRS`: 564 → **580** pairs (distinct **160**, `run_p15_encounters`: **1,199 passed**).
+  - `data/novel_events.lua`: 432 → **448** scenes (distinct **118**, `run_p3_novel`: **4,053 passed**).
+  - `data/dialogues.lua`: 580 → **600** dialogues (**600 DIALOGUES MILESTONE!**, distinct **131**, `run_p2_dialogue`: **4,809 passed**).
+- Updated `README.md` with **73** test suites and **600** dialogues milestone.
+- All **73 test suites green** (`19,813+` checks, 0 failed). Determinism (`run_p41_determinism`: 21 passed exact match) & strictly read-only traits.
+
 ## v0.122.66 — 2026-12-25 (P67/P68a: Dead-Officer Guards Across 4 Engine Modules & Narrative 564/432/580)
 - **Bug Fixes (`g.alive ~= false` guards across 4 engine modules)**:
   - `engine/battle.lua`: post-capture defending general dispersion now skips dead officers (previously could disperse/capture/defect dead defenders).

@@ -228,10 +228,10 @@ function M.get_general(st, general_id)
   return st._general_map[general_id]
 end
 
-function M.city_generals(st, city_id, faction_id)
+function M.city_generals(st, city_id, faction_id, include_dead)
   local out = {}
   for _, g in ipairs(st.generals) do
-    if g.city_id == city_id then
+    if (include_dead or g.alive ~= false) and g.city_id == city_id then
       if faction_id == nil or g.faction_id == faction_id then
         out[#out + 1] = g
       end
@@ -296,7 +296,7 @@ function M.best_general(st, city_id, stat_key)
   stat_key = stat_key or "pol"
   local best, best_val = nil, -1
   for _, g in ipairs(st.generals) do
-    if g.city_id == city_id and g.faction_id == city.faction_id then
+    if g.alive ~= false and g.city_id == city_id and g.faction_id == city.faction_id then
       local val = (g.stats and g.stats[stat_key]) or 0
       if val > best_val or (val == best_val and (best == nil or g.id < best.id)) then
         best = g

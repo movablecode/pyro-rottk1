@@ -335,9 +335,9 @@ local function is_capital(st, city)
   return f and f.capital_id == city.id or false
 end
 
-local function city_generals(engine, st, city_id, faction_id)
+local function city_generals(engine, st, city_id, faction_id, include_dead)
   if engine and engine.state and type(engine.state.city_generals) == "function" then
-    local ok, list = pcall(engine.state.city_generals, st, city_id, faction_id)
+    local ok, list = pcall(engine.state.city_generals, st, city_id, faction_id, include_dead)
     if ok and type(list) == "table" then
       return list
     end
@@ -345,7 +345,7 @@ local function city_generals(engine, st, city_id, faction_id)
   local out = {}
   if st and st.generals then
     for _, g in ipairs(st.generals) do
-      if g.city_id == city_id and (faction_id == nil or g.faction_id == faction_id) then
+      if (include_dead or g.alive ~= false) and g.city_id == city_id and (faction_id == nil or g.faction_id == faction_id) then
         out[#out + 1] = g
       end
     end
@@ -1751,7 +1751,7 @@ end
 
 local function collect_scope_generals(engine, st, cur)
   if not st then return {} end
-  local list = cur and city_generals(engine, st, cur.id, cur.faction_id) or {}
+  local list = cur and city_generals(engine, st, cur.id, cur.faction_id, true) or {}
   if #list == 0 and st.generals then
     for _, gen in ipairs(st.generals) do
       if gen.faction_id == st.player_faction then
