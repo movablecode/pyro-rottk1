@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.51 — 2026-12-25 (P49: 300 Encounter Pairs Milestone, 60-Turn Economy/Variety Audit & Narrative 304/220/320)
+- Added `tests/run_p49_narrative_economy.lua` (**55th suite**, `18 passed, 0 failed`): 60-turn post-P48 audit confirming zero unfair `loy==0`, zero ruler defections, healthy seasonal rice prices (`8..12`), `emergent_log` variety (`max 5%` per line, zero empties), `encounter_log` diversity (3–4 distinct kinds), and low-vs-high loyalty shifting `intrigue.eval_plots` risk.
+- Updated `README.md` with **55** test suites and **304** curated encounter pairs.
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 288 → **304** iconic pairs — **300 pairs milestone** (`run_p15_encounters`: **647 passed**).
+  - `data/novel_events.lua`: 210 → **220** scenes (`run_p3_novel`: **2,001 passed**).
+  - `data/dialogues.lua`: 304 → **320** dialogues (`run_p2_dialogue`: **2,569 passed**).
+- All **55 test suites green** (`14,598+` checks, 0 failed). Strictly read-only traits.
+
 ## v0.122.50 — 2026-12-25 (P48: Loyalty Equilibrium Fix, Live Systems Audit & 300 Dialogues Milestone)
 - **Balance/Bug Fix (`engine/personnel.lua`)**: Replaced unconditional `+1/mo` loyalty inflation (which saturated every officer to `98.8–99.0` by T30 and made defection dead code) with a read-only 6-axis trait & imperial legitimacy equilibrium (`target = clamp(68 + (principle-50)*0.35 - (suspicion-50)*0.25 - (dominance-50)*0.18 + (legitimacy-50)*0.15, 32, 95)`).
   - `s190` avg loyalty: `99.0` → **`76.9`** (`37..100`, devoted **`84.7`** vs suspicious **`69.6`**, **+15.1 gap**).

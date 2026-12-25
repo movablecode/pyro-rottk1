@@ -2352,6 +2352,135 @@ M.PAIRS = {
     },
   },
 
+  [pair_key("여몽", "가후")] = {
+    title = "은밀함의 맞수",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "여몽", text = "조용히 움직인다는 점에선 우리 둘이 닮았군요." },
+      { speaker = "가후", text = "과묵한 자가 움직일 때 세상이 가장 크게 놀라지요." },
+    },
+  },
+  [pair_key("노숙", "장료")] = {
+    title = "동맹과 경계",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "노숙", text = "강동의 뜻은 평화이나, 선을 넘는다면 맞서야 하오." },
+      { speaker = "장료", text = "장수의 본분은 명을 따라 국경을 지키는 것이오." },
+    },
+  },
+  [pair_key("노숙", "서황")] = {
+    title = "절도와 관용",
+    kind = "banquet",
+    lines = {
+      { speaker = "노숙", text = "단정한 군율 속에 백성을 아끼는 마음이 보입니다." },
+      { speaker = "서황", text = "자경 선생의 너그러운 안목에 경의를 표하오." },
+    },
+  },
+  [pair_key("노숙", "조인")] = {
+    title = "형주와 강동",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "노숙", text = "강 하나를 사이에 두고 서로 숨을 돌릴 때가 되었소." },
+      { speaker = "조인", text = "평화도 준비된 방패 위에 세워지는 법이지." },
+    },
+  },
+  [pair_key("노숙", "하후돈")] = {
+    title = "큰 그림과 실천",
+    kind = "banquet",
+    lines = {
+      { speaker = "노숙", text = "군량과 백성을 먼저 돌보는 그 마음이 귀합니다." },
+      { speaker = "하후돈", text = "서로 뜻은 같으니 길이 조금 다를 뿐 아니겠소." },
+    },
+  },
+  [pair_key("노숙", "장합")] = {
+    title = "유연한 외교와 용병",
+    kind = "banquet",
+    lines = {
+      { speaker = "노숙", text = "판세를 크게 보는 자가 끝내 무너지지 않지요." },
+      { speaker = "장합", text = "자경 선생의 부드러운 힘이 실로 무섭군요." },
+    },
+  },
+  [pair_key("노숙", "곽가")] = {
+    title = "장기와 단기의 눈",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "노숙", text = "먼 세월을 내다보면 동맹의 가치가 선명히 보입니다." },
+      { speaker = "곽가", text = "하지만 눈앞의 기회를 놓치면 먼 세월도 오지 않소." },
+    },
+  },
+  [pair_key("노숙", "가후")] = {
+    title = "조용한 대국",
+    kind = "rival_debate",
+    lines = {
+      { speaker = "노숙", text = "피를 덜 흘리고 천하의 균형을 지키는 법을 논하고 싶소." },
+      { speaker = "가후", text = "가장 오래 가는 평화는 힘의 균형에서 비롯되지요." },
+    },
+  },
+  [pair_key("감녕", "서황")] = {
+    title = "거침과 질서",
+    kind = "spar",
+    lines = {
+      { speaker = "감녕", text = "틀에 박힌 진형을 내 기습으로 깨뜨려 보이마!" },
+      { speaker = "서황", text = "네 사나운 파도를 이 방패로 정면에서 받아 주겠다." },
+    },
+  },
+  [pair_key("감녕", "조인")] = {
+    title = "밤과 성벽",
+    kind = "power_clash",
+    lines = {
+      { speaker = "감녕", text = "깜깜한 밤에도 내 금방울 소리는 성 안까지 울린다!" },
+      { speaker = "조인", text = "밤새 성문을 지키는 게 수장의 본분이지." },
+    },
+  },
+  [pair_key("감녕", "하후돈")] = {
+    title = "호걸들의 충돌",
+    kind = "spar",
+    lines = {
+      { speaker = "감녕", text = "중원의 맹장이라니 한판 시원하게 붙어 보자!" },
+      { speaker = "하후돈", text = "강동의 파도가 얼마나 거센지 직접 겪어 보겠다!" },
+    },
+  },
+  [pair_key("감녕", "장합")] = {
+    title = "기습과 기동",
+    kind = "spar",
+    lines = {
+      { speaker = "감녕", text = "빠르기로 치면 이 감녕을 따라올 자가 없지!" },
+      { speaker = "장합", text = "지형과 흐름이 결합되면 속도도 다른 빛을 띱니다." },
+    },
+  },
+  [pair_key("감녕", "전위")] = {
+    title = "야성과 괴력",
+    kind = "spar",
+    lines = {
+      { speaker = "감녕", text = "밤의 호랑이와 낮의 호랑이가 드디어 만났구나!" },
+      { speaker = "전위", text = "크하하! 쌍극이냐 칼이냐, 신나게 겨뤄 보자!" },
+    },
+  },
+  [pair_key("감녕", "허저")] = {
+    title = "강동의 패기와 호후",
+    kind = "spar",
+    lines = {
+      { speaker = "감녕", text = "두꺼운 갑옷도 내 칼끝을 막을 순 없을걸!" },
+      { speaker = "허저", text = "허저에게 덤빈 장수들은 다 후회했소!" },
+    },
+  },
+  [pair_key("주태", "장료")] = {
+    title = "두 방패의 예우",
+    kind = "banquet",
+    lines = {
+      { speaker = "주태", text = "말보다 상처로 충성을 증명하는 길이 서로 닮았소." },
+      { speaker = "장료", text = "주공을 지키는 사내끼리는 눈빛만 보아도 통하지요." },
+    },
+  },
+  [pair_key("주태", "서황")] = {
+    title = "침묵의 규율",
+    kind = "banquet",
+    lines = {
+      { speaker = "주태", text = "흔들리지 않고 자리를 지키는 것이 제 전부입니다." },
+      { speaker = "서황", text = "그런 침착한 충절이 바로 강군의 뿌리요." },
+    },
+  },
+
 }
 
 M.FAMOUS_PAIRS = M.PAIRS
