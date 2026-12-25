@@ -15,7 +15,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 ## Key Features
 - **6-Axis Read-Only MBTI Personality Traits**: `social` (사교), `daring` (대담), `cold` (냉철), `principle` (원칙), `dominance` (지배욕), `suspicion` (의심) — fixed at character creation; zero in-game mutations.
 - **129/129 Curated Romance Hero Voices**: All 129 curated historical officers have dedicated lines across `dialogue_hooks` (`dh=129`), `emergent_lines` (`em=129`), and `domestic_lines` (`dm=129`).
-- **Two-Officer Encounters & Novel Events**: **1,608** curated same-city encounter pairs (`sworn_reunion`, `rival_debate`, `impeach`, `banquet`, `spar`, `power_clash`), **1,342** Romance novel events (`data/novel_events.lua`), and **1,616** character dialogues (`data/dialogues.lua`).
+- **Two-Officer Encounters & Novel Events**: **1,618** curated same-city encounter pairs (`sworn_reunion`, `rival_debate`, `impeach`, `banquet`, `spar`, `power_clash`), **1,350** Romance novel events (`data/novel_events.lua`), and **1,626** character dialogues (`data/dialogues.lua`).
 - **Character Dialogues & Hooks**: Contextual reaction hooks wired into live battle, diplomacy, and domestic assignments.
 - **Officer Lifecycle**: Historical birth/death ages, annual aging, retirement/farewell narratives, and automatic ruler succession.
 - **CK Intrigue**: Officer relation network (`sworn`/`friend`/`rival`/`grudge`), plot/rebellion evaluation with cooldown, and narrative logging (`source="intrigue"`).
@@ -74,6 +74,8 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - **해금 마일스톤 알림 (S29)**: `seen_scenes`가 **25 / 50 / 75 / 100**에 최초 도달할 때 알림을 표시하고 `st.scene_milestones`로 저장하여 각 마일스톤이 1회만 발동합니다.
 - **도감 키·마우스 조작 확장 (S37)**: `PageUp/PageDown`, `Home/End`, 마우스 휠 이동, 탭·목록·미리보기 클릭 선택 및 상세 복귀를 지원합니다.
 - **100/100 완전 제패 기념 화면 (S40)**: 100종을 모두 해금하면 도감/상세 화면에서 `[G]`(또는 `R`)로 황금 테두리 `삽화 도감 완전 제패` 축하 화면(`100 / 100`)을 열 수 있습니다.
+- **삽화 표시 토글 (S52)**: 도감에서 `[V]`로 `st.settings.scene_art`(기본 `true`)를 켜고 끌 수 있습니다. 끄면 모든 화면이 초상화/기본 UI로 폴백하고 도감은 실루엣·힌트(`삽화 표시 꺼짐`)만 표시하지만, `seen_scenes` 해금 및 마일스톤 기록은 그대로 유지됩니다.
+- **서사 품질 중복 제거·재감사 (S47·S50)**: `tools/audit_content.py` 기반으로 완전 중복 대사 `0`건, `2줄 미만` 항목 `0`건, `<6자`/`>120자` 대사 `0`건을 확인했습니다(`docs/content-quality.md`).
 - **플러그인 인덱스 동기화 (S41)**: `movablecode/pyro-plugin-index`를 `v0.122.134`(`00754dc`)로 갱신하고 Ed25519 minisig 서명 및 라이브 검증을 완료했습니다.
 - **전후·외교·교역·인사 화면 삽화 연동 (S31·S32·S34)**: 공유 `draw_scene_event_overlay` 헬퍼로 전투 결과(`[전후 회고]`), 외교(`[외교 회고]`), 교역·정책(`[교역·외교]`), 인물 전기(`[인물 일화]`), 도시/인사 상세(`[인사 회고]`) 화면에서도 매핑된 삽화를 지연 로드하고 해금을 기록합니다.
 - **캡션 바·1px 프레임 (S12)**: 100종 전 키에 한국어 제목(`M.TITLES`)을 매핑하고, 대화 모달의 `256×144` 삽화 주위에 1px 내부 테두리와 하단 한 줄 캡션 바를 표시합니다.
@@ -95,7 +97,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - `assets/tiles/world_tiles.png` — world map pixel tileset
 - `assets/portraits/` — 528 64×64 PNG portraits
 - `assets/scenes/` — 100 256×144 64-color scene art PNGs
-- `tests/` — **121** headless unit, UI, strict mock, invariants, and soak test suites (`121/121` modern suites passed, `0` failed; `26,125` narrative strings)
+- `tests/` — **123** headless unit, UI, strict mock, invariants, and soak test suites (`123/123` modern suites passed, `0` failed; `27,108` narrative strings)
 
 ## Test
 ```bash
