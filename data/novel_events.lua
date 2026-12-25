@@ -676,4 +676,100 @@ return {
       { label = "안정적 보급으로 방비를 다진다", effect = { food = 800, defense = 6 } },
     },
   },
+  {
+    id = "nov_hulao_san_ying",
+    title = "호뢰관 삼영전여포",
+    min_year = 189, max_year = 196,
+    required_generals = { "여포", "장비", "관우" },
+    speaker = "여포",
+    listener = "장비",
+    lines = {
+      { speaker = "장비", text = "세 성의 종놈아, 이 장비와 한판 겨루자!" },
+      { speaker = "여포", text = "하찮은 것들이 떼로 덤벼 보아라!" },
+    },
+    choices = {
+      { label = "삼형제가 합공해 돌파한다", effect = { troops = 1000, loyalty = 4 } },
+      { label = "진형을 유지하며 소모전을 편다", effect = { defense = 8, food = 500 } },
+    },
+  },
+  {
+    id = "nov_imperial_seal",
+    title = "낙양 우물의 옥새",
+    min_year = 190, max_year = 197,
+    required_generals = { "손견" },
+    speaker = "손견",
+    listener = nil,
+    lines = {
+      { speaker = "손견", text = "우물 속에서 오색 빛이 솟는구나… 전국옥새가 아닌가!" },
+      { speaker = "손견", text = "천명이 강동에 머물 날이 오고 있는가." },
+    },
+    choices = {
+      { label = "옥새를 품고 강동으로 향한다", effect = { order = 5, gold = 500 } },
+      { label = "비밀에 부쳐 실력을 기른다", effect = { defense = 7, food = 600 } },
+    },
+  },
+  {
+    id = "nov_baimen_final",
+    title = "백문루의 최후",
+    min_year = 196, max_year = 203,
+    required_generals = { "여포", "조조" },
+    speaker = "여포",
+    listener = "조조",
+    lines = {
+      { speaker = "여포", text = "공께서 보병을 맡고 내게 기병을 주시면 천하를 얻으실 것이오!" },
+      { speaker = "조조", text = "정원과 동탁을 잊으라 하느냐? 믿을 수 없다." },
+    },
+    choices = {
+      { label = "단호히 화근을 제거한다", effect = { order = 6, loyalty = 3 } },
+      { label = "병력을 수습해 편입한다", effect = { troops = 900, gold = 300 } },
+    },
+  },
+  {
+    id = "nov_tongguan_chase",
+    title = "동관의 추격",
+    min_year = 209, max_year = 216,
+    required_generals = { "마초", "조조" },
+    speaker = "마초",
+    listener = "조조",
+    lines = {
+      { speaker = "마초", text = "붉은 포의를 입은 자가 조조다! 놓치지 마라!" },
+      { speaker = "조조", text = "수염을 자르고 옷을 벗어서라도 포위를 뚫어라!" },
+    },
+    choices = {
+      { label = "서량 기병으로 맹추격한다", effect = { troops = 1000, loyalty = 3 } },
+      { label = "이간책으로 적의 균열을 만든다", effect = { gold = 500, defense = 5 } },
+    },
+  },
+  {
+    id = "nov_hefei_castle",
+    title = "합비신성 축성",
+    min_year = 230, max_year = 240,
+    required_generals = { "만총", "손권" },
+    speaker = "만총",
+    listener = "손권",
+    lines = {
+      { speaker = "만총", text = "강변에서 물러나 새 성을 쌓으면 수군의 기습을 막을 수 있습니다." },
+      { speaker = "손권", text = "성곽이 굳건해 배를 대기가 까다로워졌구나." },
+    },
+    choices = {
+      { label = "견고한 내륙 요새를 완공한다", effect = { defense = 10, order = 4 } },
+      { label = "보급 창고를 함께 확충한다", effect = { food = 800, gold = 300 } },
+    },
+  },
+  {
+    id = "nov_sword_pass",
+    title = "검각의 대치",
+    min_year = 258, max_year = 266,
+    required_generals = { "강유", "등애" },
+    speaker = "강유",
+    listener = "등애",
+    lines = {
+      { speaker = "강유", text = "한 사람이 지키면 만 명이 못 뚫는 검각이 여기 있다!" },
+      { speaker = "등애", text = "정면이 막혔다면 다른 길을 찾으면 그만이다." },
+    },
+    choices = {
+      { label = "요새를 철통같이 방어한다", effect = { defense = 10, loyalty = 4 } },
+      { label = "예비대를 두어 우회로에 대비한다", effect = { troops = 900, food = 500 } },
+    },
+  },
 }

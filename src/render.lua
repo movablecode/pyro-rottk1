@@ -2178,6 +2178,87 @@ local function draw_log_view(self, g, ctx, _cur)
   g.text(14, 452, "[Tab/←/→] 분류   [↑/↓] 스크롤   [Esc/L] 지도", COL_MUTED)
 end
 
+-- P21: In-Game Help / Keybindings Overlay (640x480)
+local function draw_help_view(self, g, ctx, _cur)
+  g.clear(COL_BG)
+  draw_hud(g, self.engine, ctx)
+
+  -- Top header bar
+  local hx, hy, hw, hh = 12, 36, 616, 28
+  g.fill(hx, hy, hw, hh, COL_PANEL)
+  g.rect(hx, hy, hw, hh, COL_GOLD)
+  g.text(hx + 10, hy + 6, "도움말 / 조작 안내", COL_GOLD)
+  g.text(hx + 436, hy + 6, "[Esc / H / ?] 지도", COL_MUTED)
+
+  -- Left column: keybindings reference
+  local lx, ly, lw, lh = 12, 70, 304, 344
+  g.fill(lx, ly, lw, lh, COL_PANEL)
+  g.rect(lx, ly, lw, lh, COL_BORDER)
+  g.text(lx + 12, ly + 10, "조작키 안내", COL_GOLD)
+  g.line(lx + 8, ly + 32, lx + lw - 8, ly + 32, COL_BORDER)
+
+  local keys = {
+    { "←/→/Tab", "도시 / 항목 이동" },
+    { "1..5",    "개발·상업·농업·징병·축성" },
+    { "6 / x",   "인접 적 도시 출진" },
+    { "Enter/i", "도시 상세 (장수·초상화)" },
+    { "Space/n", "턴 종료" },
+    { "R",       "인물 관계망 (CK)" },
+    { "B / b",   "인물 열전 · 수명" },
+    { "P / p",   "국가 정책 / 지방 경제" },
+    { "L / l",   "연대기 · 기록 뷰어" },
+    { "W",       "현재 도시 자동 담당 배정" },
+    { "S / s",   "수동 저장 (슬롯 1)" },
+    { "H / ?",   "도움말 열기/닫기" },
+    { "Ctrl+K",  "게임 키 모드 토글" },
+    { "Ctrl+0",  "창 1:1 크기 복구" },
+  }
+  local ky = ly + 42
+  for _, row in ipairs(keys) do
+    g.text(lx + 12, ky, row[1], COL_PLAYER)
+    g.text(lx + 92, ky, u8sub(row[2], 14), COL_TEXT)
+    ky = ky + 21
+  end
+
+  -- Right column: core game systems guide
+  local rx, ry, rw, rh = 324, 70, 304, 344
+  g.fill(rx, ry, rw, rh, COL_PANEL)
+  g.rect(rx, ry, rw, rh, COL_BORDER)
+  g.text(rx + 12, ry + 10, "핵심 시스템 안내", COL_GOLD)
+  g.line(rx + 8, ry + 32, rx + rw - 8, ry + 32, COL_BORDER)
+
+  local sections = {
+    { "6축 기질 (고정·읽기 전용)", COL_GOLD,
+      "사교·대담·냉철·원칙·지배욕·의심",
+      "게임 중 변하지 않으며 행동과 대사 결정" },
+    { "조우 / 음모 (CK)", "#ffd400",
+      "같은 도시 장수 간 설전·대련·탄핵 발생",
+      "야심·의심·원한 높으면 반란·모반 주의" },
+    { "정책 / 안정도 (EU4)", COL_GREEN,
+      "세력 정책 채택과 일회성 디시전 발동",
+      "안정도가 세수·민심·반란 위험에 영향" },
+    { "지방 경제 (Victoria)", "#58a6ff",
+      "도로·시장·수리·학당 인프라와 세율 조절",
+      "지역 특산품과 계절 시세로 교역 수익" },
+    { "수명 / 은퇴 / 계승", COL_TEXT,
+      "매년 1월 나이 증가 · 고령 은퇴/별세",
+      "군주 퇴장 시 자동 후계 선출 진행" },
+  }
+  local sy = ry + 42
+  for _, sec in ipairs(sections) do
+    g.text(rx + 12, sy, u8sub(sec[1], 18), sec[2])
+    g.text(rx + 12, sy + 18, u8sub(sec[3], 22), COL_TEXT)
+    g.text(rx + 12, sy + 35, u8sub(sec[4], 22), COL_MUTED)
+    sy = sy + 59
+  end
+
+  -- Footer
+  g.fill(0, 422, M.W, 58, COL_PANEL)
+  g.line(0, 422, M.W - 1, 422, COL_BORDER)
+  g.text(14, 434, "ROTTK-1 — 기질은 불변(읽기 전용), 창발성은 행동과 대사에서 피어납니다.", COL_TEXT)
+  g.text(14, 456, "[Esc / H / ? / Enter / Space] 지도로 복귀", COL_MUTED)
+end
+
 function M:render(ctx)
   local g = self.game
   if not g then return end
@@ -2249,6 +2330,16 @@ function M:render(ctx)
   if mode == "log" then
     local cur = selected_city(self.engine, ctx)
     draw_log_view(self, g, ctx, cur)
+    g.clip()
+    if type(g.blend) == "function" then g.blend("alpha") end
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.present()
+    return
+  end
+
+  if mode == "help" then
+    local cur = selected_city(self.engine, ctx)
+    draw_help_view(self, g, ctx, cur)
     g.clip()
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(1.0) end

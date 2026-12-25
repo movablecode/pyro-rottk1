@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.23 — 2026-12-25 (P21: Help / Keybindings Overlay & Pairs 60 / Novel 48 / Dialogues 80)
+- Added in-game **Help / Keybindings Overlay (`H` / `?` key)** in `src/input.lua` and `src/render.lua` (`draw_help_view`: complete key reference + 6-axis read-only trait guide + grand strategy system guide).
+- Expanded narrative content (zero orphans, zero trait mutations):
+  - `data/encounter_lines.lua` `PAIRS`: 52 → **60** iconic pairs.
+  - `data/novel_events.lua`: 42 → **48** scenes (`호뢰관 삼영전여포`, `낙양 우물의 옥새`, `백문루의 최후`, `동관의 추격`, `합비신성 축성`, `검각의 대치`).
+  - `data/dialogues.lua`: 72 → **80** dialogues.
+- Added `tests/run_p21_help_ui.lua` (`10 passed, 0 failed`); all **27 test suites green** (`10,059+` checks, 0 failed).
+
 ## v0.122.22 — 2026-12-25 (P20: Global Invariants Audit, README Refresh, Pairs 52 / Novel 42 / Dialogues 72)
 - Added `tests/run_p20_invariants.lua` (`48 passed, 0 failed`): static audit confirming zero `personality.adjust()` callers outside `engine/personality.lua`, zero direct `g.traits.<axis> =` mutations, and **129/129** `traits.FAMOUS` coverage across `dh`/`em`/`dm`, plus a 6-scenario 10-turn runtime audit (zero errors, zero NaN/inf, 100% trait immutability, bounded logs/queues, `>= 1` alive officer per faction).
 - Refreshed `README.md` with full feature set, controls (`R`, `B`, `P`, `L`, `W`, `S`, `1..6`, `Space`, `Esc`), and architecture/test overview.

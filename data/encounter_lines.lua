@@ -440,6 +440,70 @@ M.PAIRS = {
       { speaker = "위연", text = "앞장서 적진을 가른 건 바로 나 위연이오!" },
     },
   },
+  [pair_key("조조", "정욱")] = {
+    title = "냉혹한 참모",
+    kind = "power_clash",
+    lines = {
+      { speaker = "조조", text = "중덕의 계책은 날카롭지만 때론 지나치게 매섭구나." },
+      { speaker = "정욱", text = "난세에 무른 결단은 결국 아군만 해칠 뿐입니다." },
+    },
+  },
+  [pair_key("조조", "순유")] = {
+    title = "열두 가지 기책",
+    kind = "banquet",
+    lines = {
+      { speaker = "조조", text = "공달의 계책은 소리가 없어도 늘 적의 정곡을 찌르는구려." },
+      { speaker = "순유", text = "승상의 결단이 빠르니 작은 수도 큰 바람을 일으킵니다." },
+    },
+  },
+  [pair_key("손권", "여몽")] = {
+    title = "괄목상대의 신뢰",
+    kind = "banquet",
+    lines = {
+      { speaker = "손권", text = "이제는 학식과 지략까지 갖추었으니 강동의 큰 기둥이오." },
+      { speaker = "여몽", text = "주군께서 배움을 장려해 주신 덕분입니다." },
+    },
+  },
+  [pair_key("유비", "법정")] = {
+    title = "익주의 두뇌",
+    kind = "banquet",
+    lines = {
+      { speaker = "유비", text = "효직의 냉철한 직언이 있어 한중의 길을 열었소." },
+      { speaker = "법정", text = "주공의 인덕과 신의 실리가 함께 움직여야 천하가 열립니다." },
+    },
+  },
+  [pair_key("관우", "방덕")] = {
+    title = "관을 진 결전",
+    kind = "spar",
+    lines = {
+      { speaker = "관우", text = "내 시신을 담을 관을 준비해 두었다. 물러서지 않겠다!" },
+      { speaker = "방덕", text = "무서운 결기를 지닌 적장이로다. 전력을 다하겠다!" },
+    },
+  },
+  [pair_key("장비", "엄안")] = {
+    title = "의리에 감복한 노장",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "장비", text = "목을 벨지언정 항복은 없다!" },
+      { speaker = "엄안", text = "호탕한 기개에 반했소! 묶은 줄을 풀고 어른으로 모시겠소!" },
+    },
+  },
+  [pair_key("마초", "마대")] = {
+    title = "서량의 마지막 불꽃",
+    kind = "sworn_reunion",
+    lines = {
+      { speaker = "마초", text = "아우야, 우리가 지키는 한 서량의 기백은 사라지지 않는다." },
+      { speaker = "마대", text = "형님의 뒤를 끝까지 따르겠습니다." },
+    },
+  },
+  [pair_key("등애", "종회")] = {
+    title = "성도 앞의 경쟁",
+    kind = "power_clash",
+    lines = {
+      { speaker = "등애", text = "음평의 절벽을 넘어 성도에 먼저 닿은 것은 나다!" },
+      { speaker = "종회", text = "공적을 독차지하려는 오만함은 오래가지 못할 것이다." },
+    },
+  },
 }
 
 M.FAMOUS_PAIRS = M.PAIRS

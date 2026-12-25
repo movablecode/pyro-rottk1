@@ -583,7 +583,7 @@ local function handle_load_key(ctx, key)
 end
 
 local function handle_map_key(ctx, key)
-  if key == "ArrowLeft" or key == "h" then
+  if key == "ArrowLeft" then
     ctx.sel = ctx.sel - 1
     clamp_sel(ctx)
     ctx.dirty = true
@@ -635,7 +635,7 @@ local function handle_map_key(ctx, key)
     ctx.mode = "policy"
     ctx.policy_idx = 1
     set_msg(ctx, "정책 · 경제 (↑/↓ 선택, Enter 발동, ESC 복귀)", "info")
-  elseif key == "?" or key == "g" then
+  elseif key == "?" or key == "g" or key == "h" or key == "H" then
     M.exec_action(ctx, "help")
   elseif key == "Escape" or key == "q" then
     M.exec_action(ctx, "quit")
