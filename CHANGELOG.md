@@ -1,9 +1,17 @@
 # CHANGELOG — ROTTK-1
 
-## Unreleased (S15 Scene Art Audit Fix)
-- **Scene Art Usage Audit Fix (S15)**:
+## v0.122.120 — 2026-12-25 (P139: `1,408 / 1,182 / 1,416` — All 129/129 ≥ 31 + S15/S16 Docs)
+- **P139 Content Expansion (`total_texts = 23,695`, `empty = 0`, `bad_utf8 = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,398 → **1,408** unique pairs (+10).
+  - `data/novel_events.lua`: 1,174 → **1,182** scenes (+8, `run_p3_novel`: **11,393 passed**).
+  - `data/dialogues.lua`: 1,406 → **1,416** dialogues (+10, `run_p2_dialogue`: **12,969 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 31**.
+- **Scene Art Usage Audit Fix (S15) & Docs Sync (S16)**:
   - Updated `tools/audit_scenes.py` (`5c1a668`) to parse `data/scene_art.lua` table sections separately (`M.SCENES`, `M.PAIR_SCENES`, `M.DOMESTIC_SCENES`, `M.EMERGENT_SCENES`, `M.TITLES`) and exclude Korean `M.TITLES` caption strings from asset-existence checks.
   - Verified **`0` unused illustrations** (`100 / 100` mapped across `254` mappings: `novel=174, pair=46, dom=18, emg=16, titles=100`; `run_s1_scene_art`: **364 passed, 0 failed**).
+  - Synced S12–S15 scene art updates in `README.md` and `CHANGELOG.md` (`2d65d1a`).
+- **Full Suite Verification (`110/110` modern suites green; only legacy `tests/run.lua` fails)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
 
 ## v0.122.119 — 2026-12-25 (P137: `1,398 / 1,174 / 1,406` — `1,400+` Dialogues & S14 Smoke Harness)
 - **P137 Content Expansion (`total_texts = 23,533`, `source_dups = 0`)**:
