@@ -1,5 +1,17 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.116 — 2026-12-25 (P131: `1,368 / 1,150 / 1,376` — `23,047` Strings & `run_p3_novel` 11,073 Assertions!)
+- **P131 Content Expansion (`total_texts = 23,047`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,358 → **1,368** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,775 passed**).
+  - `data/novel_events.lua`: 1,142 → **1,150** scenes (+8, `distinct=132`, `run_p3_novel`: **11,073 passed** — **11,000+ assertions!**).
+  - `data/dialogues.lua`: 1,366 → **1,376** dialogues (+10, `distinct=135`, `run_p2_dialogue`: **12,569 passed**).
+- **Full Suite Verification (`107/107` suites green, `run_strict`: 0 failures)**:
+  - `run_p91_roster_coverage`: **8 passed, 0 failed** (`curated=129, pairs=1368, nov=1150, dlg=1376`)
+  - `run_p56_narrative_quality`: **9 passed, 0 failed** (`total_texts=23047`)
+  - `run_s10_scene_reach`: **35 passed, 0 failed** (`dom=18, emg=16, total=34`)
+  - `run_s1_scene_art`: **364 passed, 0 failed** (`mapped=174`)
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.115 — 2026-12-25 (S10 Scene Art Reach: `34` Domestic/Emergent Events + P129 `1,358 / 1,142 / 1,366`)
 - **P129 Content Expansion (`total_texts = 22,885`, `min_cov = 29`, `source_dups = 0`)**:
   - `data/encounter_lines.lua` `PAIRS`: 1,348 → **1,358** unique pairs (+10, `run_p15_encounters`: **2,755 passed**).
