@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.88 — 2026-12-25 (P91: 1,000+ ENCOUNTER PAIRS & 17k+ STRINGS GRAND MILESTONES + 3 Duplicate Pair Fixes!)
+- **1,000+ ENCOUNTER PAIRS & 17,000+ NARRATIVE STRINGS GRAND MILESTONES (`1,003 / 840 / 1,020`, `0` empty / `0` broken UTF-8 / `0` placeholders / `0` duplicate symmetric keys)**:
+  - `data/encounter_lines.lua` `PAIRS`: 972 → **1,003** unique pairs (+28 from P91 + 3 shadowed duplicates replaced with `황조×유표`, `유종×유표`, `진궁×조조`, **1,000+ ENCOUNTER PAIRS MILESTONE!**).
+  - `data/novel_events.lua`: 816 → **840** scenes (+24, distinct **131**, `run_p3_novel`: **7,973 passed**).
+  - `data/dialogues.lua`: 1,000 → **1,020** dialogues (+20, distinct **135**, `run_p2_dialogue`: **9,009 passed**).
+- **Narrative Coverage, Duplicate-Key & Reachability Audit (`tests/run_p91_roster_coverage.lua`, 95th suite)**:
+  - Caught **3 real source-level duplicate symmetric keys** (`유비|조운`, `강유|제갈량`, `조조|하후돈`) in `data/encounter_lines.lua`, fixed cleanly.
+  - Verified **129/129** curated officers present across `dialogue_hooks`, `emergent_lines`, and `domestic_lines`.
+  - Identified bottom-10 covered officers (`장수`, `황조`, `유종`, `곽사`, `한수`, `채옹`, `진궁`, `전풍`, `장각`, `유장`) for P92 targeting.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.87 — 2026-12-25 (P90: 1,000 HERO DIALOGUES GRAND MILESTONE & 6-Scenario E2E Smoke Benchmark!)
 - **1,000 HERO DIALOGUES GRAND MILESTONE (`972 / 816 / 1,000`, `total_texts = 16,597`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 952 → **972** pairs (+20, distinct **165**, `run_p15_encounters`: **1,983 passed**).
