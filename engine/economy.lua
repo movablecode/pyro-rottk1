@@ -7,6 +7,7 @@ local M = {}
 
 local function clamp(v, lo, hi)
   v = tonumber(v) or lo
+  if v ~= v then return lo end
   if v < lo then return lo end
   if v > hi then return hi end
   return v
@@ -45,6 +46,7 @@ function M.init(st)
 end
 
 function M.set_tax_rate(st, city_id, rate)
+  if not st or not city_id then return false, "잘못된 요청입니다." end
   local city = state.get_city(st, city_id)
   if not city then return false, "존재하지 않는 도시입니다." end
   city.tax_rate = clamp(rate, 0.02, 0.35)
@@ -52,6 +54,7 @@ function M.set_tax_rate(st, city_id, rate)
 end
 
 function M.build_infra(st, city_id, kind)
+  if not st or not city_id or not kind then return false, "잘못된 요청입니다." end
   local spec = goods_data.INFRA_TYPES[kind]
   if not spec then return false, "알 수 없는 인프라입니다." end
   local city = state.get_city(st, city_id)

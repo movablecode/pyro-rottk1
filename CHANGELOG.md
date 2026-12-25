@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.82 — 2026-12-25 (P85: Economy & Policy NaN/Defeated-Realm Fixes + 14.7k Narrative Strings)
+- **Real Bug Fixes in `engine/economy.lua` & `engine/policy.lua`**:
+  - `engine/economy.lua`: added NaN guard (`if v ~= v then return lo end`) to `clamp`, and nil `st`/ID guards to `M.set_tax_rate` and `M.build_infra`.
+  - `engine/policy.lua`: added NaN guard to `clamp`, and rejected cityless/defeated factions (`#state.faction_cities(st, fid) == 0`) in `M.activate_policy` and `M.available_decisions`.
+  - Added `tests/run_p85_economy_policy_edges.lua` (**89th suite, 27 passed, 0 failed**).
+- **Narrative Expansion (`864 / 720 / 884`, `total_texts = 14,713`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 840 → **864** pairs (+24, distinct **165**, `run_p15_encounters`: **1,767 passed**).
+  - `data/novel_events.lua`: 700 → **720** scenes (+20, distinct **131**, `run_p3_novel`: **6,773 passed**).
+  - `data/dialogues.lua`: 860 → **884** dialogues (+24, distinct **135**, `run_p2_dialogue`: **7,649 passed**).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.81 — 2026-12-25 (P84: 700 Novel Scenes & 14k+ Narrative Strings Milestones + Rebellion Bug Fix)
 - **700 NOVEL SCENES & 14,000+ STRINGS MILESTONES (`840 / 700 / 860`, `total_texts = 14,317`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
   - `data/encounter_lines.lua` `PAIRS`: 820 → **840** pairs (+20, distinct **165**, `run_p15_encounters`: **1,719 passed**).

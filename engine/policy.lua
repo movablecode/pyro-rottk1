@@ -85,6 +85,7 @@ for _, d in ipairs(M.DECISIONS) do DECISION_BY_ID[d.id] = d end
 
 local function clamp(v, lo, hi)
   v = tonumber(v) or lo
+  if v ~= v then return lo end
   if v < lo then return lo end
   if v > hi then return hi end
   return v
@@ -126,6 +127,7 @@ end
 function M.activate_policy(st, fid, pid)
   if not st or not fid then return false, "invalid faction" end
   if not state.get_faction(st, fid) then return false, "존재하지 않는 세력입니다." end
+  if #state.faction_cities(st, fid) == 0 then return false, "멸망한 세력입니다." end
   local pol = POLICY_BY_ID[pid]
   if not pol then return false, "존재하지 않는 정책입니다." end
   st.active_policies = st.active_policies or {}
@@ -179,7 +181,9 @@ function M.available_decisions(st, fid)
   for _, d in ipairs(M.DECISIONS) do
     local ok = true
     local reason = nil
-    if d.one_shot and done[d.id] then
+    if #cities == 0 then
+      ok, reason = false, "멸망한 세력"
+    elseif d.one_shot and done[d.id] then
       ok, reason = false, "이미 시행됨"
     elseif d.min_cities and #cities < d.min_cities then
       ok, reason = false, "도시 부족"
