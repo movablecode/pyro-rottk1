@@ -50,7 +50,7 @@ function M.assign(st, city_id, task, general_id)
   local gen = nil
   if general_id then
     gen = state.get_general(st, general_id)
-    if not gen or gen.city_id ~= city_id or gen.faction_id ~= city.faction_id then
+    if not gen or gen.alive == false or gen.city_id ~= city_id or gen.faction_id ~= city.faction_id then
       return false, "해당 도시에 소속된 장수가 아닙니다."
     end
   else
@@ -143,6 +143,7 @@ end
 
 -- Execute a domestic task on city_id (uses stored assignment if present, or opts.task/opts.general_id).
 function M.run_city(st, city_id, opts)
+  if not st or not city_id then return false, "잘못된 요청입니다." end
   opts = opts or {}
   local entry = M.get(st, city_id)
   local task = opts.task or (entry and entry.task)
@@ -247,6 +248,7 @@ end
 
 -- Execute all assigned domestic tasks for faction_id and clear executed assignments.
 function M.run_all(st, faction_id, opts)
+  if not st then return {}, {} end
   local target_f = faction_id or st.player_faction
   local entries = M.list(st, target_f)
   local results = {}

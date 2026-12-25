@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.86 — 2026-12-25 (P89: 800 Novel Scenes & 16k+ Strings Milestones + Commands/Assign Guards)
+- **800 NOVEL SCENES & 16,000+ NARRATIVE STRINGS MILESTONES (`952 / 800 / 972`, `total_texts = 16,225`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 928 → **952** pairs (+24, distinct **165**, `run_p15_encounters`: **1,943 passed**).
+  - `data/novel_events.lua`: 776 → **800** scenes (+24, **800 NOVEL SCENES MILESTONE!**, distinct **131**, `run_p3_novel`: **7,573 passed**).
+  - `data/dialogues.lua`: 948 → **972** dialogues (+24, distinct **135**, `run_p2_dialogue`: **8,529 passed**).
+- **Minimal Nil/Dead-Officer Guards in `engine/commands.lua` & `engine/assign.lua`**:
+  - `engine/commands.lua`: `validate_city_actor` guards nil `st`/`city_id` and rejects dead officers (`gen.alive == false`).
+  - `engine/assign.lua`: `M.assign` rejects dead officers; `M.run_city` and `M.run_all` guard nil `st`/`city_id`.
+  - Added `tests/run_p89_ideas_commands_edges.lua` (**93rd suite, 31 passed, 0 failed**).
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.85 — 2026-12-25 (P88: Trade/Domain/AI Policy Guards & 15.8k Narrative Strings)
 - **Minimal Nil/Dead-Officer Guards in `engine/trade.lua`, `engine/domain.lua` & `engine/ai_policy.lua`**:
   - `engine/trade.lua`: guarded nil `st`/city/unowned city in `M.trade` and nil `st` in `M.tick`.

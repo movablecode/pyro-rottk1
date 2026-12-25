@@ -23,6 +23,9 @@ local function clamp(v, lo, hi)
 end
 
 local function validate_city_actor(st, city_id, general_id, fallback_stat, faction_id)
+  if not st or not city_id then
+    return nil, nil, "잘못된 요청입니다."
+  end
   if st.status ~= "playing" then
     return nil, nil, "게임이 이미 종료되었습니다."
   end
@@ -41,7 +44,7 @@ local function validate_city_actor(st, city_id, general_id, fallback_stat, facti
   local gen = nil
   if general_id then
     gen = state.get_general(st, general_id)
-    if not gen or gen.city_id ~= city_id or gen.faction_id ~= city.faction_id then
+    if not gen or gen.alive == false or gen.city_id ~= city_id or gen.faction_id ~= city.faction_id then
       return nil, nil, "해당 도시에 소속된 장수가 아닙니다."
     end
   else
