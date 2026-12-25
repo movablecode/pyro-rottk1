@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.119 — 2026-12-25 (P137: `1,398 / 1,174 / 1,406` — `1,400+` Dialogues & S14 Smoke Harness)
+- **P137 Content Expansion (`total_texts = 23,533`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,388 → **1,398** unique pairs (+10, `run_p15_encounters`: **2,835 passed**).
+  - `data/novel_events.lua`: 1,166 → **1,174** scenes (+8, `run_p3_novel`: **11,313 passed**).
+  - `data/dialogues.lua`: 1,396 → **1,406** dialogues (+10, `run_p2_dialogue`: **12,869 passed** — **1,400+ dialogues!**).
+- **Headless Smoke Harness (S14)**:
+  - `tests/run_s14_smoke_stage.lua`: **12 passed, 0 failed (`iters=40, seen=33`)**.
+- **Full Suite Verification (`110/110` suites green, `run_strict`: 0 failures)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.118 — 2026-12-25 (S13 2× Big-Screen Event Stage + P135 `1,388 / 1,166 / 1,396`)
 - **Big-Screen Event Stage (S13)**:
   - Dedicated 2× (`512×288`) big-screen event stage renderer (`4a11069`, `run_s13_event_stage`: **16 passed, 0 failed**).
