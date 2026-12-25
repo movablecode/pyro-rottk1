@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.107 — 2026-12-25 (P113: `1,278 / 1,078 / 1,286` — `21,589` Strings)
+- **P113 Content Expansion (`total_texts = 21,589`, `source_dups = 0`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 1,268 → **1,278** unique pairs (+10, `distinct=166`, `run_p15_encounters`: **2,595 passed**).
+  - `data/novel_events.lua`: 1,070 → **1,078** scenes (+8, `distinct=132`, `run_p3_novel`: **10,353 passed**).
+  - `data/dialogues.lua`: 1,276 → **1,286** dialogues (+10, `distinct=135`, `run_p2_dialogue`: **11,669 passed**).
+- **Full Suite Verification (`104/104` suites green, `run_strict`: 0 failures)**:
+  - `run_p91_roster_coverage`: **8 passed, 0 failed** (`curated=129, pairs=1278, nov=1078, dlg=1286`)
+  - `run_p56_narrative_quality`: **9 passed, 0 failed** (`total_texts=21589`)
+  - `run_s1_scene_art`: **290 passed, 0 failed** (`mapped=137`)
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.106 — 2026-12-25 (S3: `scene_art.lua` Mapping `137` Keys)
 - **Scene Art Mapping (S3)**:
   - `data/scene_art.lua` expanded to **137** mapped novel events (`7a142d7`).
