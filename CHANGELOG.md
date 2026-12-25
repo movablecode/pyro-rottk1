@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.78 — 2026-12-25 (P81: 800 Dialogues Milestone — 13.2k Strings & UI/Input Fuzz Audit)
+- **800 DIALOGUES MILESTONE (`780 / 640 / 800`, `total_texts = 13,237`, `0` empty / `0` broken UTF-8 / `0` placeholders)**:
+  - `data/encounter_lines.lua` `PAIRS`: 756 → **780** pairs (+24, distinct **165**, `run_p15_encounters`: **1,599 passed**).
+  - `data/novel_events.lua`: 620 → **640** scenes (+20, distinct **131**, `run_p3_novel`: **5,973 passed**).
+  - `data/dialogues.lua`: 772 → **800** dialogues (+28, **800 DIALOGUES MILESTONE!**, distinct **135**, `run_p2_dialogue`: **6,809 passed**).
+- **UI/Input State-Machine Fuzz & Render Boundary Audit (`tests/run_p81_ui_fuzz.lua`, 85th suite, 12 passed, 0 failed)**:
+  - Exercised explicit boundary keys across all gameplay modes (`map`, `detail`, `policy`, `diplomacy`, `bio`, `relations`, `attack_select`, `battle`, `save_load`, `dialogue`) and 600 seeded fuzz key presses with **757 renders**: 0 input errors, 0 render errors, 0 negative resources, 0 dead-ruler leaks, 0 trait mutations.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.77 — 2026-12-25 (P80: Save/Load Round-Trip Fidelity & Boundary Fixes + 12.8k Narrative Strings)
 - **Save/Load Round-Trip Fidelity & Real Boundary Bug Fixes (`engine/save.lua`)**:
   - `M.dumps`: guards non-table `st` (previously threw on `nil`).
