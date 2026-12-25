@@ -587,6 +587,116 @@ function M:hit_button(mx, my)
   return nil
 end
 
+-- M1: Reusable screen-wide hit-test helpers
+function M:hit_list_row(mx, my, x, y, w, row_h, count)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  count = math.max(0, math.floor(tonumber(count) or 0))
+  if count == 0 or row_h <= 0 then return nil end
+  if mx < x or mx >= x + w or my < y then return nil end
+  local row = math.floor((my - y) / row_h) + 1
+  if row >= 1 and row <= count then return row end
+  return nil
+end
+
+function M:hit_start_menu(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  if mx < 140 or mx >= 500 then return nil end
+  local y = 156
+  for i = 1, 3 do
+    if my >= y and my < y + 42 then return i end
+    y = y + 54
+  end
+  return nil
+end
+
+function M:hit_scenario(mx, my, count)
+  return self:hit_list_row(mx, my, 76, 172, 488, 38, count or 6)
+end
+
+function M:hit_faction(mx, my, count)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  if mx >= 360 and mx < 570 and my >= 200 and my < 240 then
+    return "diff"
+  end
+  if mx >= 360 and mx < 570 and my >= 242 and my < 270 then
+    return "start"
+  end
+  return self:hit_list_row(mx, my, 76, 172, 260, 26, count or 8)
+end
+
+function M:hit_load_slot(mx, my)
+  return self:hit_list_row(mx, my, 90, 124, 460, 62, 4)
+end
+
+function M:hit_cmd_bar(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  if mx >= 8 and mx < 632 and my >= 428 and my < 448 then
+    return "cmd"
+  end
+  return nil
+end
+
+function M:hit_dialogue_choice(mx, my, choice_count)
+  choice_count = math.max(0, math.floor(tonumber(choice_count) or 0))
+  if choice_count == 0 then return nil end
+  return self:hit_list_row(mx, my, 64, 340, 512, 26, choice_count)
+end
+
+function M:hit_log_tab(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  if my < 60 or my > 84 then return nil end
+  for i = 1, 4 do
+    local tx = 18 + (i - 1) * 140
+    if mx >= tx and mx < tx + 132 then return i end
+  end
+  return nil
+end
+
+function M:hit_policy_tab(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  if my < 54 or my > 80 then return nil end
+  if mx >= 20 and mx < 220 then return "policies" end
+  if mx >= 228 and mx < 428 then return "ideas" end
+  return nil
+end
+
+function M:hover_at(ctx, mx, my)
+  if not ctx then return false end
+  local changed = (ctx.mouse_x ~= mx or ctx.mouse_y ~= my)
+  ctx.mouse_x = mx
+  ctx.mouse_y = my
+  local mode = ctx.mode or "map"
+  local prev_btn = ctx.hover_btn
+  local prev_city = ctx.hover_city
+  local prev_start = ctx.hover_start_idx
+  local prev_slot = ctx.hover_slot_idx
+  ctx.hover_btn = nil
+  ctx.hover_city = nil
+  ctx.hover_start_idx = nil
+  ctx.hover_slot_idx = nil
+  if mode == "map" or mode == "attack_select" then
+    ctx.hover_btn = self:hit_button(mx, my)
+    local hc = ctx.st and self:hit_city(ctx.st, mx, my) or nil
+    ctx.hover_city = hc and hc.id or nil
+  elseif mode == "start" and (ctx.start_step or "menu") == "menu" then
+    ctx.hover_start_idx = self:hit_start_menu(mx, my)
+  elseif mode == "load" then
+    ctx.hover_slot_idx = self:hit_load_slot(mx, my)
+  end
+  if prev_btn ~= ctx.hover_btn or prev_city ~= ctx.hover_city
+     or prev_start ~= ctx.hover_start_idx or prev_slot ~= ctx.hover_slot_idx then
+    ctx.dirty = true
+    return true
+  end
+  return changed
+end
+
 -- S7: Lightweight lazy loader for gallery view (holds only currently opened gallery PNGs)
 function M:load_gallery_art(scene_key)
   if not scene_key or scene_key == "" then
@@ -973,11 +1083,13 @@ local function draw_command_bar(g, ctx, extra_hint)
   g.line(0, cr.y, M.W - 1, cr.y, COL_BORDER)
 
   for _, b in ipairs(M.BUTTONS) do
+    local is_hov = (ctx and ctx.hover_btn == b.id)
     local bg = b.id == "end_turn" and COL_BTN_TURN or COL_BTN_BG
-    local bd = b.id == "attack" and COL_ENEMY or (b.id == "end_turn" and COL_BORDER_HI or COL_BORDER)
-    g.fill(b.x, b.y, b.w, b.h, bg)
+    local bd = is_hov and COL_GOLD
+      or (b.id == "attack" and COL_ENEMY or (b.id == "end_turn" and COL_BORDER_HI or COL_BORDER))
+    g.fill(b.x, b.y, b.w, b.h, is_hov and COL_PANEL_ALT or bg)
     g.rect(b.x, b.y, b.w, b.h, bd)
-    g.text(b.x + 8, b.y + 4, b.label, COL_TEXT)
+    g.text(b.x + 8, b.y + 4, b.label, is_hov and COL_GOLD or COL_TEXT)
   end
 
   -- Last 2 log lines
@@ -1072,9 +1184,10 @@ local function draw_start(g, ctx, engine, version)
     local y = 160
     for i, it in ipairs(items) do
       local is_sel = (i == idx)
-      if is_sel then
+      local is_hov = (ctx and ctx.hover_start_idx == i)
+      if is_sel or is_hov then
         g.fill(140, y - 4, 360, 42, COL_PANEL_ALT)
-        g.rect(140, y - 4, 360, 42, COL_GOLD)
+        g.rect(140, y - 4, 360, 42, is_sel and COL_GOLD or COL_BORDER_HI)
       else
         g.fill(140, y - 4, 360, 42, COL_BG)
         g.rect(140, y - 4, 360, 42, COL_BORDER)

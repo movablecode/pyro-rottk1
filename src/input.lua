@@ -1564,43 +1564,294 @@ local function handle_gallery_mouse(ctx, x, y, button)
   return false
 end
 
--- pyro.game.on_mouse(x, y, button, pressed, renderer) adapter
+-- pyro.game.on_mouse(x, y, button, pressed, renderer) adapter (M1: full mouse system)
 function M.on_mouse(ctx, x, y, button, pressed, renderer)
-  if not ctx or pressed == false then
+  if not ctx then return false end
+  local btn = tostring(button or "")
+  local mx = tonumber(x) or -1
+  local my = tonumber(y) or -1
+
+  -- Hover tracking (non-button motion or pressed == nil)
+  if btn == "move" or btn == "motion" or btn == "none" or (btn == "" and pressed == nil) then
+    if renderer and type(renderer.hover_at) == "function" then
+      local ok, changed = pcall(renderer.hover_at, renderer, ctx, mx, my)
+      return ok and changed and true or false
+    end
     return false
   end
+
+  if pressed == false then
+    return false
+  end
+
+  -- Mouse wheel scrolling across list screens and map city cycling
+  if btn == "wheel_up" or btn == "scroll_up" or btn == "wheel_down" or btn == "scroll_down" then
+    local up = (btn == "wheel_up" or btn == "scroll_up")
+    local dir_key = up and "ArrowUp" or "ArrowDown"
+    if ctx.mode == "gallery" then
+      return handle_gallery_mouse(ctx, mx, my, btn)
+    elseif ctx.mode == "log" then
+      handle_log_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "policy" then
+      handle_policy_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "relations" then
+      handle_relations_key(ctx, up and "ArrowLeft" or "ArrowRight")
+      return true
+    elseif ctx.mode == "bio" then
+      handle_bio_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "start" then
+      handle_start_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "load" then
+      handle_load_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "map" then
+      handle_map_key(ctx, up and "ArrowLeft" or "ArrowRight")
+      return true
+    elseif ctx.mode == "attack_select" then
+      handle_attack_select_key(ctx, up and "ArrowLeft" or "ArrowRight")
+      return true
+    end
+    return false
+  end
+
+  -- Right-click = universal back / cancel across all screens
+  if btn == "right" then
+    if ctx.mode == "cmd" then
+      handle_cmd_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "gallery" then
+      handle_gallery_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "load" then
+      handle_load_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "start" then
+      if (ctx.start_step or "menu") ~= "menu" then
+        handle_start_key(ctx, "Escape")
+        return true
+      end
+      return false
+    elseif ctx.mode == "dialogue" then
+      handle_dialogue_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "attack_select" then
+      handle_attack_select_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "detail" then
+      handle_detail_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "relations" then
+      handle_relations_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "bio" then
+      handle_bio_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "policy" then
+      handle_policy_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "log" then
+      handle_log_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "battle" then
+      handle_battle_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "help" then
+      ctx.mode = "map"
+      ctx.dirty = true
+      return true
+    end
+    return false
+  end
+
+  if btn ~= "left" then
+    return false
+  end
+
+  -- Left-click dispatch per screen
   if ctx.mode == "gallery" then
-    return handle_gallery_mouse(ctx, x, y, button)
+    return handle_gallery_mouse(ctx, mx, my, btn)
   end
-  if button ~= "left" then
+
+  if ctx.mode == "start" then
+    local step = ctx.start_step or "menu"
+    if step == "menu" then
+      local idx = renderer and type(renderer.hit_start_menu) == "function" and renderer:hit_start_menu(mx, my) or nil
+      if idx then
+        ctx.title_idx = idx
+        ctx.anim_t = math.max(ctx.anim_t or 0, ctx.start_grace or 0)
+        handle_start_key(ctx, "Enter")
+        return true
+      end
+    elseif step == "scenario" then
+      local scenarios = list_scenarios(ctx)
+      local row = renderer and type(renderer.hit_scenario) == "function" and renderer:hit_scenario(mx, my, #scenarios) or nil
+      if row then
+        ctx.scenario_idx = row
+        ctx.anim_t = math.max(ctx.anim_t or 0, ctx.start_grace or 0)
+        handle_start_key(ctx, "Enter")
+        return true
+      end
+    elseif step == "faction" then
+      local factions = list_factions(ctx)
+      local hit = renderer and type(renderer.hit_faction) == "function" and renderer:hit_faction(mx, my, #factions) or nil
+      if hit == "diff" then
+        handle_start_key(ctx, "d")
+        return true
+      elseif hit == "start" then
+        ctx.anim_t = math.max(ctx.anim_t or 0, ctx.start_grace or 0)
+        handle_start_key(ctx, "Enter")
+        return true
+      elseif type(hit) == "number" then
+        ctx.start_faction = hit
+        ctx.dirty = true
+        return true
+      end
+    end
     return false
   end
+
+  if ctx.mode == "load" then
+    local slot = renderer and type(renderer.hit_load_slot) == "function" and renderer:hit_load_slot(mx, my) or nil
+    if slot then
+      ctx.save_slot_idx = slot
+      M.load_slot(ctx, slot)
+      return true
+    end
+    return false
+  end
+
+  if ctx.mode == "cmd" then
+    if renderer and type(renderer.hit_cmd_bar) == "function" and renderer:hit_cmd_bar(mx, my) then
+      return true
+    end
+    handle_cmd_key(ctx, "Escape")
+    return true
+  end
+
+  if ctx.mode == "dialogue" then
+    local dlg = ctx.st and ctx.st.active_dialogue
+    local ccount = (dlg and type(dlg.choices) == "table") and #dlg.choices or 0
+    if ccount > 0 and renderer and type(renderer.hit_dialogue_choice) == "function" then
+      local ci = renderer:hit_dialogue_choice(mx, my, ccount)
+      if ci then
+        handle_dialogue_key(ctx, tostring(ci))
+        return true
+      end
+    end
+    handle_dialogue_key(ctx, "Enter")
+    return true
+  end
+
+  if ctx.mode == "log" then
+    if renderer and type(renderer.hit_log_tab) == "function" then
+      local tab = renderer:hit_log_tab(mx, my)
+      if tab then
+        ctx.log_tab = tab
+        ctx.log_scroll = 0
+        ctx.dirty = true
+        return true
+      end
+    end
+    return false
+  end
+
+  if ctx.mode == "policy" then
+    if renderer and type(renderer.hit_policy_tab) == "function" then
+      local sec = renderer:hit_policy_tab(mx, my)
+      if sec then
+        ctx.policy_section = sec
+        ctx.dirty = true
+        return true
+      end
+    end
+    return false
+  end
+
+  if ctx.mode == "relations" then
+    local gens = scope_generals(ctx)
+    local row = renderer and type(renderer.hit_list_row) == "function" and renderer:hit_list_row(mx, my, 20, 88, 220, 26, math.min(#gens, 10)) or nil
+    if row then
+      if ctx.rel_idx == row then
+        handle_relations_key(ctx, "Enter")
+      else
+        ctx.rel_idx = row
+        ctx.dirty = true
+      end
+      return true
+    end
+    return false
+  end
+
+  if ctx.mode == "bio" then
+    local gens = scope_generals(ctx)
+    local row = renderer and type(renderer.hit_list_row) == "function" and renderer:hit_list_row(mx, my, 20, 88, 190, 26, math.min(#gens, 12)) or nil
+    if row then
+      ctx.bio_idx = row
+      ctx.dirty = true
+      return true
+    end
+    return false
+  end
+
   if ctx.mode == "help" then
     ctx.mode = "map"
     ctx.dirty = true
     return true
   end
+
   if ctx.mode == "detail" then
     ctx.mode = "map"
     ctx.dirty = true
     return true
   end
+
+  if ctx.mode == "gameover" then
+    handle_gameover_key(ctx, "Enter")
+    return true
+  end
+
+  -- Map / attack_select bottom command bar buttons
   if renderer and type(renderer.hit_button) == "function" then
-    local ok, action = pcall(renderer.hit_button, renderer, x, y)
+    local ok, action = pcall(renderer.hit_button, renderer, mx, my)
     if ok and action then
       M.exec_action(ctx, action)
       return true
     end
   end
-  if ctx.mode == "map" and ctx.st and renderer and type(renderer.hit_city) == "function" then
-    local ok, hit = pcall(renderer.hit_city, renderer, ctx.st, x, y)
+
+  -- Map bottom message strip click opens non-blocking command line
+  if ctx.mode == "map" and renderer and type(renderer.hit_cmd_bar) == "function" and renderer:hit_cmd_bar(mx, my) then
+    ctx.mode = "cmd"
+    ctx.cmd_buf = ""
+    set_msg(ctx, "명령 입력 (Enter 실행, Backspace 삭제, ESC 취소)", "info")
+    return true
+  end
+
+  -- Map / attack_select city marker click
+  if (ctx.mode == "map" or ctx.mode == "attack_select") and ctx.st and renderer and type(renderer.hit_city) == "function" then
+    local ok, hit = pcall(renderer.hit_city, renderer, ctx.st, mx, my)
     local target_id = (type(hit) == "table") and hit.id or hit
     if ok and target_id then
       local cities = M.player_cities(ctx)
       for i, c in ipairs(cities) do
         if c.id == target_id then
           ctx.sel = i
+          ctx.mode = "map"
           ctx.dirty = true
+          return true
+        end
+      end
+      -- Clicking an adjacent enemy city opens/targets attack_select
+      local targets = M.attack_targets(ctx)
+      for ti, t in ipairs(targets) do
+        if t.id == target_id then
+          ctx.target_idx = ti
+          ctx.mode = "attack_select"
+          set_msg(ctx, "공격 대상: " .. tostring(t.name or t.id) .. " (Enter 출진, 우클릭/ESC 취소)", "info")
           return true
         end
       end
