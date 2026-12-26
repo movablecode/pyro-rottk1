@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.303 — 2026-12-26 (C9 Narrative Event Chain Expansion 6→12 & Annual CK Summary — Full Suite `177/177`)
+- **`C9` Content & UI Density (`6044ef2`)**:
+  - Expanded `data/event_chains.lua` from 6 → **12** multi-step CK narrative chains (`혼인 동맹 파기 위기`, `서량 명마 진상`, `황실 옥새 수색`, `선왕의 충신 청원`, `내명부의 자선`, `왕자·공주 유학`).
+  - Annual Settlement modal (`draw_annual_modal`): added CK dynasty summary (`명분 N · 혼인 M · 서사 K`) right-aligned in the notes header.
+  - Help View (`draw_help_view`): added `T / t` hotkey reference line.
+  - Added `tests/run_c9_density.lua` (`39/0`, validating every single one of the 12 chains start-to-finish).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.303.tar.gz`.
+- **Full Suite Verification (`177/177` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.302 — 2026-12-26 (C8 CK Alerts, Bio Family Info & 36-Turn Playtest — Full Suite `176/176`)
 - **`C8` CK Alerts, Bio View & Multi-Year Playtest (`8acf372`)**:
   - Added clickable CK map alert pills: `서사!` (opens `family_screen` `chains` tab) and `배반N` (opens `family_screen` `ambition` tab when any player officer has `betrayal_risk >= 60`).
