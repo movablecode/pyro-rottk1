@@ -1979,6 +1979,54 @@ local TOP_TIPS = {
   end_turn    = "턴 종료 (Space/N, 유휴 장수 확인)",
 }
 
+-- UX_MINIMAP: Compact clickable faction-colored minimap in bottom of PANEL_RECT
+local MINIMAP_RECT = { x = 456, y = 316, w = 168, h = 64 }
+M.MINIMAP_RECT = MINIMAP_RECT
+
+function M:minimap_city_pos(c)
+  local cx, cy = self:city_pos(c)
+  local mr = M.MAP_RECT
+  local mm = MINIMAP_RECT
+  local rx = math.max(0, math.min(1, (cx - mr.x) / mr.w))
+  local ry = math.max(0, math.min(1, (cy - mr.y) / mr.h))
+  return math.floor(mm.x + 6 + rx * (mm.w - 12) + 0.5),
+         math.floor(mm.y + 6 + ry * (mm.h - 12) + 0.5)
+end
+
+function M:hit_minimap(st, mx, my)
+  if not st or not st.cities then return nil end
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local mm = MINIMAP_RECT
+  if mx < mm.x or mx > mm.x + mm.w or my < mm.y or my > mm.y + mm.h then return nil end
+  local best_id, best_d2 = nil, 144 -- 12px click radius
+  for _, c in ipairs(st.cities) do
+    local px, py = self:minimap_city_pos(c)
+    local d2 = (mx - px) * (mx - px) + (my - py) * (my - py)
+    if d2 < best_d2 then
+      best_d2 = d2
+      best_id = c.id
+    end
+  end
+  return best_id
+end
+
+local function draw_minimap(self, g, st, cur)
+  if not st or not st.cities then return end
+  local mm = MINIMAP_RECT
+  g.fill(mm.x, mm.y, mm.w, mm.h, "#0b1420")
+  g.rect(mm.x, mm.y, mm.w, mm.h, COL_BORDER)
+  for _, c in ipairs(st.cities) do
+    local px, py = self:minimap_city_pos(c)
+    local col = FACTION_COLORS[c.faction_id] or COL_MUTED
+    local is_cur = (cur and cur.id == c.id)
+    if is_cur then
+      g.fill_circle(px, py, 4, COL_GOLD)
+    end
+    g.fill_circle(px, py, 2, col)
+  end
+end
+
 -- UX_ONBOARDING: Non-blocking first-turn flow hint banner (dismissible via [X])
 function M:hit_onboarding_close(ctx, mx, my)
   if not ctx or ctx.onboarding_dismissed then return false end
@@ -4695,6 +4743,7 @@ function M:render(ctx)
   if mode == "map" or mode == "attack_select" then
     draw_alerts_strip(self, g, ctx)
     draw_map_mode_strip(g, ctx)
+    draw_minimap(self, g, ctx and ctx.st, cur)
     draw_onboarding_hint(g, ctx)
     draw_speed_bar(g, ctx)
     draw_tooltip(self, g, ctx)

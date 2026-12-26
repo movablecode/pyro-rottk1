@@ -2771,6 +2771,25 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     end
   end
 
+  -- UX_MINIMAP: click faction minimap dot to jump to player city
+  if (ctx.mode == "map" or ctx.mode == "attack_select") and ctx.st and renderer and type(renderer.hit_minimap) == "function" then
+    local ok, cid = pcall(renderer.hit_minimap, renderer, ctx.st, mx, my)
+    if ok and cid then
+      for i, c in ipairs(M.player_cities(ctx)) do
+        if c.id == cid then
+          ctx.sel = i
+          ctx.dirty = true
+          return true
+        end
+      end
+      local target = ctx.engine and ctx.engine.state and ctx.engine.state.get_city(ctx.st, cid)
+      if target then
+        set_msg(ctx, string.format("%s (%s)", target.name or cid, target.faction_id or "중립"), "info")
+        return true
+      end
+    end
+  end
+
   -- UX_ONBOARDING: dismissible first-turn flow hint banner
   if (ctx.mode == "map" or ctx.mode == "attack_select") and renderer and type(renderer.hit_onboarding_close) == "function" then
     local ok, hit = pcall(renderer.hit_onboarding_close, renderer, ctx, mx, my)
