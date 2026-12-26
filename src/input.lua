@@ -677,11 +677,16 @@ local function handle_hub_key(ctx, key)
     ctx.mode = "detail"
     ctx.dirty = true
   elseif key == "Enter" then
-    if ctx.hub_tab == "diplomacy" then ctx.mode = "relations"; ctx.rel_idx = 1
-    elseif ctx.hub_tab == "military" then M.exec_action(ctx, "attack")
-    elseif ctx.hub_tab == "court" then ctx.mode = "policy"; ctx.policy_idx = 1
+    if ctx.hub_tab == "diplomacy" then ctx.mode = "diplo_screen"; ctx.diplo_idx = ctx.diplo_idx or 1
+    elseif ctx.hub_tab == "military" then ctx.mode = "war_screen"; ctx.war_idx = ctx.war_idx or 1
+    elseif ctx.hub_tab == "court" then ctx.mode = "estates_screen"; ctx.estate_idx = ctx.estate_idx or 1
+    elseif ctx.hub_tab == "missions" then ctx.mode = "missions_screen"; ctx.mission_idx = ctx.mission_idx or 1
     else ctx.mode = "detail" end
     ctx.dirty = true
+  elseif key == "z" or key == "Z" then
+    ctx.mode = "inst_screen"; ctx.inst_idx = ctx.inst_idx or 1; ctx.dirty = true
+  elseif key == "p" or key == "P" then
+    ctx.mode = "policy"; ctx.policy_idx = ctx.policy_idx or 1; ctx.dirty = true
   elseif key == "w" or key == "W" then
     local cur = M.cur_city(ctx)
     local asgs = ctx.engine and ctx.engine.assignments
@@ -2187,6 +2192,24 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       return true
     elseif ctx.mode == "detail" then
       handle_detail_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "war_screen" then
+      handle_war_screen_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "diplo_screen" then
+      handle_diplo_screen_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "estates_screen" then
+      handle_estates_screen_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "missions_screen" then
+      handle_missions_screen_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "inst_screen" then
+      handle_inst_screen_key(ctx, dir_key)
+      return true
+    elseif ctx.mode == "hub" then
+      handle_hub_key(ctx, up and "ArrowLeft" or "ArrowRight")
       return true
     elseif ctx.mode == "start" then
       handle_start_key(ctx, dir_key)
