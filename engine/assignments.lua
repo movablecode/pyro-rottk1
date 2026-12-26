@@ -576,6 +576,7 @@ function M.resolve_turn(st)
   local rng = st.rng
   local hook_count = 0
   local okdh, dh = pcall(require, "engine.dialogue_hooks")
+  local okdom, dom = pcall(require, "engine.domain")
 
   for _, city in ipairs(st.cities) do
     -- Group officers in this city by their effective task (autonomous officers choose now)
@@ -634,6 +635,15 @@ function M.resolve_turn(st)
         end
 
         local lead = evals[1]
+        local skey = TASK_STAT[task] or "pol"
+        local obonus = 0
+        if okdom and dom and type(dom.office_bonus) == "function" and city.faction_id then
+          local okob, val = pcall(dom.office_bonus, st, city.faction_id, skey)
+          if okob and type(val) == "number" and val == val then obonus = val end
+        end
+        if obonus > 0 then
+          total_contrib = total_contrib * (1 + obonus)
+        end
         local delta = math.max(1, math.floor(total_contrib + 0.5))
 
         if task == "develop" then
@@ -691,6 +701,7 @@ function M.resolve_turn(st)
           team_size = #evals,
           team_names = names,
           autonomous = lead.autonomous,
+          office_bonus = obonus,
           grade = lead.grade,
           delta = delta,
           line = line,
