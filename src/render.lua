@@ -3026,12 +3026,15 @@ local function draw_start(g, ctx, engine, version)
     g.text(390, 148, string.format("총 %d개 시대 · [Enter] 세력 선택", #scs), COL_MUTED)
     local sel = ((tonumber(ctx and ctx.scenario_idx) or 1) - 1) % #scs + 1
     local y = 176
+    local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+    local mmy = tonumber(ctx and ctx.mouse_y) or -9999
     for i = 1, math.min(#scs, 7) do
       local sc = scs[i]
       local is_sel = (i == sel)
-      if is_sel then
-        g.fill(78, y - 3, 484, 28, COL_PANEL_ALT)
-        g.rect(78, y - 3, 484, 28, COL_GOLD)
+      local hov = (mmx >= 78 and mmx < 562 and mmy >= y - 3 and mmy < y + 25)
+      if is_sel or hov then
+        g.fill(78, y - 3, 484, 28, (is_sel or hov) and (COL_HILITE or COL_PANEL_ALT) or COL_PANEL_ALT)
+        g.rect(78, y - 3, 484, 28, is_sel and COL_GOLD or COL_BORDER_HI)
       end
       local yr = sc.year and (tostring(sc.year) .. "년 ") or ""
       local label = (is_sel and "▶ " or "  ") .. yr .. u8sub(sc.name or sc.id, 14)
@@ -3049,11 +3052,14 @@ local function draw_start(g, ctx, engine, version)
     local factions = list_factions(ctx)
     local sel = ((tonumber(ctx and ctx.start_faction) or 1) - 1) % #factions + 1
     local y = 172
+    local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+    local mmy = tonumber(ctx and ctx.mouse_y) or -9999
     for i, f in ipairs(factions) do
       local is_sel = (i == sel)
-      if is_sel then
+      local hov = (mmx >= 78 and mmx < 338 and mmy >= y - 2 and mmy < y + 18)
+      if is_sel or hov then
         g.fill(78, y - 2, 260, 20, COL_PANEL_ALT)
-        g.rect(78, y - 2, 260, 20, COL_GOLD)
+        g.rect(78, y - 2, 260, 20, is_sel and COL_GOLD or COL_BORDER_HI)
       end
       local fc = FACTION_COLORS[f.id] or COL_TEXT
       g.fill(82, y + 3, 8, 8, fc)
