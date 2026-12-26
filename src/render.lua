@@ -2262,10 +2262,16 @@ local function draw_intro_brief(self, g, ctx)
     g.text(x + 20, y + 138, "4. 준비가 끝나면 우상단 [턴종료] 또는 Space로 월말 결산!", COL_GOLD)
   end
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local by = y + h - 42
-  g.fill(x + 22, by, 110, 26, COL_PANEL_ALT); g.rect(x + 22, by, 110, 26, COL_BORDER)
-  g.text(x + 36, by + 6, "건너뛰기", COL_MUTED)
-  g.fill(x + w - 142, by, 120, 26, COL_PANEL_ALT); g.rect(x + w - 142, by, 120, 26, COL_GOLD)
+  local hov_s = (mmx >= x + 22 and mmx < x + 132 and mmy >= by and mmy <= by + 26)
+  g.fill(x + 22, by, 110, 26, hov_s and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 22, by, 110, 26, hov_s and COL_GOLD or COL_BORDER)
+  g.text(x + 36, by + 6, "건너뛰기", hov_s and COL_GOLD or COL_MUTED)
+  local hov_n = (mmx >= x + w - 142 and mmx < x + w - 22 and mmy >= by and mmy <= by + 26)
+  g.fill(x + w - 142, by, 120, 26, hov_n and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 142, by, 120, 26, COL_GOLD)
   g.text(x + w - 116, by + 6, (step == 1) and "다음 →" or "캠페인 시작", COL_GOLD)
 end
 
