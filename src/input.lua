@@ -2554,6 +2554,18 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "relations" then
+    if renderer and type(renderer.hit_relations_node) == "function" then
+      local ok, node_i = pcall(renderer.hit_relations_node, renderer, ctx, mx, my)
+      if ok and node_i then
+        if ctx.rel_idx == node_i then
+          handle_relations_key(ctx, "Enter")
+        else
+          ctx.rel_idx = node_i
+          ctx.dirty = true
+        end
+        return true
+      end
+    end
     local gens = scope_generals(ctx)
     local row = renderer and type(renderer.hit_list_row) == "function" and renderer:hit_list_row(mx, my, 20, 88, 220, 26, math.min(#gens, 10)) or nil
     if row then

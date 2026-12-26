@@ -4413,6 +4413,25 @@ local function list_officer_relations(engine, st, officer_id, gens)
 end
 
 -- P8: Officer relationship network screen (640x480)
+function M:hit_relations_node(ctx, mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local st = ctx and ctx.st
+  local cur = (ctx and ctx.cur_city) or nil
+  local gens = collect_scope_generals(self.engine, st, cur)
+  local n = math.min(#gens, 10)
+  if n == 0 then return nil end
+  local cx, cy, rad = 12 + 196, 40 + 178, 114
+  for i = 1, n do
+    local ang = ((i - 1) / math.max(1, n)) * math.pi * 2 - math.pi * 0.5
+    local px = math.floor(cx + math.cos(ang) * rad + 0.5)
+    local py = math.floor(cy + math.sin(ang) * rad + 0.5)
+    local dx, dy = mx - px, my - py
+    if dx * dx + dy * dy <= 18 * 18 then return i end
+  end
+  return nil
+end
+
 local function draw_relations_view(self, g, ctx, cur)
   g.clear(COL_BG)
   draw_hud(g, self.engine, ctx)
