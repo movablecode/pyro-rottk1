@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.316 — 2026-12-26 (C22 Marriage Tab Sliding 5-Row Scroll Window & Click Sync — Full Suite `190/190`)
+- **`C22` Marriage Tab Scrolling (`e293000`)**:
+  - `family_screen` `marriage` tab: added sliding 5-row scroll window over candidates, raised `ArrowDown` cap to `#cands`, and updated `hit_family_screen` to map scrolled clicks to absolute indices — completing uniform scrolling across all 4 tabs of the Dynasty Modal.
+  - Added `tests/run_c22_marriage_scroll.lua` (`6/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.316.tar.gz`.
+- **Full Suite Verification (`190/190` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.315 — 2026-12-26 (C21 Heirs & Ambition Sliding Scroll Windows & Click Sync — Full Suite `189/189`)
 - **`C21` Heirs & Ambition Scrolling (`c46b595`)**:
   - `family_screen` `heirs` and `ambition` tabs: added sliding 9-row scroll windows, raised `ArrowDown` caps to full list lengths, and updated `hit_family_screen` to map scrolled row clicks to absolute indices (`first + ridx - 1`).
