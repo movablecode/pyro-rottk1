@@ -113,7 +113,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - `data/event_chains.lua` + `engine/event_chains.lua` — 12 multi-step branching CK narrative event chains with completion counter (`N/12`), `[완료]` badges & sliding scroll window
 - Interactive 4-tab Dynasty Modal (`T`/`t` key) with full mouse parity, sliding scroll windows + `first-last/total` range indicators on all 4 tabs, alerts (`내전!`/`서사!`/`배반N`), `diplo_screen` (`혼인동맹`/`명분`), `war_screen` (`[내전!]`/`[혼인동맹]`), `장수일람` sliding scroll window & live portrait/trait preview, and Game Over CK legacy line
 - `assets/scenes/` — 130 256×144 64-color scene art PNGs
-- `tests/` — **197** headless unit, UI, strict mock, invariants, and endurance test suites (`197/197` modern suites passed, `0` failed)
+- `tests/` — **210** headless unit, UI, strict mock, invariants, bounds-audit, and endurance test suites (`210/210` modern suites passed, `0` failed)
 
 ## Test
 ```bash
