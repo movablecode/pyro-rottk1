@@ -1208,7 +1208,7 @@ function M:hit_family_screen(ctx, mx, my)
     if mx >= x + 206 and mx < x + 366 then return "action", "secondary" end
     if mx >= x + w - 126 and mx < x + w - 16 then return "action", "close" end
   end
-  -- Civil war pacify banner in heirs tab
+  -- Heirs tab rows shift down +24 when civil war banner is active
   if ctx and ctx.family_tab == "heirs" and ctx.st then
     local fam = self.engine and self.engine.family
     local cws = (fam and fam.active_civil_wars and ctx.st.player_faction) and fam.active_civil_wars(ctx.st, ctx.st.player_faction) or {}
@@ -1216,7 +1216,22 @@ function M:hit_family_screen(ctx, mx, my)
       if mx >= x + 18 and mx < x + w - 18 and my >= y + 72 and my <= y + 92 then
         return "pacify"
       end
+      local ridx = self:hit_list_row(mx, my, x + 16, y + 96, w - 32, 26, 9)
+      if ridx then return "row", ridx end
+      return nil
     end
+  end
+  -- Marriage tab candidate rows shift down below header + active marriages list
+  if ctx and ctx.family_tab == "marriage" and ctx.st then
+    local mar = self.engine and self.engine.marriage
+    local active = (mar and mar.list and ctx.st.player_faction) and mar.list(ctx.st, ctx.st.player_faction) or {}
+    local start_y = y + 72 + 24
+    if #active > 0 then
+      start_y = start_y + math.min(#active, 4) * 22 + 10
+    end
+    local ridx = self:hit_list_row(mx, my, x + 16, start_y, w - 32, 24, 5)
+    if ridx then return "row", ridx end
+    return nil
   end
   -- Choice cards when chains tab has an active chain
   if ctx and ctx.family_tab == "chains" and ctx.st then
@@ -1361,6 +1376,9 @@ local function draw_family_screen_modal(self, g, ctx)
       local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 24)
       if is_sel or hov then
         g.fill(x + 16, ry - 1, w - 32, 24, COL_HILITE or COL_BORDER)
+        if hov then g.rect(x + 16, ry - 1, w - 32, 24, COL_GOLD) end
+      elseif i % 2 == 1 then
+        g.fill(x + 16, ry - 1, w - 32, 24, COL_PANEL_ALT)
       end
       local f_obj = is_other and st and get_faction(st, cg.faction_id) or nil
       local f_tag = f_obj and (" [" .. u8sub(f_obj.name or cg.faction_id, 2) .. "]") or " (미혼)"
