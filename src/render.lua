@@ -939,11 +939,13 @@ local function draw_briefing_modal(self, g, ctx)
     { "인구", b.delta_pop or 0 },
     { "불안", b.delta_unrest or 0 },
   }
-  local mx = x + 18
+  local mx = x + 16
   for _, m in ipairs(metrics) do
     local ds, dcol = fmt_delta(m[2])
-    g.text(mx, y + 48, m[1], COL_MUTED)
-    g.text(mx, y + 66, ds, dcol)
+    g.fill(mx, y + 43, 80, 42, COL_PANEL_ALT)
+    g.rect(mx, y + 43, 80, 42, COL_BORDER)
+    g.text(mx + 6, y + 48, m[1], COL_MUTED)
+    g.text(mx + 6, y + 66, ds, dcol)
     mx = mx + 86
   end
 
