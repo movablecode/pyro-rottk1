@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.297 — 2026-12-26 (C3 혼인·동맹: CK-Style Marriage & Dynastic Alliances — Full Suite `172/172`)
+- **`C3` 혼인·동맹 (`993447c`, `def9a01`)**:
+  - Added `engine/marriage.lua` (`can_marry`, `candidates`, `acceptance_score`, `propose`, `divorce`, `list`, `tick_turn`).
+  - Bidirectional spouse linking in `st.families.members`, bloodline incest guards (`child`/`parent`/`sibling`), loyalty boost, optional dowry gold deduction, automatic cross-faction relation boost (+25) & marriage alliance formation (`diplomacy.allied`), minor diplomatic claim grant, and divorce penalty.
+  - Wired `engine.marriage` into `engine/init.lua` and `engine/turn.lua`.
+  - Added `tests/run_c3_marriage.lua` (`21/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.297.tar.gz`.
+- **Full Suite Verification (`172/172` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.296 — 2026-12-26 (P485 128×128 Portraits + C1 Family/Bloodline + C2 계승 2.0 — Full Suite `171/171`)
 - **`P485` 128×128 Portraits (`fb2375c` → `99b4e88`)**:
   - Upgraded `tools/gen_portraits.py` to output `128×128` 64-color `P`-mode PNGs (`portraits_src` 256→128 `Image.LANCZOS`, procedural native `128×128`).
