@@ -1074,22 +1074,27 @@ local function draw_settings_modal(g, ctx)
   g.text(x + 18, y + 16, "설정 · 저장 / 불러오기", COL_GOLD)
   g.line(x + 16, y + 40, x + w - 16, y + 40, COL_BORDER)
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local ry = y + 58
   for i, row in ipairs(rows) do
     local is_sel = (i == sel)
-    if is_sel then
+    local hov = (mmx >= x + 20 and mmx < x + w - 20 and mmy >= ry - 1 and mmy < ry + 29)
+    if is_sel or hov then
       g.fill(x + 20, ry - 1, w - 40, 30, COL_HILITE or COL_BORDER)
+      if hov then g.rect(x + 20, ry - 1, w - 40, 30, COL_GOLD) end
     elseif i % 2 == 1 then
       g.fill(x + 20, ry - 1, w - 40, 30, COL_PANEL_ALT)
     end
-    g.text(x + 28, ry + 7, (is_sel and ">" or " ") .. row[1], COL_TEXT)
+    g.text(x + 28, ry + 7, (is_sel and ">" or " ") .. row[1], hov and COL_GOLD or COL_TEXT)
     g.text(x + w - 110, ry + 7, row[2], row[3])
     ry = ry + 34
   end
 
-  g.fill(x + w - 126, y + h - 42, 106, 24, COL_PANEL_ALT)
-  g.rect(x + w - 126, y + h - 42, 106, 24, COL_BORDER)
-  g.text(x + w - 102, y + h - 37, "ESC 닫기", COL_MUTED)
+  local hov_close = (mmx >= x + w - 126 and mmx < x + w - 20 and mmy >= y + h - 42 and mmy <= y + h - 18)
+  g.fill(x + w - 126, y + h - 42, 106, 24, hov_close and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 126, y + h - 42, 106, 24, hov_close and COL_GOLD or COL_BORDER)
+  g.text(x + w - 102, y + h - 37, "ESC 닫기", hov_close and COL_GOLD or COL_MUTED)
 end
 
 -- UX_INSTITUTIONS: Institutions / Tech Spread screen
