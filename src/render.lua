@@ -2510,15 +2510,18 @@ local function draw_alerts_strip(self, g, ctx)
   self._last_alerts = alerts
   if #alerts == 0 then return end
   local mr = M.MAP_RECT
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local ax = mr.x + 4
   local ay = mr.y + 4
   for _, al in ipairs(alerts) do
     if ax + 46 > mr.x + mr.w - 224 then break end
+    local hov = (mmx >= ax and mmx < ax + 46 and mmy >= ay and mmy <= ay + 18)
     if type(g.alpha) == "function" then g.alpha(0.92) end
-    g.fill(ax, ay, 46, 18, COL_PANEL)
+    g.fill(ax, ay, 46, 18, hov and (COL_HILITE or COL_BORDER) or COL_PANEL)
     if type(g.alpha) == "function" then g.alpha(1.0) end
-    g.rect(ax, ay, 46, 18, al.col or COL_GOLD)
-    g.text(ax + 4, ay + 2, u8sub(al.label, 5), al.col or COL_TEXT)
+    g.rect(ax, ay, 46, 18, hov and COL_GOLD or (al.col or COL_GOLD))
+    g.text(ax + 4, ay + 2, u8sub(al.label, 5), hov and COL_GOLD or (al.col or COL_TEXT))
     ax = ax + 49
   end
 end
