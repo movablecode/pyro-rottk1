@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.334 — 2026-12-26 (C40 Help Modal & Help View Refresh — Full Suite `207/207`)
+- **`C40` In-Game Help Sync (`3b91000`)**:
+  - `draw_help_modal`: documented `C 카드·F 포상`, `P 평정`, `Ctrl+0/2/3` (`1x·2x·3x`), and fixed footer phrasing (`아무 키 또는 클릭으로 닫힙니다.`).
+  - `draw_help_view`: added `C / F` (`상세카드 · 포상 200G`) row and tightened spacing (`21→19px`) so all 15 rows fit comfortably inside `344px`.
+  - Added `tests/run_c40_help_modal_refresh.lua` (`5/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.334.tar.gz`.
+- **Full Suite Verification (`207/207` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.333 — 2026-12-26 (C39 Notification Feed CK Color Coding & Scroll Range — Full Suite `206/206`)
 - **`C39` Notification Feed CK Polish (`653750f`)**:
   - Verified zero remaining missing `engine.<mod>.<fn>` calls across `src/*.lua` (`CHECKED=19 MISSING=0`).
