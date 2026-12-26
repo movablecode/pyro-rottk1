@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.332 — 2026-12-26 (C38 Annual Settlement API Fixes & Contract Audit — Full Suite `205/205`)
+- **`C38` Engine/UI API Contract Fixes (`3ed8a95`)**:
+  - `src/input.lua` (`commit_end_turn` annual snapshot): fixed two silent non-existent calls — `war.get_exhaustion` → `war.exhaustion` and `institutions.get_progress` → `institutions.list` counting `it.embraced == true` — so real war exhaustion and embraced institution counts appear on the January Annual Settlement screen instead of `0`.
+  - `src/render.lua`: removed dead `war.get_exhaustion` fallback in hub `military` tab.
+  - Added `tests/run_c38_api_contract_audit.lua` (`23/0`) verifying 20 core UI-to-engine API contracts plus live January snapshot values.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.332.tar.gz`.
+- **Full Suite Verification (`205/205` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.331 — 2026-12-26 (C37 Hub Military Exhaustion Fix & Hub Diplomacy CK Tags — Full Suite `204/204`)
 - **`C37` Action Hub Fixes (`09da273`)**:
   - `draw_hub_modal` `military` tab: fixed call to non-existent `war.get_exhaustion` → `war.exhaustion` so real war exhaustion is displayed instead of `0.0`.
