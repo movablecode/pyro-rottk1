@@ -1120,11 +1120,13 @@ local function draw_notif_feed_modal(g, ctx)
         g.fill(x + 16, ry - 2, w - 32, 22, COL_PANEL_ALT)
       end
       local col = COL_TEXT
-      if line:find("함락", 1, true) or line:find("공격", 1, true) or line:find("음모", 1, true) then
-        col = COL_ENEMY
-      elseif line:find("대성공", 1, true) or line:find("동맹", 1, true) then
+      if line:find("대성공", 1, true) or line:find("동맹", 1, true) or line:find("평정", 1, true) or line:find("포상", 1, true) or line:find("내전종결", 1, true) then
         col = COL_GREEN
-      elseif line:find("자율", 1, true) then
+      elseif line:find("함락", 1, true) or line:find("공격", 1, true) or line:find("음모", 1, true) or line:find("찬탈", 1, true) or line:find("내전", 1, true) then
+        col = COL_ENEMY
+      elseif line:find("혼인", 1, true) or line:find("외교", 1, true) then
+        col = COL_GOLD
+      elseif line:find("자율", 1, true) or line:find("서사", 1, true) then
         col = COL_PLAYER
       end
       g.text(x + 22, ry + 2, u8sub(line, 56), col)
@@ -1132,6 +1134,11 @@ local function draw_notif_feed_modal(g, ctx)
     end
   end
 
+  if #logs > show then
+    local shown_hi = last_idx
+    local shown_lo = math.max(1, last_idx - show + 1)
+    g.text(x + w - 92, y + 14, string.format("%d-%d/%d", shown_lo, shown_hi, #logs), COL_MUTED)
+  end
   g.text(x + 18, y + h - 32, "[↑/↓/휠] 스크롤   [ESC/우클릭/클릭] 닫기", COL_MUTED)
 end
 
