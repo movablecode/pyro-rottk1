@@ -1924,6 +1924,33 @@ local TOP_TIPS = {
   end_turn    = "턴 종료 (Space/N, 유휴 장수 확인)",
 }
 
+-- UX_ONBOARDING: Non-blocking first-turn flow hint banner (dismissible via [X])
+function M:hit_onboarding_close(ctx, mx, my)
+  if not ctx or ctx.onboarding_dismissed then return false end
+  if not (ctx.st and (ctx.st.turn_count or 1) <= 1) then return false end
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local mr = M.MAP_RECT
+  local bx = mr.x + mr.w - 24
+  local by = mr.y + mr.h - 46
+  return (mx >= bx and mx <= bx + 18 and my >= by and my <= by + 18)
+end
+
+local function draw_onboarding_hint(g, ctx)
+  if not ctx or ctx.onboarding_dismissed then return end
+  if not (ctx.st and (ctx.st.turn_count or 1) <= 1) then return end
+  local mr = M.MAP_RECT
+  local hx = mr.x + 6
+  local hy = mr.y + mr.h - 46
+  local hw = mr.w - 12
+  if type(g.alpha) == "function" then g.alpha(0.90) end
+  g.fill(hx, hy, hw, 18, COL_PANEL)
+  if type(g.alpha) == "function" then g.alpha(1.0) end
+  g.rect(hx, hy, hw, 18, COL_PLAYER)
+  g.text(hx + 6, hy + 2, "팁: [유휴]장수일람 · [U]허브 · [F1-5]지도 · [Spc]턴종료", COL_PLAYER)
+  g.text(hx + hw - 16, hy + 2, "X", COL_GOLD)
+end
+
 -- UX_SPEED_BAR: Speed toggle (1x/2x/skip) & quick-save pills in bottom-right of MAP_RECT
 function M:hit_speed_bar(mx, my)
   mx = tonumber(mx) or -9999
@@ -4605,6 +4632,7 @@ function M:render(ctx)
   if mode == "map" or mode == "attack_select" then
     draw_alerts_strip(self, g, ctx)
     draw_map_mode_strip(g, ctx)
+    draw_onboarding_hint(g, ctx)
     draw_speed_bar(g, ctx)
     draw_tooltip(self, g, ctx)
   end

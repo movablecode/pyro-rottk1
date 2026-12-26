@@ -2730,6 +2730,16 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     end
   end
 
+  -- UX_ONBOARDING: dismissible first-turn flow hint banner
+  if (ctx.mode == "map" or ctx.mode == "attack_select") and renderer and type(renderer.hit_onboarding_close) == "function" then
+    local ok, hit = pcall(renderer.hit_onboarding_close, renderer, ctx, mx, my)
+    if ok and hit then
+      ctx.onboarding_dismissed = true
+      ctx.dirty = true
+      return true
+    end
+  end
+
   -- UX_SPEED_BAR: speed toggle & quick-save pills
   if (ctx.mode == "map" or ctx.mode == "attack_select") and renderer and type(renderer.hit_speed_bar) == "function" then
     local ok, act = pcall(renderer.hit_speed_bar, renderer, mx, my)
