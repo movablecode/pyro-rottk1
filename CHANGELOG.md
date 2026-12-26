@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.333 — 2026-12-26 (C39 Notification Feed CK Color Coding & Scroll Range — Full Suite `206/206`)
+- **`C39` Notification Feed CK Polish (`653750f`)**:
+  - Verified zero remaining missing `engine.<mod>.<fn>` calls across `src/*.lua` (`CHECKED=19 MISSING=0`).
+  - `draw_notif_feed_modal`: added CK color highlighting (`평정`/`내전종결`/`포상` green with precedence over `찬탈`/`내전` red, `혼인`/`외교` gold, `서사` sky-blue) and a `first-last/total` scroll range indicator when `#logs > 11`.
+  - Added `tests/run_c39_notif_ck_colors.lua` (`6/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.333.tar.gz`.
+- **Full Suite Verification (`206/206` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.332 — 2026-12-26 (C38 Annual Settlement API Fixes & Contract Audit — Full Suite `205/205`)
 - **`C38` Engine/UI API Contract Fixes (`3ed8a95`)**:
   - `src/input.lua` (`commit_end_turn` annual snapshot): fixed two silent non-existent calls — `war.get_exhaustion` → `war.exhaustion` and `institutions.get_progress` → `institutions.list` counting `it.embraced == true` — so real war exhaustion and embraced institution counts appear on the January Annual Settlement screen instead of `0`.
