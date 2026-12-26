@@ -66,7 +66,7 @@ local exp_leg = engine.imperial.get_legitimacy(ctx.st, ctx.st.player_faction)
 texts = {}
 r:render(ctx)
 check("renders 정통 badge with live legitimacy", saw("정통 " .. tostring(exp_leg)), tostring(exp_leg))
-check("renders 아이디어 2/6 badge", saw("아이디어 2/6"))
+check("renders 이념 2/6 badge", saw("이념 2/6"))
 
 -- 2. Nil imperial / ideas degrade gracefully without error
 local saved_imp, saved_id = engine.imperial, engine.ideas
@@ -77,7 +77,7 @@ local ok_nil, err_nil = pcall(function() r:render(ctx) end)
 engine.imperial, engine.ideas = saved_imp, saved_id
 check("renders cleanly when imperial & ideas are nil", ok_nil == true, tostring(err_nil))
 check("omits 정통 when imperial is nil", not saw("정통 "))
-check("omits 아이디어 when ideas is nil", not saw("아이디어 "))
+check("omits 이념 when ideas is nil", not saw("이념 "))
 
 -- 3. Traits strictly immutable
 local mutated = 0

@@ -1286,7 +1286,8 @@ local function handle_start_key(ctx, key)
         set_msg(ctx, "시나리오를 선택하고 Enter를 누르세요 (ESC 복귀).", "info")
       end
     elseif key == "Escape" or key == "q" then
-      quit_game(ctx)
+      -- R1-1: Never quit on a single ESC/q press; stay safely on start menu.
+      set_msg(ctx, "시작 메뉴입니다. 새 게임 또는 불러오기를 선택하세요.", "info")
     end
     return
   end
@@ -1316,11 +1317,9 @@ local function handle_start_key(ctx, key)
       end
       ctx.start_step = "faction"
       set_msg(ctx, "세력과 난이도를 선택하고 Enter를 누르세요.", "info")
-    elseif key == "Escape" then
+    elseif key == "Escape" or key == "q" then
       ctx.start_step = "menu"
       set_msg(ctx, "NEW GAME / LOAD GAME 을 선택하세요.", "info")
-    elseif key == "q" then
-      quit_game(ctx)
     end
     return
   end
@@ -1343,11 +1342,9 @@ local function handle_start_key(ctx, key)
       return
     end
     start_new_game(ctx)
-  elseif key == "Escape" then
+  elseif key == "Escape" or key == "q" then
     ctx.start_step = "scenario"
     set_msg(ctx, "시나리오를 선택하고 Enter를 누르세요 (ESC 복귀).", "info")
-  elseif key == "q" then
-    quit_game(ctx)
   end
 end
 
@@ -1360,12 +1357,10 @@ local function handle_load_key(ctx, key)
     ctx.dirty = true
   elseif key == "Enter" or key == "Space" then
     M.load_slot(ctx, ctx.save_slot_idx)
-  elseif key == "Escape" then
+  elseif key == "Escape" or key == "q" then
     ctx.mode = "start"
     ctx.start_step = "menu"
     set_msg(ctx, "NEW GAME / LOAD GAME 을 선택하세요.", "info")
-  elseif key == "q" then
-    quit_game(ctx)
   end
 end
 
@@ -1480,7 +1475,11 @@ local function handle_map_key(ctx, key)
   elseif key == "?" or key == "g" or key == "h" or key == "H" then
     M.exec_action(ctx, "help")
   elseif key == "Escape" or key == "q" then
-    M.exec_action(ctx, "quit")
+    -- R1-1: Never quit on ESC/q from map; open safe settings/pause menu instead.
+    ctx.mode = "settings"
+    ctx.settings_idx = ctx.settings_idx or 1
+    ctx.dirty = true
+    set_msg(ctx, "일시정지 / 설정 메뉴 (ESC: 지도로 복귀)", "info")
   end
 end
 
@@ -1522,7 +1521,8 @@ local function handle_relations_key(ctx, key)
     ctx.rel_idx = (cur % n) + 1
     ctx.dirty = true
   elseif key == "q" then
-    M.exec_action(ctx, "quit")
+    ctx.mode = "map"
+    ctx.dirty = true
   end
 end
 
@@ -1546,7 +1546,8 @@ local function handle_bio_key(ctx, key)
     ctx.bio_idx = (cur % n) + 1
     ctx.dirty = true
   elseif key == "q" then
-    M.exec_action(ctx, "quit")
+    ctx.mode = "map"
+    ctx.dirty = true
   end
 end
 
@@ -1855,7 +1856,9 @@ local function handle_detail_key(ctx, key)
     ctx.bio_idx = 1
     ctx.dirty = true
   elseif key == "q" then
-    M.exec_action(ctx, "quit")
+    ctx.detail_multi = {}
+    ctx.mode = "map"
+    ctx.dirty = true
   end
 end
 
@@ -2027,7 +2030,8 @@ local function handle_policy_key(ctx, key)
     ctx.dirty = true
     return
   elseif key == "q" then
-    M.exec_action(ctx, "quit")
+    ctx.mode = "map"
+    ctx.dirty = true
     return
   elseif key == "c" or key == "C" then
     local imp = ctx.engine and ctx.engine.imperial
@@ -2162,19 +2166,18 @@ local function handle_log_key(ctx, key)
     ctx.log_scroll = math.max(0, (tonumber(ctx.log_scroll) or 0) + 1)
     ctx.dirty = true
   elseif key == "q" then
-    M.exec_action(ctx, "quit")
+    ctx.mode = "map"
+    ctx.dirty = true
   end
 end
 
 local function handle_gameover_key(ctx, key)
-  if key == "r" or key == "Enter" then
+  if key == "r" or key == "Enter" or key == "Escape" or key == "q" then
     ctx.mode = "start"
     ctx.start_step = "menu"
     ctx.st = nil
     ctx.battle = nil
     set_msg(ctx, "NEW GAME / LOAD GAME 을 선택하세요.", "info")
-  elseif key == "Escape" or key == "q" then
-    quit_game(ctx)
   end
 end
 

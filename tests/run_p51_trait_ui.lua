@@ -59,11 +59,11 @@ check("detail modal renders cleanly", ok_d == true, tostring(err_d))
 local trait_tags = 0
 local valid_tags = { ["[사교]"]=true, ["[대담]"]=true, ["[냉철]"]=true, ["[원칙]"]=true, ["[지배]"]=true, ["[의심]"]=true }
 for _, d in ipairs(draws) do
-  if valid_tags[d.s] and d.x >= 470 and d.x <= 510 then
+  if valid_tags[d.s] then
     trait_tags = trait_tags + 1
   end
 end
-check("detail modal renders right-aligned dominant trait tags", trait_tags >= 1, tostring(trait_tags))
+check("R1-3 detail modal hides internal dominant trait tags", trait_tags == 0, tostring(trait_tags))
 
 -- 2. Policy view shows foreign_policy archetype cleanly
 ctx.mode = "policy"

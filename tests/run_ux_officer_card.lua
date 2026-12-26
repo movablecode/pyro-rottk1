@@ -40,7 +40,8 @@ texts = {}
 r:render(ctx)
 local joined = table.concat(texts, " | ")
 check("officer_card renders 능력치 bars", joined:find("능력치", 1, true) ~= nil)
-check("officer_card renders 기질 bars", joined:find("기질", 1, true) ~= nil)
+check("R1-3 officer_card hides internal 기질 bars", joined:find("기질", 1, true) == nil)
+check("officer_card renders qualitative 인물 평판", joined:find("인물 평판:", 1, true) ~= nil)
 check("officer_card renders task status", joined:find("현재 임무:", 1, true) ~= nil)
 
 input.on_mouse(ctx, 200, 200, "right", true, r)

@@ -32,23 +32,17 @@ local ctx = input.new_ctx({ engine = engine })
 ctx.st = st
 ctx.mode = "detail"
 
-local function trait_title()
-  for _, s in ipairs(texts) do
-    if s:find("기질 · ", 1, true) then return s end
-  end
-  return nil
-end
-
 texts = {}; ctx.detail_idx = 1
 check("render detail_idx=1 succeeds", pcall(r.render, r, ctx))
-local t1 = trait_title()
-check("trait header rendered for officer 1", t1 ~= nil, tostring(t1))
+local saw_t1 = false
+for _, s in ipairs(texts) do if s:find("기질", 1, true) then saw_t1 = true end end
+check("R1-3 hides trait header for officer 1", not saw_t1)
 
 texts = {}; ctx.detail_idx = 3
 check("render detail_idx=3 succeeds", pcall(r.render, r, ctx))
-local t3 = trait_title()
-check("trait header rendered for officer 3", t3 ~= nil, tostring(t3))
-check("trait header changes when selecting officer 3", t1 ~= t3, tostring(t1) .. " vs " .. tostring(t3))
+local saw_t3 = false
+for _, s in ipairs(texts) do if s:find("기질", 1, true) then saw_t3 = true end end
+check("R1-3 hides trait header for officer 3", not saw_t3)
 
 print(string.format("ROTTK-1 C29 detail live preview tests: %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)

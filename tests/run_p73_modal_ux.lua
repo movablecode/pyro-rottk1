@@ -97,7 +97,7 @@ local ok_d, err_d = pcall(function() r:render(ctx) end)
 check("detail renders cleanly with mixed statuses", ok_d == true, tostring(err_d))
 check("detail excludes dead officer", not saw("고인테스트"))
 if gens[2] then check("detail shows low-loyalty ' !' marker", saw("충40 !")) end
-check("detail shows dominant trait tag", saw("[사교]") or saw("[대담]") or saw("[냉철]") or saw("[원칙]") or saw("[지배]") or saw("[의심]"))
+check("R1-3 detail hides dominant trait tags", not (saw("[사교]") or saw("[대담]") or saw("[냉철]") or saw("[원칙]") or saw("[지배]") or saw("[의심]")))
 
 -- 2. bio & relations modals for alive, retired (age=64, alive=false), and dead (age=75, alive=false)
 ctx.mode = "bio"

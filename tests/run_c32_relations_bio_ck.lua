@@ -51,14 +51,14 @@ lines = {}; texts = {}; ctx.mode = "relations"; ctx.rel_idx = 1
 check("render relations view succeeds", pcall(r.render, r, ctx))
 check("relations view renders edges cleanly", #lines >= 0)
 
--- 2. Bio view renders 야심 N · 위험 M%
+-- 2. R1-3: Bio view hides internal 야심 N · 위험 M% numbers
 texts = {}; ctx.mode = "bio"; ctx.bio_idx = 1
 check("render bio view succeeds", pcall(r.render, r, ctx))
 local saw_amb = false
 for _, s in ipairs(texts) do
   if s:match("^야심 %d+ · 위험 %d+%%$") then saw_amb = true; break end
 end
-check("bio view shows 야심 N · 위험 M%", saw_amb)
+check("bio view hides internal 야심 N · 위험 M% (R1-3)", not saw_amb)
 
 print(string.format("ROTTK-1 C32 relations CK edges & bio ambition tests: %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)

@@ -739,7 +739,7 @@ local function draw_hub_modal(self, g, ctx, cur)
 
   g.text(x + 16, y + 12, string.format("행동 허브 — %s (%d년 %d월)",
     cur and u8sub(cur.name or "?", 6) or "?", st and st.year or 0, st and st.month or 0), COL_GOLD)
-  g.text(x + w - 216, y + 12, "[T]가문 [Z]제도 [P]정책 [J]알림 [O]설정", COL_MUTED)
+  g.text(x + w - 252, y + 12, "[T]가문 [Z]제도 [P]정책 [O]설정", COL_MUTED)
   -- UX_PROGRESSION_UI: Visible victory / unification progress bar
   if st and st.cities and #st.cities > 0 then
     local p_cnt, p_tr, p_g = faction_summary(self.engine, st)
@@ -1334,7 +1334,7 @@ local function draw_family_screen_modal(self, g, ctx)
   g.rect(x, y, w, h, COL_GOLD)
   g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
   local leg = (st and st.faction_legitimacy and pf and st.faction_legitimacy[pf]) or 70
-  g.text(x + 18, y + 12, "가문 · 혼인 · 야심 · 서사", COL_GOLD)
+  g.text(x + 18, y + 12, "가문·혼인·서사", COL_GOLD)
   local fam_hdr = self.engine and self.engine.family
   if fam_hdr and type(fam_hdr.clan_summary) == "function" and st and pf then
     local cs = fam_hdr.clan_summary(st, pf)
@@ -1343,7 +1343,7 @@ local function draw_family_screen_modal(self, g, ctx)
     local h_txt = (r_obj and ("군주 " .. u8sub(r_obj.name or "?", 4) .. " · ") or "")
       .. string.format("일족 %d · 기혼 %d", cs.members or 0, cs.married or 0)
     if (cs.civil_wars or 0) > 0 then h_txt = h_txt .. string.format(" · 내전 %d", cs.civil_wars) end
-    g.text(x + 196, y + 12, u8sub(h_txt, 38), (cs.civil_wars or 0) > 0 and COL_ENEMY or COL_MUTED)
+    g.text(x + 152, y + 12, u8sub(h_txt, 38), (cs.civil_wars or 0) > 0 and COL_ENEMY or COL_MUTED)
   end
   g.text(x + w - 120, y + 12, string.format("명분 %d/100", math.floor(tonumber(leg) or 70)),
     (leg >= 60) and COL_GREEN or ((leg < 35) and COL_ENEMY or COL_PLAYER))
@@ -1476,10 +1476,14 @@ local function draw_family_screen_modal(self, g, ctx)
           g.fill(x + 16, ry - 1, w - 32, 25, COL_PANEL_ALT)
         end
         local rcol = (row.betrayal_risk >= 60) and COL_ENEMY or ((row.betrayal_risk >= 35) and COL_GOLD or COL_GREEN)
+        local goal_ko = ({ throne = "왕좌", office = "관직", glory = "무명", loyalty = "충절", wealth = "재물" })[row.goal] or "온건"
+        local amb_lbl = ((row.ambition or 0) >= 75) and "야심 강함" or (((row.ambition or 0) >= 50) and "야심 보통" or "온건")
+        local fav_lbl = ((row.favor or 0) >= 50) and "총애 높음" or (((row.favor or 0) >= 20) and "총애 보통" or "총애 낮음")
+        local rsk_lbl = ((row.betrayal_risk or 0) >= 60) and "동요 위험" or (((row.betrayal_risk or 0) >= 35) and "불안" or "안정")
         g.text(x + 22, ry + 4, (is_sel and ">" or " ") .. u8sub(row.name or row.id, 5), hov and COL_GOLD or COL_TEXT)
-        g.text(x + 132, ry + 4, string.format("야심 %d (%s)", row.ambition or 0, row.goal or "-"), COL_PLAYER)
-        g.text(x + 300, ry + 4, string.format("총애 %d · 충성 %d", row.favor or 0, row.loyalty or 0), COL_MUTED)
-        g.text(x + w - 98, ry + 4, string.format("위험 %d%%", row.betrayal_risk or 0), rcol)
+        g.text(x + 132, ry + 4, amb_lbl .. " (" .. goal_ko .. ")", COL_PLAYER)
+        g.text(x + 296, ry + 4, fav_lbl, COL_MUTED)
+        g.text(x + w - 98, ry + 4, rsk_lbl, rcol)
         ry = ry + 26
       end
     end
@@ -2357,8 +2361,8 @@ local function draw_portrait_box(self, g, ctx, portrait_id, x, y, size)
     -- Visual warning: never silently ignore missing/corrupt portraits
     g.fill(x, y, size, size, COL_WARN_BG)
     g.rect(x - 1, y - 1, size + 2, size + 2, COL_ENEMY)
-    g.text(x + 8, y + 14, "초상화", COL_ENEMY)
-    g.text(x + 16, y + 34, "없음", COL_ENEMY)
+    g.text(x + math.floor(size / 2) - 24, y + math.floor(size / 2) - 18, "초상화", COL_ENEMY)
+    g.text(x + math.floor(size / 2) - 16, y + math.floor(size / 2) + 4, "없음", COL_ENEMY)
     if ctx then
       ctx.portrait_warn = tostring(portrait_id or "?") .. ": " .. tostring(err or "load failed")
     end
@@ -3493,22 +3497,22 @@ local function draw_info_panel(self, g, ctx, cur)
   local lead = gens[sel_idx] or gens[1]
   local pid = lead and (lead.portrait_id or lead.id) or nil
 
-  -- Portrait slot 64x64 at (460, 48)
-  draw_portrait_box(self, g, ctx, pid, 460, 48, 64)
+  -- R1-2: Native 128x128 portrait centered inside side panel (x=448..640, w=192)
+  draw_portrait_box(self, g, ctx, pid, 480, 34, 128)
 
-  -- Right of portrait: city name & faction
+  -- Below portrait: city name, faction & region
   local fac = get_faction(st, cur.faction_id)
   local fcol = FACTION_COLORS[cur.faction_id] or COL_MUTED
-  g.text(532, 48, u8sub(cur.name or "?", 5), COL_GOLD)
-  g.text(532, 68, u8sub(fac and fac.name or "중립", 5), fcol)
-  g.text(532, 88, u8sub(cur.region or "", 5), COL_MUTED)
+  local sx = pr.x + 10
+  g.text(sx, 170, u8sub(cur.name or "?", 5), COL_GOLD)
+  g.text(sx + 88, 170, u8sub(fac and fac.name or "중립", 5), fcol)
+  g.text(sx, 190, u8sub(cur.region or "", 10), COL_MUTED)
 
   -- Divider
-  g.line(pr.x + 8, 120, pr.x + pr.w - 8, 120, COL_BORDER)
+  g.line(pr.x + 8, 210, pr.x + pr.w - 8, 210, COL_BORDER)
 
-  -- City stats
-  local sx = pr.x + 10
-  local y = 128
+  -- City stats (compact, zero overlap)
+  local y = 216
   local function stat_tier_col(v)
     v = tonumber(v) or 0
     if v >= 80 then return COL_GREEN end
@@ -3524,54 +3528,46 @@ local function draw_info_panel(self, g, ctx, cur)
     g.text(sx + 38, y, tostring(row[2]), stat_tier_col(row[2]))
     g.text(sx + 88, y, row[3], COL_MUTED)
     g.text(sx + 126, y, tostring(row[4]), stat_tier_col(row[4]))
-    y = y + 20
+    y = y + 18
   end
 
   local res_rows = {
-    { "병력", format_num(cur.troops), COL_PLAYER },
-    { "자금", format_num(cur.gold),   COL_GOLD },
-    { "식량", format_num(cur.food),   COL_GREEN },
-    { "인구", format_num(cur.pop),    COL_TEXT },
+    { "병", format_num(cur.troops), COL_PLAYER, "금", format_num(cur.gold), COL_GOLD },
+    { "식", format_num(cur.food),   COL_GREEN,  "인", format_num(cur.pop),  COL_TEXT },
   }
   for _, r in ipairs(res_rows) do
     g.text(sx, y, r[1], COL_MUTED)
-    g.text(sx + 56, y, r[2], r[3])
-    y = y + 20
+    g.text(sx + 22, y, r[2], r[3])
+    g.text(sx + 92, y, r[4], COL_MUTED)
+    g.text(sx + 114, y, r[5], r[6])
+    y = y + 18
   end
 
-  -- Lead officer section
+  -- Lead officer section (R1-3: zero internal trait numbers/tags)
   g.line(pr.x + 8, y + 2, pr.x + pr.w - 8, y + 2, COL_BORDER)
-  y = y + 10
+  y = y + 8
   if lead then
     g.text(sx, y, "태수 " .. u8sub(lead.name or "?", 5), COL_GOLD)
-    y = y + 20
+    y = y + 18
     local st_g = lead.stats or {}
     g.text(sx, y, string.format("무%d 지%d 정%d", st_g.war or 0, st_g.int or 0, st_g.pol or 0), COL_TEXT)
     y = y + 18
     g.text(sx, y, string.format("통%d 매%d 충%d", st_g.ldr or 0, st_g.cha or 0, lead.loyalty or 0), COL_MUTED)
-    y = y + 20
+    y = y + 18
     g.text(sx, y, string.format("장수 %d명", #gens), COL_MUTED)
     local unr = math.floor(tonumber(cur.unrest) or 0)
     local ucol = (unr >= 35) and COL_ENEMY or ((unr >= 15) and COL_GOLD or COL_GREEN)
     g.text(sx + 84, y, (unr >= 15) and string.format("불안%d", unr) or "안정", ucol)
-    local d_axis, d_label, d_val = dominant_trait(self.engine, lead)
-    if d_axis then
-      local tcol = TRAIT_COLORS[d_axis] or COL_GOLD
-      y = y + 20
-      local tag = string.format("[%s%d]", u8sub(d_label or d_axis, 4), d_val or 0)
-      g.fill(sx, y - 1, 78, 17, COL_PANEL_ALT)
-      g.rect(sx, y - 1, 78, 17, tcol)
-      g.text(sx + 6, y, tag, tcol)
-      if cur.faction_id == st.player_faction and self.engine and self.engine.assignments and type(self.engine.assignments.get_city_roster) == "function" then
-        local okr, rr = pcall(self.engine.assignments.get_city_roster, st, cur.id)
-        if okr and type(rr) == "table" then
-          local ic = 0
-          for _, rrow in ipairs(rr) do if rrow.idle then ic = ic + 1 end end
-          if ic > 0 then
-            g.fill(sx + 84, y - 1, 52, 17, COL_PANEL_ALT)
-            g.rect(sx + 84, y - 1, 52, 17, COL_GOLD)
-            g.text(sx + 89, y, string.format("유휴%d", ic), COL_GOLD)
-          end
+    if cur.faction_id == st.player_faction and self.engine and self.engine.assignments and type(self.engine.assignments.get_city_roster) == "function" then
+      local okr, rr = pcall(self.engine.assignments.get_city_roster, st, cur.id)
+      if okr and type(rr) == "table" then
+        local ic = 0
+        for _, rrow in ipairs(rr) do if rrow.idle then ic = ic + 1 end end
+        if ic > 0 then
+          y = y + 20
+          g.fill(sx, y - 1, 64, 17, COL_PANEL_ALT)
+          g.rect(sx, y - 1, 64, 17, COL_GOLD)
+          g.text(sx + 6, y, string.format("유휴 %d", ic), COL_GOLD)
         end
       end
     end
@@ -3881,32 +3877,36 @@ local function draw_officer_card_modal(self, g, ctx)
   end
 
   local pid = gen.portrait_id or gen.id
-  draw_portrait_box(self, g, ctx, pid, x + 18, y + 18, 64)
+  -- R1-2: Native 128x128 portrait
+  draw_portrait_box(self, g, ctx, pid, x + 18, y + 18, 128)
   local fac = st and get_faction(st, gen.faction_id)
   local city = st and gen.city_id and get_city(st, gen.city_id)
   local g_tag = (gen.role == "court") and " [궁정]" or ((gen.gender == "F") and " [여]" or "")
-  g.text(x + 98, y + 18, u8sub((gen.name or "?") .. g_tag, 12), COL_GOLD)
-  g.text(x + 98, y + 40, (fac and fac.name or "재야") .. " · " .. (city and city.name or "-"),
+  g.text(x + 162, y + 20, u8sub((gen.name or "?") .. g_tag, 12), COL_GOLD)
+  g.text(x + 162, y + 44, u8sub((fac and fac.name or "재야") .. " · " .. (city and city.name or "-"), 16),
     FACTION_COLORS[gen.faction_id] or COL_MUTED)
   local loy = math.max(0, math.min(100, math.floor(tonumber(gen.loyalty) or 0)))
-  g.text(x + 98, y + 62, string.format("충성 %d", loy), (loy < 50) and COL_ENEMY or COL_GREEN)
-  g.fill(x + 172, y + 65, 160, 10, COL_BG)
-  g.fill(x + 172, y + 65, math.floor(160 * loy / 100), 10, (loy < 50) and COL_ENEMY or COL_GREEN)
-  g.rect(x + 172, y + 65, 160, 10, COL_BORDER)
+  g.text(x + 162, y + 68, string.format("충성 %d", loy), (loy < 50) and COL_ENEMY or COL_GREEN)
+  g.fill(x + 236, y + 71, 140, 10, COL_BG)
+  g.fill(x + 236, y + 71, math.floor(140 * loy / 100), 10, (loy < 50) and COL_ENEMY or COL_GREEN)
+  g.rect(x + 236, y + 71, 140, 10, COL_BORDER)
   -- C1/C3: Family / clan & spouse summary
   local fam_m = self.engine and self.engine.family
   if fam_m and type(fam_m.of) == "function" and st then
     local f_info = fam_m.of(st, gen.id)
     if f_info then
       local sp_obj = f_info.spouse_id and self.engine.state.get_general(st, f_info.spouse_id) or nil
-      local ftxt = "가문: " .. u8sub(f_info.family_name or "?", 8)
-      if sp_obj then ftxt = ftxt .. " · 배우자: " .. u8sub(sp_obj.name or "?", 4) end
-      g.text(x + 98, y + 78, u8sub(ftxt, 34), COL_MUTED)
+      g.text(x + 162, y + 94, u8sub("가문: " .. (f_info.family_name or "?"), 16), COL_MUTED)
+      if sp_obj then
+        g.text(x + 162, y + 116, u8sub("배우자: " .. (sp_obj.name or "?"), 16), COL_PLAYER)
+      elseif f_info.children and #f_info.children > 0 then
+        g.text(x + 162, y + 116, string.format("자녀: %d명", #f_info.children), COL_PLAYER)
+      end
     end
   end
 
-  g.line(x + 14, y + 96, x + w - 14, y + 96, COL_BORDER)
-  g.text(x + 18, y + 104, "능력치", COL_GOLD)
+  g.line(x + 14, y + 158, x + w - 14, y + 158, COL_BORDER)
+  g.text(x + 18, y + 166, "능력치", COL_GOLD)
   local gs = gen.stats or {}
   local stat_rows = {
     { "무력", gs.war or 0, "#ef4444" },
@@ -3915,7 +3915,7 @@ local function draw_officer_card_modal(self, g, ctx)
     { "통솔", gs.ldr or 0, "#f59e0b" },
     { "매력", gs.cha or 0, "#a855f7" },
   }
-  local sy = y + 124
+  local sy = y + 188
   for _, sr in ipairs(stat_rows) do
     local v = math.max(0, math.min(100, math.floor(tonumber(sr[2]) or 0)))
     g.text(x + 22, sy, sr[1], COL_TEXT)
@@ -3923,40 +3923,19 @@ local function draw_officer_card_modal(self, g, ctx)
     if v > 0 then g.fill(x + 70, sy + 3, math.floor(260 * v / 100), 10, sr[3]) end
     g.rect(x + 70, sy + 3, 260, 10, COL_BORDER)
     g.text(x + 340, sy, tostring(v), sr[3])
-    sy = sy + 18
+    sy = sy + 20
   end
 
-  -- 6-axis traits (read-only)
-  g.line(x + 14, y + 218, x + w - 14, y + 218, COL_BORDER)
-  g.text(x + 18, y + 226, "기질 (6축 성향)", COL_GOLD)
-  if type(gen.traits) == "table" then
-    local axes = (self.engine and self.engine.personality and self.engine.personality.AXES) or TRAIT_AXES
-    local labels = (self.engine and self.engine.personality and self.engine.personality.LABELS) or TRAIT_LABELS
-    for i = 1, math.min(#axes, 6) do
-      local ax = axes[i]
-      local val = math.max(0, math.min(100, math.floor(tonumber(gen.traits[ax]) or 0)))
-      local col = TRAIT_COLORS[ax] or COL_TEXT
-      local ci = (i - 1) % 2
-      local ri = math.floor((i - 1) / 2)
-      local tx = x + 22 + ci * 212
-      local ty = y + 248 + ri * 20
-      g.text(tx, ty, u8sub(labels[ax] or ax, 2), COL_MUTED)
-      g.fill(tx + 38, ty + 3, 120, 10, COL_BG)
-      if val > 0 then g.fill(tx + 38, ty + 3, math.floor(120 * val / 100), 10, col) end
-      g.rect(tx + 38, ty + 3, 120, 10, COL_BORDER)
-      g.text(tx + 164, ty, tostring(val), col)
-    end
-  end
-
-  -- C4: Ambition, favor & betrayal risk summary
+  -- R1-3: Internal 6-axis traits and numeric ambition/risk are hidden from the player UI.
+  -- Show only a qualitative impression line when available.
+  g.line(x + 14, y + 292, x + w - 14, y + 292, COL_BORDER)
   local amb_m = self.engine and self.engine.ambition
   if amb_m and type(amb_m.get) == "function" and st then
     local ainfo = amb_m.get(st, gen.id)
     if ainfo then
       local rcol = (ainfo.betrayal_risk >= 60) and COL_ENEMY or ((ainfo.betrayal_risk >= 35) and COL_GOLD or COL_GREEN)
-      g.text(x + 22, y + h - 72,
-        string.format("야심 %d (%s) · 총애 %d · 배반위험 %d%%",
-          ainfo.ambition or 0, ainfo.goal or "-", ainfo.favor or 0, ainfo.betrayal_risk or 0), rcol)
+      local state_lbl = (ainfo.betrayal_risk >= 60) and "동요 기색이 짙다." or ((ainfo.betrayal_risk >= 35) and "마음이 흔들리는 듯하다." or "주군에게 충직해 보인다.")
+      g.text(x + 22, y + 300, "인물 평판: " .. state_lbl, rcol)
     end
   end
 
@@ -3964,7 +3943,7 @@ local function draw_officer_card_modal(self, g, ctx)
   local asgs = self.engine and self.engine.assignments
   local task_rec = (asgs and asgs.get_officer_task and st) and asgs.get_officer_task(st, gen.id) or nil
   local ttxt = task_rec and ("현재 임무: " .. (task_rec.full_label or task_rec.label or task_rec.task)) or "현재 임무: 유휴 (미배정)"
-  g.text(x + 22, y + h - 54, u8sub(ttxt, 46), task_rec and COL_GREEN or COL_GOLD)
+  g.text(x + 22, y + h - 54, u8sub(ttxt, 28), task_rec and COL_GREEN or COL_GOLD)
   local mmx = tonumber(ctx and ctx.mouse_x) or -9999
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local by = y + h - 36
@@ -4000,72 +3979,34 @@ local function draw_detail_modal(self, g, ctx, cur)
   local lead = gens[sel_idx] or gens[1]
   local pid = lead and (lead.portrait_id or lead.id) or nil
 
-  draw_portrait_box(self, g, ctx, pid, x + 18, y + 18, 64)
+  -- R1-2: Native 128x128 portrait
+  draw_portrait_box(self, g, ctx, pid, x + 18, y + 18, 128)
 
   local fac = get_faction(st, cur.faction_id)
   local mmx = tonumber(ctx and ctx.mouse_x) or -9999
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local hov_card = (mmx >= x + w - 92 and mmx <= x + w - 16 and mmy >= y + 14 and mmy <= y + 36)
-  g.text(x + 96, y + 18, u8sub(cur.name or "?", 8), COL_GOLD)
+  g.text(x + 162, y + 18, u8sub(cur.name or "?", 8), COL_GOLD)
   g.fill(x + w - 92, y + 14, 76, 22, hov_card and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
   g.rect(x + w - 92, y + 14, 76, 22, hov_card and COL_GOLD or COL_PLAYER)
   g.text(x + w - 82, y + 18, "상세카드(C)", hov_card and COL_GOLD or COL_PLAYER)
-  g.text(x + 96, y + 40, (fac and fac.name or "중립") .. " | " .. (cur.region or ""), FACTION_COLORS[cur.faction_id] or COL_MUTED)
-  g.text(x + 96, y + 62, string.format("병:%d 금:%d 식:%d 인구:%d",
-    cur.troops or 0, cur.gold or 0, cur.food or 0, cur.pop or 0), COL_TEXT)
-
-  g.line(x + 14, y + 96, x + w - 14, y + 96, COL_BORDER)
+  g.text(x + 162, y + 42, u8sub((fac and fac.name or "중립") .. " | " .. (cur.region or ""), 14), FACTION_COLORS[cur.faction_id] or COL_MUTED)
+  g.text(x + 162, y + 66, string.format("병:%d 금:%d", cur.troops or 0, cur.gold or 0), COL_TEXT)
+  g.text(x + 162, y + 86, string.format("식:%d 인:%d", cur.food or 0, cur.pop or 0), COL_TEXT)
   -- UX_CITY_INCOME: EU4 monthly net gold/food forecast matching engine/turn.lua
   local m = (st and st.month) or 1
   local sm = (m == 9 or m == 10) and 1.35 or ((m == 12 or m == 1 or m == 2) and 0.85 or 1.0)
   local g_net = math.floor((cur.commerce or 0) * 5 + (cur.pop or 0) / 160) - math.floor((cur.troops or 0) * 0.02)
   local f_net = math.floor(((cur.agri or 0) * 13 + (cur.pop or 0) / 90) * sm) - math.floor((cur.troops or 0) * 0.06)
-  g.text(x + 18, y + 104, string.format("개%d 상%d 농%d 방%d  월수지 금%+d 식%+d",
-    cur.dev or 0, cur.commerce or 0, cur.agri or 0, cur.defense or 0, g_net, f_net),
-    (g_net < 0 or f_net < 0) and COL_ENEMY or COL_TEXT)
+  g.text(x + 162, y + 106, string.format("개%d 상%d 농%d 방%d", cur.dev or 0, cur.commerce or 0, cur.agri or 0, cur.defense or 0), COL_MUTED)
+  g.text(x + 162, y + 126, string.format("월수지 금%+d 식%+d", g_net, f_net),
+    (g_net < 0 or f_net < 0) and COL_ENEMY or COL_GREEN)
 
-  g.line(x + 14, y + 128, x + w - 14, y + 128, COL_BORDER)
-  local gy_head = y + 136
-  local max_show = 8
+  -- R1-3: Internal 6-axis trait mini bar chart removed from player UI
+  g.line(x + 14, y + 154, x + w - 14, y + 154, COL_BORDER)
+  local gy_head = y + 162
+  local max_show = 5
   local row_h = 20
-
-  -- 6-axis personality trait mini bar chart for lead officer (P1)
-  if lead and type(lead.traits) == "table" then
-    local axes = (self.engine and self.engine.personality and self.engine.personality.AXES) or TRAIT_AXES
-    local labels = (self.engine and self.engine.personality and self.engine.personality.LABELS) or TRAIT_LABELS
-    local d_axis, d_label, d_val = dominant_trait(self.engine, lead)
-    local role_lbl = (lead.role == "court") and " [궁정]" or ""
-    local title = "기질 · " .. u8sub(lead.name or "?", 5) .. role_lbl
-    if d_axis then
-      title = title .. string.format(" [%s%d]", u8sub(d_label or d_axis, 4), d_val or 0)
-    end
-    g.text(x + 18, y + 134, title, COL_GOLD)
-
-    local col_w = 224
-    local bar_w = 132
-    for i = 1, math.min(#axes, 6) do
-      local ax = axes[i]
-      local val = math.max(0, math.min(100, math.floor(tonumber(lead.traits[ax]) or 0)))
-      local col = TRAIT_COLORS[ax] or COL_TEXT
-      local ci = (i - 1) % 2
-      local ri = math.floor((i - 1) / 2)
-      local tx = x + 18 + ci * col_w
-      local ty = y + 153 + ri * 18
-      g.text(tx, ty, u8sub(labels[ax] or TRAIT_LABELS[ax] or ax, 2), COL_MUTED)
-      g.fill(tx + 38, ty + 3, bar_w, 10, COL_BG)
-      local fw = math.floor(bar_w * val / 100)
-      if fw > 0 then
-        g.fill(tx + 38, ty + 3, fw, 10, col)
-      end
-      g.rect(tx + 38, ty + 3, bar_w, 10, COL_BORDER)
-      g.text(tx + 38 + bar_w + 6, ty, string.format("%3d", val), col)
-    end
-
-    g.line(x + 14, y + 209, x + w - 14, y + 209, COL_BORDER)
-    gy_head = y + 215
-    max_show = 6
-    row_h = 18
-  end
 
   -- A1: Officer-centric roster (장수일람) with task/progress/idle badge & multi-select
   local asgs = self.engine and self.engine.assignments
@@ -4136,11 +4077,7 @@ local function draw_detail_modal(self, g, ctx, cur)
       end
     end
 
-    -- Dominant trait tag (read-only), right-aligned within modal
-    local d_axis, d_label = dominant_trait(self.engine, gen)
-    if d_axis and d_label then
-      g.text(x + w - 76, gy, "[" .. u8sub(d_label, 2) .. "]", TRAIT_COLORS[d_axis] or COL_MUTED)
-    end
+    -- R1-3: Dominant trait tag removed from officer roster rows
     gy = gy + row_h
   end
   if #gens == 0 then
@@ -4228,11 +4165,11 @@ local function draw_detail_modal(self, g, ctx, cur)
             open_n = open_n + 1
           end
         end
-        parts[#parts + 1] = string.format("아이디어 %d/%d", open_n, #ilist)
+        parts[#parts + 1] = string.format("이념 %d/%d", open_n, #ilist)
       end
     end
     if #parts > 0 then
-      g.text(x + w - 285, y + h - 62, u8sub(table.concat(parts, " · "), 24), COL_PLAYER)
+      g.text(x + 156, y + h - 62, u8sub(table.concat(parts, " · "), 24), COL_PLAYER)
     end
   end
 
@@ -4246,12 +4183,10 @@ local function draw_detail_modal(self, g, ctx, cur)
     local g_pct = math.floor(tonumber(st_e.gentry or st_e.scholar or 20) + 0.5)
     local m_pct = math.floor(tonumber(st_e.merchant or 25) + 0.5)
     local p_pct = math.floor(tonumber(st_e.peasant or (100 - g_pct - m_pct)) + 0.5)
-    g.text(x + 18, y + 206 - 38, string.format("특산:%s 도로Lv%d 시장Lv%d 수리Lv%d 세율%d%%",
+    g.text(x + 18, y + 286, string.format("특산:%s 도로%d 시장%d 수리%d 세율%d%%",
       gname, cur.infra.road or 1, cur.infra.market or 1, cur.infra.irrigation or 1, math.floor((cur.tax_rate or 0.1) * 100 + 0.5)), COL_MUTED)
-    g.text(x + 18, y + 206 - 20, string.format("계층 사족%d%% · 상인%d%% · 농민%d%%", g_pct, m_pct, p_pct), COL_PLAYER)
+    g.text(x + 18, y + 304, string.format("사%d 상%d 농%d%%", g_pct, m_pct, p_pct), COL_PLAYER)
   end
-
-  g.text(x + 18, y + h - 26, "[W] 자동 배정   [ESC/Enter] 닫기", COL_MUTED)
 end
 
 local TAC_TERRAIN_COLORS = {
@@ -5226,28 +5161,15 @@ local function draw_relations_view(self, g, ctx, cur)
     end
     g.text(px + 12, py + 10, u8sub(name_lbl, 14), active.alive == false and COL_MUTED or COL_GOLD)
     g.line(px + 8, py + 32, px + pw - 8, py + 32, COL_BORDER)
-    local tr = active.traits or {}
+    -- R1-3: Internal 6-axis trait bars removed from player UI
     local ty = py + 42
-    for _, ax in ipairs(TRAIT_AXES) do
-      local val = math.max(0, math.min(100, math.floor(tonumber(tr[ax]) or 0)))
-      local col = TRAIT_COLORS[ax] or COL_TEXT
-      g.text(px + 12, ty, u8sub(TRAIT_LABELS[ax] or ax, 2), COL_MUTED)
-      g.fill(px + 50, ty + 3, 118, 9, COL_BG)
-      local fw = math.floor(118 * val / 100)
-      if fw > 0 then g.fill(px + 50, ty + 3, fw, 9, col) end
-      g.rect(px + 50, ty + 3, 118, 9, COL_BORDER)
-      g.text(px + 174, ty, string.format("%3d", val), col)
-      ty = ty + 18
-    end
-    g.line(px + 8, ty + 4, px + pw - 8, ty + 4, COL_BORDER)
-    ty = ty + 12
     g.text(px + 12, ty, "주요 관계", COL_GOLD)
     ty = ty + 20
     local rels = list_officer_relations(self.engine, st, active.id, gens)
     if #rels == 0 then
       g.text(px + 12, ty, "관계 없음", COL_MUTED)
     else
-      for i = 1, math.min(#rels, 6) do
+      for i = 1, math.min(#rels, 12) do
         local r = rels[i]
         g.text(px + 12, ty, u8sub(r.name, 4) .. " · " .. r.label, r.color)
         ty = ty + 18
@@ -5258,8 +5180,8 @@ local function draw_relations_view(self, g, ctx, cur)
   end
 
   -- Bottom footer bar
-  g.text(gx + 12, gy + gh - 18, "─ 배우자", COL_GOLD)
-  g.text(gx + 86, gy + gh - 18, "─ 혈연", COL_PLAYER)
+  g.text(gx + 12, gy + gh - 38, "─ 배우자", COL_GOLD)
+  g.text(gx + 86, gy + gh - 38, "─ 혈연", COL_PLAYER)
   g.fill(0, 396, M.W, 84, COL_PANEL)
   g.line(0, 396, M.W - 1, 396, COL_BORDER)
   if active then
@@ -5330,16 +5252,9 @@ local function draw_bio_view(self, g, ctx, cur)
       end
     end
   end
-  local amb_b = self.engine and self.engine.ambition
-  if amb_b and type(amb_b.get) == "function" and st then
-    local ab = amb_b.get(st, active.id)
-    if ab then
-      local rcol = (ab.betrayal_risk >= 60) and COL_ENEMY or ((ab.betrayal_risk >= 35) and COL_GOLD or COL_GREEN)
-      g.text(x + 20, y + 288, string.format("야심 %d · 위험 %d%%", ab.ambition or 0, ab.betrayal_risk or 0), rcol)
-    end
-  end
+  -- R1-3: Internal ambition/risk numbers hidden in bio view (also fixes overlap with 최근 행적)
 
-  -- Right column: lifecycle bio summary + personality summary + 6-axis trait bars
+  -- Right column: lifecycle bio summary + qualitative personality summary (no trait numbers/bars)
   local rx = x + 178
   local bio_line = trait_summary_sentence(active)
   local oklc, lc = pcall(require, "engine.lifecycle")
@@ -5349,42 +5264,26 @@ local function draw_bio_view(self, g, ctx, cur)
       bio_line = btxt
     end
   end
-  g.text(rx, y + 48, u8sub(bio_line, 34), COL_GOLD)
-  local tr = active.traits or {}
-  local ty = y + 74
-  for i, ax in ipairs(TRAIT_AXES) do
-    local val = math.max(0, math.min(100, math.floor(tonumber(tr[ax]) or 0)))
-    local col = TRAIT_COLORS[ax] or COL_TEXT
-    local ci = (i - 1) % 2
-    local ri = math.floor((i - 1) / 2)
-    local tx = rx + ci * 198
-    local py = ty + ri * 20
-    g.text(tx, py, u8sub(TRAIT_LABELS[ax] or ax, 2), COL_MUTED)
-    g.fill(tx + 38, py + 3, 114, 10, COL_BG)
-    local fw = math.floor(114 * val / 100)
-    if fw > 0 then g.fill(tx + 38, py + 3, fw, 10, col) end
-    g.rect(tx + 38, py + 3, 114, 10, COL_BORDER)
-    g.text(tx + 158, py, string.format("%3d", val), col)
-  end
+  g.text(rx, y + 48, u8sub(bio_line, 24), COL_GOLD)
 
   -- Relationships section
-  g.line(rx, y + 142, x + w - 16, y + 142, COL_BORDER)
-  g.text(rx, y + 150, "관계", COL_GOLD)
+  g.line(rx, y + 76, x + w - 16, y + 76, COL_BORDER)
+  g.text(rx, y + 86, "관계", COL_GOLD)
   local rels = list_officer_relations(self.engine, st, active.id, gens)
   if #rels == 0 then
-    g.text(rx, y + 170, "관계 없음", COL_MUTED)
+    g.text(rx, y + 108, "관계 없음", COL_MUTED)
   else
-    local ry = y + 170
-    for i = 1, math.min(#rels, 3) do
+    local ry = y + 108
+    for i = 1, math.min(#rels, 7) do
       local r = rels[i]
-      g.text(rx, ry, u8sub(r.name, 5) .. " · " .. r.label .. string.format(" (%+d)", r.score), r.color)
+      g.text(rx, ry, u8sub(r.name, 5) .. " · " .. r.label, r.color)
       ry = ry + 18
     end
   end
 
   -- Recent emergent lines, encounter line & logs / deeds matching officer
-  g.line(x + 16, y + 256, x + w - 16, y + 256, COL_BORDER)
-  g.text(x + 20, y + 264, "최근 행적 · 발언", COL_GOLD)
+  g.line(x + 16, y + 290, x + w - 16, y + 290, COL_BORDER)
+  g.text(x + 20, y + 296, "최근 행적 · 발언", COL_GOLD)
   local deeds = {}
   if st and type(st.encounter_log) == "table" and active.id then
     for i = #st.encounter_log, 1, -1 do
@@ -5414,9 +5313,9 @@ local function draw_bio_view(self, g, ctx, cur)
     end
   end
   if #deeds == 0 then
-    g.text(x + 20, y + 286, "기록된 행적 없음", COL_MUTED)
+    g.text(x + 20, y + 318, "기록된 행적 없음", COL_MUTED)
   else
-    local dy = y + 286
+    local dy = y + 318
     for i = 1, #deeds do
       g.text(x + 20, dy, u8sub(deeds[i], 46), COL_TEXT)
       dy = dy + 18
@@ -5895,8 +5794,8 @@ local function draw_help_view(self, g, ctx, _cur)
   local sy = ry + 38
   for _, sec in ipairs(sections) do
     g.text(rx + 12, sy, u8sub(sec[1], 18), sec[2])
-    g.text(rx + 12, sy + 15, u8sub(sec[3], 22), COL_TEXT)
-    g.text(rx + 12, sy + 30, u8sub(sec[4], 22), COL_MUTED)
+    g.text(rx + 12, sy + 15, u8sub(sec[3], 18), COL_TEXT)
+    g.text(rx + 12, sy + 30, u8sub(sec[4], 18), COL_MUTED)
     sy = sy + 49
   end
 

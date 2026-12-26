@@ -44,7 +44,7 @@ for _, s in ipairs(texts) do
 end
 check("family_screen header displays current ruler name", saw_ruler)
 
--- 2. detail modal shows [궁정] in trait header when selecting a court officer
+-- 2. detail modal renders cleanly on a court officer (R1-3: trait header hidden)
 texts = {}; ctx.mode = "detail"
 local court_idx = nil
 local roster = engine.assignments.get_city_roster(st, st.cities[1].id)
@@ -54,11 +54,11 @@ end
 if court_idx then
   ctx.detail_idx = court_idx
   check("render detail on court officer succeeds", pcall(r.render, r, ctx))
-  local saw_court_lbl = false
+  local saw_trait_hdr = false
   for _, s in ipairs(texts) do
-    if s:find("[궁정]", 1, true) then saw_court_lbl = true; break end
+    if s:find("기질 · ", 1, true) then saw_trait_hdr = true; break end
   end
-  check("detail trait header displays [궁정] for court officer", saw_court_lbl)
+  check("detail hides internal trait header (R1-3)", not saw_trait_hdr)
 else
   check("detail renders cleanly", pcall(r.render, r, ctx))
 end
