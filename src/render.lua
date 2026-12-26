@@ -843,6 +843,36 @@ local function draw_hub_modal(self, g, ctx, cur)
     local pol = self.engine and self.engine.policies
     if pol and pol.get_stability and st then
       g.text(x + 22, cy + 8, string.format("국가 안정도: %+d", pol.get_stability(st, fid) or 0), COL_PLAYER)
+      cy = cy + 30
+    end
+    -- C1-C5: CK dynastic / succession / marriage / ambition / chain summary
+    g.line(x + 22, cy, x + w - 22, cy, COL_BORDER)
+    cy = cy + 8
+    local fam_m = self.engine and self.engine.family
+    if fam_m and type(fam_m.heirs) == "function" and st and fid then
+      local ranked = fam_m.heirs(st, fid)
+      if ranked and ranked[1] and ranked[1].gen then
+        local h1 = ranked[1]
+        g.text(x + 22, cy, u8sub(string.format("후계 1순위: %s (%s · 명분 %d)",
+          h1.gen.name or h1.id, h1.relation or "none", math.floor(h1.claim or 0)), 44), COL_GOLD)
+        cy = cy + 20
+      end
+    end
+    local mar_m = self.engine and self.engine.marriage
+    local mar_n = (mar_m and mar_m.list and st and fid) and #mar_m.list(st, fid) or 0
+    local amb_m = self.engine and self.engine.ambition
+    local risk_n = (amb_m and amb_m.at_risk and st and fid) and #amb_m.at_risk(st, fid, 55) or 0
+    g.text(x + 22, cy, string.format("혼인 %d쌍  ·  이탈 위험 %d명", mar_n, risk_n),
+      (risk_n > 0) and COL_ENEMY or COL_GREEN)
+    cy = cy + 20
+    local ec_m = self.engine and self.engine.event_chains
+    if ec_m and type(ec_m.active) == "function" and st then
+      local act = ec_m.active(st)
+      if act and #act > 0 then
+        g.text(x + 22, cy, u8sub("진행 연쇄 서사: " .. (act[1].title or act[1].chain_id), 44), COL_PLAYER)
+      else
+        g.text(x + 22, cy, "진행 연쇄 서사: 없음", COL_MUTED)
+      end
     end
   elseif tab == "missions" then
     g.text(x + 18, cy, "미션 · 결정", COL_GOLD)
@@ -3331,7 +3361,8 @@ local function draw_officer_card_modal(self, g, ctx)
   draw_portrait_box(self, g, ctx, pid, x + 18, y + 18, 64)
   local fac = st and get_faction(st, gen.faction_id)
   local city = st and gen.city_id and get_city(st, gen.city_id)
-  g.text(x + 98, y + 18, u8sub(gen.name or "?", 8), COL_GOLD)
+  local g_tag = (gen.role == "court") and " [궁정]" or ((gen.gender == "F") and " [여]" or "")
+  g.text(x + 98, y + 18, u8sub((gen.name or "?") .. g_tag, 12), COL_GOLD)
   g.text(x + 98, y + 40, (fac and fac.name or "재야") .. " · " .. (city and city.name or "-"),
     FACTION_COLORS[gen.faction_id] or COL_MUTED)
   local loy = math.max(0, math.min(100, math.floor(tonumber(gen.loyalty) or 0)))
@@ -3339,6 +3370,17 @@ local function draw_officer_card_modal(self, g, ctx)
   g.fill(x + 172, y + 65, 160, 10, COL_BG)
   g.fill(x + 172, y + 65, math.floor(160 * loy / 100), 10, (loy < 50) and COL_ENEMY or COL_GREEN)
   g.rect(x + 172, y + 65, 160, 10, COL_BORDER)
+  -- C1/C3: Family / clan & spouse summary
+  local fam_m = self.engine and self.engine.family
+  if fam_m and type(fam_m.of) == "function" and st then
+    local f_info = fam_m.of(st, gen.id)
+    if f_info then
+      local sp_obj = f_info.spouse_id and self.engine.state.get_general(st, f_info.spouse_id) or nil
+      local ftxt = "가문: " .. u8sub(f_info.family_name or "?", 8)
+      if sp_obj then ftxt = ftxt .. " · 배우자: " .. u8sub(sp_obj.name or "?", 4) end
+      g.text(x + 98, y + 78, u8sub(ftxt, 34), COL_MUTED)
+    end
+  end
 
   g.line(x + 14, y + 96, x + w - 14, y + 96, COL_BORDER)
   g.text(x + 18, y + 104, "능력치", COL_GOLD)
@@ -3380,6 +3422,18 @@ local function draw_officer_card_modal(self, g, ctx)
       if val > 0 then g.fill(tx + 38, ty + 3, math.floor(120 * val / 100), 10, col) end
       g.rect(tx + 38, ty + 3, 120, 10, COL_BORDER)
       g.text(tx + 164, ty, tostring(val), col)
+    end
+  end
+
+  -- C4: Ambition, favor & betrayal risk summary
+  local amb_m = self.engine and self.engine.ambition
+  if amb_m and type(amb_m.get) == "function" and st then
+    local ainfo = amb_m.get(st, gen.id)
+    if ainfo then
+      local rcol = (ainfo.betrayal_risk >= 60) and COL_ENEMY or ((ainfo.betrayal_risk >= 35) and COL_GOLD or COL_GREEN)
+      g.text(x + 22, y + h - 72,
+        string.format("야심 %d (%s) · 총애 %d · 배반위험 %d%%",
+          ainfo.ambition or 0, ainfo.goal or "-", ainfo.favor or 0, ainfo.betrayal_risk or 0), rcol)
     end
   end
 
