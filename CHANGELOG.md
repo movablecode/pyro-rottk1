@@ -1,5 +1,23 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.295 — 2026-12-26 (Final UX Framing & Empty-State Polish — Full Suite `169/169`)
+- **Final UX Polish (`be1ea84` → `ba90857`)**:
+  - `UX_BIO_EMPTY_BTN` (`be1ea84`): Hover-highlighted `ESC 복귀` button on empty bio view.
+  - `UX_LOAD_ESC_BTN` (`807db52`): Clickable, hover-highlighted `ESC 뒤로` button on load screen.
+  - `UX_ANNUAL_SUMMARY_BOX` (`04c1156`): Framed summary metrics block in annual settlement modal.
+  - `UX_BRIEFING_METRICS_BOX` (`3d89304`): Framed metric cards in monthly briefing modal.
+  - `UX_SETTINGS_HINT` (`dc71153`): Control hint footer in settings modal.
+  - `UX_HUB_CONTENT_BOX` (`6fa8d47`): Framed content body box in action hub modal.
+  - `UX_END_CONFIRM_BOX` (`bf83d70`): Framed checklist panel in turn-end confirm modal.
+  - `UX_BRIEFING_REPORTS_BOX` (`66a67de`): Framed completed-tasks box in monthly briefing modal.
+  - `UX_INTRO_BODY_BOX` (`0a40a21`) & `UX_INTRO_BODY_BOX_2` (`8bb3e3a`): Framed parchment panels in intro briefing screens 1 & 2.
+  - `UX_ANNUAL_NOTES_BOX` (`d2dc8bf`): Framed succession/truce notes box in annual settlement modal.
+  - `UX_NOTIF_CONTENT_BOX` (`254bc99`): Framed list container in notification feed modal.
+  - `UX_PARADOX_BODY_BOXES` (`ba90857`): Framed list containers in estates, diplomacy & war/peace modals.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.295.tar.gz`.
+- **Full Suite Verification (`169/169` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.294 — 2026-12-26 (UX Full Mouse, Hover & Clarity Suite — Full Suite `169/169`)
 - **Full Hover Feedback & Mouse Parity (`7e1b698` → `19a4483`)**:
   - Start/scenario/faction select polish, city-card mouse controls, side quick-links, city income breakdown, scenario summary, top-bar & dialogue hover highlights.
