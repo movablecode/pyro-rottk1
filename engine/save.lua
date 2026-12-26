@@ -125,6 +125,27 @@ function M.loads(text)
   if type(st.officer_relations) ~= "table" then st.officer_relations = {} end
   if type(st.active_plots) ~= "table" then st.active_plots = {} end
   if type(st.logs) ~= "table" then st.logs = {} end
+  -- A1: Backward-compatible default & migration for officer-centric task assignments
+  if type(st.officer_tasks) ~= "table" then st.officer_tasks = {} end
+  if type(st.cities) == "table" then
+    for _, c in ipairs(st.cities) do
+      if type(c) == "table" and type(c.assignments) == "table" then
+        for task, gid in pairs(c.assignments) do
+          if type(task) == "string" and gid and st.officer_tasks[gid] == nil then
+            st.officer_tasks[gid] = {
+              city_id = c.id,
+              task = task,
+              autonomous = (task == "autonomous"),
+              chosen_task = nil,
+              progress = 0,
+              last_grade = nil,
+              last_delta = 0,
+            }
+          end
+        end
+      end
+    end
+  end
   -- P33: Backward-compatible defaults for st.stats (captures & player_captures)
   if type(st.stats) ~= "table" then st.stats = {} end
   if type(st.stats.battles) ~= "number" or st.stats.battles ~= st.stats.battles then st.stats.battles = 0 end

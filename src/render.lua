@@ -666,6 +666,48 @@ function M:hit_policy_tab(mx, my)
   return nil
 end
 
+-- A1: Clickable task assignment bar buttons inside detail (장수일람) modal
+local DETAIL_TASK_BTNS = {
+  { id = "develop",    label = "1개발" },
+  { id = "commerce",   label = "2상업" },
+  { id = "agri",       label = "3농업" },
+  { id = "recruit",    label = "4징병" },
+  { id = "fortify",    label = "5축성" },
+  { id = "order",      label = "6치안" },
+  { id = "autonomous", label = "7자율" },
+  { id = "clear",      label = "0해제" },
+  { id = "auto_all",   label = "W자동" },
+}
+local DETAIL_BOX = { x = 80, y = 56, w = 480, h = 368 }
+
+function M:hit_detail_task(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local by = DETAIL_BOX.y + DETAIL_BOX.h - 28
+  if my < by or my > by + 20 then return nil end
+  local bx = DETAIL_BOX.x + 14
+  local bw = 48
+  local gap = 3
+  for _, btn in ipairs(DETAIL_TASK_BTNS) do
+    if mx >= bx and mx < bx + bw then
+      return btn.id
+    end
+    bx = bx + bw + gap
+  end
+  return nil
+end
+
+function M:hit_detail_row(ctx, mx, my)
+  if not ctx or not self._detail_row_rect then return nil end
+  local r = self._detail_row_rect
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local idx = self:hit_list_row(mx, my, r.x, r.y, r.w, r.row_h, r.count)
+  if not idx then return nil end
+  local is_check = (mx < r.x + 28)
+  return idx, is_check
+end
+
 function M:hover_at(ctx, mx, my)
   if not ctx then return false end
   local changed = (ctx.mouse_x ~= mx or ctx.mouse_y ~= my)
@@ -1376,22 +1418,67 @@ local function draw_detail_modal(self, g, ctx, cur)
     row_h = 18
   end
 
-  g.text(x + 18, gy_head, string.format("배치 장수 (%d명)", #gens), COL_GOLD)
+  -- A1: Officer-centric roster (장수일람) with task/progress/idle badge & multi-select
+  local asgs = self.engine and self.engine.assignments
+  local roster = nil
+  if st and asgs and type(asgs.get_city_roster) == "function" then
+    local ok, list = pcall(asgs.get_city_roster, st, cur.id)
+    if ok and type(list) == "table" then roster = list end
+  end
+  local idle_count = 0
+  if roster then
+    for _, row in ipairs(roster) do if row.idle then idle_count = idle_count + 1 end end
+  end
+  local sel_idx = math.max(1, math.min(math.max(1, #gens), (ctx and ctx.detail_idx) or 1))
+  local multi_map = (ctx and type(ctx.detail_multi) == "table") and ctx.detail_multi or {}
+  local multi_cnt = 0
+  for _ in pairs(multi_map) do multi_cnt = multi_cnt + 1 end
+
+  local hdr = string.format("장수일람 (%d명 · 유휴 %d명)", #gens, idle_count)
+  if multi_cnt > 0 then
+    hdr = hdr .. string.format(" · 선택 %d명", multi_cnt)
+  end
+  g.text(x + 18, gy_head, u8sub(hdr, 44), COL_GOLD)
 
   local gy = gy_head + 21
-  for i = 1, math.min(#gens, max_show) do
-    local gen = gens[i]
+  local visible = math.min(#gens, max_show)
+  self._detail_row_rect = { x = x + 16, y = gy - 1, w = w - 32, row_h = row_h, count = visible }
+
+  for i = 1, visible do
+    local r_entry = roster and roster[i] or nil
+    local gen = (r_entry and r_entry.general) or gens[i]
     local gs = gen.stats or {}
     local loy = tonumber(gen.loyalty) or 0
-    local line = string.format("%-4s  무%2d 지%2d 정%2d 통%2d 매%2d 충%2d%s",
+    local is_sel = (i == sel_idx)
+    local is_multi = (multi_map[gen.id] == true)
+    if is_sel then
+      g.fill(x + 16, gy - 1, w - 32, row_h - 1, COL_HILITE or COL_BORDER)
+    elseif i % 2 == 1 then
+      g.fill(x + 16, gy - 1, w - 32, row_h - 1, COL_PANEL_ALT)
+    end
+    local mark = is_multi and "[✓]" or (is_sel and ">" or " ")
+    local line = string.format("%s%-4s 무%2d 지%2d 정%2d 통%2d 매%2d 충%2d%s",
+      mark,
       u8sub(gen.name or "?", 4),
       gs.war or 0, gs.int or 0, gs.pol or 0, gs.ldr or 0, gs.cha or 0, loy,
       (loy < 50) and " !" or "")
-    if i % 2 == 1 then
-      g.fill(x + 16, gy - 1, w - 32, row_h - 1, COL_PANEL_ALT)
+    g.text(x + 18, gy, line, (loy < 50) and COL_ENEMY or COL_TEXT)
+
+    -- Officer task / team / progress / IDLE badge
+    if r_entry then
+      if r_entry.idle then
+        g.text(x + w - 142, gy, "[유휴]", COL_GOLD)
+      else
+        local tlbl = r_entry.label or r_entry.task or "?"
+        if r_entry.autonomous then tlbl = "자율" end
+        local team_s = (r_entry.team_size and r_entry.team_size > 1) and ("x" .. r_entry.team_size) or ""
+        local prog_s = (r_entry.progress and r_entry.progress > 0) and ("·" .. r_entry.progress) or ""
+        local tcol = r_entry.autonomous and COL_PLAYER or COL_GREEN
+        g.text(x + w - 142, gy, u8sub(tlbl .. team_s .. prog_s, 8), tcol)
+      end
     end
-    g.text(x + 22, gy, line, (loy < 50) and COL_ENEMY or COL_TEXT)
-    -- P51: compact dominant trait tag (read-only) right-aligned within modal
+
+    -- Dominant trait tag (read-only), right-aligned within modal
     local d_axis, d_label = dominant_trait(self.engine, gen)
     if d_axis and d_label then
       g.text(x + w - 76, gy, "[" .. u8sub(d_label, 2) .. "]", TRAIT_COLORS[d_axis] or COL_MUTED)
@@ -1400,6 +1487,20 @@ local function draw_detail_modal(self, g, ctx, cur)
   end
   if #gens == 0 then
     g.text(x + 22, gy, "배치된 장수가 없습니다.", COL_MUTED)
+  end
+
+  -- A1: Clickable task assignment bar at bottom of detail modal
+  do
+    local by = y + h - 28
+    local bx = x + 14
+    local bw = 48
+    local gap = 3
+    for _, btn in ipairs(DETAIL_TASK_BTNS) do
+      g.fill(bx, by, bw, 20, COL_PANEL_ALT)
+      g.rect(bx, by, bw, 20, (btn.id == "auto_all") and COL_GOLD or COL_BORDER)
+      g.text(bx + 4, by + 3, btn.label, (btn.id == "auto_all") and COL_GOLD or COL_TEXT)
+      bx = bx + bw + gap
+    end
   end
 
   -- P4: officer domestic assignment summary

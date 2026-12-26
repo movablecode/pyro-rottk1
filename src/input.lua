@@ -246,6 +246,9 @@ function M.new_ctx(opts)
     battle_unit = 1,
     rel_idx = 1,
     bio_idx = 1,
+    detail_idx = 1,
+    detail_multi = {},
+    detail_scroll = 0,
     policy_idx = 1,
     policy_section = "policies",
     idea_idx = 1,
@@ -764,12 +767,12 @@ local function handle_map_key(ctx, key)
     M.exec_action(ctx, "end_turn")
   elseif key == "s" then
     M.exec_action(ctx, "save")
-  elseif key == "w" then
+  elseif key == "w" or key == "W" then
     local cur = M.cur_city(ctx)
     local asgs = ctx.engine and ctx.engine.assignments
     if cur and asgs and asgs.auto_assign_faction then
       local n = asgs.auto_assign_faction(ctx.st, ctx.st.player_faction, { city_id = cur.id })
-      set_msg(ctx, string.format("%s 자동 담당 배정 (%d건)", cur.name, n), "ok")
+      set_msg(ctx, string.format("%s 유휴 장수 자동 임무 배정 (%d명)", cur.name, n), "ok")
     else
       set_msg(ctx, "담당 배정 기능을 사용할 수 없습니다.", "err")
     end
@@ -1002,8 +1005,128 @@ local function handle_attack_select_key(ctx, key)
   end
 end
 
+local DETAIL_TASK_KEYS = {
+  ["1"] = "develop",
+  ["2"] = "commerce",
+  ["3"] = "agri",
+  ["4"] = "recruit",
+  ["5"] = "fortify",
+  ["6"] = "order",
+  ["7"] = "autonomous",
+  t = "autonomous",
+  T = "autonomous",
+}
+
+local function detail_roster(ctx)
+  local cur = M.cur_city(ctx)
+  local asgs = ctx.engine and ctx.engine.assignments
+  if not cur or not ctx.st or not asgs or type(asgs.get_city_roster) ~= "function" then
+    return {}
+  end
+  local ok, list = pcall(asgs.get_city_roster, ctx.st, cur.id)
+  if ok and type(list) == "table" then return list end
+  return {}
+end
+
+local function detail_selected_ids(ctx, roster)
+  local ids = {}
+  if type(ctx.detail_multi) == "table" then
+    for _, row in ipairs(roster) do
+      if ctx.detail_multi[row.general_id] then
+        ids[#ids + 1] = row.general_id
+      end
+    end
+  end
+  if #ids == 0 then
+    local row = roster[ctx.detail_idx or 1]
+    if row then ids[1] = row.general_id end
+  end
+  return ids
+end
+
+local function apply_detail_task(ctx, task)
+  local cur = M.cur_city(ctx)
+  local asgs = ctx.engine and ctx.engine.assignments
+  if not cur or not asgs then return false end
+  if task == "auto_all" then
+    local n = asgs.auto_assign_faction and asgs.auto_assign_faction(ctx.st, ctx.st.player_faction, { city_id = cur.id }) or 0
+    ctx.detail_multi = {}
+    set_msg(ctx, string.format("%s 유휴 장수 자동 임무 배정 (%d명)", cur.name, n), "ok")
+    return true
+  end
+  local roster = detail_roster(ctx)
+  local ids = detail_selected_ids(ctx, roster)
+  if #ids == 0 then
+    set_msg(ctx, "배치할 장수가 없습니다.", "err")
+    return false
+  end
+  if task == "clear" then
+    local cleared = 0
+    for _, gid in ipairs(ids) do
+      if asgs.unassign_officer and asgs.unassign_officer(ctx.st, gid) then
+        cleared = cleared + 1
+      end
+    end
+    ctx.detail_multi = {}
+    set_msg(ctx, string.format("%s 임무 해제 (%d명 유휴 전환)", cur.name, cleared), "ok")
+    return true
+  end
+  local assigned, err = asgs.assign_team and asgs.assign_team(ctx.st, cur.id, task, ids) or 0, nil
+  if assigned > 0 then
+    local fl = asgs.full_label and asgs.full_label(task) or task
+    set_msg(ctx, string.format("%s %s 배치 (%d명)", cur.name, fl, assigned), "ok")
+    ctx.detail_multi = {}
+    return true
+  else
+    set_msg(ctx, tostring(err or "배치할 수 없습니다."), "err")
+    return false
+  end
+end
+
 local function handle_detail_key(ctx, key)
-  if key == "Escape" or key == "Enter" or key == "i" then
+  local roster = detail_roster(ctx)
+  local n = #roster
+  if n > 0 then
+    ctx.detail_idx = math.max(1, math.min(n, ctx.detail_idx or 1))
+  else
+    ctx.detail_idx = 1
+  end
+
+  if key == "ArrowUp" or key == "k" then
+    if n > 0 then
+      ctx.detail_idx = (ctx.detail_idx > 1) and (ctx.detail_idx - 1) or n
+      ctx.dirty = true
+    end
+  elseif key == "ArrowDown" or key == "j" then
+    if n > 0 then
+      ctx.detail_idx = (ctx.detail_idx < n) and (ctx.detail_idx + 1) or 1
+      ctx.dirty = true
+    end
+  elseif key == "Space" or key == " " then
+    local row = roster[ctx.detail_idx]
+    if row then
+      ctx.detail_multi = ctx.detail_multi or {}
+      if ctx.detail_multi[row.general_id] then
+        ctx.detail_multi[row.general_id] = nil
+      else
+        local cnt = 0
+        for _ in pairs(ctx.detail_multi) do cnt = cnt + 1 end
+        if cnt < 3 then
+          ctx.detail_multi[row.general_id] = true
+        else
+          set_msg(ctx, "한 팀에는 최대 3명까지 선택할 수 있습니다.", "err")
+        end
+      end
+      ctx.dirty = true
+    end
+  elseif DETAIL_TASK_KEYS[key] then
+    apply_detail_task(ctx, DETAIL_TASK_KEYS[key])
+  elseif key == "0" or key == "u" or key == "U" or key == "Backspace" or key == "Delete" then
+    apply_detail_task(ctx, "clear")
+  elseif key == "w" or key == "W" then
+    apply_detail_task(ctx, "auto_all")
+  elseif key == "Escape" or key == "Enter" or key == "i" then
+    ctx.detail_multi = {}
     ctx.mode = "map"
     ctx.dirty = true
   elseif key == "R" then
@@ -1602,6 +1725,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     elseif ctx.mode == "bio" then
       handle_bio_key(ctx, dir_key)
       return true
+    elseif ctx.mode == "detail" then
+      handle_detail_key(ctx, dir_key)
+      return true
     elseif ctx.mode == "start" then
       handle_start_key(ctx, dir_key)
       return true
@@ -1804,6 +1930,38 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "detail" then
+    if renderer and type(renderer.hit_detail_task) == "function" then
+      local ok, task = pcall(renderer.hit_detail_task, renderer, mx, my)
+      if ok and task then
+        apply_detail_task(ctx, task)
+        return true
+      end
+    end
+    if renderer and type(renderer.hit_detail_row) == "function" then
+      local ok, row_idx, is_check = pcall(renderer.hit_detail_row, renderer, ctx, mx, my)
+      if ok and row_idx then
+        local roster = detail_roster(ctx)
+        local row = roster[row_idx]
+        if row then
+          if is_check or ctx.detail_idx == row_idx then
+            ctx.detail_idx = row_idx
+            ctx.detail_multi = ctx.detail_multi or {}
+            if ctx.detail_multi[row.general_id] then
+              ctx.detail_multi[row.general_id] = nil
+            else
+              local cnt = 0
+              for _ in pairs(ctx.detail_multi) do cnt = cnt + 1 end
+              if cnt < 3 then ctx.detail_multi[row.general_id] = true end
+            end
+          else
+            ctx.detail_idx = row_idx
+          end
+          ctx.dirty = true
+          return true
+        end
+      end
+    end
+    ctx.detail_multi = {}
     ctx.mode = "map"
     ctx.dirty = true
     return true
