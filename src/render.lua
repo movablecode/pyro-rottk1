@@ -5227,6 +5227,8 @@ local function draw_relations_view(self, g, ctx, cur)
   end
 
   -- Bottom footer bar
+  g.text(gx + 12, gy + gh - 18, "─ 배우자", COL_GOLD)
+  g.text(gx + 86, gy + gh - 18, "─ 혈연", COL_PLAYER)
   g.fill(0, 396, M.W, 84, COL_PANEL)
   g.line(0, 396, M.W - 1, 396, COL_BORDER)
   if active then
