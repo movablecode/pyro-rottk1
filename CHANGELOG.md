@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.317 — 2026-12-26 (C23 Game Over / Victory CK Dynasty Legacy Summary — Full Suite `191/191`)
+- **`C23` Campaign Legacy Summary (`dfe7afc`)**:
+  - `draw_gameover_modal`: now displays a CK dynasty legacy line (`왕조 기록: 명분 N · 혼인 M쌍 · 서사 완결 K`) on both victory and defeat screens.
+  - Added `tests/run_c23_gameover_legacy.lua` (`3/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.317.tar.gz`.
+- **Full Suite Verification (`191/191` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.316 — 2026-12-26 (C22 Marriage Tab Sliding 5-Row Scroll Window & Click Sync — Full Suite `190/190`)
 - **`C22` Marriage Tab Scrolling (`e293000`)**:
   - `family_screen` `marriage` tab: added sliding 5-row scroll window over candidates, raised `ArrowDown` cap to `#cands`, and updated `hit_family_screen` to map scrolled clicks to absolute indices — completing uniform scrolling across all 4 tabs of the Dynasty Modal.
