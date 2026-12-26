@@ -559,15 +559,15 @@ function M.commit_end_turn(ctx)
   }
   if is_annual then
     local we = 0
-    if ctx.engine and ctx.engine.war and type(ctx.engine.war.get_exhaustion) == "function" then
-      local okw, wv = pcall(ctx.engine.war.get_exhaustion, ctx.st, ctx.st.player_faction)
+    if ctx.engine and ctx.engine.war and type(ctx.engine.war.exhaustion) == "function" then
+      local okw, wv = pcall(ctx.engine.war.exhaustion, ctx.st, ctx.st.player_faction)
       if okw and type(wv) == "number" then we = wv end
     end
     local inst_cnt = 0
-    if ctx.engine and ctx.engine.institutions and type(ctx.engine.institutions.get_progress) == "function" then
-      local oki, iv = pcall(ctx.engine.institutions.get_progress, ctx.st, ctx.st.player_faction)
+    if ctx.engine and ctx.engine.institutions and type(ctx.engine.institutions.list) == "function" then
+      local oki, iv = pcall(ctx.engine.institutions.list, ctx.st, ctx.st.player_faction)
       if oki and type(iv) == "table" then
-        for _, v in pairs(iv) do if v == true or (type(v) == "number" and v >= 100) then inst_cnt = inst_cnt + 1 end end
+        for _, it in ipairs(iv) do if it and it.embraced == true then inst_cnt = inst_cnt + 1 end end
       end
     end
     local lifelogs = {}

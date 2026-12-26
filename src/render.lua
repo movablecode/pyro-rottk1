@@ -831,8 +831,7 @@ local function draw_hub_modal(self, g, ctx, cur)
       cy = cy + 22
     end
     local war = self.engine and self.engine.war
-    local we = (war and war.exhaustion and st) and war.exhaustion(st, st.player_faction)
-      or ((war and war.get_exhaustion and st) and war.get_exhaustion(st, st.player_faction) or 0)
+    local we = (war and war.exhaustion and st) and war.exhaustion(st, st.player_faction) or 0
     g.text(x + 22, cy, string.format("전쟁피로도: %.1f", tonumber(we) or 0), (we >= 10) and COL_ENEMY or COL_TEXT)
   elseif tab == "court" then
     g.text(x + 18, cy, "궁정 임명 · 정책 · 아이디어 (Enter: 정책 화면)", COL_GOLD)
