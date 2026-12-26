@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.320 — 2026-12-26 (C26 War Screen Rival CK Status Column — Full Suite `194/194`)
+- **`C26` War Screen CK Status (`eaaba96`)**:
+  - `draw_war_screen_modal`: added a `동향` column displaying rival `[내전!]` (opportunity indicator during civil war), `[혼인동맹]` (marriage alliance warning), or `명분 N` legitimacy score.
+  - Added `tests/run_c26_war_ck_tags.lua` (`8/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.320.tar.gz`.
+- **Full Suite Verification (`194/194` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.319 — 2026-12-26 (C25 Diplo Screen Marriage Alliance Badge & Legitimacy Column — Full Suite `193/193`)
 - **`C25` Diplomacy CK Integration (`6a7fa91`)**:
   - `draw_diplo_screen_modal`: displays `혼인동맹` (gold) when an alliance was formed through cross-faction marriage, and adds a rival faction `명분` legitimacy column (`>=60` green, `<35` red).
