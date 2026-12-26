@@ -3666,10 +3666,21 @@ local function draw_start(g, ctx, engine, version)
   local step = (ctx and ctx.start_step) or "menu"
 
   if step == "menu" then
+    local seen_cnt, total_cnt = 0, 0
+    local ok_sa_s, sa_s = pcall(require, "data.scene_art")
+    if ok_sa_s and type(sa_s) == "table" and type(sa_s.list_keys) == "function" then
+      local skeys = sa_s.list_keys()
+      total_cnt = #skeys
+      local seen_tbl = (ctx and type(ctx.st) == "table" and type(ctx.st.seen_scenes) == "table") and ctx.st.seen_scenes
+        or (ctx and type(ctx.seen_scenes) == "table" and ctx.seen_scenes or {})
+      for _, k in ipairs(skeys) do
+        if seen_tbl[k] then seen_cnt = seen_cnt + 1 end
+      end
+    end
     local items = {
       { label = "NEW GAME  (새 게임)", desc = "시나리오·세력·난이도 선택" },
       { label = "LOAD GAME (불러오기)", desc = "저장된 슬롯에서 이어하기" },
-      { label = "삽화 도감 (GALLERY)", desc = "해금된 삼국지 명장면 100선 감상" },
+      { label = "삽화 도감 (GALLERY)", desc = string.format("해금된 삼국지 명장면 %d선 감상", total_cnt > 0 and total_cnt or 130) },
     }
     local idx = ((tonumber(ctx and ctx.title_idx) or 1) - 1) % #items + 1
     local y = 160
@@ -3686,18 +3697,6 @@ local function draw_start(g, ctx, engine, version)
       g.text(164, y + 2, (is_sel and "▶ " or "  ") .. it.label, is_sel and COL_GOLD or COL_TEXT)
       g.text(182, y + 20, it.desc, COL_MUTED)
       y = y + 54
-    end
-    -- S21: Compact scene art unlock status on main menu (nothing added to map HUD)
-    local seen_cnt, total_cnt = 0, 0
-    local ok_sa_s, sa_s = pcall(require, "data.scene_art")
-    if ok_sa_s and type(sa_s) == "table" and type(sa_s.list_keys) == "function" then
-      local skeys = sa_s.list_keys()
-      total_cnt = #skeys
-      local seen_tbl = (ctx and type(ctx.st) == "table" and type(ctx.st.seen_scenes) == "table") and ctx.st.seen_scenes
-        or (ctx and type(ctx.seen_scenes) == "table" and ctx.seen_scenes or {})
-      for _, k in ipairs(skeys) do
-        if seen_tbl[k] then seen_cnt = seen_cnt + 1 end
-      end
     end
     g.text(176, 326, string.format("삽화 해금 현황: 해금 %d/%d (총 %d종)", seen_cnt, total_cnt, total_cnt), COL_PLAYER)
     g.text(160, 356, "[↑/↓] 선택   [Enter] 결정   [Q/ESC] 종료", COL_MUTED)
@@ -3763,13 +3762,26 @@ local function draw_start(g, ctx, engine, version)
       if sf.trait and sf.trait ~= "" then
         g.text(374, 224, "특성: " .. u8sub(tostring(sf.trait), 10), COL_MUTED)
       end
-      g.line(370, 244, 560, 244, COL_BORDER)
+      local ok_g, gdata = pcall(require, "data.generals")
+      if ok_g and type(gdata) == "table" then
+        local tot_n, mil_n, crt_n = 0, 0, 0
+        for _, gg in ipairs(gdata) do
+          if gg.faction_id == sf.id then
+            tot_n = tot_n + 1
+            if gg.role == "court" then crt_n = crt_n + 1 else mil_n = mil_n + 1 end
+          end
+        end
+        if tot_n > 0 then
+          g.text(374, 240, string.format("인물 %d명 (무장 %d · 궁정 %d)", tot_n, mil_n, crt_n), COL_PLAYER)
+        end
+      end
+      g.line(370, 260, 560, 260, COL_BORDER)
     end
     local diff = (ctx and ctx.start_diff) or "normal"
-    g.text(374, 252, "난이도 (D): " .. (DIFF_LABELS[diff] or diff), COL_GREEN)
-    g.text(374, 280, "[Enter] 출사표 · 시작", COL_GOLD)
-    g.text(374, 304, "[ESC/우클릭] 이전 화면", COL_MUTED)
-    g.text(374, 328, "[Ctrl+K] 키모드 전환", COL_MUTED)
+    g.text(374, 266, "난이도 (D): " .. (DIFF_LABELS[diff] or diff), COL_GREEN)
+    g.text(374, 288, "[Enter] 출사표 · 시작", COL_GOLD)
+    g.text(374, 310, "[ESC/우클릭] 이전 화면", COL_MUTED)
+    g.text(374, 330, "[Ctrl+K] 키모드 전환", COL_MUTED)
   end
 
   -- Footer
