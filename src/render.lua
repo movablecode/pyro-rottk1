@@ -4456,16 +4456,20 @@ local function draw_relations_view(self, g, ctx, cur)
     g.text(gx + 148, gy + 168, "관계 없음", COL_MUTED)
   end
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   for i = 1, n do
     local gen = gens[i]
     local p = pos[i]
     local is_sel = (i == sel)
     local is_dead = (gen.alive == false)
-    local fill_c = is_sel and "#2a3548" or (is_dead and "#14181f" or COL_PANEL_ALT)
-    local ring_c = is_sel and COL_GOLD or (is_dead and COL_BORDER or COL_BORDER_HI)
-    local text_c = is_sel and COL_GOLD or (is_dead and COL_MUTED or COL_TEXT)
-    g.fill_circle(p.x, p.y, is_sel and 16 or 13, fill_c)
-    g.circle(p.x, p.y, is_sel and 17 or 13, ring_c)
+    local dx, dy = mmx - p.x, mmy - p.y
+    local is_hov = (dx * dx + dy * dy <= 18 * 18)
+    local fill_c = (is_sel or is_hov) and "#2a3548" or (is_dead and "#14181f" or COL_PANEL_ALT)
+    local ring_c = (is_sel or is_hov) and COL_GOLD or (is_dead and COL_BORDER or COL_BORDER_HI)
+    local text_c = (is_sel or is_hov) and COL_GOLD or (is_dead and COL_MUTED or COL_TEXT)
+    g.fill_circle(p.x, p.y, (is_sel or is_hov) and 16 or 13, fill_c)
+    g.circle(p.x, p.y, (is_sel or is_hov) and 17 or 13, ring_c)
     g.text(p.x - 16, p.y - 7, u8sub(gen.name or "?", 2), text_c)
   end
 
