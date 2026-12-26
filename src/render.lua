@@ -1630,18 +1630,23 @@ local function draw_end_confirm_modal(self, g, ctx)
   g.text(x + 22, y + 92, string.format("• 음모 징후: %d건", plot_cnt), (plot_cnt > 0) and COL_ENEMY or COL_MUTED)
   g.text(x + 22, y + 110, "그래도 이번 턴을 종료하시겠습니까?", COL_MUTED)
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local by = y + h - 42
-  g.fill(x + 22, by, 112, 26, COL_PANEL_ALT)
-  g.rect(x + 22, by, 112, 26, COL_PLAYER)
-  g.text(x + 30, by + 6, "장수일람 (R)", COL_PLAYER)
+  local hov_r = (mmx >= x + 22 and mmx < x + 134 and mmy >= by and mmy <= by + 26)
+  g.fill(x + 22, by, 112, 26, hov_r and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 22, by, 112, 26, hov_r and COL_GOLD or COL_PLAYER)
+  g.text(x + 30, by + 6, "장수일람 (R)", hov_r and COL_GOLD or COL_PLAYER)
 
-  g.fill(x + 144, by, 112, 26, COL_PANEL_ALT)
+  local hov_e = (mmx >= x + 144 and mmx < x + 256 and mmy >= by and mmy <= by + 26)
+  g.fill(x + 144, by, 112, 26, hov_e and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
   g.rect(x + 144, by, 112, 26, COL_GOLD)
   g.text(x + 154, by + 6, "턴 종료 (Enter)", COL_GOLD)
 
-  g.fill(x + 266, by, 92, 26, COL_PANEL_ALT)
-  g.rect(x + 266, by, 92, 26, COL_BORDER)
-  g.text(x + 278, by + 6, "취소 (ESC)", COL_MUTED)
+  local hov_c = (mmx >= x + 266 and mmx < x + 358 and mmy >= by and mmy <= by + 26)
+  g.fill(x + 266, by, 92, 26, hov_c and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 266, by, 92, 26, hov_c and COL_GOLD or COL_BORDER)
+  g.text(x + 278, by + 6, "취소 (ESC)", hov_c and COL_GOLD or COL_MUTED)
 end
 
 function M:hit_detail_card_btn(mx, my)
