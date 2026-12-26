@@ -4792,14 +4792,17 @@ local function draw_log_view(self, g, ctx, _cur)
   g.rect(hx, hy, hw, hh, COL_GOLD)
   g.text(hx + 10, hy + 7, "연대기 / 기록", COL_GOLD)
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local tab_labels = { "전체", "조우", "기질", "기록" }
   local tx = hx + 150
   for i, lbl in ipairs(tab_labels) do
     local is_act = (i == tab)
     local tw = 56
-    g.fill(tx, hy + 4, tw, 22, is_act and COL_PANEL_ALT or COL_BTN_BG)
-    g.rect(tx, hy + 4, tw, 22, is_act and COL_GOLD or COL_BORDER)
-    g.text(tx + 12, hy + 7, lbl, is_act and COL_GOLD or COL_MUTED)
+    local hov = (mmx >= tx and mmx < tx + tw and mmy >= hy + 4 and mmy <= hy + 26)
+    g.fill(tx, hy + 4, tw, 22, (is_act or hov) and (COL_HILITE or COL_PANEL_ALT) or COL_BTN_BG)
+    g.rect(tx, hy + 4, tw, 22, (is_act or hov) and COL_GOLD or COL_BORDER)
+    g.text(tx + 12, hy + 7, lbl, (is_act or hov) and COL_GOLD or COL_MUTED)
     tx = tx + tw + 6
   end
   g.text(hx + 454, hy + 7, "[L/Esc] 지도", COL_MUTED)
