@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.292 — 2026-12-26 (UX Batch 3: 5 Milestones — Full Suite `161/161`)
+- **UX Batch 3 (`0ed926d` → `4540b72`)**:
+  - `UX_WAR_ANIM_POLISH` (`0ed926d`): Visible `클릭/키: 스킵` badge & impact casualty label (`피해 -N`).
+  - `UX_NOTIF_FEED` (`173dc74`): Color-coded notification history feed (`j`/`J`, wheel scroll, click/right-click close).
+  - `UX_MINIMAP` (`6678153`): Clickable faction-colored minimap in bottom of right side panel.
+  - `UX_MOUSE_AUDIT` (`21a2992`): Full-screen mouse audit across 18 modals & overlays (`70/0`).
+  - `UX_FLOW_CLEANUP` (`4540b72`): Action Hub quick shortcuts (`[Z]제도 [P]정책 [J]알림 [O]설정`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.292.tar.gz`.
+- **Full Suite Verification (`161/161` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.291 — 2026-12-26 (UX Batch 2: 5 Milestones — Full Suite `158/158`)
 - **UX Batch 2 (`ffa07f0` → `e1834f7`)**:
   - `UX_BATTLE` (`ffa07f0`): Clickable tactical battle controls (`Tab 다음부대`, `Ent 공격실행`, `Spc 턴종료`, `Esc 후퇴`).
