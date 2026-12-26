@@ -1202,6 +1202,23 @@ function M:hit_family_screen(ctx, mx, my)
     if mx >= x + 206 and mx < x + 366 then return "action", "secondary" end
     if mx >= x + w - 126 and mx < x + w - 16 then return "action", "close" end
   end
+  -- Choice cards when chains tab has an active chain
+  if ctx and ctx.family_tab == "chains" and ctx.st then
+    local ec = self.engine and self.engine.event_chains
+    local active = (ec and ec.active) and ec.active(ctx.st) or {}
+    if active and #active > 0 then
+      local step = ec.current_step and ec.current_step(ctx.st, active[1].chain_id) or nil
+      if step and step.choices then
+        local cy = y + 72 + 32 + (step.text and 26 or 0)
+        for i = 1, #step.choices do
+          if mx >= x + 22 and mx < x + w - 22 and my >= cy and my <= cy + 28 then
+            return "choice", i
+          end
+          cy = cy + 34
+        end
+      end
+    end
+  end
   -- Rows
   local ridx = self:hit_list_row(mx, my, x + 16, y + 72, w - 32, 26, 9)
   if ridx then return "row", ridx end
@@ -1361,9 +1378,10 @@ local function draw_family_screen_modal(self, g, ctx)
       end
       if step and step.choices then
         for i, ch in ipairs(step.choices) do
-          g.fill(x + 22, ry, w - 44, 28, COL_PANEL_ALT)
-          g.rect(x + 22, ry, w - 44, 28, (i == 1) and COL_GOLD or COL_PLAYER)
-          g.text(x + 32, ry + 6, string.format("[%d] %s", i, u8sub(ch.label or "", 44)), (i == 1) and COL_GOLD or COL_TEXT)
+          local hov_ch = (mmx >= x + 22 and mmx < x + w - 22 and mmy >= ry and mmy <= ry + 28)
+          g.fill(x + 22, ry, w - 44, 28, hov_ch and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+          g.rect(x + 22, ry, w - 44, 28, (hov_ch or i == 1) and COL_GOLD or COL_PLAYER)
+          g.text(x + 32, ry + 6, string.format("[%d] %s", i, u8sub(ch.label or "", 44)), (hov_ch or i == 1) and COL_GOLD or COL_TEXT)
           ry = ry + 34
         end
       end
@@ -1991,7 +2009,15 @@ local function draw_end_confirm_modal(self, g, ctx)
     end
   end
   local plot_cnt = (st and type(st.active_plots) == "table") and #st.active_plots or 0
-  local all_clear = (idle == 0 and plot_cnt == 0)
+  local ch_cnt = 0
+  if st and self.engine and self.engine.event_chains and type(self.engine.event_chains.active) == "function" then
+    ch_cnt = #self.engine.event_chains.active(st)
+  end
+  local cw_cnt = 0
+  if st and self.engine and self.engine.family and type(self.engine.family.active_civil_wars) == "function" then
+    cw_cnt = #self.engine.family.active_civil_wars(st, st.player_faction)
+  end
+  local all_clear = (idle == 0 and plot_cnt == 0 and ch_cnt == 0 and cw_cnt == 0)
   g.fill(x, y, w, h, COL_PANEL)
   g.rect(x, y, w, h, COL_GOLD)
   g.rect(x + 2, y + 2, w - 4, h - 4, all_clear and COL_GREEN or COL_ENEMY)
@@ -2002,7 +2028,8 @@ local function draw_end_confirm_modal(self, g, ctx)
   g.rect(x + 16, y + 46, w - 32, 62, COL_BORDER)
   g.text(x + 24, y + 51, string.format("• 유휴 장수: %d명", idle), (idle > 0) and COL_GOLD or COL_GREEN)
   g.text(x + 24, y + 70, string.format("• 미사용 국고: 금 %s", format_num(gold_tot)), (gold_tot >= 2000) and COL_PLAYER or COL_TEXT)
-  g.text(x + 24, y + 89, string.format("• 음모 징후: %d건", plot_cnt), (plot_cnt > 0) and COL_ENEMY or COL_MUTED)
+  g.text(x + 24, y + 89, string.format("• 음모 징후: %d건 · 서사: %d · 내전: %d", plot_cnt, ch_cnt, cw_cnt),
+    (plot_cnt > 0 or cw_cnt > 0) and COL_ENEMY or ((ch_cnt > 0) and COL_PLAYER or COL_MUTED))
   g.text(x + 22, y + 111, all_clear and "모든 준비 완료 — 바로 턴을 종료할 수 있습니다." or "그래도 이번 턴을 종료하시겠습니까?", all_clear and COL_GREEN or COL_MUTED)
 
   local mmx = tonumber(ctx and ctx.mouse_x) or -9999

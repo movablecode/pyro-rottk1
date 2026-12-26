@@ -2823,6 +2823,8 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       if ok and kind then
         if kind == "tab" then
           ctx.family_tab = val; ctx.family_idx = 1; ctx.dirty = true
+        elseif kind == "choice" then
+          handle_family_screen_key(ctx, tostring(val))
         elseif kind == "row" then
           ctx.family_idx = val; ctx.dirty = true
         elseif kind == "action" then
