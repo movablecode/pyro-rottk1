@@ -805,12 +805,20 @@ local function draw_hub_modal(self, g, ctx, cur)
     cy = cy + 24
     if st and st.factions then
       local fid = st.player_faction
+      local dip = self.engine and self.engine.diplomacy
       local coal = self.engine and self.engine.coalition
+      local fam = self.engine and self.engine.family
       for _, f in ipairs(st.factions) do
         if f.id ~= fid then
-          local rel = (st.relations and st.relations[fid] and st.relations[fid][f.id]) or 0
+          local rel = (dip and dip.get_relation and dip.get_relation(st, fid, f.id))
+            or (st.relations and st.relations[fid] and st.relations[fid][f.id]) or 0
           local ae = (coal and coal.get_ae) and coal.get_ae(st, fid, f.id) or 0
-          g.text(x + 22, cy, string.format("%-6s 관계 %+d  AE %d", u8sub(f.name or f.id, 4), rel, ae), COL_TEXT)
+          local dkey = (fid and f.id) and ((fid < f.id) and (fid .. "|" .. f.id) or (f.id .. "|" .. fid)) or nil
+          local mar_allied = dkey and st.diplomacy and st.diplomacy[dkey] and st.diplomacy[dkey].alliance and st.diplomacy[dkey].marriage_alliance == true
+          local r_cw = (fam and fam.active_civil_wars and #fam.active_civil_wars(st, f.id) > 0) or false
+          local extra = r_cw and " [내전!]" or (mar_allied and " [혼인동맹]" or "")
+          local col = r_cw and COL_ENEMY or (mar_allied and COL_GOLD or COL_TEXT)
+          g.text(x + 22, cy, string.format("%-6s 관계 %+d  AE %d%s", u8sub(f.name or f.id, 4), rel, ae, extra), col)
           cy = cy + 20
         end
       end
@@ -823,7 +831,8 @@ local function draw_hub_modal(self, g, ctx, cur)
       cy = cy + 22
     end
     local war = self.engine and self.engine.war
-    local we = (war and war.get_exhaustion and st) and war.get_exhaustion(st, st.player_faction) or 0
+    local we = (war and war.exhaustion and st) and war.exhaustion(st, st.player_faction)
+      or ((war and war.get_exhaustion and st) and war.get_exhaustion(st, st.player_faction) or 0)
     g.text(x + 22, cy, string.format("전쟁피로도: %.1f", tonumber(we) or 0), (we >= 10) and COL_ENEMY or COL_TEXT)
   elseif tab == "court" then
     g.text(x + 18, cy, "궁정 임명 · 정책 · 아이디어 (Enter: 정책 화면)", COL_GOLD)
