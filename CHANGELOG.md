@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.302 — 2026-12-26 (C8 CK Alerts, Bio Family Info & 36-Turn Playtest — Full Suite `176/176`)
+- **`C8` CK Alerts, Bio View & Multi-Year Playtest (`8acf372`)**:
+  - Added clickable CK map alert pills: `서사!` (opens `family_screen` `chains` tab) and `배반N` (opens `family_screen` `ambition` tab when any player officer has `betrayal_risk >= 60`).
+  - Bio View (`draw_bio_view`): displays gender/role tag, clan name, spouse or children count.
+  - Help Modal (`draw_help_modal`): added `[T] 가문·혼인·야심·연쇄 서사` hotkey discovery line.
+  - Verified 36-turn (3 full years) headless campaign playtest with active event-chain advancement & save/load round-trip in `tests/run_c8_alerts_bio.lua` (`11/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.302.tar.gz`.
+- **Full Suite Verification (`176/176` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.301 — 2026-12-26 (C7 Interactive 4-Tab CK Dynasty Modal — Full Suite `175/175`)
 - **`C7` Interactive Dynasty Modal (`4908480`)**:
   - New `family_screen` modal opened via `T`/`t` from both Map and Action Hub (`[T]가문` hint added to Hub header).
