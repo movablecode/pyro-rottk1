@@ -2900,21 +2900,33 @@ local function draw_start(g, ctx, engine, version)
         g.rect(78, y - 2, 260, 20, COL_GOLD)
       end
       local fc = FACTION_COLORS[f.id] or COL_TEXT
-      local mark = is_sel and "▶ " or "  "
-      g.text(84, y, mark .. u8sub(f.name or f.id, 6), is_sel and COL_GOLD or fc)
+      g.fill(82, y + 3, 8, 8, fc)
+      local mark = is_sel and "▶" or " "
+      g.text(94, y, mark .. " " .. u8sub(f.name or f.id, 6), is_sel and COL_GOLD or fc)
       g.text(220, y, u8sub(f.trait or "", 4), COL_MUTED)
       y = y + 24
     end
 
-    -- Difficulty & controls box
-    g.fill(360, 170, 210, 160, COL_PANEL_ALT)
-    g.rect(360, 170, 210, 160, COL_BORDER)
+    -- UX_START_POLISH: Selected faction start summary + difficulty box
+    local sf = factions[sel]
+    local sfc = (sf and FACTION_COLORS[sf.id]) or COL_GOLD
+    g.fill(360, 170, 210, 184, COL_PANEL_ALT)
+    g.rect(360, 170, 210, 184, sfc)
+    if sf then
+      g.fill(374, 184, 10, 10, sfc)
+      g.text(390, 182, u8sub(sf.name or sf.id, 8), sfc)
+      local rname = sf.ruler or sf.leader or sf.name or "-"
+      g.text(374, 204, "군주: " .. u8sub(tostring(rname), 8), COL_TEXT)
+      if sf.trait and sf.trait ~= "" then
+        g.text(374, 224, "특성: " .. u8sub(tostring(sf.trait), 10), COL_MUTED)
+      end
+      g.line(370, 244, 560, 244, COL_BORDER)
+    end
     local diff = (ctx and ctx.start_diff) or "normal"
-    g.text(378, 186, "난이도 (D 전환)", COL_GOLD)
-    g.text(378, 214, "▶ " .. (DIFF_LABELS[diff] or diff) .. " (" .. diff .. ")", COL_GREEN)
-    g.text(378, 250, "[Enter] 게임 시작", COL_TEXT)
-    g.text(378, 276, "[ESC] 이전", COL_MUTED)
-    g.text(378, 302, "[Ctrl+K] 키모드", COL_MUTED)
+    g.text(374, 252, "난이도 (D): " .. (DIFF_LABELS[diff] or diff), COL_GREEN)
+    g.text(374, 280, "[Enter] 출사표 · 시작", COL_GOLD)
+    g.text(374, 304, "[ESC/우클릭] 이전 화면", COL_MUTED)
+    g.text(374, 328, "[Ctrl+K] 키모드 전환", COL_MUTED)
   end
 
   -- Footer
