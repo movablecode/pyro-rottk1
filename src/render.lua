@@ -1117,6 +1117,7 @@ local function draw_settings_modal(g, ctx)
     ry = ry + 34
   end
 
+  g.text(x + 20, y + h - 37, "[↑/↓/클릭] 선택 · [Enter] 토글/실행", COL_MUTED)
   local hov_close = (mmx >= x + w - 126 and mmx < x + w - 20 and mmy >= y + h - 42 and mmy <= y + h - 18)
   g.fill(x + w - 126, y + h - 42, 106, 24, hov_close and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
   g.rect(x + w - 126, y + h - 42, 106, 24, hov_close and COL_GOLD or COL_BORDER)
