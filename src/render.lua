@@ -1581,6 +1581,10 @@ local function draw_war_anim_overlay(self, g, ctx)
   local mr = M.MAP_RECT
   g.fill(mr.x + 8, mr.y + 6, mr.w - 16, 22, COL_PANEL)
   g.rect(mr.x + 8, mr.y + 6, mr.w - 16, 22, COL_GOLD)
+  local pbw = math.floor((mr.w - 18) * math.max(0, math.min(1, t)))
+  if pbw > 0 then
+    g.fill(mr.x + 9, mr.y + 25, pbw, 2, COL_GOLD)
+  end
   g.text(mr.x + 16, mr.y + 10, u8sub(ticker, 48), COL_GOLD)
   -- Visible skip indicator badge in bottom-right of map
   local sp = (ctx and ctx.anim_speed)
