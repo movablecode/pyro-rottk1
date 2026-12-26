@@ -2828,6 +2828,16 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "gameover" then
+    if renderer and type(renderer.hit_gameover) == "function" then
+      local ok, act = pcall(renderer.hit_gameover, renderer, mx, my)
+      if ok and act == "quit" then
+        handle_gameover_key(ctx, "q")
+        return true
+      elseif ok and act == "restart" then
+        handle_gameover_key(ctx, "Enter")
+        return true
+      end
+    end
     handle_gameover_key(ctx, "Enter")
     return true
   end

@@ -3911,6 +3911,16 @@ local function draw_help_modal(g)
   g.text(x + 24, y + h - 28, "아무 키나 클릭하면 닫힙니다.", COL_MUTED)
 end
 
+function M:hit_gameover(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y = 140, 120
+  if my < y + 162 or my > y + 188 then return nil end
+  if mx >= x + 48 and mx < x + 178 then return "restart" end
+  if mx >= x + 194 and mx < x + 312 then return "quit" end
+  return nil
+end
+
 local function draw_gameover_modal(g, ctx)
   local x, y, w, h = 140, 120, 360, 220
   local st = ctx and ctx.st
