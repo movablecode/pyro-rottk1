@@ -2315,7 +2315,15 @@ local function draw_onboarding_hint(self, g, ctx)
     and string.format("1단계: 상단 [유휴%d] 클릭 → 장수일람 임무 배정 (W 자동)", idle_cnt)
     or  "2단계: 모든 장수 배치 완료! [Spc/턴종료]로 첫 달 결산하기"
   g.text(hx + 6, hy + 2, u8sub(txt, 46), (idle_cnt > 0) and COL_GOLD or COL_GREEN)
-  g.text(hx + hw - 16, hy + 2, "X", COL_MUTED)
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
+  local bx = mr.x + mr.w - 24
+  local hov_x = (mmx >= bx and mmx <= bx + 18 and mmy >= hy and mmy <= hy + 18)
+  if hov_x then
+    g.fill(bx, hy + 1, 16, 16, COL_HILITE or COL_BORDER)
+    g.rect(bx, hy + 1, 16, 16, COL_GOLD)
+  end
+  g.text(hx + hw - 16, hy + 2, "X", hov_x and COL_GOLD or COL_MUTED)
 end
 
 -- UX_SPEED_BAR: Speed toggle (1x/2x/skip) & quick-save pills in bottom-right of MAP_RECT
