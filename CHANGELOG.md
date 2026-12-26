@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.311 — 2026-12-26 (C17 Family Screen Header Clan Summary & Chains Hit-Test Fix — Full Suite `185/185`)
+- **`C17` Family Screen Header & Catalog Hit-Test Fix (`6527159`)**:
+  - `draw_family_screen_modal`: displays live `family.clan_summary` counts (`일족 N · 기혼 M`, plus `· 내전 K` in red when active) in the header bar across all four tabs.
+  - Fixed `hit_family_screen` row offset for the `chains` tab catalog list (`y + 100` matching rendered position, instead of `y + 72`) and added zebra striping + gold hover border.
+  - Added `tests/run_c17_family_header_hitfix.lua` (`9/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.311.tar.gz`.
+- **Full Suite Verification (`185/185` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.310 — 2026-12-26 (C16 Manual Civil War Pacification & Clan Summary — Full Suite `184/184`)
 - **`C16` Civil War Pacification & Dynasty Snapshot (`78b0e65`)**:
   - `engine/family.lua`: added `pacify_civil_war(st, faction_id, gold_cost)` (spends 500G from largest city to resolve active civil war early) and `clan_summary(st, faction_id)` (`members`, `married`, `military`, `court`, `civil_wars`).
