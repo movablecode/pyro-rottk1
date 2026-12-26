@@ -1923,13 +1923,16 @@ local function draw_map_mode_strip(g, ctx)
   local cur_mm = (ctx and ctx.map_mode) or "political"
   local bx = mr.x + mr.w - (#MAP_MODES * 44) - 4
   local by = mr.y + 4
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   for i, mm in ipairs(MAP_MODES) do
     local px = bx + (i - 1) * 44
     local active = (mm.id == cur_mm)
-    if type(g.alpha) == "function" then g.alpha(0.90) end
-    g.fill(px, by, 41, 18, active and (COL_HILITE or COL_BORDER) or COL_PANEL)
+    local hov = (mmy >= by and mmy <= by + 18 and mmx >= px and mmx < px + 41)
+    if type(g.alpha) == "function" then g.alpha(0.92) end
+    g.fill(px, by, 41, 18, (active or hov) and (COL_HILITE or COL_BORDER) or COL_PANEL)
     if type(g.alpha) == "function" then g.alpha(1.0) end
-    g.rect(px, by, 41, 18, active and COL_GOLD or COL_BORDER)
+    g.rect(px, by, 41, 18, active and COL_GOLD or (hov and COL_TEXT or COL_BORDER))
     g.text(px + 5, by + 2, mm.label, active and COL_GOLD or COL_TEXT)
   end
 end
@@ -2264,13 +2267,17 @@ local function draw_speed_bar(g, ctx)
   local sp = (ctx and ctx.anim_speed)
   if sp == nil then sp = 1 end
   local slbl = (sp == 0) and "스킵" or (tostring(sp) .. "x")
-  if type(g.alpha) == "function" then g.alpha(0.90) end
-  g.fill(sx, by, 54, 18, COL_PANEL)
-  g.fill(sx + 58, by, 52, 18, COL_PANEL)
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
+  local hov_sp = (mmy >= by and mmy <= by + 18 and mmx >= sx and mmx < sx + 54)
+  local hov_qs = (mmy >= by and mmy <= by + 18 and mmx >= sx + 58 and mmx < sx + 110)
+  if type(g.alpha) == "function" then g.alpha(0.92) end
+  g.fill(sx, by, 54, 18, hov_sp and (COL_HILITE or COL_BORDER) or COL_PANEL)
+  g.fill(sx + 58, by, 52, 18, hov_qs and (COL_HILITE or COL_BORDER) or COL_PANEL)
   if type(g.alpha) == "function" then g.alpha(1.0) end
-  g.rect(sx, by, 54, 18, (sp == 0) and COL_GOLD or COL_PLAYER)
+  g.rect(sx, by, 54, 18, hov_sp and COL_TEXT or ((sp == 0) and COL_GOLD or COL_PLAYER))
   g.text(sx + 8, by + 2, "속도:" .. slbl, (sp == 0) and COL_GOLD or COL_TEXT)
-  g.rect(sx + 58, by, 52, 18, COL_GREEN)
+  g.rect(sx + 58, by, 52, 18, hov_qs and COL_TEXT or COL_GREEN)
   g.text(sx + 70, by + 2, "저장", COL_GREEN)
 end
 
