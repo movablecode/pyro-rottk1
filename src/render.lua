@@ -3477,8 +3477,8 @@ local function draw_detail_modal(self, g, ctx, cur)
       assign_line = table.concat(parts, " ")
     end
   end
-  if assign_line and assign_line ~= "" then
-    g.text(x + 18, y + h - 44, u8sub("내정담당 " .. assign_line, 56), COL_MUTED)
+  if assign_line and assign_line ~= "" and not (roster and roster[sel_idx]) then
+    g.text(x + 18, y + h - 46, u8sub("내정담당 " .. assign_line, 56), COL_MUTED)
   end
 
   -- P5: CK active plot warning
