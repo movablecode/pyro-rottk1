@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.327 — 2026-12-26 (C33 Milestone #200: Relations Legend & Full CK E2E Audit — Full Suite `200/200`)
+- **`C33` Relations Legend & Full CK E2E (`41761ed`)**:
+  - `draw_relations_view`: added inline edge legend (`─ 배우자` gold, `─ 혈연` sky-blue) inside the graph panel bottom-left.
+  - Added our **200th test suite** `tests/run_c33_full_ck_e2e.lua` (`18/0`) verifying the full end-to-end CK dynasty loop across `family_screen` (all 4 tabs), cross-faction `marriage`, `diplo_screen` (`혼인동맹`), `war.declare` alliance-break penalties, `pacify_civil_war`, `officer_card` `[F]` reward, `relations` legend, `event_chains`, `gameover` legacy line, and save/load round-trip.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.327.tar.gz`.
+- **Full Suite Verification (`200/200` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.326 — 2026-12-26 (C32 Relations Bloodline/Spouse Edges & Bio Ambition Line — Full Suite `199/199`)
 - **`C32` Relations & Bio CK Integration (`30ebd52`)**:
   - `draw_relations_view`: now draws gold edges for married spouses and sky-blue edges for close kin (`parent`/`child`/`sibling`) from `engine.family` when no intrigue relation edge exists.
