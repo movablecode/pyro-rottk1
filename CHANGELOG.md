@@ -1,5 +1,18 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.285 — 2026-12-26 (Court Office Bonus Fix + P469: `3,058 / 2,502 / 3,066` — `novel 2,500+`!)
+- **Fix: `domain.office_bonus()` wired into task resolution (`engine/assignments.lua`)**:
+  - Court office bonuses (승상 `pol +10%`, 대장군 `ldr +8%`, 군사 `int +8%`) now scale task outputs (`develop`/`agri`, `commerce`, `fortify`) and expose `report.office_bonus`.
+  - Added `tests/run_office_bonus.lua`: **7 passed, 0 failed**.
+- **P469 Content Expansion (`total_texts = 50,436`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 521`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 3,048 → **3,058** unique pairs (+10, `run_p15_encounters`: **6,155 passed**).
+  - `data/novel_events.lua`: 2,494 → **2,502** scenes (+8, **crossed 2,500+!**, `run_p3_novel`: **24,594 passed**).
+  - `data/dialogues.lua`: 3,056 → **3,066** dialogues (+10, `run_p2_dialogue`: **29,489 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 96**.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.285.tar.gz`.
+- **Full Suite Verification (`137/137` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.284 — 2026-12-26 (P467: `3,048 / 2,494 / 3,056` — `50,274` texts)
 - **P467 Content Expansion (`total_texts = 50,274`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 521`)**:
   - `data/encounter_lines.lua` `PAIRS`: 3,038 → **3,048** unique pairs (+10, `run_p15_encounters`: **6,135 passed**).
