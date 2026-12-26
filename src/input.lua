@@ -244,6 +244,7 @@ function M.new_ctx(opts)
     start_grace = skip_start and 0 or ((opts.start_grace ~= nil) and opts.start_grace or 0.35),
     battle = nil,
     battle_unit = 1,
+    map_mode = "political",
     phase = "action",
     briefing = nil,
     end_confirm_idle = 0,
@@ -992,6 +993,17 @@ local function handle_map_key(ctx, key)
     end
   elseif key == "Enter" or key == "i" then
     M.exec_action(ctx, "detail")
+  elseif key == "m" or key == "M" then
+    local modes = { "political", "dev", "troops", "unrest", "diplomacy" }
+    local cur_i = 1
+    for i, mm in ipairs(modes) do if (ctx.map_mode or "political") == mm then cur_i = i; break end end
+    ctx.map_mode = modes[(cur_i % #modes) + 1]
+    set_msg(ctx, "지도 모드: " .. ctx.map_mode, "info")
+  elseif key == "F1" then ctx.map_mode = "political"; set_msg(ctx, "지도 모드: 정치", "info")
+  elseif key == "F2" then ctx.map_mode = "dev"; set_msg(ctx, "지도 모드: 개발", "info")
+  elseif key == "F3" then ctx.map_mode = "troops"; set_msg(ctx, "지도 모드: 병력", "info")
+  elseif key == "F4" then ctx.map_mode = "unrest"; set_msg(ctx, "지도 모드: 불안", "info")
+  elseif key == "F5" then ctx.map_mode = "diplomacy"; set_msg(ctx, "지도 모드: 외교", "info")
   elseif key == "u" or key == "U" then
     ctx.mode = "hub"
     ctx.hub_tab = ctx.hub_tab or "domestic"
@@ -2292,6 +2304,16 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       elseif act == "end_turn" then
         M.request_end_turn(ctx)
       end
+      return true
+    end
+  end
+
+  -- UX_MAP_MODES: clickable map mode pills
+  if (ctx.mode == "map" or ctx.mode == "attack_select") and renderer and type(renderer.hit_map_mode) == "function" then
+    local ok, mm = pcall(renderer.hit_map_mode, renderer, mx, my)
+    if ok and mm then
+      ctx.map_mode = mm
+      set_msg(ctx, "지도 모드: " .. mm, "info")
       return true
     end
   end

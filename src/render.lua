@@ -1337,8 +1337,86 @@ function M:compute_territory_grid(st, cell_size)
   return { cols = cols, rows = rows, cell = cs, cells = grid, sig = territory_sig(st) }
 end
 
-local function draw_territory_overlay(self, g, st)
+-- UX_MAP_MODES: EU4-style map modes strip in top-right of MAP_RECT
+local MAP_MODES = {
+  { id = "political", label = "정치" },
+  { id = "dev",       label = "개발" },
+  { id = "troops",    label = "병력" },
+  { id = "unrest",    label = "불안" },
+  { id = "diplomacy", label = "외교" },
+}
+M.MAP_MODES = MAP_MODES
+
+function M:hit_map_mode(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local mr = M.MAP_RECT
+  local bx = mr.x + mr.w - (#MAP_MODES * 44) - 4
+  local by = mr.y + 4
+  if my < by or my > by + 18 then return nil end
+  for i, mm in ipairs(MAP_MODES) do
+    local px = bx + (i - 1) * 44
+    if mx >= px and mx < px + 41 then
+      return mm.id
+    end
+  end
+  return nil
+end
+
+local function draw_map_mode_strip(g, ctx)
+  local mr = M.MAP_RECT
+  local cur_mm = (ctx and ctx.map_mode) or "political"
+  local bx = mr.x + mr.w - (#MAP_MODES * 44) - 4
+  local by = mr.y + 4
+  for i, mm in ipairs(MAP_MODES) do
+    local px = bx + (i - 1) * 44
+    local active = (mm.id == cur_mm)
+    if type(g.alpha) == "function" then g.alpha(0.90) end
+    g.fill(px, by, 41, 18, active and (COL_HILITE or COL_BORDER) or COL_PANEL)
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.rect(px, by, 41, 18, active and COL_GOLD or COL_BORDER)
+    g.text(px + 5, by + 2, mm.label, active and COL_GOLD or COL_TEXT)
+  end
+end
+
+local function city_mode_color(st, city, map_mode)
+  if not city then return nil end
+  if map_mode == "political" then
+    return city.faction_id and FACTION_COLORS[city.faction_id] or nil
+  elseif map_mode == "dev" then
+    local avg = ((city.dev or 0) + (city.commerce or 0) + (city.agri or 0)) / 3
+    if avg >= 80 then return "#22c55e"
+    elseif avg >= 60 then return "#2e8b57"
+    elseif avg >= 35 then return "#b8860b"
+    else return "#6b4423" end
+  elseif map_mode == "troops" then
+    local tr = city.troops or 0
+    if tr >= 7000 then return "#eab308"
+    elseif tr >= 3500 then return "#0ea5e9"
+    elseif tr >= 1500 then return "#2563eb"
+    else return "#475569" end
+  elseif map_mode == "unrest" then
+    local u = city.unrest or 0
+    if u >= 50 then return "#dc2626"
+    elseif u >= 30 then return "#ea580c"
+    elseif u >= 15 then return "#ca8a04"
+    else return "#16a34a" end
+  elseif map_mode == "diplomacy" then
+    local pf = st and st.player_faction
+    if city.faction_id == pf then return "#3b82f6" end
+    if not city.faction_id then return "#64748b" end
+    local rel = (st and st.relations and st.relations[pf] and st.relations[pf][city.faction_id]) or 0
+    if rel >= 40 then return "#22c55e"
+    elseif rel >= 15 then return "#14b8a6"
+    elseif rel <= -20 then return "#ef4444"
+    else return "#64748b" end
+  end
+  return city.faction_id and FACTION_COLORS[city.faction_id] or nil
+end
+
+local function draw_territory_overlay(self, g, st, map_mode)
   if not st or not st.cities or #st.cities == 0 then return end
+  map_mode = map_mode or "political"
   local sig = territory_sig(st)
   if not self._territory_cache or self._territory_cache.sig ~= sig then
     self._territory_cache = self:compute_territory_grid(st, M.TERRITORY_CELL)
@@ -1356,7 +1434,9 @@ local function draw_territory_overlay(self, g, st)
     for col = 1, cache.cols do
       local cell = row_t[col]
       local fid = cell and cell.faction_id
-      local fcol = fid and FACTION_COLORS[fid] or nil
+      local cid = cell and cell.city_id
+      local cobj = (map_mode ~= "political" and cid) and get_city(st, cid) or nil
+      local fcol = (map_mode == "political") and (fid and FACTION_COLORS[fid] or nil) or city_mode_color(st, cobj, map_mode)
       if fcol then
         local px = mr.x + (col - 1) * cs
         local is_player = (fid == pfid)
@@ -1368,26 +1448,30 @@ local function draw_territory_overlay(self, g, st)
         local is_edge = (n_up ~= fid or n_dn ~= fid or n_lt ~= fid or n_rt ~= fid)
 
         if has_alpha then
-          g.alpha(is_player and 0.68 or 0.56)
+          if map_mode == "political" then
+            g.alpha(is_player and 0.68 or 0.56)
+          else
+            g.alpha(0.54)
+          end
           g.fill(px, py, cs, cs, fcol)
           if is_edge then
             g.alpha(is_player and 1.0 or 0.90)
-            local bcol = is_player and COL_GOLD or fcol
+            local bcol = (map_mode == "political" and is_player) and COL_GOLD or fcol
             if n_up ~= fid then
               g.line(px, py, px + cs - 1, py, bcol)
-              if is_player then g.line(px, py + 1, px + cs - 1, py + 1, bcol) end
+              if map_mode == "political" and is_player then g.line(px, py + 1, px + cs - 1, py + 1, bcol) end
             end
             if n_dn ~= fid then
               g.line(px, py + cs - 1, px + cs - 1, py + cs - 1, bcol)
-              if is_player then g.line(px, py + cs - 2, px + cs - 1, py + cs - 2, bcol) end
+              if map_mode == "political" and is_player then g.line(px, py + cs - 2, px + cs - 1, py + cs - 2, bcol) end
             end
             if n_lt ~= fid then
               g.line(px, py, px, py + cs - 1, bcol)
-              if is_player then g.line(px + 1, py, px + 1, py + cs - 1, bcol) end
+              if map_mode == "political" and is_player then g.line(px + 1, py, px + 1, py + cs - 1, bcol) end
             end
             if n_rt ~= fid then
               g.line(px + cs - 1, py, px + cs - 1, py + cs - 1, bcol)
-              if is_player then g.line(px + cs - 2, py, px + cs - 2, py + cs - 1, bcol) end
+              if map_mode == "political" and is_player then g.line(px + cs - 2, py, px + cs - 2, py + cs - 1, bcol) end
             end
           end
         else
@@ -1403,8 +1487,42 @@ local function draw_territory_overlay(self, g, st)
   g.clip()
 end
 
-local function draw_faction_legend(g, st)
+local function draw_faction_legend(g, st, map_mode)
   if not st or not st.cities then return end
+  map_mode = map_mode or "political"
+  local mr = M.MAP_RECT
+  if map_mode ~= "political" then
+    local scales = {
+      dev = {
+        { "#22c55e", "80+" }, { "#2e8b57", "60+" }, { "#b8860b", "35+" }, { "#6b4423", "<35" },
+      },
+      troops = {
+        { "#eab308", "7k+" }, { "#0ea5e9", "3.5k" }, { "#2563eb", "1.5k" }, { "#475569", "<1.5k" },
+      },
+      unrest = {
+        { "#dc2626", "50+" }, { "#ea580c", "30+" }, { "#ca8a04", "15+" }, { "#16a34a", "<15" },
+      },
+      diplomacy = {
+        { "#3b82f6", "자국" }, { "#22c55e", "동맹" }, { "#14b8a6", "우호" }, { "#64748b", "중립" }, { "#ef4444", "적대" },
+      },
+    }
+    local items = scales[map_mode] or {}
+    if #items == 0 then return end
+    local lx = mr.x + 6
+    local lw = 78
+    local lh = 8 + #items * 14
+    local ly = mr.y + mr.h - lh - 6
+    if type(g.alpha) == "function" then g.alpha(0.84) end
+    g.fill(lx, ly, lw, lh, COL_PANEL)
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.rect(lx, ly, lw, lh, COL_BORDER)
+    for i, it in ipairs(items) do
+      local iy = ly + 5 + (i - 1) * 14
+      g.fill(lx + 5, iy + 2, 8, 8, it[1])
+      g.text(lx + 18, iy, it[2], COL_TEXT)
+    end
+    return
+  end
   local counts = {}
   local order = {}
   for _, c in ipairs(st.cities) do
@@ -1453,7 +1571,7 @@ local function draw_map_view(self, g, ctx, cur, targets_map, active_target)
   local mr = M.MAP_RECT
 
   draw_tilemap_bg(self, g)
-  draw_territory_overlay(self, g, st)
+  draw_territory_overlay(self, g, st, ctx and ctx.map_mode or "political")
 
   if st and st.cities then
     -- 1. Road connections
@@ -3774,7 +3892,10 @@ function M:render(ctx)
     end
   end
 
-  draw_faction_legend(g, ctx and ctx.st)
+  draw_faction_legend(g, ctx and ctx.st, ctx and ctx.map_mode or "political")
+  if mode == "map" or mode == "attack_select" then
+    draw_map_mode_strip(g, ctx)
+  end
   draw_command_bar(g, ctx, hint)
 
   if mode == "detail" then
