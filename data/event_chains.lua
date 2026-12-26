@@ -1,4 +1,4 @@
--- data/event_chains.lua — C5 CK-style Multi-step Narrative Event Chains (6 chains)
+-- data/event_chains.lua — C5/C9 CK-style Multi-step Narrative Event Chains (12 chains)
 
 return {
   {
@@ -162,6 +162,152 @@ return {
         text = "가문의 정통성이 온 중원에 드높이 울려 퍼졌습니다.",
         choices = {
           { label = "사관에게 역사를 기록하게 한다", effects = { legitimacy = 7, claim = 10 } },
+        },
+      },
+    },
+  },
+  {
+    id = "chain_alliance_rift",
+    title = "혼인 동맹 파기 위기",
+    category = "marriage",
+    steps = {
+      {
+        id = "s1",
+        title = "국경의 마찰",
+        text = "혼인 동맹국 변경에서 상인과 수비병 사이에 충돌이 벌어져 사신이 항의했습니다.",
+        choices = {
+          { label = "예물과 서한을 보내 화친을 유지한다", effects = { gold = -180, legitimacy = 4, loyalty = 3 }, next_step = "s2" },
+          { label = "강경히 맞서 자존심을 지킨다", effects = { troops = 150, unrest = 4 }, next_step = "s2" },
+        },
+      },
+      {
+        id = "s2",
+        title = "동맹의 재확인",
+        text = "양 가문의 원로들이 회동하여 혼인 동맹의 지속 여부를 논의하고 있습니다.",
+        choices = {
+          { label = "맹약을 갱신하여 신뢰를 회복한다", effects = { legitimacy = 6, loyalty = 4, unrest = -3 } },
+          { label = "실리를 챙기며 병비를 정비한다", effects = { gold = 160, troops = 200 } },
+        },
+      },
+    },
+  },
+  {
+    id = "chain_western_steeds",
+    title = "서량 명마 진상",
+    category = "court",
+    steps = {
+      {
+        id = "s1",
+        title = "명마의 도착",
+        text = "서량 상단이 뛰어난 전마 수십 필을 진상하며 무역 특혜를 청했습니다.",
+        choices = {
+          { label = "전량을 사들여 기병대에 배치한다", effects = { gold = -240, troops = 350 }, next_step = "s2" },
+          { label = "상단에 관작을 내려 우호를 맺는다", effects = { legitimacy = 5, gold = 100 }, next_step = "s2" },
+        },
+      },
+      {
+        id = "s2",
+        title = "장수의 호응",
+        text = "명마를 얻은 전선의 장수들이 출진 의지를 불태우고 있습니다.",
+        choices = {
+          { label = "전군 사열을 열어 기세를 드높인다", effects = { loyalty = 6, legitimacy = 4 } },
+        },
+      },
+    },
+  },
+  {
+    id = "chain_imperial_seal",
+    title = "황실 옥새 수색",
+    category = "succession",
+    steps = {
+      {
+        id = "s1",
+        title = "낡은 우물의 단서",
+        text = "폐허가 된 옛 궁터에서 전국옥새의 행방에 관한 증언이 나왔습니다.",
+        choices = {
+          { label = "밀사를 파견해 극비리에 수색한다", effects = { gold = -200, legitimacy = 8 }, next_step = "s2" },
+          { label = "헛소문으로 규정하고 백성을 안심시킨다", effects = { stability = 1, unrest = -4 }, next_step = "s2" },
+        },
+      },
+      {
+        id = "s2",
+        title = "천명의 향방",
+        text = "옥새를 둘러싼 논의가 조정의 정통성을 다시금 일깨웠습니다.",
+        choices = {
+          { label = "한실의 법통을 잇는다고 천명한다", effects = { legitimacy = 10, claim = 10 } },
+          { label = "백성의 안위가 곧 천명이라 선포한다", effects = { loyalty = 5, unrest = -6 } },
+        },
+      },
+    },
+  },
+  {
+    id = "chain_loyalist_petition",
+    title = "선왕의 충신 청원",
+    category = "ambition",
+    steps = {
+      {
+        id = "s1",
+        title = "백발 노신의 간언",
+        text = "선대를 모신 노신이 조정에 올라 새 군주의 인사 정책을 간곡히 청원했습니다.",
+        choices = {
+          { label = "노신의 청을 받아들여 공신을 우대한다", effects = { gold = -150, loyalty = 8, legitimacy = 4 }, next_step = "s2" },
+          { label = "젊은 인재를 중용해 쇄신을 꾀한다", effects = { legitimacy = 5, unrest = 3 }, next_step = "s2" },
+        },
+      },
+      {
+        id = "s2",
+        title = "신구 조화",
+        text = "조정의 원로와 신진 관료들이 균형을 찾기 시작했습니다.",
+        choices = {
+          { label = "합동 연회를 열어 화합을 다진다", effects = { loyalty = 5, stability = 1 } },
+        },
+      },
+    },
+  },
+  {
+    id = "chain_inner_court_charity",
+    title = "내명부의 자선",
+    category = "court",
+    steps = {
+      {
+        id = "s1",
+        title = "흉년의 구휼",
+        text = "가뭄이 든 고을에 내명부가 사재를 털어 구휼미를 나누겠다고 아뢰었습니다.",
+        choices = {
+          { label = "조정의 창고를 열어 함께 돕는다", effects = { gold = -180, unrest = -10, legitimacy = 6 }, next_step = "s2" },
+          { label = "내명부의 뜻만 가상히 여겨 허락한다", effects = { unrest = -5, loyalty = 4 }, next_step = "s2" },
+        },
+      },
+      {
+        id = "s2",
+        title = "민심의 칭송",
+        text = "백성들이 가문의 어진 덕을 칭송하며 거리가 평온을 되찾았습니다.",
+        choices = {
+          { label = "덕치를 기록해 사방에 알린다", effects = { legitimacy = 6, loyalty = 4 } },
+        },
+      },
+    },
+  },
+  {
+    id = "chain_heir_embassy",
+    title = "왕자·공주 유학",
+    category = "family",
+    steps = {
+      {
+        id = "s1",
+        title = "유학지 선정",
+        text = "가문의 어린 후손을 당대의 명사 밑으로 보내 견문을 넓힐 때가 되었습니다.",
+        choices = {
+          { label = "서원의 대유에게 경학을 배우게 한다", effects = { gold = -140, legitimacy = 6 }, next_step = "s2" },
+          { label = "동맹국의 수도로 보내 외교를 익히게 한다", effects = { gold = -140, loyalty = 5, legitimacy = 5 }, next_step = "s2" },
+        },
+      },
+      {
+        id = "s2",
+        title = "금의환향",
+        text = "수업을 마친 후손이 당당한 풍모로 돌아와 가문의 기둥이 되었습니다.",
+        choices = {
+          { label = "귀환을 축하하고 중임을 맡긴다", effects = { claim = 10, legitimacy = 6, loyalty = 5 } },
         },
       },
     },

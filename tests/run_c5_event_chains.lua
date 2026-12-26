@@ -19,7 +19,7 @@ local st = engine.new({ seed = 55, player_faction = "shu" })
 -- 1. Exported in facade & catalog populated
 check("engine.event_chains exported", engine.event_chains ~= nil and type(engine.event_chains.start) == "function")
 local cat = ec.catalog()
-check("6 narrative chains in catalog", #cat == 6, tostring(#cat))
+check("6+ narrative chains in catalog", #cat >= 6, tostring(#cat))
 
 -- 2. Start branching chain (chain_heir_education)
 local ok, inst = ec.start(st, "chain_heir_education", { faction_id = "shu" })

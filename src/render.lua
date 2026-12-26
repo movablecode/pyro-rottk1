@@ -1916,6 +1916,21 @@ local function draw_annual_modal(g, ctx)
 
   g.line(x + 14, y + 106, x + w - 14, y + 106, COL_BORDER)
   g.text(x + 18, y + 114, "승계 · 제도 · 휴전 기록", COL_GOLD)
+  local st_a = ctx and ctx.st
+  local pf_a = st_a and st_a.player_faction
+  if st_a and pf_a then
+    local leg_a = (st_a.faction_legitimacy and st_a.faction_legitimacy[pf_a]) or 70
+    local mar_c = 0
+    for _, mr_rec in ipairs(st_a.marriages or {}) do
+      if mr_rec.active and (mr_rec.a_faction == pf_a or mr_rec.b_faction == pf_a) then mar_c = mar_c + 1 end
+    end
+    local ch_c = 0
+    if st_a.event_chains and type(st_a.event_chains.active) == "table" then
+      for _ in pairs(st_a.event_chains.active) do ch_c = ch_c + 1 end
+    end
+    g.text(x + w - 220, y + 114, string.format("명분 %d · 혼인 %d · 서사 %d",
+      math.floor(tonumber(leg_a) or 70), mar_c, ch_c), COL_PLAYER)
+  end
   g.fill(x + 14, y + 134, w - 28, 128, COL_BG)
   g.rect(x + 14, y + 134, w - 28, 128, COL_BORDER)
   local ny = y + 142
@@ -5520,6 +5535,7 @@ local function draw_help_view(self, g, ctx, _cur)
     { "←/→/Tab", "도시 / 항목 이동" },
     { "F1..F5/m","지도 모드 전환" },
     { "U / u",   "행동 허브 (5탭)" },
+    { "T / t",   "가문·혼인·야심·서사" },
     { "Enter/i", "장수일람 · 임무 배정" },
     { "W",       "유휴 장수 자동 배정" },
     { "V / v",   "전쟁 · 강화 협상" },
