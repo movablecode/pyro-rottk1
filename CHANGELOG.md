@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.319 — 2026-12-26 (C25 Diplo Screen Marriage Alliance Badge & Legitimacy Column — Full Suite `193/193`)
+- **`C25` Diplomacy CK Integration (`6a7fa91`)**:
+  - `draw_diplo_screen_modal`: displays `혼인동맹` (gold) when an alliance was formed through cross-faction marriage, and adds a rival faction `명분` legitimacy column (`>=60` green, `<35` red).
+  - Added `tests/run_c25_diplo_marriage_badge.lua` (`5/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.319.tar.gz`.
+- **Full Suite Verification (`193/193` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.318 — 2026-12-26 (C24 Family Screen 4-Tab Scroll Range Indicators — Full Suite `192/192`)
 - **`C24` Scroll Range Indicators (`0a72240`)**:
   - `draw_family_screen_modal`: renders a live `first-last/total` scroll range indicator inside the bottom-right corner of the content frame whenever any of the 4 tabs (`heirs`, `marriage`, `ambition`, `chains`) exceeds its visible window.
