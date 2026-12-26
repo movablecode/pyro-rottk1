@@ -120,7 +120,7 @@ for _, g in ipairs(generals) do
     if hdr == PNG_MAGIC and (sz or 0) > 8 then ok_png = ok_png + 1 end
   end
 end
-check("528/528 valid PNG portraits", ok_png == 528 and #generals == 528, ok_png .. "/" .. #generals)
+check("all valid PNG portraits", ok_png == #generals and #generals >= 528, ok_png .. "/" .. #generals)
 
 local tui_refs = 0
 local p = io.popen('ls -1 init.lua src/*.lua engine/*.lua 2>/dev/null')

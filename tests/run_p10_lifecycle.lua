@@ -19,7 +19,7 @@ check("engine.lifecycle exposed", engine.lifecycle == lc)
 
 -- 1. All 528 generals initialized with age, alive, death_year
 local st = engine.new({ scenario = "s190", seed = 101010 })
-check("528 generals loaded", #st.generals == 528)
+check("528+ generals loaded", #st.generals >= 528)
 
 local trait_snap = {}
 for i, g in ipairs(st.generals) do

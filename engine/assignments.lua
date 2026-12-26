@@ -511,6 +511,11 @@ function M.auto_assign_faction(st, faction_id, opts)
         if ok then
           assigned_count = assigned_count + 1
         end
+      else
+        local ok = M.assign(st, city.id, "autonomous", g.id)
+        if ok then
+          assigned_count = assigned_count + 1
+        end
       end
     end
     sync_legacy_city_view(st, city.id)

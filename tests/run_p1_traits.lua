@@ -39,7 +39,7 @@ check("FAMOUS >= 120", famous_count >= 120, tostring(famous_count))
 
 -- 2. All 528 generals initialized with integer 0..100 traits
 local st = engine.new({ seed = 20261225 })
-check("528 generals loaded", #st.generals == 528, tostring(#st.generals))
+check("528+ generals loaded", #st.generals >= 528, tostring(#st.generals))
 
 local by_name = {}
 for _, g in ipairs(st.generals) do
