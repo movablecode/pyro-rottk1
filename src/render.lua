@@ -2952,6 +2952,9 @@ local function draw_info_panel(self, g, ctx, cur)
     g.text(sx, y, string.format("통%d 매%d 충%d", st_g.ldr or 0, st_g.cha or 0, lead.loyalty or 0), COL_MUTED)
     y = y + 20
     g.text(sx, y, string.format("장수 %d명", #gens), COL_MUTED)
+    local unr = math.floor(tonumber(cur.unrest) or 0)
+    local ucol = (unr >= 35) and COL_ENEMY or ((unr >= 15) and COL_GOLD or COL_GREEN)
+    g.text(sx + 84, y, (unr >= 15) and string.format("불안%d", unr) or "안정", ucol)
     local d_axis, d_label, d_val = dominant_trait(self.engine, lead)
     if d_axis then
       local tcol = TRAIT_COLORS[d_axis] or COL_GOLD
