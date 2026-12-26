@@ -1,5 +1,22 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.339 — 2026-12-27 (GOAL R1 Playability Hotfix — ESC Safety, 128px Portraits, Hidden Traits, Layout Audit & 12-Turn Playthrough — Full Suite `214/214`)
+- **R1-1 ESC Safety (`src/input.lua`)**:
+  - Removed single-press `ESC`/`q` game exit across `map`, `start`, `load`, `detail`, `relations`, `bio`, `policy`, `log`, and `gameover`. Pressing `ESC`/`q` on the map now opens the safe pause/settings menu (`settings`), and `ESC` on every modal returns cleanly to the previous screen with `ctx.running == true`.
+  - Added `tests/run_r1_esc_safety.lua` (`44/0`).
+- **R1-2 Native 128×128 Portraits (`src/render.lua`)**:
+  - Upgraded `draw_portrait_box` call sites in `side_panel`, `officer_card`, and `detail` (`장수일람`) from `64px` → native **`128×128`** (1:1 pixel display, matching all 678 ComfyUI/v3 portraits).
+- **R1-3 Hidden Internal Trait & Ambition Numbers (`src/render.lua`)**:
+  - Removed all numeric 6-axis trait values (`0..100`), gauge/bar charts, dominant-trait tags (`[사교]`, `[지배욕94]`, etc.), and numeric ambition/favor/betrayal-risk labels from `side_panel`, `officer_card`, `detail`, `bio`, `relations`, and `family_screen` `ambition` tab (replaced with qualitative Korean prose impressions). Traits remain strictly read-only internally.
+  - Added `tests/run_r1_trait_hidden.lua` (`16/0`) and updated `c29`, `c32`, `c36`, `p36`, `p51`, `p73`, `ux_officer_card`.
+- **R1-4 Text Layout Cleanup (`src/render.lua`)**:
+  - Fixed real text overlaps & `640×480` overflows across `detail` (Victoria specialty/strata lines + legacy footer line + compact `정통`/`이념`/`안정도` spacing), `bio` (`최근 행적 · 발언` / deeds), `relations` (`─ 배우자`/`─ 혈연` legend), `hub` (top-right shortcut hint), `family_screen` (header title vs ruler summary), and `help` (right-column line widths).
+  - Added `tests/run_r1_text_layout_audit.lua` (`59/0`, zero overlaps & zero overflows across all 20 major screens).
+- **R1-5 Playable 12-Turn Walkthrough**:
+  - Added `tests/run_r1_playthrough.lua` (`57/0`): plays 12 full turns via `input.on_key` only (domestic commands `1..5`, ESC safety on every turn, `detail`→`officer_card`→back, attack select cancel, `Space` end turn through confirm/briefing/annual/dialogue choices).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.339.tar.gz`.
+- **Full Suite Verification (`214/214` modern suites green)**.
+
 ## v0.122.338 — 2026-12-26 (ComfyUI v3 Portrait Pack — 678 Portraits at 128x128 — Full Suite `210/210`)
 - **Portrait Pipeline Switch**: all 646 user-produced ComfyUI portraits (`g033`–`g678`, incl. 150 female officers) applied from `assets/portraits_src/` and regenerated through `tools/gen_portraits.py`; `assets/portraits/` now holds **678** 128×128 64-color-palette (P-mode) PNGs matching every id in `data/generals.lua`.
 - **`tests/run_p97_manifest_sync.lua`**: portrait manifest sync audit now tracks the current 678-file inventory (was pinned at 528).
