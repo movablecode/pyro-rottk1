@@ -244,6 +244,11 @@ function M.new_ctx(opts)
     start_grace = skip_start and 0 or ((opts.start_grace ~= nil) and opts.start_grace or 0.35),
     battle = nil,
     battle_unit = 1,
+    phase = "action",
+    briefing = nil,
+    end_confirm_idle = 0,
+    annual_report = nil,
+    hub_tab = "domestic",
     rel_idx = 1,
     bio_idx = 1,
     detail_idx = 1,
@@ -450,26 +455,9 @@ function M.exec_action(ctx, action)
     set_msg(ctx, "공격 목표를 선택하고 Enter를 누르세요 (ESC 취소).", "info")
     return true
   elseif action == "end_turn" then
-    local ok, ok_t, info = pcall(ctx.engine.end_turn, ctx.st)
-    if not ok then
-      set_msg(ctx, "턴 종료 오류: " .. tostring(ok_t), "err")
-      return false
-    end
-    if ok_t == false then
-      set_msg(ctx, tostring(info or "턴 종료 실패"), "err")
-      return false
-    end
-    clamp_sel(ctx)
-    local msg = string.format("%d년 %d월 턴 시작", ctx.st.year or 0, ctx.st.month or 0)
-    set_msg(ctx, msg, "info")
-    if (ctx.st.turn_count or 0) % 5 == 0 and ctx.save_io and type(ctx.save_io.save) == "function" then
-      M.save_slot(ctx, 4, true)
-    end
-    if not check_gameover(ctx) and not ctx.no_dialogue and ctx.st.active_dialogue then
-      ctx.mode = "dialogue"
-      set_msg(ctx, ctx.st.active_dialogue.title or "대화 이벤트", "info")
-    end
-    return true
+    return M.commit_end_turn(ctx)
+  elseif action == "end_turn_prompt" then
+    return M.request_end_turn(ctx)
   elseif action == "save" then
     local ok_s = M.save_slot(ctx, ctx.save_slot_idx or 1, false)
     return ok_s
@@ -488,6 +476,157 @@ function M.exec_action(ctx, action)
     return false
   end
   return false
+end
+
+function M.count_idle_officers(ctx)
+  local st = ctx and ctx.st
+  local asgs = ctx and ctx.engine and ctx.engine.assignments
+  if not st or not asgs or type(asgs.get_city_roster) ~= "function" then return 0 end
+  local idle = 0
+  for _, c in ipairs(M.player_cities(ctx)) do
+    local ok, roster = pcall(asgs.get_city_roster, st, c.id)
+    if ok and type(roster) == "table" then
+      for _, row in ipairs(roster) do
+        if row.idle then idle = idle + 1 end
+      end
+    end
+  end
+  return idle
+end
+
+function M.snapshot_faction_totals(ctx)
+  local cities = M.player_cities(ctx)
+  local gold, food, troops, pop, unrest_sum = 0, 0, 0, 0, 0
+  for _, c in ipairs(cities) do
+    gold = gold + (c.gold or 0)
+    food = food + (c.food or 0)
+    troops = troops + (c.troops or 0)
+    pop = pop + (c.pop or 0)
+    unrest_sum = unrest_sum + (c.unrest or 0)
+  end
+  local cnt = #cities
+  return {
+    gold = gold,
+    food = food,
+    troops = troops,
+    pop = pop,
+    unrest_avg = (cnt > 0) and math.floor(unrest_sum / cnt + 0.5) or 0,
+    cities = cnt,
+  }
+end
+
+function M.commit_end_turn(ctx)
+  if not ctx or not ctx.st or not ctx.engine then return false end
+  local before = M.snapshot_faction_totals(ctx)
+  local prev_month = ctx.st.month or 1
+  local prev_year = ctx.st.year or 190
+  local ok, ok_t, info = pcall(ctx.engine.end_turn, ctx.st)
+  if not ok then
+    set_msg(ctx, "턴 종료 오류: " .. tostring(ok_t), "err")
+    return false
+  end
+  if ok_t == false then
+    set_msg(ctx, tostring(info or "턴 종료 실패"), "err")
+    return false
+  end
+  clamp_sel(ctx)
+  local after = M.snapshot_faction_totals(ctx)
+  local is_annual = (prev_month == 12 and (ctx.st.month or 1) == 1)
+  local reps = (type(ctx.st.last_assign_reports) == "table") and ctx.st.last_assign_reports or {}
+  local evs = (type(info) == "table" and type(info.events) == "table") and info.events or {}
+  ctx.briefing = {
+    year = ctx.st.year or prev_year,
+    month = ctx.st.month or prev_month,
+    delta_gold = after.gold - before.gold,
+    delta_food = after.food - before.food,
+    delta_troops = after.troops - before.troops,
+    delta_pop = after.pop - before.pop,
+    delta_unrest = after.unrest_avg - before.unrest_avg,
+    reports = reps,
+    events = evs,
+    ai_actions = (type(info) == "table" and info.ai_actions) or 0,
+    idle_count = M.count_idle_officers(ctx),
+    is_annual = is_annual,
+  }
+  if is_annual then
+    ctx.annual_report = {
+      year = ctx.st.year or (prev_year + 1),
+      prev_year = prev_year,
+      cities = after.cities,
+      troops = after.troops,
+      gold = after.gold,
+      food = after.food,
+      idle_count = ctx.briefing.idle_count,
+    }
+  end
+  local msg = string.format("%d년 %d월 턴 시작", ctx.st.year or 0, ctx.st.month or 0)
+  set_msg(ctx, msg, "info")
+  if (ctx.st.turn_count or 0) % 5 == 0 and ctx.save_io and type(ctx.save_io.save) == "function" then
+    M.save_slot(ctx, 4, true)
+  end
+  if not check_gameover(ctx) then
+    if is_annual then
+      ctx.phase = "annual"
+      ctx.mode = "annual"
+    else
+      ctx.phase = "briefing"
+      ctx.mode = "briefing"
+    end
+  end
+  ctx.dirty = true
+  return true
+end
+
+function M.request_end_turn(ctx)
+  if not ctx or not ctx.st then return false end
+  local idle = M.count_idle_officers(ctx)
+  if idle > 0 then
+    ctx.end_confirm_idle = idle
+    ctx.phase = "end_confirm"
+    ctx.mode = "end_confirm"
+    set_msg(ctx, string.format("유휴 장수 %d명이 남아 있습니다. 턴을 종료하시겠습니까?", idle), "info")
+    ctx.dirty = true
+    return true
+  end
+  return M.commit_end_turn(ctx)
+end
+
+local function handle_briefing_key(ctx, key)
+  if key == "Enter" or key == "Space" or key == " " or key == "Escape" then
+    ctx.phase = "action"
+    if not ctx.no_dialogue and ctx.st and ctx.st.active_dialogue then
+      ctx.mode = "dialogue"
+      set_msg(ctx, ctx.st.active_dialogue.title or "대화 이벤트", "info")
+    else
+      ctx.mode = "map"
+      set_msg(ctx, string.format("%d년 %d월 행동 단계 (유휴 장수 %d명)",
+        ctx.st and ctx.st.year or 0, ctx.st and ctx.st.month or 0, M.count_idle_officers(ctx)), "info")
+    end
+    ctx.dirty = true
+  end
+end
+
+local function handle_end_confirm_key(ctx, key)
+  if key == "Enter" or key == "y" or key == "Y" then
+    M.commit_end_turn(ctx)
+  elseif key == "r" or key == "R" or key == "i" then
+    ctx.phase = "action"
+    ctx.mode = "detail"
+    ctx.dirty = true
+  elseif key == "Escape" or key == "n" or key == "N" then
+    ctx.phase = "action"
+    ctx.mode = "map"
+    set_msg(ctx, "턴 종료를 취소했습니다.", "info")
+    ctx.dirty = true
+  end
+end
+
+local function handle_annual_key(ctx, key)
+  if key == "Enter" or key == "Space" or key == " " or key == "Escape" then
+    ctx.phase = "briefing"
+    ctx.mode = "briefing"
+    ctx.dirty = true
+  end
 end
 
 local function gallery_all_unlocked(ctx)
@@ -764,7 +903,7 @@ local function handle_map_key(ctx, key)
   elseif key == "6" or key == "x" then
     M.exec_action(ctx, "attack")
   elseif key == "Space" or key == "n" then
-    M.exec_action(ctx, "end_turn")
+    M.request_end_turn(ctx)
   elseif key == "s" then
     M.exec_action(ctx, "save")
   elseif key == "w" or key == "W" then
@@ -1580,6 +1719,12 @@ function M.on_key(ctx, key, mods, pressed)
     handle_map_key(ctx, k)
   elseif ctx.mode == "attack_select" then
     handle_attack_select_key(ctx, k)
+  elseif ctx.mode == "briefing" then
+    handle_briefing_key(ctx, k)
+  elseif ctx.mode == "end_confirm" then
+    handle_end_confirm_key(ctx, k)
+  elseif ctx.mode == "annual" then
+    handle_annual_key(ctx, k)
   elseif ctx.mode == "detail" then
     handle_detail_key(ctx, k)
   elseif ctx.mode == "relations" then
@@ -1767,6 +1912,15 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     elseif ctx.mode == "attack_select" then
       handle_attack_select_key(ctx, "Escape")
       return true
+    elseif ctx.mode == "end_confirm" then
+      handle_end_confirm_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "briefing" then
+      handle_briefing_key(ctx, "Enter")
+      return true
+    elseif ctx.mode == "annual" then
+      handle_annual_key(ctx, "Enter")
+      return true
     elseif ctx.mode == "detail" then
       handle_detail_key(ctx, "Escape")
       return true
@@ -1927,6 +2081,29 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     ctx.mode = "map"
     ctx.dirty = true
     return true
+  end
+
+  if ctx.mode == "briefing" then
+    handle_briefing_key(ctx, "Enter")
+    return true
+  end
+
+  if ctx.mode == "annual" then
+    handle_annual_key(ctx, "Enter")
+    return true
+  end
+
+  if ctx.mode == "end_confirm" then
+    if renderer and type(renderer.hit_end_confirm) == "function" then
+      local ok, act = pcall(renderer.hit_end_confirm, renderer, mx, my)
+      if ok and act then
+        if act == "confirm" then handle_end_confirm_key(ctx, "Enter")
+        elseif act == "roster" then handle_end_confirm_key(ctx, "r")
+        else handle_end_confirm_key(ctx, "Escape") end
+        return true
+      end
+    end
+    return false
   end
 
   if ctx.mode == "detail" then

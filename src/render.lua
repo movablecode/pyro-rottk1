@@ -697,6 +697,113 @@ function M:hit_detail_task(mx, my)
   return nil
 end
 
+function M:hit_end_confirm(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 130, 148, 380, 168
+  local by = y + h - 42
+  if my < by or my > by + 26 then return nil end
+  if mx >= x + 22 and mx < x + 134 then return "roster" end
+  if mx >= x + 144 and mx < x + 256 then return "confirm" end
+  if mx >= x + 266 and mx < x + 358 then return "cancel" end
+  return nil
+end
+
+function M:hit_briefing_next(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 92, 68, 456, 336
+  return (mx >= x + w - 138 and mx < x + w - 20 and my >= y + h - 40 and my <= y + h - 12)
+end
+
+local function fmt_delta(v)
+  v = tonumber(v) or 0
+  if v > 0 then return "+" .. tostring(v), COL_GREEN end
+  if v < 0 then return tostring(v), COL_ENEMY end
+  return "0", COL_MUTED
+end
+
+local function draw_briefing_modal(self, g, ctx)
+  local x, y, w, h = 92, 68, 456, 336
+  local b = ctx and ctx.briefing or {}
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+
+  g.text(x + 18, y + 14, string.format("%d년 %d월 결산 보고", b.year or 0, b.month or 0), COL_GOLD)
+  g.text(x + w - 126, y + 14, string.format("유휴 %d명", b.idle_count or 0),
+    ((b.idle_count or 0) > 0) and COL_GOLD or COL_GREEN)
+  g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
+
+  local metrics = {
+    { "금", b.delta_gold or 0 },
+    { "식량", b.delta_food or 0 },
+    { "병력", b.delta_troops or 0 },
+    { "인구", b.delta_pop or 0 },
+    { "불안", b.delta_unrest or 0 },
+  }
+  local mx = x + 18
+  for _, m in ipairs(metrics) do
+    local ds, dcol = fmt_delta(m[2])
+    g.text(mx, y + 48, m[1], COL_MUTED)
+    g.text(mx, y + 66, ds, dcol)
+    mx = mx + 86
+  end
+
+  g.line(x + 14, y + 92, x + w - 14, y + 92, COL_BORDER)
+  g.text(x + 18, y + 100, "완료된 임무", COL_GOLD)
+  local ry = y + 122
+  local reps = b.reports or {}
+  if #reps == 0 then
+    g.text(x + 22, ry, "완료된 내정 임무가 없습니다.", COL_MUTED)
+    ry = ry + 20
+  else
+    for i = 1, math.min(#reps, 6) do
+      local rep = reps[i]
+      local line = rep.msg or string.format("[%s] %s +%d", rep.city_name or "?", rep.full_label or rep.label or "?", rep.delta or 0)
+      g.text(x + 22, ry, u8sub(line, 52), COL_TEXT)
+      ry = ry + 20
+    end
+  end
+
+  g.line(x + 14, y + h - 88, x + w - 14, y + h - 88, COL_BORDER)
+  local ev_cnt = (type(b.events) == "table") and #b.events or 0
+  g.text(x + 18, y + h - 78, string.format("사건 %d건 · AI 행동 %d건", ev_cnt, b.ai_actions or 0), COL_PLAYER)
+
+  -- Next button
+  local bx, by, bw, bh = x + w - 138, y + h - 40, 118, 28
+  g.fill(bx, by, bw, bh, COL_PANEL_ALT)
+  g.rect(bx, by, bw, bh, COL_GOLD)
+  g.text(bx + 18, by + 7, "다음 (Enter)", COL_GOLD)
+  g.text(x + 18, y + h - 32, "[Enter/Space/클릭] 행동 단계로 이동", COL_MUTED)
+end
+
+local function draw_end_confirm_modal(g, ctx)
+  local x, y, w, h = 130, 148, 380, 168
+  local idle = (ctx and ctx.end_confirm_idle) or 0
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_ENEMY)
+
+  g.text(x + 22, y + 22, "턴 종료 확인", COL_GOLD)
+  g.line(x + 16, y + 46, x + w - 16, y + 46, COL_BORDER)
+  g.text(x + 22, y + 64, string.format("유휴 장수 %d명이 아직 임무가 없습니다.", idle), COL_TEXT)
+  g.text(x + 22, y + 86, "그래도 이번 턴을 종료하시겠습니까?", COL_MUTED)
+
+  local by = y + h - 42
+  g.fill(x + 22, by, 112, 26, COL_PANEL_ALT)
+  g.rect(x + 22, by, 112, 26, COL_PLAYER)
+  g.text(x + 30, by + 6, "장수일람 (R)", COL_PLAYER)
+
+  g.fill(x + 144, by, 112, 26, COL_PANEL_ALT)
+  g.rect(x + 144, by, 112, 26, COL_GOLD)
+  g.text(x + 154, by + 6, "턴 종료 (Enter)", COL_GOLD)
+
+  g.fill(x + 266, by, 92, 26, COL_PANEL_ALT)
+  g.rect(x + 266, by, 92, 26, COL_BORDER)
+  g.text(x + 278, by + 6, "취소 (ESC)", COL_MUTED)
+end
+
 function M:hit_detail_row(ctx, mx, my)
   if not ctx or not self._detail_row_rect then return nil end
   local r = self._detail_row_rect
@@ -3228,6 +3335,10 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "briefing" then
+    draw_briefing_modal(self, g, ctx)
+  elseif mode == "end_confirm" then
+    draw_end_confirm_modal(g, ctx)
   elseif mode == "help" then
     draw_help_modal(g)
   elseif mode == "gameover" then
