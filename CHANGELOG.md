@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.307 — 2026-12-26 (C13 Officer Card Direct Reward & Dynasty Quick-Link — Full Suite `181/181`)
+- **`C13` Officer Card Actions (`a7c0834`)**:
+  - `draw_officer_card_modal`: added `[F] 포상 200G` (for player officers, directly invokes `ambition.reward` without leaving the card), `[T] 가문` (opens `family_screen` `ambition` tab), and `ESC 닫기` buttons with full hover highlights.
+  - Added `M:hit_officer_card(mx, my)` and wired mouse click + `f`/`t` keyboard handlers in `src/input.lua`.
+  - Added `tests/run_c13_officer_card_actions.lua` (`13/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.307.tar.gz`.
+- **Full Suite Verification (`181/181` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.306 — 2026-12-26 (C12 End-Confirm CK Counts, Chain Choice Click & 120-Turn Endurance — Full Suite `180/180`)
 - **`C12` End-Confirm, Choice Click & 10-Year Playtest (`1d020af`)**:
   - `draw_end_confirm_modal`: now checks active `event_chains` and `family.active_civil_wars`, updates `all_clear`, and displays `• 음모 징후: %d건 · 서사: %d · 내전: %d`.
