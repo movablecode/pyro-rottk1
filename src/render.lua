@@ -2319,6 +2319,8 @@ local function draw_intro_brief(self, g, ctx)
   if step == 1 then
     g.text(x + 18, y + 16, string.format("출사표 · %d년 %s (%d/2)", st and st.year or 190, u8sub(fname, 6), step), COL_GOLD)
     g.line(x + 14, y + 40, x + w - 14, y + 40, COL_BORDER)
+    g.fill(x + 16, y + 48, w - 32, 122, COL_PANEL_ALT)
+    g.rect(x + 16, y + 48, w - 32, 122, COL_BORDER)
     g.text(x + 20, y + 58, string.format("보유 도시: %d개   ·   병력: %s", cnt, format_num(troops)), COL_TEXT)
     g.text(x + 20, y + 82, string.format("국고: 금 %s   ·   군량: 식 %s", format_num(gold), format_num(food)), COL_TEXT)
     g.text(x + 20, y + 114, "목표: 모든 적 세력을 통합하여 천하를 통일하십시오.", COL_PLAYER)
