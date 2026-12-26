@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.301 — 2026-12-26 (C7 Interactive 4-Tab CK Dynasty Modal — Full Suite `175/175`)
+- **`C7` Interactive Dynasty Modal (`4908480`)**:
+  - New `family_screen` modal opened via `T`/`t` from both Map and Action Hub (`[T]가문` hint added to Hub header).
+  - 4 full-mouse + keyboard tabs: `후계·명분` (bloodline heirs, claim grant `+15`, usurpation civil war), `혼인·동맹` (active marriages, propose with 200G dowry, divorce), `야심·포상` (betrayal risk sorting, 200G gold favor reward), and `연쇄 서사` (start chains from catalog & choose branching steps).
+  - Hover highlights on tabs, rows, action buttons, and close button; wheel scroll & right-click back.
+  - Added `tests/run_c7_family_ui.lua` (`20/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.301.tar.gz`.
+- **Full Suite Verification (`175/175` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.300 — 2026-12-26 (C6 CK UI Integration: Officer Card & Hub Court Tab — Full Suite `174/174`)
 - **`C6` CK UI Integration (`5581173`)**:
   - Officer Detail Card (`draw_officer_card_modal`): gender/role tag (`[궁정]`/`[여]`), family/clan & spouse line, and ambition goal / favor / color-coded betrayal risk.
