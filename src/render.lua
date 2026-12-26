@@ -3787,6 +3787,11 @@ local function draw_battle_view(g, ctx, engine, renderer)
           g.rect(tx + 1, ty + 1, cw - 3, ch - 3, "#7dd3fc")
         end
       end
+      local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+      local mmy = tonumber(ctx and ctx.mouse_y) or -9999
+      if mmx >= tx and mmx < tx + cw and mmy >= ty and mmy < ty + ch then
+        g.rect(tx + 1, ty + 1, cw - 3, ch - 3, COL_GOLD)
+      end
     end
   end
 
