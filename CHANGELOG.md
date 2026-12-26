@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.287 — 2026-12-26 (P473: `3,078 / 2,518 / 3,086` — `50,760` texts)
+- **P473 Content Expansion (`total_texts = 50,760`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 521`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 3,068 → **3,078** unique pairs (+10, `run_p15_encounters`: **6,195 passed**).
+  - `data/novel_events.lua`: 2,510 → **2,518** scenes (+8, `run_p3_novel`: **24,754 passed**).
+  - `data/dialogues.lua`: 3,076 → **3,086** dialogues (+10, `run_p2_dialogue`: **29,689 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 97**.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.287.tar.gz`.
+- **Full Suite Verification (`143/143` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.286 — 2026-12-26 (U1a–U1f EU4 Flow Redesign + P471: `3,068 / 2,510 / 3,076` — `129/129 ≥ 97`!)
 - **U1a–U1f Game Flow & UI Redesign (`bdb7eb2`, `dfc54cb`, `b86878d`, `82e88e4`)**:
   - **U1a**: EU4 flow state machine (`briefing`/`action`/`end_confirm`/`annual`), monthly briefing screen (`금`/`식량`/`병력`/`인구`/`불안` deltas + completed tasks + events), explicit turn-end confirmation when idle officers remain (`run_u1a_flow`: **8/0**).
