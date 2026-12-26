@@ -882,6 +882,14 @@ local function handle_family_screen_key(ctx, key)
       local ec = ctx.engine and ctx.engine.event_chains
       local cat = (ec and ec.catalog) and ec.catalog() or {}
       if #cat > max_idx then max_idx = #cat end
+    elseif tab == "heirs" then
+      local fam = ctx.engine and ctx.engine.family
+      local list = (fam and fam.heirs and st and pf) and fam.heirs(st, pf) or {}
+      if #list > max_idx then max_idx = #list end
+    elseif tab == "ambition" then
+      local amb = ctx.engine and ctx.engine.ambition
+      local list = (amb and amb.at_risk and st and pf) and amb.at_risk(st, pf, 0) or {}
+      if #list > max_idx then max_idx = #list end
     end
     ctx.family_idx = math.min(max_idx, ctx.family_idx + 1); ctx.dirty = true; return
   end

@@ -1208,18 +1208,26 @@ function M:hit_family_screen(ctx, mx, my)
     if mx >= x + 206 and mx < x + 366 then return "action", "secondary" end
     if mx >= x + w - 126 and mx < x + w - 16 then return "action", "close" end
   end
-  -- Heirs tab rows shift down +24 when civil war banner is active
+  -- Heirs tab rows shift down +24 when civil war banner is active, adjusted for scroll window
   if ctx and ctx.family_tab == "heirs" and ctx.st then
     local fam = self.engine and self.engine.family
     local cws = (fam and fam.active_civil_wars and ctx.st.player_faction) and fam.active_civil_wars(ctx.st, ctx.st.player_faction) or {}
+    local start_y = y + 72
     if #cws > 0 then
       if mx >= x + 18 and mx < x + w - 18 and my >= y + 72 and my <= y + 92 then
         return "pacify"
       end
-      local ridx = self:hit_list_row(mx, my, x + 16, y + 96, w - 32, 26, 9)
-      if ridx then return "row", ridx end
-      return nil
+      start_y = y + 96
     end
+    local ridx = self:hit_list_row(mx, my, x + 16, start_y, w - 32, 26, 9)
+    if ridx then
+      local list = (fam and fam.heirs and ctx.st.player_faction) and fam.heirs(ctx.st, ctx.st.player_faction) or {}
+      local s = math.min(math.max(1, ctx.family_idx or 1), math.max(1, #list))
+      local first = math.max(1, math.min(s - 8, math.max(1, #list - 8)))
+      local abs_idx = first + ridx - 1
+      if abs_idx <= #list then return "row", abs_idx end
+    end
+    return nil
   end
   -- Marriage tab candidate rows shift down below header + active marriages list
   if ctx and ctx.family_tab == "marriage" and ctx.st then
@@ -1265,6 +1273,19 @@ function M:hit_family_screen(ctx, mx, my)
       end
       return nil
     end
+  end
+  -- Ambition tab rows adjusted for sliding 9-row scroll window
+  if ctx and ctx.family_tab == "ambition" and ctx.st then
+    local ridx = self:hit_list_row(mx, my, x + 16, y + 72, w - 32, 26, 9)
+    if ridx then
+      local amb = self.engine and self.engine.ambition
+      local list = (amb and amb.at_risk and ctx.st.player_faction) and amb.at_risk(ctx.st, ctx.st.player_faction, 0) or {}
+      local s = math.min(math.max(1, ctx.family_idx or 1), math.max(1, #list))
+      local first = math.max(1, math.min(s - 8, math.max(1, #list - 8)))
+      local abs_idx = first + ridx - 1
+      if abs_idx <= #list then return "row", abs_idx end
+    end
+    return nil
   end
   -- Rows
   local ridx = self:hit_list_row(mx, my, x + 16, y + 72, w - 32, 26, 9)
@@ -1332,14 +1353,16 @@ local function draw_family_screen_modal(self, g, ctx)
       g.text(x + 24, ry + 8, "후계 후보가 없습니다.", COL_MUTED)
     else
       local s = math.min(sel, #list)
-      for i = 1, math.min(#list, 9) do
+      local first = math.max(1, math.min(s - 8, math.max(1, #list - 8)))
+      local last = math.min(#list, first + 8)
+      for i = first, last do
         local h_row = list[i]
         local is_sel = (i == s)
         local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 25)
         if is_sel or hov then
           g.fill(x + 16, ry - 1, w - 32, 25, COL_HILITE or COL_BORDER)
           if hov then g.rect(x + 16, ry - 1, w - 32, 25, COL_GOLD) end
-        elseif i % 2 == 1 then
+        elseif (i - first) % 2 == 1 then
           g.fill(x + 16, ry - 1, w - 32, 25, COL_PANEL_ALT)
         end
         local gname = h_row.gen and h_row.gen.name or h_row.id
@@ -1402,14 +1425,16 @@ local function draw_family_screen_modal(self, g, ctx)
       g.text(x + 24, ry + 8, "표시할 장수가 없습니다.", COL_MUTED)
     else
       local s = math.min(sel, #list)
-      for i = 1, math.min(#list, 9) do
+      local first = math.max(1, math.min(s - 8, math.max(1, #list - 8)))
+      local last = math.min(#list, first + 8)
+      for i = first, last do
         local row = list[i]
         local is_sel = (i == s)
         local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 25)
         if is_sel or hov then
           g.fill(x + 16, ry - 1, w - 32, 25, COL_HILITE or COL_BORDER)
           if hov then g.rect(x + 16, ry - 1, w - 32, 25, COL_GOLD) end
-        elseif i % 2 == 1 then
+        elseif (i - first) % 2 == 1 then
           g.fill(x + 16, ry - 1, w - 32, 25, COL_PANEL_ALT)
         end
         local rcol = (row.betrayal_risk >= 60) and COL_ENEMY or ((row.betrayal_risk >= 35) and COL_GOLD or COL_GREEN)
