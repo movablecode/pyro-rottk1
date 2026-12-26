@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.306 — 2026-12-26 (C12 End-Confirm CK Counts, Chain Choice Click & 120-Turn Endurance — Full Suite `180/180`)
+- **`C12` End-Confirm, Choice Click & 10-Year Playtest (`1d020af`)**:
+  - `draw_end_confirm_modal`: now checks active `event_chains` and `family.active_civil_wars`, updates `all_clear`, and displays `• 음모 징후: %d건 · 서사: %d · 내전: %d`.
+  - `family_screen` `chains` tab: added hover-highlight and direct click hit-test (`hit_family_screen` returns `"choice", i`) routed through `input.lua` to `handle_family_screen_key`.
+  - Added `tests/run_c12_endurance.lua` (`15/0`), including a **120-turn (10 full years)** headless campaign playtest with auto-assign, event-chain progression, and mid-campaign save/load round-trip.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.306.tar.gz`.
+- **Full Suite Verification (`180/180` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.305 — 2026-12-26 (C11 Civil War Resolution Loop, Alert Pill & README Refresh — Full Suite `179/179`)
 - **`C11` Civil War Loop & Docs (`df81be9`)**:
   - `engine/family.lua`: added `active_civil_wars(st, faction_id)` and `resolve_civil_war(st, faction_id)`; `tick_turn` auto-ticks active civil wars (`turns_left = 6` → pacified with legitimacy recovery `+12` & stability `+1`).
