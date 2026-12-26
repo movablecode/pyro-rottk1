@@ -499,7 +499,7 @@ function M:load_portrait(portrait_id)
   end
   local cached = self.portraits[portrait_id]
   if cached then
-    return cached.handle, cached.err
+    return cached.handle, cached.err, cached.w, cached.h
   end
   local g = self.game
   if not g or type(g.load_sprite) ~= "function" then
@@ -508,10 +508,12 @@ function M:load_portrait(portrait_id)
     return nil, err
   end
   local path = join_path(self.asset_root, "assets/portraits/" .. tostring(portrait_id) .. ".png")
-  local ok, h, w_or_err = pcall(g.load_sprite, path)
+  local ok, h, w_or_err, h_px = pcall(g.load_sprite, path)
   if ok and h then
-    self.portraits[portrait_id] = { handle = h, err = nil }
-    return h, nil
+    local pw = tonumber(w_or_err) or 128
+    local ph = tonumber(h_px) or pw
+    self.portraits[portrait_id] = { handle = h, err = nil, w = pw, h = ph }
+    return h, nil, pw, ph
   end
   local err
   if not ok then
@@ -1853,9 +1855,18 @@ end
 
 local function draw_portrait_box(self, g, ctx, portrait_id, x, y, size)
   g.fill(x - 2, y - 2, size + 4, size + 4, COL_BG)
-  local h, err = self:load_portrait(portrait_id)
+  local h, err, pw, ph = self:load_portrait(portrait_id)
   if h and type(g.sprite) == "function" then
-    g.sprite(h, x, y)
+    pw = tonumber(pw) or 128
+    ph = tonumber(ph) or 128
+    if pw == size and ph == size then
+      g.sprite(h, x, y)
+    else
+      local ok = pcall(g.sprite, h, x, y, { sx = size / pw, sy = size / ph })
+      if not ok then
+        pcall(g.sprite, h, x, y)
+      end
+    end
     g.rect(x - 1, y - 1, size + 2, size + 2, COL_GOLD)
     if ctx then
       ctx.portrait_warn = nil
@@ -4091,17 +4102,23 @@ local function draw_dialogue_portrait(self, g, ctx, actor, x, y, size, is_active
   g.fill(x - 3, y - 3, size + 6, size + 6, is_active and "#2b2416" or COL_BG)
 
   local pid = actor and (actor.portrait_id or actor.id) or nil
-  local h, err = nil, "missing"
+  local h, err, pw, ph = nil, "missing", 128, 128
   if pid and pid ~= "" then
-    h, err = self:load_portrait(pid)
+    h, err, pw, ph = self:load_portrait(pid)
   end
 
   if h and type(g.sprite) == "function" then
     if type(g.blend) == "function" then g.blend("alpha") end
     if type(g.alpha) == "function" then g.alpha(is_active and 1.0 or 0.6) end
-    local ok = pcall(g.sprite, h, x, y, { scale = 2 })
-    if not ok then
+    pw = tonumber(pw) or 128
+    ph = tonumber(ph) or 128
+    if pw == size and ph == size then
       pcall(g.sprite, h, x, y)
+    else
+      local ok = pcall(g.sprite, h, x, y, { sx = size / pw, sy = size / ph })
+      if not ok then
+        pcall(g.sprite, h, x, y)
+      end
     end
     if type(g.alpha) == "function" then g.alpha(1.0) end
     if not is_active then
