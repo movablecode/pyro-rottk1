@@ -1539,17 +1539,27 @@ local function draw_annual_modal(g, ctx)
   g.text(x + 18, y + h - 34, "[Enter/Space/클릭] 1월 결산 보고로 이동", COL_MUTED)
 end
 
-local function draw_end_confirm_modal(g, ctx)
+local function draw_end_confirm_modal(self, g, ctx)
   local x, y, w, h = 130, 148, 380, 168
   local idle = (ctx and ctx.end_confirm_idle) or 0
+  local st = ctx and ctx.st
+  local gold_tot = 0
+  if st and st.cities then
+    for _, c in ipairs(st.cities) do
+      if c.faction_id == st.player_faction then gold_tot = gold_tot + (c.gold or 0) end
+    end
+  end
+  local plot_cnt = (st and type(st.active_plots) == "table") and #st.active_plots or 0
   g.fill(x, y, w, h, COL_PANEL)
   g.rect(x, y, w, h, COL_GOLD)
   g.rect(x + 2, y + 2, w - 4, h - 4, COL_ENEMY)
 
-  g.text(x + 22, y + 22, "턴 종료 확인", COL_GOLD)
-  g.line(x + 16, y + 46, x + w - 16, y + 46, COL_BORDER)
-  g.text(x + 22, y + 64, string.format("유휴 장수 %d명이 아직 임무가 없습니다.", idle), COL_TEXT)
-  g.text(x + 22, y + 86, "그래도 이번 턴을 종료하시겠습니까?", COL_MUTED)
+  g.text(x + 22, y + 18, "턴 종료 확인 · 미처리 항목", COL_GOLD)
+  g.line(x + 16, y + 40, x + w - 16, y + 40, COL_BORDER)
+  g.text(x + 22, y + 52, string.format("• 유휴 장수: %d명", idle), (idle > 0) and COL_GOLD or COL_GREEN)
+  g.text(x + 22, y + 72, string.format("• 미사용 국고: 금 %s", format_num(gold_tot)), (gold_tot >= 2000) and COL_PLAYER or COL_TEXT)
+  g.text(x + 22, y + 92, string.format("• 음모 징후: %d건", plot_cnt), (plot_cnt > 0) and COL_ENEMY or COL_MUTED)
+  g.text(x + 22, y + 110, "그래도 이번 턴을 종료하시겠습니까?", COL_MUTED)
 
   local by = y + h - 42
   g.fill(x + 22, by, 112, 26, COL_PANEL_ALT)
@@ -4906,7 +4916,7 @@ function M:render(ctx)
   elseif mode == "briefing" then
     draw_briefing_modal(self, g, ctx)
   elseif mode == "end_confirm" then
-    draw_end_confirm_modal(g, ctx)
+    draw_end_confirm_modal(self, g, ctx)
   elseif mode == "help" then
     draw_help_modal(g)
   elseif mode == "gameover" then
