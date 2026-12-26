@@ -5133,10 +5133,16 @@ local function draw_relations_view(self, g, ctx, cur)
   end
 
   local edge_count = 0
+  local fam_r = self.engine and self.engine.family
   for i = 1, n do
     for j = i + 1, n do
       local score, kind = query_relation(self.engine, st, gens[i].id, gens[j].id)
       local col = rel_style(kind, score)
+      if not col and fam_r and type(fam_r.kin) == "function" then
+        local kin = fam_r.kin(st, gens[i].id, gens[j].id)
+        if kin == "spouse" then col = COL_GOLD
+        elseif kin == "parent" or kin == "child" or kin == "sibling" then col = COL_PLAYER end
+      end
       if col then
         g.line(pos[i].x, pos[i].y, pos[j].x, pos[j].y, col)
         edge_count = edge_count + 1
@@ -5289,6 +5295,14 @@ local function draw_bio_view(self, g, ctx, cur)
       elseif fi.children and #fi.children > 0 then
         g.text(x + 20, y + 270, string.format("자녀: %d명", #fi.children), COL_PLAYER)
       end
+    end
+  end
+  local amb_b = self.engine and self.engine.ambition
+  if amb_b and type(amb_b.get) == "function" and st then
+    local ab = amb_b.get(st, active.id)
+    if ab then
+      local rcol = (ab.betrayal_risk >= 60) and COL_ENEMY or ((ab.betrayal_risk >= 35) and COL_GOLD or COL_GREEN)
+      g.text(x + 20, y + 288, string.format("야심 %d · 위험 %d%%", ab.ambition or 0, ab.betrayal_risk or 0), rcol)
     end
   end
 
