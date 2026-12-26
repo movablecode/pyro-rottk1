@@ -1323,9 +1323,12 @@ local function draw_family_screen_modal(self, g, ctx)
   local fam_hdr = self.engine and self.engine.family
   if fam_hdr and type(fam_hdr.clan_summary) == "function" and st and pf then
     local cs = fam_hdr.clan_summary(st, pf)
-    local h_txt = string.format("일족 %d · 기혼 %d", cs.members or 0, cs.married or 0)
+    local fac_h = get_faction(st, pf)
+    local r_obj = (fac_h and fac_h.ruler_id and self.engine and self.engine.state and self.engine.state.get_general) and self.engine.state.get_general(st, fac_h.ruler_id) or nil
+    local h_txt = (r_obj and ("군주 " .. u8sub(r_obj.name or "?", 4) .. " · ") or "")
+      .. string.format("일족 %d · 기혼 %d", cs.members or 0, cs.married or 0)
     if (cs.civil_wars or 0) > 0 then h_txt = h_txt .. string.format(" · 내전 %d", cs.civil_wars) end
-    g.text(x + 214, y + 12, h_txt, (cs.civil_wars or 0) > 0 and COL_ENEMY or COL_MUTED)
+    g.text(x + 196, y + 12, u8sub(h_txt, 38), (cs.civil_wars or 0) > 0 and COL_ENEMY or COL_MUTED)
   end
   g.text(x + w - 120, y + 12, string.format("명분 %d/100", math.floor(tonumber(leg) or 70)),
     (leg >= 60) and COL_GREEN or ((leg < 35) and COL_ENEMY or COL_PLAYER))
@@ -4016,7 +4019,8 @@ local function draw_detail_modal(self, g, ctx, cur)
     local axes = (self.engine and self.engine.personality and self.engine.personality.AXES) or TRAIT_AXES
     local labels = (self.engine and self.engine.personality and self.engine.personality.LABELS) or TRAIT_LABELS
     local d_axis, d_label, d_val = dominant_trait(self.engine, lead)
-    local title = "기질 · " .. u8sub(lead.name or "?", 5)
+    local role_lbl = (lead.role == "court") and " [궁정]" or ""
+    local title = "기질 · " .. u8sub(lead.name or "?", 5) .. role_lbl
     if d_axis then
       title = title .. string.format(" [%s%d]", u8sub(d_label or d_axis, 4), d_val or 0)
     end
@@ -4101,7 +4105,7 @@ local function draw_detail_modal(self, g, ctx, cur)
       u8sub(gen.name or "?", 4),
       gs.war or 0, gs.int or 0, gs.pol or 0, gs.ldr or 0, gs.cha or 0, loy,
       (loy < 50) and " !" or "")
-    g.text(x + 18, gy, line, (loy < 50) and COL_ENEMY or COL_TEXT)
+    g.text(x + 18, gy, line, (loy < 50) and COL_ENEMY or ((gen.role == "court") and COL_PLAYER or COL_TEXT))
 
     -- Officer task / team / progress / IDLE badge
     if r_entry then
