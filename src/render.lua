@@ -2962,6 +2962,83 @@ local function draw_load_screen(g, ctx)
   g.text(90, 382, "[↑/↓] 슬롯 선택   [Enter] 불러오기   [ESC] 뒤로", COL_MUTED)
 end
 
+-- UX_OFFICER_CARD: Detailed officer card (ability bars, 6-axis traits, loyalty, task)
+local function draw_officer_card_modal(self, g, ctx)
+  local x, y, w, h = 92, 52, 456, 376
+  local st = ctx and ctx.st
+  local gen = ctx and ctx.officer_card_gen
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  if not gen then
+    g.text(x + 20, y + 24, "장수 정보 없음", COL_MUTED)
+    return
+  end
+
+  local pid = gen.portrait_id or gen.id
+  draw_portrait_box(self, g, ctx, pid, x + 18, y + 18, 64)
+  local fac = st and get_faction(st, gen.faction_id)
+  local city = st and gen.city_id and get_city(st, gen.city_id)
+  g.text(x + 98, y + 18, u8sub(gen.name or "?", 8), COL_GOLD)
+  g.text(x + 98, y + 40, (fac and fac.name or "재야") .. " · " .. (city and city.name or "-"),
+    FACTION_COLORS[gen.faction_id] or COL_MUTED)
+  local loy = math.max(0, math.min(100, math.floor(tonumber(gen.loyalty) or 0)))
+  g.text(x + 98, y + 62, string.format("충성 %d", loy), (loy < 50) and COL_ENEMY or COL_GREEN)
+  g.fill(x + 172, y + 65, 160, 10, COL_BG)
+  g.fill(x + 172, y + 65, math.floor(160 * loy / 100), 10, (loy < 50) and COL_ENEMY or COL_GREEN)
+  g.rect(x + 172, y + 65, 160, 10, COL_BORDER)
+
+  g.line(x + 14, y + 96, x + w - 14, y + 96, COL_BORDER)
+  g.text(x + 18, y + 104, "능력치", COL_GOLD)
+  local gs = gen.stats or {}
+  local stat_rows = {
+    { "무력", gs.war or 0, "#ef4444" },
+    { "지력", gs.int or 0, "#38bdf8" },
+    { "정치", gs.pol or 0, "#22c55e" },
+    { "통솔", gs.ldr or 0, "#f59e0b" },
+    { "매력", gs.cha or 0, "#a855f7" },
+  }
+  local sy = y + 124
+  for _, sr in ipairs(stat_rows) do
+    local v = math.max(0, math.min(100, math.floor(tonumber(sr[2]) or 0)))
+    g.text(x + 22, sy, sr[1], COL_TEXT)
+    g.fill(x + 70, sy + 3, 260, 10, COL_BG)
+    if v > 0 then g.fill(x + 70, sy + 3, math.floor(260 * v / 100), 10, sr[3]) end
+    g.rect(x + 70, sy + 3, 260, 10, COL_BORDER)
+    g.text(x + 340, sy, tostring(v), sr[3])
+    sy = sy + 18
+  end
+
+  -- 6-axis traits (read-only)
+  g.line(x + 14, y + 218, x + w - 14, y + 218, COL_BORDER)
+  g.text(x + 18, y + 226, "기질 (6축 성향)", COL_GOLD)
+  if type(gen.traits) == "table" then
+    local axes = (self.engine and self.engine.personality and self.engine.personality.AXES) or TRAIT_AXES
+    local labels = (self.engine and self.engine.personality and self.engine.personality.LABELS) or TRAIT_LABELS
+    for i = 1, math.min(#axes, 6) do
+      local ax = axes[i]
+      local val = math.max(0, math.min(100, math.floor(tonumber(gen.traits[ax]) or 0)))
+      local col = TRAIT_COLORS[ax] or COL_TEXT
+      local ci = (i - 1) % 2
+      local ri = math.floor((i - 1) / 2)
+      local tx = x + 22 + ci * 212
+      local ty = y + 248 + ri * 20
+      g.text(tx, ty, u8sub(labels[ax] or ax, 2), COL_MUTED)
+      g.fill(tx + 38, ty + 3, 120, 10, COL_BG)
+      if val > 0 then g.fill(tx + 38, ty + 3, math.floor(120 * val / 100), 10, col) end
+      g.rect(tx + 38, ty + 3, 120, 10, COL_BORDER)
+      g.text(tx + 164, ty, tostring(val), col)
+    end
+  end
+
+  -- Current task & footer
+  local asgs = self.engine and self.engine.assignments
+  local task_rec = (asgs and asgs.get_officer_task and st) and asgs.get_officer_task(st, gen.id) or nil
+  local ttxt = task_rec and ("현재 임무: " .. (task_rec.full_label or task_rec.label or task_rec.task)) or "현재 임무: 유휴 (미배정)"
+  g.text(x + 22, y + h - 54, u8sub(ttxt, 46), task_rec and COL_GREEN or COL_GOLD)
+  g.text(x + 22, y + h - 30, "[ESC / C / 클릭 / 우클릭] 장수일람으로 복귀", COL_MUTED)
+end
+
 local function draw_detail_modal(self, g, ctx, cur)
   local x, y, w, h = 80, 56, 480, 368
   g.fill(x, y, w, h, COL_PANEL)
@@ -4893,6 +4970,8 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "officer_card" then
+    draw_officer_card_modal(self, g, ctx)
   elseif mode == "notif_feed" then
     draw_notif_feed_modal(g, ctx)
   elseif mode == "settings" then

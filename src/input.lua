@@ -1606,6 +1606,13 @@ local function apply_detail_task(ctx, task)
   end
 end
 
+local function handle_officer_card_key(ctx, key)
+  if key == "Escape" or key == "c" or key == "C" or key == "Enter" then
+    ctx.mode = "detail"
+    ctx.dirty = true
+  end
+end
+
 local function handle_detail_key(ctx, key)
   local roster = detail_roster(ctx)
   local n = #roster
@@ -1648,6 +1655,13 @@ local function handle_detail_key(ctx, key)
     apply_detail_task(ctx, "clear")
   elseif key == "w" or key == "W" then
     apply_detail_task(ctx, "auto_all")
+  elseif key == "c" or key == "C" then
+    local row = roster[ctx.detail_idx]
+    if row and row.general then
+      ctx.officer_card_gen = row.general
+      ctx.mode = "officer_card"
+      ctx.dirty = true
+    end
   elseif key == "Escape" or key == "Enter" or key == "i" then
     ctx.detail_multi = {}
     ctx.mode = "map"
@@ -2134,6 +2148,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_end_confirm_key(ctx, k)
   elseif ctx.mode == "annual" then
     handle_annual_key(ctx, k)
+  elseif ctx.mode == "officer_card" then
+    handle_officer_card_key(ctx, k)
   elseif ctx.mode == "detail" then
     handle_detail_key(ctx, k)
   elseif ctx.mode == "relations" then
@@ -2384,6 +2400,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       return true
     elseif ctx.mode == "annual" then
       handle_annual_key(ctx, "Enter")
+      return true
+    elseif ctx.mode == "officer_card" then
+      handle_officer_card_key(ctx, "Escape")
       return true
     elseif ctx.mode == "detail" then
       handle_detail_key(ctx, "Escape")
@@ -2743,6 +2762,11 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       end
     end
     return false
+  end
+
+  if ctx.mode == "officer_card" then
+    handle_officer_card_key(ctx, "Escape")
+    return true
   end
 
   if ctx.mode == "detail" then
