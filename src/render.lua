@@ -2226,14 +2226,18 @@ end
 local function draw_minimap(self, g, st, cur, ctx)
   if not st or not st.cities then return end
   local mm = MINIMAP_RECT
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
+  local hov_mm = (mmx >= mm.x and mmx <= mm.x + mm.w and mmy >= mm.y and mmy <= mm.y + mm.h)
   g.fill(mm.x, mm.y, mm.w, mm.h, "#0b1420")
-  g.rect(mm.x, mm.y, mm.w, mm.h, COL_BORDER)
+  g.rect(mm.x, mm.y, mm.w, mm.h, hov_mm and COL_GOLD or COL_BORDER)
   for _, c in ipairs(st.cities) do
     local px, py = self:minimap_city_pos(c)
     local col = FACTION_COLORS[c.faction_id] or COL_MUTED
     local is_cur = (cur and cur.id == c.id)
-    if is_cur then
-      g.fill_circle(px, py, 4, COL_GOLD)
+    local is_hov = (ctx and ctx.hover_city == c.id)
+    if is_cur or is_hov then
+      g.fill_circle(px, py, 4, is_hov and COL_TEXT or COL_GOLD)
     end
     g.fill_circle(px, py, 2, col)
   end
