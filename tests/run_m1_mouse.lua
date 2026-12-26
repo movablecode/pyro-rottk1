@@ -121,9 +121,9 @@ check(mctx.mode == "map", "right-click exits log to map")
 -- 4. Policy tab click & wheel + right-click back
 mctx.mode = "policy"
 mctx.policy_section = "policies"
-input.on_mouse(mctx, 250, 64, "left", true, r)
+input.on_mouse(mctx, 420, 250, "left", true, r)
 check(mctx.policy_section == "ideas", "left-click switches policy tab to ideas")
-input.on_mouse(mctx, 60, 64, "left", true, r)
+input.on_mouse(mctx, 100, 405, "left", true, r)
 check(mctx.policy_section == "policies", "left-click switches policy tab back")
 input.on_mouse(mctx, 200, 200, "right", true, r)
 check(mctx.mode == "map", "right-click exits policy to map")

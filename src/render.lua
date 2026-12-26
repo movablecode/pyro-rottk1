@@ -2915,15 +2915,21 @@ local function draw_info_panel(self, g, ctx, cur)
   -- City stats
   local sx = pr.x + 10
   local y = 128
+  local function stat_tier_col(v)
+    v = tonumber(v) or 0
+    if v >= 80 then return COL_GREEN end
+    if v < 30 then return COL_GOLD end
+    return COL_TEXT
+  end
   local rows = {
-    { "개발", tostring(cur.dev or 0),      "상업", tostring(cur.commerce or 0) },
-    { "농업", tostring(cur.agri or 0),     "방어", tostring(cur.defense or 0) },
+    { "개발", cur.dev or 0,      "상업", cur.commerce or 0 },
+    { "농업", cur.agri or 0,     "방어", cur.defense or 0 },
   }
   for _, row in ipairs(rows) do
     g.text(sx, y, row[1], COL_MUTED)
-    g.text(sx + 38, y, row[2], COL_TEXT)
+    g.text(sx + 38, y, tostring(row[2]), stat_tier_col(row[2]))
     g.text(sx + 88, y, row[3], COL_MUTED)
-    g.text(sx + 126, y, row[4], COL_TEXT)
+    g.text(sx + 126, y, tostring(row[4]), stat_tier_col(row[4]))
     y = y + 20
   end
 
