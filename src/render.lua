@@ -860,18 +860,24 @@ local function draw_hub_modal(self, g, ctx, cur)
     end
     local mar_m = self.engine and self.engine.marriage
     local mar_n = (mar_m and mar_m.list and st and fid) and #mar_m.list(st, fid) or 0
+    local ally_n = (mar_m and mar_m.active_alliances and st and fid) and #mar_m.active_alliances(st, fid) or 0
     local amb_m = self.engine and self.engine.ambition
     local risk_n = (amb_m and amb_m.at_risk and st and fid) and #amb_m.at_risk(st, fid, 55) or 0
-    g.text(x + 22, cy, string.format("혼인 %d쌍  ·  이탈 위험 %d명", mar_n, risk_n),
+    g.text(x + 22, cy, string.format("혼인 %d쌍 (동맹 %d)  ·  이탈 위험 %d명", mar_n, ally_n, risk_n),
       (risk_n > 0) and COL_ENEMY or COL_GREEN)
     cy = cy + 20
+    local cw_list = (fam_m and fam_m.active_civil_wars and st and fid) and fam_m.active_civil_wars(st, fid) or {}
+    if #cw_list > 0 then
+      g.text(x + 22, cy, string.format("내전 진행 중 (%d턴 남음) — [T] 가문 화면", cw_list[1].turns_left or 0), COL_ENEMY)
+      cy = cy + 20
+    end
     local ec_m = self.engine and self.engine.event_chains
     if ec_m and type(ec_m.active) == "function" and st then
       local act = ec_m.active(st)
       if act and #act > 0 then
         g.text(x + 22, cy, u8sub("진행 연쇄 서사: " .. (act[1].title or act[1].chain_id), 44), COL_PLAYER)
       else
-        g.text(x + 22, cy, "진행 연쇄 서사: 없음", COL_MUTED)
+        g.text(x + 22, cy, "진행 연쇄 서사: 없음  ·  [T] 가문·혼인·야심", COL_MUTED)
       end
     end
   elseif tab == "missions" then
