@@ -196,27 +196,102 @@ function M.kin(st, a, b)
   return "none", 99
 end
 
--- Bloodline heir ranking for a faction (used by intrigue.handle_succession)
--- Priority: close blood kin to ruler > clan > non-kin, then ldr/loyalty/ambition.
-function M.heirs(st, faction_id)
+local CLAIM_BASE = {
+  self         = 100,
+  child        = 90,
+  sibling      = 72,
+  spouse       = 55,
+  parent       = 50,
+  nephew_niece = 45,
+  uncle_aunt   = 40,
+  cousin       = 30,
+  clan         = 20,
+  none         = 5,
+}
+
+local function find_faction(st, faction_id)
+  if ok_state and state and type(state.get_faction) == "function" then
+    return state.get_faction(st, faction_id)
+  end
+  for _, f in ipairs(st.factions or {}) do
+    if f.id == faction_id then return f end
+  end
+  return nil
+end
+
+function M.grant_claim(st, faction_id, gid, bonus, reason)
+  local store = ensure_store(st)
+  if not store or not faction_id or not gid then return false end
+  store.claims = store.claims or {}
+  store.claims[faction_id] = store.claims[faction_id] or {}
+  local cur = store.claims[faction_id][gid] or { bonus = 0, reason = reason or "명분" }
+  cur.bonus = math.min(60, (cur.bonus or 0) + math.max(0, math.floor(tonumber(bonus) or 20)))
+  if reason and reason ~= "" then cur.reason = reason end
+  store.claims[faction_id][gid] = cur
+  return true
+end
+
+-- C2: Compute claim / legitimacy (명분) score (0..100) for a candidate in a faction
+function M.claim_score(st, faction_id, gid)
+  local store = ensure_store(st)
+  if not store or not faction_id or not gid then return 0, "none", 99 end
+  local g = get_general(st, gid)
+  if not g then return 0, "none", 99 end
+  local fac = find_faction(st, faction_id)
+  local ruler_id = fac and fac.ruler_id or nil
+  local rel, dist = "none", 99
+  if ruler_id then
+    rel, dist = M.kin(st, ruler_id, gid)
+  end
+  local base = CLAIM_BASE[rel] or 5
+  local cha = (g.stats and g.stats.cha) or 50
+  local fame_bonus = g.is_famous and 8 or 0
+  local cha_bonus = math.floor((cha - 50) * 0.2)
+  local extra = (store.claims and store.claims[faction_id] and store.claims[faction_id][gid] and store.claims[faction_id][gid].bonus) or 0
+  local score = math.max(0, math.min(100, base + fame_bonus + cha_bonus + extra))
+  return score, rel, dist
+end
+
+-- C2: List all alive claimants with meaningful claim (>= 20) in a faction
+function M.claims(st, faction_id)
   local store = ensure_store(st)
   if not store or not faction_id then return {} end
-  local fac = nil
-  if ok_state and state and type(state.get_faction) == "function" then
-    fac = state.get_faction(st, faction_id)
-  else
-    for _, f in ipairs(st.factions or {}) do
-      if f.id == faction_id then fac = f; break end
-    end
-  end
+  local fac = find_faction(st, faction_id)
   local ruler_id = fac and fac.ruler_id or nil
   local out = {}
   for _, g in ipairs(st.generals or {}) do
     if g.faction_id == faction_id and g.id ~= ruler_id and g.alive ~= false then
-      local rel, dist = "none", 99
-      if ruler_id then
-        rel, dist = M.kin(st, ruler_id, g.id)
+      local cscore, rel, dist = M.claim_score(st, faction_id, g.id)
+      if cscore >= 20 then
+        out[#out + 1] = {
+          gen = g,
+          id = g.id,
+          name = g.name,
+          relation = rel,
+          distance = dist,
+          claim = cscore,
+        }
       end
+    end
+  end
+  table.sort(out, function(a, b)
+    if a.claim ~= b.claim then return a.claim > b.claim end
+    return a.id < b.id
+  end)
+  return out
+end
+
+-- Bloodline heir ranking for a faction (C2: includes claim / legitimacy score)
+-- Priority: close blood kin & claim > clan > non-kin, then ldr/loyalty/ambition.
+function M.heirs(st, faction_id)
+  local store = ensure_store(st)
+  if not store or not faction_id then return {} end
+  local fac = find_faction(st, faction_id)
+  local ruler_id = fac and fac.ruler_id or nil
+  local out = {}
+  for _, g in ipairs(st.generals or {}) do
+    if g.faction_id == faction_id and g.id ~= ruler_id and g.alive ~= false then
+      local claim_val, rel, dist = M.claim_score(st, faction_id, g.id)
       local bonus = 0
       if rel == "child" then bonus = 120
       elseif rel == "sibling" then bonus = 90
@@ -233,12 +308,16 @@ function M.heirs(st, faction_id)
         local okd, d = pcall(pers.derived, g)
         if okd and type(d) == "table" and d.ambition then amb = d.ambition end
       end
-      local score = bonus + ldr * 0.45 + (g.loyalty or 70) * 0.30 + amb * 0.25
+      local score = bonus + claim_val * 0.40 + ldr * 0.45 + (g.loyalty or 70) * 0.30 + amb * 0.25
+      local is_usurper = (rel == "none" and claim_val < 30)
       out[#out + 1] = {
         gen = g,
         id = g.id,
         relation = rel,
         distance = dist,
+        claim = claim_val,
+        legitimacy_score = claim_val,
+        is_usurper = is_usurper,
         score = score,
       }
     end
@@ -248,6 +327,76 @@ function M.heirs(st, faction_id)
     return a.id < b.id
   end)
   return out
+end
+
+-- C2: Usurpation path (찬탈 -> 내전/명분 전쟁)
+function M.attempt_usurp(st, faction_id, claimant_id)
+  local store = ensure_store(st)
+  if not store or not faction_id or not claimant_id then return false, "invalid_args" end
+  local fac = find_faction(st, faction_id)
+  if not fac then return false, "no_faction" end
+  local claimant = get_general(st, claimant_id)
+  if not claimant or claimant.alive == false then return false, "no_claimant" end
+  if claimant.faction_id ~= faction_id then return false, "wrong_faction" end
+  if fac.ruler_id == claimant_id then return false, "already_ruler" end
+
+  local old_ruler_id = fac.ruler_id
+  local claim_val, rel = M.claim_score(st, faction_id, claimant_id)
+  local legitimacy = math.max(15, math.min(90, math.floor(claim_val * 0.8 + 10)))
+
+  -- Transfer throne
+  fac.ruler_id = claimant_id
+  claimant.loyalty = 100
+  st.faction_legitimacy = st.faction_legitimacy or {}
+  st.faction_legitimacy[faction_id] = legitimacy
+
+  -- Stability drop via policies module (if present)
+  local okp, pol = pcall(require, "engine.policies")
+  if okp and pol and type(pol.adjust_stability) == "function" then
+    pcall(pol.adjust_stability, st, faction_id, (claim_val >= 50) and -1 or -2)
+  end
+
+  -- Civil war / legitimacy war record & loyalist desertion penalty
+  local war_kind = (claim_val >= 50) and "legitimacy_war" or "usurpation"
+  local loyalist_loss = 0
+  if st.cities then
+    local cap = nil
+    for _, c in ipairs(st.cities) do
+      if c.faction_id == faction_id and (not cap or (c.troops or 0) > (cap.troops or 0)) then
+        cap = c
+      end
+    end
+    if cap and (cap.troops or 0) > 200 then
+      local pct = (claim_val >= 50) and 0.08 or 0.15
+      loyalist_loss = math.floor((cap.troops or 0) * pct)
+      cap.troops = math.max(100, (cap.troops or 0) - loyalist_loss)
+      cap.unrest = math.min(100, (cap.unrest or 0) + ((claim_val >= 50) and 8 or 16))
+    end
+  end
+
+  st.civil_wars = st.civil_wars or {}
+  local cw = {
+    faction_id = faction_id,
+    claimant_id = claimant_id,
+    claimant_name = claimant.name,
+    deposed_ruler_id = old_ruler_id,
+    relation = rel,
+    claim_score = claim_val,
+    legitimacy = legitimacy,
+    war_kind = war_kind,
+    loyalist_loss = loyalist_loss,
+    active = true,
+    turn = st.turn_count or 1,
+  }
+  st.civil_wars[#st.civil_wars + 1] = cw
+
+  local kind_lbl = (war_kind == "legitimacy_war") and "명분 전쟁" or "찬탈 내전"
+  local msg = string.format("[찬탈] %s(이)가 %s 세력의 옥새를 빼앗아 %s 발발! (명분 %d, 이탈 병력 %d)",
+    claimant.name or claimant_id, fac.name or faction_id, kind_lbl, claim_val, loyalist_loss)
+  if ok_state and state and type(state.log) == "function" then
+    state.log(st, msg)
+  end
+  return true, cw
 end
 
 -- Monthly tick: maintain family index & deterministic tick counter
