@@ -2537,15 +2537,7 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       handle_policy_key(ctx, "Escape")
       return true
     end
-    if renderer and type(renderer.hit_policy_tab) == "function" then
-      local sec = renderer:hit_policy_tab(mx, my)
-      if sec then
-        ctx.policy_section = sec
-        ctx.dirty = true
-        return true
-      end
-    end
-    if renderer and type(renderer.hit_list_row) == "function" and (ctx.policy_section or "policies") == "policies" then
+    if renderer and type(renderer.hit_list_row) == "function" then
       local row = renderer:hit_list_row(mx, my, 18, 78, 332, 23, 14)
       if row then
         ctx.policy_section = "policies"
@@ -2557,8 +2549,6 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
         end
         return true
       end
-    end
-    if renderer and type(renderer.hit_list_row) == "function" then
       local irow = renderer:hit_list_row(mx, my, 370, 263, 252, 18, 3)
       if irow then
         ctx.policy_section = "ideas"
@@ -2568,6 +2558,14 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
           ctx.idea_idx = irow
           ctx.dirty = true
         end
+        return true
+      end
+    end
+    if renderer and type(renderer.hit_policy_tab) == "function" then
+      local sec = renderer:hit_policy_tab(mx, my)
+      if sec then
+        ctx.policy_section = sec
+        ctx.dirty = true
         return true
       end
     end

@@ -660,9 +660,8 @@ end
 function M:hit_policy_tab(mx, my)
   mx = tonumber(mx) or -9999
   my = tonumber(my) or -9999
-  if my < 54 or my > 80 then return nil end
-  if mx >= 20 and mx < 220 then return "policies" end
-  if mx >= 228 and mx < 428 then return "ideas" end
+  if my >= 70 and my <= 412 and mx >= 12 and mx < 356 then return "policies" end
+  if my >= 238 and my <= 322 and mx >= 364 and mx < 628 then return "ideas" end
   return nil
 end
 
