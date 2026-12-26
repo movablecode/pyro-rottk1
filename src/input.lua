@@ -549,6 +549,28 @@ function M.commit_end_turn(ctx)
     is_annual = is_annual,
   }
   if is_annual then
+    local we = 0
+    if ctx.engine and ctx.engine.war and type(ctx.engine.war.get_exhaustion) == "function" then
+      local okw, wv = pcall(ctx.engine.war.get_exhaustion, ctx.st, ctx.st.player_faction)
+      if okw and type(wv) == "number" then we = wv end
+    end
+    local inst_cnt = 0
+    if ctx.engine and ctx.engine.institutions and type(ctx.engine.institutions.get_progress) == "function" then
+      local oki, iv = pcall(ctx.engine.institutions.get_progress, ctx.st, ctx.st.player_faction)
+      if oki and type(iv) == "table" then
+        for _, v in pairs(iv) do if v == true or (type(v) == "number" and v >= 100) then inst_cnt = inst_cnt + 1 end end
+      end
+    end
+    local lifelogs = {}
+    if type(ctx.st.logs) == "table" then
+      for i = #ctx.st.logs, math.max(1, #ctx.st.logs - 12), -1 do
+        local ln = tostring(ctx.st.logs[i] or "")
+        if ln:find("은퇴", 1, true) or ln:find("승계", 1, true) or ln:find("노화", 1, true) or ln:find("휴전", 1, true) then
+          lifelogs[#lifelogs + 1] = ln
+          if #lifelogs >= 4 then break end
+        end
+      end
+    end
     ctx.annual_report = {
       year = ctx.st.year or (prev_year + 1),
       prev_year = prev_year,
@@ -557,6 +579,9 @@ function M.commit_end_turn(ctx)
       gold = after.gold,
       food = after.food,
       idle_count = ctx.briefing.idle_count,
+      war_exhaustion = we,
+      institutions_adopted = inst_cnt,
+      notes = lifelogs,
     }
   end
   local msg = string.format("%d년 %d월 턴 시작", ctx.st.year or 0, ctx.st.month or 0)

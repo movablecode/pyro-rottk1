@@ -926,6 +926,41 @@ local function draw_briefing_modal(self, g, ctx)
   g.text(x + 18, y + h - 32, "[Enter/Space/클릭] 행동 단계로 이동", COL_MUTED)
 end
 
+local function draw_annual_modal(g, ctx)
+  local x, y, w, h = 92, 72, 456, 326
+  local rep = (ctx and ctx.annual_report) or {}
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_PLAYER)
+
+  g.text(x + 18, y + 16, string.format("%d년 신년 결산 (%d년 마감)", rep.year or 0, rep.prev_year or 0), COL_GOLD)
+  g.line(x + 14, y + 40, x + w - 14, y + 40, COL_BORDER)
+
+  g.text(x + 18, y + 54, string.format("영토 %d개 · 병력 %d · 금 %d · 식량 %d",
+    rep.cities or 0, rep.troops or 0, rep.gold or 0, rep.food or 0), COL_TEXT)
+  g.text(x + 18, y + 78, string.format("전쟁피로도: %.1f   ·   수용 제도: %d개   ·   유휴 장수: %d명",
+    tonumber(rep.war_exhaustion) or 0, rep.institutions_adopted or 0, rep.idle_count or 0), COL_PLAYER)
+
+  g.line(x + 14, y + 106, x + w - 14, y + 106, COL_BORDER)
+  g.text(x + 18, y + 116, "승계 · 제도 · 휴전 기록", COL_GOLD)
+  local ny = y + 140
+  local notes = rep.notes or {}
+  if #notes == 0 then
+    g.text(x + 22, ny, "금년 특별한 승계·휴전 변동 사항이 없습니다.", COL_MUTED)
+  else
+    for i = 1, math.min(#notes, 4) do
+      g.text(x + 22, ny, u8sub(notes[i], 50), COL_TEXT)
+      ny = ny + 22
+    end
+  end
+
+  local bx, by, bw, bh = x + w - 148, y + h - 42, 128, 28
+  g.fill(bx, by, bw, bh, COL_PANEL_ALT)
+  g.rect(bx, by, bw, bh, COL_GOLD)
+  g.text(bx + 14, by + 7, "새해 시작 (Enter)", COL_GOLD)
+  g.text(x + 18, y + h - 34, "[Enter/Space/클릭] 1월 결산 보고로 이동", COL_MUTED)
+end
+
 local function draw_end_confirm_modal(g, ctx)
   local x, y, w, h = 130, 148, 380, 168
   local idle = (ctx and ctx.end_confirm_idle) or 0
@@ -3485,6 +3520,8 @@ function M:render(ctx)
     end
   elseif mode == "hub" then
     draw_hub_modal(self, g, ctx, cur)
+  elseif mode == "annual" then
+    draw_annual_modal(g, ctx)
   elseif mode == "briefing" then
     draw_briefing_modal(self, g, ctx)
   elseif mode == "end_confirm" then
