@@ -3456,9 +3456,10 @@ local function draw_detail_modal(self, g, ctx, cur)
     local bw = 48
     local gap = 3
     for _, btn in ipairs(DETAIL_TASK_BTNS) do
-      g.fill(bx, by, bw, 20, COL_PANEL_ALT)
-      g.rect(bx, by, bw, 20, (btn.id == "auto_all") and COL_GOLD or COL_BORDER)
-      g.text(bx + 4, by + 3, btn.label, (btn.id == "auto_all") and COL_GOLD or COL_TEXT)
+      local hov_btn = (mmx >= bx and mmx < bx + bw and mmy >= by and mmy <= by + 20)
+      g.fill(bx, by, bw, 20, hov_btn and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+      g.rect(bx, by, bw, 20, (hov_btn or btn.id == "auto_all") and COL_GOLD or COL_BORDER)
+      g.text(bx + 4, by + 3, btn.label, (hov_btn or btn.id == "auto_all") and COL_GOLD or COL_TEXT)
       bx = bx + bw + gap
     end
   end
