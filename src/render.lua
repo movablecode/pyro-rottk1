@@ -738,6 +738,7 @@ local function draw_hub_modal(self, g, ctx, cur)
 
   g.text(x + 16, y + 12, string.format("행동 허브 — %s (%d년 %d월)",
     cur and u8sub(cur.name or "?", 6) or "?", st and st.year or 0, st and st.month or 0), COL_GOLD)
+  g.text(x + w - 188, y + 12, "[Z]제도 [P]정책 [J]알림 [O]설정", COL_MUTED)
 
   -- Tab strip
   local tx = x + 14

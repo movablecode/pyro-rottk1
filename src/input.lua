@@ -700,6 +700,10 @@ local function handle_hub_key(ctx, key)
     ctx.mode = "inst_screen"; ctx.inst_idx = ctx.inst_idx or 1; ctx.dirty = true
   elseif key == "p" or key == "P" then
     ctx.mode = "policy"; ctx.policy_idx = ctx.policy_idx or 1; ctx.dirty = true
+  elseif key == "j" or key == "J" then
+    ctx.mode = "notif_feed"; ctx.notif_scroll = 0; ctx.dirty = true
+  elseif key == "o" or key == "O" then
+    ctx.mode = "settings"; ctx.settings_idx = ctx.settings_idx or 1; ctx.dirty = true
   elseif key == "w" or key == "W" then
     local cur = M.cur_city(ctx)
     local asgs = ctx.engine and ctx.engine.assignments

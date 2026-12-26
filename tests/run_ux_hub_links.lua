@@ -41,10 +41,16 @@ for _, pair in ipairs(links) do
   check("hub tab " .. pair[1] .. " Enter opens " .. pair[2], ctx.mode == pair[2], tostring(ctx.mode))
 end
 
--- Hub shortcut 'z' opens inst_screen
+-- Hub shortcut 'z' opens inst_screen, 'j' opens notif_feed, 'o' opens settings
 ctx.mode = "hub"
 input.on_key(ctx, "z")
 check("hub 'z' opens inst_screen", ctx.mode == "inst_screen")
+ctx.mode = "hub"
+input.on_key(ctx, "j")
+check("hub 'j' opens notif_feed", ctx.mode == "notif_feed")
+ctx.mode = "hub"
+input.on_key(ctx, "o")
+check("hub 'o' opens settings", ctx.mode == "settings")
 
 -- Wheel scrolling on hub switches tabs
 ctx.mode = "hub"; ctx.hub_tab = "domestic"
