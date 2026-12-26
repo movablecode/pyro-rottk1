@@ -35,6 +35,7 @@ local r = render.new({ game = mock_game, engine = engine, asset_root = "." })
 ctx.st.month = 12
 local prev_year = ctx.st.year
 input.commit_end_turn(ctx)
+if ctx.mode == "war_anim" then input.on_key(ctx, "Enter") end
 check("Dec->Jan enters annual mode", ctx.mode == "annual" and ctx.phase == "annual")
 check("annual_report populated with new year", ctx.annual_report ~= nil and ctx.annual_report.year == prev_year + 1)
 

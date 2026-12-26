@@ -93,6 +93,11 @@ local turn0 = ctx.st.turn_count or 0
 for step = 1, 3 do
   local tkey = (step % 2 == 1) and "n" or "Space"
   press_and_render(tkey)
+  -- U1a/U1f: Confirm end-of-turn when idle officers remain, skip war_anim, then dismiss annual/briefing
+  if ctx.mode == "end_confirm" then press_and_render("Enter") end
+  if ctx.mode == "war_anim" then press_and_render("Enter") end
+  if ctx.mode == "annual" then press_and_render("Enter") end
+  if ctx.mode == "briefing" then press_and_render("Enter") end
   local guard = 0
   while ctx.mode == "dialogue" and guard < 10 do
     guard = guard + 1

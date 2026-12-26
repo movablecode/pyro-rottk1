@@ -102,6 +102,7 @@ function M.end_turn(st)
   end
 
   -- 1. AI factions act (skip player)
+  st.last_wars = {}
   local ai_actions = 0
   for _, f in ipairs(state.alive_factions(st)) do
     if f.id ~= st.player_faction then

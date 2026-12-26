@@ -411,8 +411,12 @@ step("app.open({}) -> Enter -> map -> 1..5 -> Space -> 6 -> attack_select -> Ent
     dispatch_key(k, false, false, false, true)
     dispatch_frame(1/30)
   end
-  -- End turn
+  -- End turn (U1a/U1f EU4 flow: prompt -> confirm -> skip war_anim -> dismiss annual/briefing)
   dispatch_key("Space", false, false, false, true)
+  if ctx.mode == "end_confirm" then dispatch_key("Enter", false, false, false, true) end
+  if ctx.mode == "war_anim" then dispatch_key("Enter", false, false, false, true) end
+  if ctx.mode == "annual" then dispatch_key("Enter", false, false, false, true) end
+  if ctx.mode == "briefing" then dispatch_key("Enter", false, false, false, true) end
   dispatch_frame(1/30)
   if ctx.mode == "dialogue" then
     dispatch_key("Escape", false, false, false, true)
@@ -482,6 +486,10 @@ step("multi-turn & repeated [6]출진 attacks (capture / general move / empty ci
       end
     end
     dispatch_key("Space", false, false, false, true)
+    if ctx.mode == "end_confirm" then dispatch_key("Enter", false, false, false, true) end
+    if ctx.mode == "war_anim" then dispatch_key("Enter", false, false, false, true) end
+    if ctx.mode == "annual" then dispatch_key("Enter", false, false, false, true) end
+    if ctx.mode == "briefing" then dispatch_key("Enter", false, false, false, true) end
     dispatch_frame(1/30)
   end
   print("  after 15 rounds: status=" .. tostring(ctx.st.status) .. " battles=" .. tostring(ctx.st.stats.battles) .. " captures=" .. tostring(ctx.st.stats.captures))

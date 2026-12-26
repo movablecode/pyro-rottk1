@@ -926,6 +926,66 @@ local function draw_briefing_modal(self, g, ctx)
   g.text(x + 18, y + h - 32, "[Enter/Space/클릭] 행동 단계로 이동", COL_MUTED)
 end
 
+-- U1f: War-room indicator animation overlay for AI & city-to-city wars
+local function draw_war_anim_overlay(self, g, ctx)
+  local list = ctx and ctx.war_anims
+  local idx = (ctx and ctx.war_anim_idx) or 1
+  local w = list and list[idx]
+  local st = ctx and ctx.st
+  if not w or not st then return end
+  local c1 = get_city(st, w.from_city_id)
+  local c2 = get_city(st, w.to_city_id)
+  local t = math.max(0, math.min(1.2, (ctx and ctx.war_anim_t) or 0))
+  local prog = math.min(1.0, t / 0.7)
+  local impact = (t >= 0.7)
+
+  if c1 and c2 then
+    local x1, y1 = self:city_pos(c1)
+    local x2, y2 = self:city_pos(c2)
+    local fcol = FACTION_COLORS[w.attacker_faction] or COL_ENEMY
+    -- Route line
+    g.line(x1, y1, x2, y2, fcol)
+    -- Marching dots from attacker toward target
+    for k = 0, 3 do
+      local f = math.max(0, math.min(1, prog - k * 0.14))
+      local mx = math.floor(x1 + (x2 - x1) * f + 0.5)
+      local my = math.floor(y1 + (y2 - y1) * f + 0.5)
+      g.fill_circle(mx, my, (k == 0) and 4 or 2, (k == 0) and COL_GOLD or fcol)
+    end
+    -- Pulsing impact flash at battle/siege city
+    if impact then
+      local blink = (math.floor(t * 16) % 2 == 0)
+      local rad = blink and 14 or 9
+      if type(g.alpha) == "function" then g.alpha(0.55) end
+      g.fill_circle(x2, y2, rad, w.captured and COL_GOLD or COL_ENEMY)
+      if type(g.alpha) == "function" then g.alpha(1.0) end
+      local tag = w.captured and "함락!" or "격퇴"
+      g.text(math.max(4, math.min(380, x2 - 14)), math.max(36, y2 - 24), tag, w.captured and COL_GOLD or COL_TEXT)
+    end
+    -- Casualty / troop number
+    local troop_txt = string.format("%s", format_num(w.troops or 0))
+    g.text(math.max(4, math.min(380, math.floor((x1 + x2) / 2) - 12)),
+      math.max(36, math.floor((y1 + y2) / 2) - 12), troop_txt, COL_GOLD)
+  end
+
+  -- Brief ticker banner at top of map
+  local function fmt_commas(n)
+    local s = tostring(math.floor(tonumber(n) or 0))
+    return (s:reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", ""))
+  end
+  local outcome = w.captured and "함락!" or "격퇴"
+  local ticker = string.format("[%d/%d] %s군 %s → %s성 공격 (%s)",
+    idx, #list,
+    u8sub(w.attacker_name or w.attacker_faction or "?", 4),
+    fmt_commas(w.troops or 0),
+    u8sub(w.to_name or "?", 4),
+    outcome)
+  local mr = M.MAP_RECT
+  g.fill(mr.x + 8, mr.y + 6, mr.w - 16, 22, COL_PANEL)
+  g.rect(mr.x + 8, mr.y + 6, mr.w - 16, 22, COL_GOLD)
+  g.text(mr.x + 16, mr.y + 10, u8sub(ticker, 48), COL_GOLD)
+end
+
 local function draw_annual_modal(g, ctx)
   local x, y, w, h = 92, 72, 456, 326
   local rep = (ctx and ctx.annual_report) or {}
@@ -1120,6 +1180,16 @@ local function draw_portrait_box(self, g, ctx, portrait_id, x, y, size)
   end
 end
 
+function M:hit_top_bar(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  if my < 3 or my > 27 then return nil end
+  if mx >= 412 and mx < 466 then return "idle_roster" end
+  if mx >= 470 and mx < 516 then return "hub" end
+  if mx >= 520 and mx < 578 then return "end_turn" end
+  return nil
+end
+
 local function draw_hud(g, engine, ctx)
   local hr = M.HUD_RECT
   g.fill(hr.x, hr.y, hr.w, hr.h, COL_PANEL)
@@ -1129,13 +1199,47 @@ local function draw_hud(g, engine, ctx)
 
   local st = ctx and ctx.st
   if st then
-    local date_str = string.format("%d년%d월", st.year or 190, st.month or 1)
-    g.text(80, 7, date_str, COL_TEXT)
+    local date_str = string.format("%d.%d", st.year or 190, st.month or 1)
+    g.text(72, 7, date_str, COL_TEXT)
 
     local cnt, troops, gold, food = faction_summary(engine, st)
-    local summary = string.format("도시:%d 병:%s 금:%s 식:%s",
-      cnt, format_num(troops), format_num(gold), format_num(food))
-    g.text(176, 7, summary, COL_MUTED)
+    local stab = 0
+    if engine and engine.policies and type(engine.policies.get_stability) == "function" then
+      local oks, sv = pcall(engine.policies.get_stability, st, st.player_faction)
+      if oks and type(sv) == "number" then stab = sv end
+    end
+    local summary = string.format("도%d 병%s 금%s 식%s 안%+d",
+      cnt, format_num(troops), format_num(gold), format_num(food), stab)
+    g.text(122, 7, summary, COL_MUTED)
+
+    -- U1d: Persistent idle officers count (clickable -> 장수일람)
+    local idle_cnt = 0
+    if engine and engine.assignments and type(engine.assignments.get_city_roster) == "function"
+      and engine.state and type(engine.state.faction_cities) == "function" then
+      local okc, pcs = pcall(engine.state.faction_cities, st, st.player_faction)
+      if okc and type(pcs) == "table" then
+        for _, c in ipairs(pcs) do
+          local okr, roster = pcall(engine.assignments.get_city_roster, st, c.id)
+          if okr and type(roster) == "table" then
+            for _, row in ipairs(roster) do if row.idle then idle_cnt = idle_cnt + 1 end end
+          end
+        end
+      end
+    end
+    local icol = (idle_cnt > 0) and COL_GOLD or COL_GREEN
+    g.fill(412, 5, 54, 20, COL_PANEL_ALT)
+    g.rect(412, 5, 54, 20, icol)
+    g.text(416, 7, string.format("유휴%d", idle_cnt), icol)
+
+    -- U1d: One-click Action Hub button
+    g.fill(470, 5, 46, 20, COL_PANEL_ALT)
+    g.rect(470, 5, 46, 20, COL_PLAYER)
+    g.text(476, 7, "허브", COL_PLAYER)
+
+    -- U1d: Prominent explicit TURN END button
+    g.fill(520, 5, 58, 20, COL_PANEL_ALT)
+    g.rect(520, 5, 58, 20, COL_GOLD)
+    g.text(525, 7, "턴종료", COL_GOLD)
   else
     g.text(84, 7, "삼국지 2D 전략", COL_MUTED)
   end
@@ -1183,11 +1287,173 @@ local function draw_tilemap_bg(self, g)
   end
 end
 
+-- U1e: Sangokushi II style Voronoi faction territory fill over MAP_RECT (432x352)
+M.TERRITORY_CELL = 8
+
+local function territory_sig(st)
+  if not st or not st.cities then return "" end
+  local parts = { tostring(st.player_faction or "") }
+  for _, c in ipairs(st.cities) do
+    parts[#parts + 1] = tostring(c.id or "") .. ":" .. tostring(c.faction_id or "none")
+  end
+  return table.concat(parts, "|")
+end
+
+function M:compute_territory_grid(st, cell_size)
+  local mr = M.MAP_RECT
+  local cs = tonumber(cell_size) or M.TERRITORY_CELL
+  local cols = math.ceil(mr.w / cs)
+  local rows = math.ceil(mr.h / cs)
+  local grid = {}
+  local cities = (st and st.cities) or {}
+  if #cities == 0 then
+    return { cols = cols, rows = rows, cell = cs, cells = grid, sig = "" }
+  end
+  local pts = {}
+  for _, c in ipairs(cities) do
+    local cx, cy = self:city_pos(c)
+    pts[#pts + 1] = { id = c.id, faction_id = c.faction_id, x = cx, y = cy }
+  end
+  for r = 0, rows - 1 do
+    local py = mr.y + r * cs + cs * 0.5
+    local row_t = {}
+    for col = 0, cols - 1 do
+      local px = mr.x + col * cs + cs * 0.5
+      local best_fid, best_cid, best_d2 = nil, nil, math.huge
+      for _, p in ipairs(pts) do
+        local dx = px - p.x
+        local dy = py - p.y
+        local d2 = dx * dx + dy * dy
+        if d2 < best_d2 then
+          best_d2 = d2
+          best_fid = p.faction_id
+          best_cid = p.id
+        end
+      end
+      row_t[col + 1] = { faction_id = best_fid, city_id = best_cid }
+    end
+    grid[r + 1] = row_t
+  end
+  return { cols = cols, rows = rows, cell = cs, cells = grid, sig = territory_sig(st) }
+end
+
+local function draw_territory_overlay(self, g, st)
+  if not st or not st.cities or #st.cities == 0 then return end
+  local sig = territory_sig(st)
+  if not self._territory_cache or self._territory_cache.sig ~= sig then
+    self._territory_cache = self:compute_territory_grid(st, M.TERRITORY_CELL)
+  end
+  local cache = self._territory_cache
+  local mr = M.MAP_RECT
+  local cs = cache.cell
+  local has_alpha = (type(g.alpha) == "function")
+  local pfid = st.player_faction
+
+  g.clip(mr.x, mr.y, mr.w, mr.h)
+  for r = 1, cache.rows do
+    local row_t = cache.cells[r]
+    local py = mr.y + (r - 1) * cs
+    for col = 1, cache.cols do
+      local cell = row_t[col]
+      local fid = cell and cell.faction_id
+      local fcol = fid and FACTION_COLORS[fid] or nil
+      if fcol then
+        local px = mr.x + (col - 1) * cs
+        local is_player = (fid == pfid)
+        -- Soft dithered edge check: cell borders another faction
+        local n_up = (r > 1) and cache.cells[r - 1][col].faction_id or fid
+        local n_dn = (r < cache.rows) and cache.cells[r + 1][col].faction_id or fid
+        local n_lt = (col > 1) and row_t[col - 1].faction_id or fid
+        local n_rt = (col < cache.cols) and row_t[col + 1].faction_id or fid
+        local is_edge = (n_up ~= fid or n_dn ~= fid or n_lt ~= fid or n_rt ~= fid)
+
+        if has_alpha then
+          g.alpha(is_player and 0.68 or 0.56)
+          g.fill(px, py, cs, cs, fcol)
+          if is_edge then
+            g.alpha(is_player and 1.0 or 0.90)
+            local bcol = is_player and COL_GOLD or fcol
+            if n_up ~= fid then
+              g.line(px, py, px + cs - 1, py, bcol)
+              if is_player then g.line(px, py + 1, px + cs - 1, py + 1, bcol) end
+            end
+            if n_dn ~= fid then
+              g.line(px, py + cs - 1, px + cs - 1, py + cs - 1, bcol)
+              if is_player then g.line(px, py + cs - 2, px + cs - 1, py + cs - 2, bcol) end
+            end
+            if n_lt ~= fid then
+              g.line(px, py, px, py + cs - 1, bcol)
+              if is_player then g.line(px + 1, py, px + 1, py + cs - 1, bcol) end
+            end
+            if n_rt ~= fid then
+              g.line(px + cs - 1, py, px + cs - 1, py + cs - 1, bcol)
+              if is_player then g.line(px + cs - 2, py, px + cs - 2, py + cs - 1, bcol) end
+            end
+          end
+        else
+          -- Subtle checkerboard fallback when alpha blending unavailable
+          if ((r + col) % 2 == 0) then
+            g.fill(px, py, cs - 2, cs - 2, fcol)
+          end
+        end
+      end
+    end
+  end
+  if has_alpha then g.alpha(1.0) end
+  g.clip()
+end
+
+local function draw_faction_legend(g, st)
+  if not st or not st.cities then return end
+  local counts = {}
+  local order = {}
+  for _, c in ipairs(st.cities) do
+    local fid = c.faction_id
+    if fid then
+      if not counts[fid] then
+        counts[fid] = 0
+        order[#order + 1] = fid
+      end
+      counts[fid] = counts[fid] + 1
+    end
+  end
+  if #order == 0 then return end
+  table.sort(order, function(a, b)
+    if a == st.player_faction then return true end
+    if b == st.player_faction then return false end
+    return counts[a] > counts[b]
+  end)
+  local show = math.min(#order, 6)
+  local mr = M.MAP_RECT
+  local lx = mr.x + 6
+  local lw = 90
+  local lh = 8 + show * 14
+  local ly = mr.y + mr.h - lh - 6
+  if type(g.alpha) == "function" then g.alpha(0.82) end
+  g.fill(lx, ly, lw, lh, COL_PANEL)
+  if type(g.alpha) == "function" then g.alpha(1.0) end
+  g.rect(lx, ly, lw, lh, COL_BORDER)
+  for i = 1, show do
+    local fid = order[i]
+    local fac = get_faction(st, fid)
+    local fname = fac and fac.name or fid
+    local fcol = FACTION_COLORS[fid] or COL_MUTED
+    local iy = ly + 5 + (i - 1) * 14
+    g.fill(lx + 5, iy + 2, 8, 8, fcol)
+    if fid == st.player_faction then
+      g.rect(lx + 4, iy + 1, 10, 10, COL_GOLD)
+    end
+    g.text(lx + 18, iy, u8sub(fname, 3) .. " " .. tostring(counts[fid]),
+      (fid == st.player_faction) and COL_GOLD or COL_TEXT)
+  end
+end
+
 local function draw_map_view(self, g, ctx, cur, targets_map, active_target)
   local st = ctx and ctx.st
   local mr = M.MAP_RECT
 
   draw_tilemap_bg(self, g)
+  draw_territory_overlay(self, g, st)
 
   if st and st.cities then
     -- 1. Road connections
@@ -3508,6 +3774,7 @@ function M:render(ctx)
     end
   end
 
+  draw_faction_legend(g, ctx and ctx.st)
   draw_command_bar(g, ctx, hint)
 
   if mode == "detail" then
@@ -3518,6 +3785,8 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "war_anim" then
+    draw_war_anim_overlay(self, g, ctx)
   elseif mode == "hub" then
     draw_hub_modal(self, g, ctx, cur)
   elseif mode == "annual" then

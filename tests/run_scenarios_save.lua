@@ -152,6 +152,11 @@ check("manual save msg ok", ctx.msg_kind == "ok", tostring(ctx.msg))
 -- 6. Autosave every 5 turns (turn_count starts at 1; after 4 end_turns turn_count == 5 -> slot 4 saved!)
 for i = 1, 4 do
   input.on_key(ctx, "Space", {}, true)
+  -- U1a/U1f: Confirm end-of-turn when idle officers remain, skip war_anim, then dismiss annual/briefing
+  if ctx.mode == "end_confirm" then input.on_key(ctx, "Enter", {}, true) end
+  if ctx.mode == "war_anim" then input.on_key(ctx, "Enter", {}, true) end
+  if ctx.mode == "annual" then input.on_key(ctx, "Enter", {}, true) end
+  if ctx.mode == "briefing" then input.on_key(ctx, "Enter", {}, true) end
 end
 check("turn_count reached 5", ctx.st.turn_count == 5, tostring(ctx.st.turn_count))
 check("autosave wrote slot 4", type(store[4]) == "string" and #store[4] > 100)

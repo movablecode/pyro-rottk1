@@ -590,12 +590,20 @@ function M.commit_end_turn(ctx)
     M.save_slot(ctx, 4, true)
   end
   if not check_gameover(ctx) then
-    if is_annual then
-      ctx.phase = "annual"
-      ctx.mode = "annual"
+    local next_mode = is_annual and "annual" or "briefing"
+    local wars = (type(ctx.st.last_wars) == "table") and ctx.st.last_wars or {}
+    if #wars > 0 then
+      local capped = {}
+      for i = 1, math.min(#wars, 4) do capped[i] = wars[i] end
+      ctx.war_anims = capped
+      ctx.war_anim_idx = 1
+      ctx.war_anim_t = 0
+      ctx.war_next_mode = next_mode
+      ctx.phase = "war_anim"
+      ctx.mode = "war_anim"
     else
-      ctx.phase = "briefing"
-      ctx.mode = "briefing"
+      ctx.phase = next_mode
+      ctx.mode = next_mode
     end
   end
   ctx.dirty = true
@@ -1790,6 +1798,15 @@ function M.on_key(ctx, key, mods, pressed)
     handle_map_key(ctx, k)
   elseif ctx.mode == "attack_select" then
     handle_attack_select_key(ctx, k)
+  elseif ctx.mode == "war_anim" then
+    -- Any key skips war-room animation immediately
+    local nm = ctx.war_next_mode or "briefing"
+    ctx.war_anims = nil
+    ctx.war_anim_idx = 1
+    ctx.war_anim_t = 0
+    ctx.phase = nm
+    ctx.mode = nm
+    ctx.dirty = true
   elseif ctx.mode == "hub" then
     handle_hub_key(ctx, k)
   elseif ctx.mode == "briefing" then
@@ -2159,6 +2176,18 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     return true
   end
 
+  if ctx.mode == "war_anim" then
+    -- Any click skips war-room animation immediately
+    local nm = ctx.war_next_mode or "briefing"
+    ctx.war_anims = nil
+    ctx.war_anim_idx = 1
+    ctx.war_anim_t = 0
+    ctx.phase = nm
+    ctx.mode = nm
+    ctx.dirty = true
+    return true
+  end
+
   if ctx.mode == "hub" then
     if renderer and type(renderer.hit_hub_tab) == "function" then
       local ok, tab = pcall(renderer.hit_hub_tab, renderer, mx, my)
@@ -2249,6 +2278,24 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     return true
   end
 
+  -- U1d: Persistent top bar buttons (유휴N -> 장수일람, 허브 -> hub, 턴종료 -> end_turn_prompt)
+  if (ctx.mode == "map" or ctx.mode == "attack_select") and renderer and type(renderer.hit_top_bar) == "function" then
+    local ok, act = pcall(renderer.hit_top_bar, renderer, mx, my)
+    if ok and act then
+      if act == "idle_roster" then
+        ctx.mode = "detail"
+        ctx.dirty = true
+      elseif act == "hub" then
+        ctx.mode = "hub"
+        ctx.hub_tab = ctx.hub_tab or "domestic"
+        ctx.dirty = true
+      elseif act == "end_turn" then
+        M.request_end_turn(ctx)
+      end
+      return true
+    end
+  end
+
   -- Map / attack_select bottom command bar buttons
   if renderer and type(renderer.hit_button) == "function" then
     local ok, action = pcall(renderer.hit_button, renderer, mx, my)
@@ -2305,6 +2352,31 @@ function M.on_frame(ctx, dt)
   local next_bucket = math.floor(ctx.anim_t / 0.25)
   if next_bucket > prev_bucket then
     ctx.dirty = true
+  end
+  if ctx.mode == "war_anim" then
+    local list = ctx.war_anims or {}
+    local idx = ctx.war_anim_idx or 1
+    if #list == 0 or idx > #list then
+      local nm = ctx.war_next_mode or "briefing"
+      ctx.war_anims = nil
+      ctx.phase = nm
+      ctx.mode = nm
+      ctx.dirty = true
+      return true
+    end
+    ctx.war_anim_t = (ctx.war_anim_t or 0) + d
+    ctx.dirty = true
+    if ctx.war_anim_t >= 1.2 then
+      ctx.war_anim_t = 0
+      ctx.war_anim_idx = idx + 1
+      if ctx.war_anim_idx > #list then
+        local nm = ctx.war_next_mode or "briefing"
+        ctx.war_anims = nil
+        ctx.phase = nm
+        ctx.mode = nm
+      end
+    end
+    return true
   end
   return ctx.dirty
 end

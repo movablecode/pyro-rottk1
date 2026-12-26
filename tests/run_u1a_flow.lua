@@ -54,9 +54,10 @@ input.on_key(ctx, "r")
 check("R from end_confirm opens detail roster", ctx.mode == "detail")
 input.on_key(ctx, "Escape")
 
--- 4. Confirming turn-end runs settlement & enters briefing screen
+-- 4. Confirming turn-end runs settlement & enters briefing screen (skip war_anim if AI attacked)
 input.request_end_turn(ctx)
 input.on_mouse(ctx, 130 + 160, 148 + 168 - 28, "left", true, r)
+if ctx.mode == "war_anim" then input.on_key(ctx, "Enter") end
 check("mouse confirm enters briefing", ctx.mode == "briefing" and ctx.phase == "briefing" and ctx.briefing ~= nil)
 
 texts = {}

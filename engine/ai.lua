@@ -162,6 +162,23 @@ function M.run_faction(st, faction_id)
         end
         if ok then
           actions[#actions + 1] = res
+          if pick.kind == "attack" then
+            st.last_wars = st.last_wars or {}
+            local tc = state.get_city(st, pick.target_id)
+            local fname_rec = state.get_faction(st, faction_id)
+            st.last_wars[#st.last_wars + 1] = {
+              from_city_id = city.id,
+              from_name = city.name,
+              to_city_id = pick.target_id,
+              to_name = tc and tc.name or pick.target_id,
+              attacker_faction = faction_id,
+              attacker_name = fname_rec and fname_rec.name or faction_id,
+              troops = pick.troops or 0,
+              captured = (type(res) == "table" and res.captured == true) or false,
+              att_loss = (type(res) == "table" and (tonumber(res.att_loss) or tonumber(res.attacker_loss))) or 0,
+              def_loss = (type(res) == "table" and (tonumber(res.def_loss) or tonumber(res.defender_loss))) or 0,
+            }
+          end
         end
       end
     end
