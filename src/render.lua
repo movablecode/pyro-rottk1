@@ -749,12 +749,15 @@ local function draw_hub_modal(self, g, ctx, cur)
   end
 
   -- Tab strip
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local tx = x + 14
   for _, t in ipairs(HUB_TAB_DEFS) do
     local active = (t.id == tab)
-    g.fill(tx, y + 36, 98, 24, active and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
-    g.rect(tx, y + 36, 98, 24, active and COL_GOLD or COL_BORDER)
-    g.text(tx + 14, y + 41, t.label, active and COL_GOLD or COL_TEXT)
+    local hov = (mmx >= tx and mmx < tx + 98 and mmy >= y + 36 and mmy <= y + 60)
+    g.fill(tx, y + 36, 98, 24, (active or hov) and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(tx, y + 36, 98, 24, (active or hov) and COL_GOLD or COL_BORDER)
+    g.text(tx + 14, y + 41, t.label, (active or hov) and COL_GOLD or COL_TEXT)
     tx = tx + 102
   end
 
@@ -841,17 +844,25 @@ local function draw_hub_modal(self, g, ctx, cur)
 
   -- Bottom action bar
   local by = y + h - 36
-  g.fill(x + 14, by, 120, 24, COL_PANEL_ALT); g.rect(x + 14, by, 120, 24, COL_PLAYER)
-  g.text(x + 26, by + 5, "장수일람 (R)", COL_PLAYER)
+  local hov_r = (mmx >= x + 14 and mmx < x + 134 and mmy >= by and mmy <= by + 24)
+  g.fill(x + 14, by, 120, 24, hov_r and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 14, by, 120, 24, hov_r and COL_GOLD or COL_PLAYER)
+  g.text(x + 26, by + 5, "장수일람 (R)", hov_r and COL_GOLD or COL_PLAYER)
 
-  g.fill(x + 142, by, 120, 24, COL_PANEL_ALT); g.rect(x + 142, by, 120, 24, COL_GREEN)
-  g.text(x + 150, by + 5, "유휴 자동배정(W)", COL_GREEN)
+  local hov_w = (mmx >= x + 142 and mmx < x + 262 and mmy >= by and mmy <= by + 24)
+  g.fill(x + 142, by, 120, 24, hov_w and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 142, by, 120, 24, hov_w and COL_GOLD or COL_GREEN)
+  g.text(x + 150, by + 5, "유휴 자동배정(W)", hov_w and COL_GOLD or COL_GREEN)
 
-  g.fill(x + w - 216, by, 108, 24, COL_PANEL_ALT); g.rect(x + w - 216, by, 108, 24, COL_GOLD)
+  local hov_e = (mmx >= x + w - 216 and mmx < x + w - 108 and mmy >= by and mmy <= by + 24)
+  g.fill(x + w - 216, by, 108, 24, hov_e and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 216, by, 108, 24, COL_GOLD)
   g.text(x + w - 200, by + 5, "턴 종료 (Spc)", COL_GOLD)
 
-  g.fill(x + w - 100, by, 86, 24, COL_PANEL_ALT); g.rect(x + w - 100, by, 86, 24, COL_BORDER)
-  g.text(x + w - 84, by + 5, "닫기 (ESC)", COL_MUTED)
+  local hov_c = (mmx >= x + w - 100 and mmx < x + w - 14 and mmy >= by and mmy <= by + 24)
+  g.fill(x + w - 100, by, 86, 24, hov_c and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 100, by, 86, 24, hov_c and COL_GOLD or COL_BORDER)
+  g.text(x + w - 84, by + 5, "닫기 (ESC)", hov_c and COL_TEXT or COL_MUTED)
 end
 
 function M:hit_end_confirm(mx, my)
