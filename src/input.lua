@@ -2516,6 +2516,10 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "log" then
+    if mx >= 460 and mx < 620 and my >= 40 and my <= 62 then
+      handle_log_key(ctx, "Escape")
+      return true
+    end
     if renderer and type(renderer.hit_log_tab) == "function" then
       local tab = renderer:hit_log_tab(mx, my)
       if tab then

@@ -4977,7 +4977,10 @@ local function draw_log_view(self, g, ctx, _cur)
     g.text(tx + 12, hy + 7, lbl, (is_act or hov) and COL_GOLD or COL_MUTED)
     tx = tx + tw + 6
   end
-  g.text(hx + 454, hy + 7, "[L/Esc] 지도", COL_MUTED)
+  local hov_close = (mmx >= hx + 448 and mmx < hx + hw - 8 and mmy >= hy + 4 and mmy <= hy + 26)
+  g.fill(hx + 448, hy + 4, hw - 456, 22, hov_close and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(hx + 448, hy + 4, hw - 456, 22, hov_close and COL_GOLD or COL_BORDER)
+  g.text(hx + 458, hy + 7, "[L/Esc] 지도", hov_close and COL_GOLD or COL_MUTED)
 
   -- Collect reverse-chronological entries for selected tab
   local entries = {}
