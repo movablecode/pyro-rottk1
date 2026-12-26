@@ -2641,18 +2641,20 @@ local function draw_faction_legend(g, st, map_mode)
         { "#3b82f6", "자국" }, { "#22c55e", "동맹" }, { "#14b8a6", "우호" }, { "#64748b", "중립" }, { "#ef4444", "적대" },
       },
     }
+    local mode_titles = { dev = "개발도", troops = "병력", unrest = "치안불안", diplomacy = "외교" }
     local items = scales[map_mode] or {}
     if #items == 0 then return end
     local lx = mr.x + 6
     local lw = 78
-    local lh = 8 + #items * 14
+    local lh = 22 + #items * 14
     local ly = mr.y + mr.h - lh - 6
     if type(g.alpha) == "function" then g.alpha(0.84) end
     g.fill(lx, ly, lw, lh, COL_PANEL)
     if type(g.alpha) == "function" then g.alpha(1.0) end
-    g.rect(lx, ly, lw, lh, COL_BORDER)
+    g.rect(lx, ly, lw, lh, COL_GOLD)
+    g.text(lx + 5, ly + 3, mode_titles[map_mode] or map_mode, COL_GOLD)
     for i, it in ipairs(items) do
-      local iy = ly + 5 + (i - 1) * 14
+      local iy = ly + 19 + (i - 1) * 14
       g.fill(lx + 5, iy + 2, 8, 8, it[1])
       g.text(lx + 18, iy, it[2], COL_TEXT)
     end
