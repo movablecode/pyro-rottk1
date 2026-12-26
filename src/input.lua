@@ -621,6 +621,48 @@ local function handle_end_confirm_key(ctx, key)
   end
 end
 
+local HUB_TABS = { "domestic", "diplomacy", "military", "court", "missions" }
+
+local function handle_hub_key(ctx, key)
+  local cur_idx = 1
+  for i, t in ipairs(HUB_TABS) do if ctx.hub_tab == t then cur_idx = i; break end end
+  if key == "ArrowLeft" then
+    cur_idx = (cur_idx > 1) and (cur_idx - 1) or #HUB_TABS
+    ctx.hub_tab = HUB_TABS[cur_idx]
+    ctx.dirty = true
+  elseif key == "ArrowRight" or key == "Tab" then
+    cur_idx = (cur_idx < #HUB_TABS) and (cur_idx + 1) or 1
+    ctx.hub_tab = HUB_TABS[cur_idx]
+    ctx.dirty = true
+  elseif key == "1" then ctx.hub_tab = "domestic"; ctx.dirty = true
+  elseif key == "2" then ctx.hub_tab = "diplomacy"; ctx.dirty = true
+  elseif key == "3" then ctx.hub_tab = "military"; ctx.dirty = true
+  elseif key == "4" then ctx.hub_tab = "court"; ctx.dirty = true
+  elseif key == "5" then ctx.hub_tab = "missions"; ctx.dirty = true
+  elseif key == "r" or key == "R" or (key == "Enter" and ctx.hub_tab == "domestic") then
+    ctx.mode = "detail"
+    ctx.dirty = true
+  elseif key == "Enter" then
+    if ctx.hub_tab == "diplomacy" then ctx.mode = "relations"; ctx.rel_idx = 1
+    elseif ctx.hub_tab == "military" then M.exec_action(ctx, "attack")
+    elseif ctx.hub_tab == "court" then ctx.mode = "policy"; ctx.policy_idx = 1
+    else ctx.mode = "detail" end
+    ctx.dirty = true
+  elseif key == "w" or key == "W" then
+    local cur = M.cur_city(ctx)
+    local asgs = ctx.engine and ctx.engine.assignments
+    if cur and asgs and asgs.auto_assign_faction then
+      local n = asgs.auto_assign_faction(ctx.st, ctx.st.player_faction, { city_id = cur.id })
+      set_msg(ctx, string.format("%s 유휴 장수 자동 임무 배정 (%d명)", cur.name, n), "ok")
+    end
+  elseif key == "Space" or key == "n" then
+    M.request_end_turn(ctx)
+  elseif key == "Escape" or key == "u" or key == "U" then
+    ctx.mode = "map"
+    ctx.dirty = true
+  end
+end
+
 local function handle_annual_key(ctx, key)
   if key == "Enter" or key == "Space" or key == " " or key == "Escape" then
     ctx.phase = "briefing"
@@ -917,6 +959,10 @@ local function handle_map_key(ctx, key)
     end
   elseif key == "Enter" or key == "i" then
     M.exec_action(ctx, "detail")
+  elseif key == "u" or key == "U" then
+    ctx.mode = "hub"
+    ctx.hub_tab = ctx.hub_tab or "domestic"
+    set_msg(ctx, "행동 허브 (1~5/←→ 탭, Enter 이동, Space 턴종료, ESC 지도)", "info")
   elseif key == "R" then
     ctx.mode = "relations"
     ctx.rel_idx = 1
@@ -1719,6 +1765,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_map_key(ctx, k)
   elseif ctx.mode == "attack_select" then
     handle_attack_select_key(ctx, k)
+  elseif ctx.mode == "hub" then
+    handle_hub_key(ctx, k)
   elseif ctx.mode == "briefing" then
     handle_briefing_key(ctx, k)
   elseif ctx.mode == "end_confirm" then
@@ -1912,6 +1960,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     elseif ctx.mode == "attack_select" then
       handle_attack_select_key(ctx, "Escape")
       return true
+    elseif ctx.mode == "hub" then
+      handle_hub_key(ctx, "Escape")
+      return true
     elseif ctx.mode == "end_confirm" then
       handle_end_confirm_key(ctx, "Escape")
       return true
@@ -2081,6 +2132,30 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     ctx.mode = "map"
     ctx.dirty = true
     return true
+  end
+
+  if ctx.mode == "hub" then
+    if renderer and type(renderer.hit_hub_tab) == "function" then
+      local ok, tab = pcall(renderer.hit_hub_tab, renderer, mx, my)
+      if ok and tab then
+        if tab == "end_turn" then
+          M.request_end_turn(ctx)
+        elseif tab == "roster" then
+          ctx.mode = "detail"
+          ctx.dirty = true
+        elseif tab == "auto_assign" then
+          handle_hub_key(ctx, "w")
+        elseif tab == "close" then
+          ctx.mode = "map"
+          ctx.dirty = true
+        else
+          ctx.hub_tab = tab
+          ctx.dirty = true
+        end
+        return true
+      end
+    end
+    return false
   end
 
   if ctx.mode == "briefing" then

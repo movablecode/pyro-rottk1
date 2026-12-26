@@ -697,6 +697,154 @@ function M:hit_detail_task(mx, my)
   return nil
 end
 
+local HUB_TAB_DEFS = {
+  { id = "domestic",  label = "1 내정" },
+  { id = "diplomacy", label = "2 외교" },
+  { id = "military",  label = "3 군사" },
+  { id = "court",     label = "4 궁정" },
+  { id = "missions",  label = "5 미션" },
+}
+
+function M:hit_hub_tab(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 48, 42, 544, 396
+  -- Top tab strip
+  if my >= y + 36 and my <= y + 60 then
+    local tx = x + 14
+    for _, t in ipairs(HUB_TAB_DEFS) do
+      if mx >= tx and mx < tx + 98 then return t.id end
+      tx = tx + 102
+    end
+  end
+  -- Bottom action buttons
+  local by = y + h - 36
+  if my >= by and my <= by + 24 then
+    if mx >= x + 14 and mx < x + 134 then return "roster" end
+    if mx >= x + 142 and mx < x + 262 then return "auto_assign" end
+    if mx >= x + w - 216 and mx < x + w - 108 then return "end_turn" end
+    if mx >= x + w - 100 and mx < x + w - 14 then return "close" end
+  end
+  return nil
+end
+
+local function draw_hub_modal(self, g, ctx, cur)
+  local x, y, w, h = 48, 42, 544, 396
+  local st = ctx and ctx.st
+  local tab = (ctx and ctx.hub_tab) or "domestic"
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+
+  g.text(x + 16, y + 12, string.format("행동 허브 — %s (%d년 %d월)",
+    cur and u8sub(cur.name or "?", 6) or "?", st and st.year or 0, st and st.month or 0), COL_GOLD)
+
+  -- Tab strip
+  local tx = x + 14
+  for _, t in ipairs(HUB_TAB_DEFS) do
+    local active = (t.id == tab)
+    g.fill(tx, y + 36, 98, 24, active and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(tx, y + 36, 98, 24, active and COL_GOLD or COL_BORDER)
+    g.text(tx + 14, y + 41, t.label, active and COL_GOLD or COL_TEXT)
+    tx = tx + 102
+  end
+
+  local cy = y + 74
+  if tab == "domestic" then
+    local asgs = self.engine and self.engine.assignments
+    local roster = (cur and st and asgs and asgs.get_city_roster) and asgs.get_city_roster(st, cur.id) or {}
+    local idle_n = 0
+    for _, r_row in ipairs(roster) do if r_row.idle then idle_n = idle_n + 1 end end
+    g.text(x + 18, cy, string.format("장수일람 요약: 총 %d명 · 유휴 %d명", #roster, idle_n), COL_GOLD)
+    cy = cy + 24
+    if cur then
+      g.text(x + 18, cy, string.format("개발 %d  상업 %d  농업 %d  방어 %d  불안 %d",
+        cur.dev or 0, cur.commerce or 0, cur.agri or 0, cur.defense or 0, cur.unrest or 0), COL_TEXT)
+      cy = cy + 24
+    end
+    for i = 1, math.min(#roster, 8) do
+      local row = roster[i]
+      local tag = row.idle and "[유휴]" or (row.full_label or row.label or "?")
+      local col = row.idle and COL_GOLD or COL_GREEN
+      g.text(x + 22, cy, u8sub(string.format("%-4s", row.general_name or "?"), 4), COL_TEXT)
+      g.text(x + 96, cy, u8sub(tag, 14), col)
+      cy = cy + 20
+    end
+  elseif tab == "diplomacy" then
+    g.text(x + 18, cy, "외교 현황 (Enter: 관계망 열기)", COL_GOLD)
+    cy = cy + 24
+    if st and st.factions then
+      local fid = st.player_faction
+      local coal = self.engine and self.engine.coalition
+      for _, f in ipairs(st.factions) do
+        if f.id ~= fid then
+          local rel = (st.relations and st.relations[fid] and st.relations[fid][f.id]) or 0
+          local ae = (coal and coal.get_ae) and coal.get_ae(st, fid, f.id) or 0
+          g.text(x + 22, cy, string.format("%-6s 관계 %+d  AE %d", u8sub(f.name or f.id, 4), rel, ae), COL_TEXT)
+          cy = cy + 20
+        end
+      end
+    end
+  elseif tab == "military" then
+    g.text(x + 18, cy, "군사 · 공성 현황 (Enter: 출진 선택)", COL_GOLD)
+    cy = cy + 24
+    if cur then
+      g.text(x + 22, cy, string.format("현재 도시 병력 %d · 방어 %d", cur.troops or 0, cur.defense or 0), COL_TEXT)
+      cy = cy + 22
+    end
+    local war = self.engine and self.engine.war
+    local we = (war and war.get_exhaustion and st) and war.get_exhaustion(st, st.player_faction) or 0
+    g.text(x + 22, cy, string.format("전쟁피로도: %.1f", tonumber(we) or 0), (we >= 10) and COL_ENEMY or COL_TEXT)
+  elseif tab == "court" then
+    g.text(x + 18, cy, "궁정 임명 · 정책 · 아이디어 (Enter: 정책 화면)", COL_GOLD)
+    cy = cy + 24
+    local fid = st and st.player_faction
+    local court = (st and st.court and fid) and st.court[fid] or {}
+    local dom = self.engine and self.engine.domain
+    if dom and dom.OFFICES then
+      for _, o in ipairs(dom.OFFICES) do
+        local gid = court[o.key]
+        local gobj = gid and self.engine.state.get_general(st, gid) or nil
+        g.text(x + 22, cy, string.format("%s (%s +%d%%): %s",
+          o.name, o.stat, math.floor(o.bonus * 100 + 0.5), gobj and gobj.name or "공석"), COL_TEXT)
+        cy = cy + 22
+      end
+    end
+    local pol = self.engine and self.engine.policies
+    if pol and pol.get_stability and st then
+      g.text(x + 22, cy + 8, string.format("국가 안정도: %+d", pol.get_stability(st, fid) or 0), COL_PLAYER)
+    end
+  elseif tab == "missions" then
+    g.text(x + 18, cy, "미션 · 결정", COL_GOLD)
+    cy = cy + 24
+    local mis = self.engine and self.engine.missions
+    local list = (mis and mis.get_available and st) and mis.get_available(st, st.player_faction) or {}
+    if #list == 0 then
+      g.text(x + 22, cy, "진행 중인 미션 정보를 확인합니다.", COL_MUTED)
+    else
+      for i = 1, math.min(#list, 8) do
+        local m = list[i]
+        g.text(x + 22, cy, u8sub((m.title or m.name or m.id or "?"), 42), COL_TEXT)
+        cy = cy + 20
+      end
+    end
+  end
+
+  -- Bottom action bar
+  local by = y + h - 36
+  g.fill(x + 14, by, 120, 24, COL_PANEL_ALT); g.rect(x + 14, by, 120, 24, COL_PLAYER)
+  g.text(x + 26, by + 5, "장수일람 (R)", COL_PLAYER)
+
+  g.fill(x + 142, by, 120, 24, COL_PANEL_ALT); g.rect(x + 142, by, 120, 24, COL_GREEN)
+  g.text(x + 150, by + 5, "유휴 자동배정(W)", COL_GREEN)
+
+  g.fill(x + w - 216, by, 108, 24, COL_PANEL_ALT); g.rect(x + w - 216, by, 108, 24, COL_GOLD)
+  g.text(x + w - 200, by + 5, "턴 종료 (Spc)", COL_GOLD)
+
+  g.fill(x + w - 100, by, 86, 24, COL_PANEL_ALT); g.rect(x + w - 100, by, 86, 24, COL_BORDER)
+  g.text(x + w - 84, by + 5, "닫기 (ESC)", COL_MUTED)
+end
+
 function M:hit_end_confirm(mx, my)
   mx = tonumber(mx) or -9999
   my = tonumber(my) or -9999
@@ -3335,6 +3483,8 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "hub" then
+    draw_hub_modal(self, g, ctx, cur)
   elseif mode == "briefing" then
     draw_briefing_modal(self, g, ctx)
   elseif mode == "end_confirm" then
