@@ -896,6 +896,11 @@ local function draw_hub_modal(self, g, ctx, cur)
     end
   end
 
+  -- Scroll range indicator inside content frame
+  if scroll_hint ~= "" then
+    g.text(x + w - 76, y + h - 62, scroll_hint, COL_MUTED)
+  end
+
   -- Bottom action bar
   local by = y + h - 36
   local hov_r = (mmx >= x + 14 and mmx < x + 134 and mmy >= by and mmy <= by + 24)
@@ -1342,6 +1347,7 @@ local function draw_family_screen_modal(self, g, ctx)
 
   local primary_lbl = "1/Enter 실행"
   local secondary_lbl = ""
+  local scroll_hint = ""
   local ry = y + 72
 
   if tab == "heirs" then
@@ -1363,6 +1369,7 @@ local function draw_family_screen_modal(self, g, ctx)
       local s = math.min(sel, #list)
       local first = math.max(1, math.min(s - 8, math.max(1, #list - 8)))
       local last = math.min(#list, first + 8)
+      if #list > 9 then scroll_hint = string.format("%d-%d/%d", first, last, #list) end
       for i = first, last do
         local h_row = list[i]
         local is_sel = (i == s)
@@ -1410,6 +1417,7 @@ local function draw_family_screen_modal(self, g, ctx)
     local s_m = math.min(sel, math.max(1, #cands))
     local first_m = math.max(1, math.min(s_m - 4, math.max(1, #cands - 4)))
     local last_m = math.min(#cands, first_m + 4)
+    if #cands > 5 then scroll_hint = string.format("%d-%d/%d", first_m, last_m, #cands) end
     for i = first_m, last_m do
       local cg = cands[i]
       local is_sel = (i == s_m)
@@ -1438,6 +1446,7 @@ local function draw_family_screen_modal(self, g, ctx)
       local s = math.min(sel, #list)
       local first = math.max(1, math.min(s - 8, math.max(1, #list - 8)))
       local last = math.min(#list, first + 8)
+      if #list > 9 then scroll_hint = string.format("%d-%d/%d", first, last, #list) end
       for i = first, last do
         local row = list[i]
         local is_sel = (i == s)
@@ -1494,6 +1503,7 @@ local function draw_family_screen_modal(self, g, ctx)
       local s = math.min(sel, math.max(1, #cat))
       local first = math.max(1, math.min(s - 5, math.max(1, #cat - 5)))
       local last = math.min(#cat, first + 5)
+      if #cat > 6 then scroll_hint = string.format("%d-%d/%d", first, last, #cat) end
       for i = first, last do
         local d = cat[i]
         local is_sel = (i == s)
@@ -1511,6 +1521,11 @@ local function draw_family_screen_modal(self, g, ctx)
         ry = ry + 26
       end
     end
+  end
+
+  -- Scroll range indicator inside content frame
+  if scroll_hint ~= "" then
+    g.text(x + w - 76, y + h - 62, scroll_hint, COL_MUTED)
   end
 
   -- Bottom action bar
