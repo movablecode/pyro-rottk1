@@ -3831,7 +3831,10 @@ local function draw_battle_view(g, ctx, engine, renderer)
       end
 
       g.fill_circle(cx, cy, 10, col)
-      g.circle(cx, cy, 10, COL_BG)
+      local u_mmx = tonumber(ctx and ctx.mouse_x) or -9999
+      local u_mmy = tonumber(ctx and ctx.mouse_y) or -9999
+      local is_uhov = (u_mmx >= tx and u_mmx < tx + cw and u_mmy >= ty and u_mmy < ty + ch)
+      g.circle(cx, cy, is_uhov and 12 or 10, is_uhov and COL_GOLD or COL_BG)
       local tshort = TAC_TYPE_SHORT[u.type] or (is_atk and "아" or "적")
       g.text(cx - 8, cy - 8, tshort, COL_BG)
 
