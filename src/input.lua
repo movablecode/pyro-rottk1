@@ -2606,6 +2606,14 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "bio" then
+    if mx >= 400 and mx < 500 and my >= 402 and my <= 426 then
+      handle_bio_key(ctx, "r")
+      return true
+    end
+    if mx >= 508 and mx < 600 and my >= 402 and my <= 426 then
+      handle_bio_key(ctx, "Escape")
+      return true
+    end
     local gens = scope_generals(ctx)
     local row = renderer and type(renderer.hit_list_row) == "function" and renderer:hit_list_row(mx, my, 20, 88, 190, 26, math.min(#gens, 12)) or nil
     if row then

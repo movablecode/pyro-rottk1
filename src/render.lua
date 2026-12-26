@@ -4698,7 +4698,17 @@ local function draw_bio_view(self, g, ctx, cur)
     end
   end
 
-  g.text(x + 20, y + h - 26, "[↑/↓] 인물 전환   [R] 관계망   [ESC/Enter/B] 복귀", COL_MUTED)
+  local b_mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local b_mmy = tonumber(ctx and ctx.mouse_y) or -9999
+  local hov_rel = (b_mmx >= x + w - 216 and b_mmx < x + w - 116 and b_mmy >= y + h - 34 and b_mmy <= y + h - 10)
+  local hov_cls = (b_mmx >= x + w - 108 and b_mmx < x + w - 16 and b_mmy >= y + h - 34 and b_mmy <= y + h - 10)
+  g.fill(x + w - 216, y + h - 34, 100, 24, hov_rel and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 216, y + h - 34, 100, 24, hov_rel and COL_GOLD or COL_PLAYER)
+  g.text(x + w - 204, y + h - 29, "관계망 (R)", hov_rel and COL_GOLD or COL_PLAYER)
+  g.fill(x + w - 108, y + h - 34, 92, 24, hov_cls and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 108, y + h - 34, 92, 24, hov_cls and COL_GOLD or COL_BORDER)
+  g.text(x + w - 94, y + h - 29, "ESC 복귀", hov_cls and COL_GOLD or COL_MUTED)
+  g.text(x + 20, y + h - 26, "[↑/↓] 인물 전환", COL_MUTED)
 end
 
 -- P16: Interactive EU4 Policies/Decisions + Victoria City Economy screen (640x480)
