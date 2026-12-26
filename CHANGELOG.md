@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.288 — 2026-12-26 (P475: `3,088 / 2,526 / 3,096` — `50,922` texts)
+- **P475 Content Expansion (`total_texts = 50,922`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 521`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 3,078 → **3,088** unique pairs (+10, `run_p15_encounters`: **6,215 passed**).
+  - `data/novel_events.lua`: 2,518 → **2,526** scenes (+8, `run_p3_novel`: **24,834 passed**).
+  - `data/dialogues.lua`: 3,086 → **3,096** dialogues (+10, `run_p2_dialogue`: **29,789 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 97** (7 remaining at `97`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.288.tar.gz`.
+- **Full Suite Verification (`143/143` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.287 — 2026-12-26 (P473: `3,078 / 2,518 / 3,086` — `50,760` texts)
 - **P473 Content Expansion (`total_texts = 50,760`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 521`)**:
   - `data/encounter_lines.lua` `PAIRS`: 3,068 → **3,078** unique pairs (+10, `run_p15_encounters`: **6,195 passed**).
