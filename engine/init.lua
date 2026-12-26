@@ -52,6 +52,7 @@ local ok_mis, missions = pcall(require, "engine.missions")
 local ok_sg, siege = pcall(require, "engine.siege")
 local ok_inst, institutions = pcall(require, "engine.institutions")
 local ok_fam, family = pcall(require, "engine.family")
+local ok_mar, marriage = pcall(require, "engine.marriage")
 
 local M = {
   version = "0.1.0",
@@ -107,6 +108,7 @@ local M = {
   siege = (ok_sg and type(siege) == "table") and siege or nil,
   institutions = (ok_inst and type(institutions) == "table") and institutions or nil,
   family = (ok_fam and type(family) == "table") and family or nil,
+  marriage = (ok_mar and type(marriage) == "table") and marriage or nil,
 }
 
 function M.new(opts)
