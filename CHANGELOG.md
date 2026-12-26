@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.298 — 2026-12-26 (C4 야심·충성: Ambition, Favor & Kinship Betrayal Risk — Full Suite `173/173`)
+- **`C4` 야심·충성 (`10d12d3`, `2541be2`)**:
+  - Added `engine/ambition.lua` (`get`, `betrayal_risk`, `reward`, `at_risk`, `tick_turn`).
+  - Derives ambition & officer goal (`throne`/`office`/`glory`/`loyalty`/`wealth`) strictly read-only from 6-axis traits.
+  - Kinship-aware betrayal risk (`child`/`spouse`/`parent` significantly more loyal than unrelated officers); `reward` grants gold for favor & loyalty while lowering betrayal risk.
+  - Wired `engine.ambition` into `engine/init.lua` and `engine/turn.lua`.
+  - Added `tests/run_c4_ambition.lua` (`12/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.298.tar.gz`.
+- **Full Suite Verification (`173/173` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.297 — 2026-12-26 (C3 혼인·동맹: CK-Style Marriage & Dynastic Alliances — Full Suite `172/172`)
 - **`C3` 혼인·동맹 (`993447c`, `def9a01`)**:
   - Added `engine/marriage.lua` (`can_marry`, `candidates`, `acceptance_score`, `propose`, `divorce`, `list`, `tick_turn`).
