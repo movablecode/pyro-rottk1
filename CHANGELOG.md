@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.313 — 2026-12-26 (C19 Chains Completion Counter, `[완료]` Badges & Scroll Window — Full Suite `187/187`)
+- **`C19` Narrative Chains Progress & Windowing (`55f9ff3`)**:
+  - `family_screen` `chains` tab: displays `완료 N / 12` progress header, green `[완료]` badges on completed chains, and a sliding 6-row scroll window so all 12 catalog chains are reachable.
+  - Added `tests/run_c19_chains_progress_window.lua` (`9/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.313.tar.gz`.
+- **Full Suite Verification (`187/187` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.312 — 2026-12-26 (C18 Family Screen 4-Tab Hit-Test Offset Fix & Hover Polish — Full Suite `186/186`)
 - **`C18` Family Screen Mouse Audit (`e775143`)**:
   - Fixed `hit_family_screen` row offset on `heirs` tab during active civil war (`y + 96` below the warning banner).
