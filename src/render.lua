@@ -746,6 +746,21 @@ local function draw_hub_modal(self, g, ctx, cur)
     local score = p_cnt * 100 + math.floor(p_tr / 100) + math.floor(p_g / 1000)
     g.text(x + 18, y + h - 56, string.format("통일 진행: %d/%d 도시 (%d%%) · 점수 %d",
       p_cnt, total_c, math.floor(p_cnt * 100 / total_c), score), COL_PLAYER)
+    local idle_tot = 0
+    local asgs_h = self.engine and self.engine.assignments
+    if asgs_h and type(asgs_h.get_city_roster) == "function" then
+      for _, c in ipairs(st.cities) do
+        if c.faction_id == st.player_faction then
+          local okr, rr = pcall(asgs_h.get_city_roster, st, c.id)
+          if okr and type(rr) == "table" then
+            for _, row in ipairs(rr) do if row.idle then idle_tot = idle_tot + 1 end end
+          end
+        end
+      end
+    end
+    local hint = (idle_tot > 0) and string.format("추천: 유휴 %d명 배정 [W/R]", idle_tot)
+      or "추천: 외교[Y]·전쟁[V] 점검 후 턴 종료"
+    g.text(x + w - 216, y + h - 56, hint, (idle_tot > 0) and COL_GOLD or COL_GREEN)
   end
 
   -- Tab strip
