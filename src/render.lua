@@ -1827,7 +1827,7 @@ local function draw_diplo_screen_modal(self, g, ctx)
   g.text(x + w - 180, y + 14, coal_active and "⚠ 반포위망 결성됨!" or "포위망: 평온",
     coal_active and COL_ENEMY or COL_GREEN)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
-  g.text(x + 20, y + 44, "세력         우호도       AE   상태", COL_MUTED)
+  g.text(x + 20, y + 44, "세력         우호도       AE   상태          명분", COL_MUTED)
   g.fill(x + 12, y + 61, w - 24, 248, COL_BG)
   g.rect(x + 12, y + 61, w - 24, 248, COL_BORDER)
 
@@ -1853,12 +1853,17 @@ local function draw_diplo_screen_modal(self, g, ctx)
     local ae = (coal and coal.get_ae and st) and coal.get_ae(st, pf, f.id) or 0
     local allied = (dip and dip.allied and st) and dip.allied(st, pf, f.id) or false
     local truced = (dip and dip.truced and st) and dip.truced(st, pf, f.id) or false
-    local status = allied and "동맹" or (truced and "휴전" or ((rel <= -20) and "적대" or "보통"))
-    local scol = allied and COL_GREEN or (truced and COL_GOLD or ((rel <= -20) and COL_ENEMY or COL_TEXT))
+    local dkey = (pf and f.id) and ((pf < f.id) and (pf .. "|" .. f.id) or (f.id .. "|" .. pf)) or nil
+    local mar_allied = allied and dkey and st and st.diplomacy and st.diplomacy[dkey] and st.diplomacy[dkey].marriage_alliance == true
+    local status = mar_allied and "혼인동맹" or (allied and "동맹" or (truced and "휴전" or ((rel <= -20) and "적대" or "보통")))
+    local scol = mar_allied and COL_GOLD or (allied and COL_GREEN or (truced and COL_GOLD or ((rel <= -20) and COL_ENEMY or COL_TEXT)))
+    local f_leg = (st and st.faction_legitimacy and st.faction_legitimacy[f.id]) or 70
     g.text(x + 20, ry + 3, (is_sel and ">" or " ") .. u8sub(f.name or f.id, 6), FACTION_COLORS[f.id] or COL_TEXT)
     g.text(x + 132, ry + 3, string.format("%+d", rel), (rel >= 20) and COL_GREEN or ((rel <= -20) and COL_ENEMY or COL_TEXT))
     g.text(x + 228, ry + 3, tostring(math.floor(tonumber(ae) or 0)), (ae >= 50) and COL_ENEMY or COL_MUTED)
     g.text(x + 286, ry + 3, status, scol)
+    g.text(x + 372, ry + 3, string.format("%d", math.floor(tonumber(f_leg) or 70)),
+      (f_leg >= 60) and COL_GREEN or ((f_leg < 35) and COL_ENEMY or COL_MUTED))
     ry = ry + 24
   end
 
