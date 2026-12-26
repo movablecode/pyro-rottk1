@@ -386,6 +386,7 @@ function M.attempt_usurp(st, faction_id, claimant_id)
     war_kind = war_kind,
     loyalist_loss = loyalist_loss,
     active = true,
+    turns_left = 6,
     turn = st.turn_count or 1,
   }
   st.civil_wars[#st.civil_wars + 1] = cw
@@ -399,11 +400,57 @@ function M.attempt_usurp(st, faction_id, claimant_id)
   return true, cw
 end
 
--- Monthly tick: maintain family index & deterministic tick counter
+-- C11a: List active civil / legitimacy wars (optionally filtered by faction_id)
+function M.active_civil_wars(st, faction_id)
+  if not st or type(st.civil_wars) ~= "table" then return {} end
+  local out = {}
+  for _, cw in ipairs(st.civil_wars) do
+    if cw.active and (not faction_id or cw.faction_id == faction_id) then
+      out[#out + 1] = cw
+    end
+  end
+  return out
+end
+
+-- C11a: Resolve an active civil war (stabilizes legitimacy & restores stability)
+function M.resolve_civil_war(st, faction_id)
+  if not st or type(st.civil_wars) ~= "table" then return false, "no_civil_war" end
+  local resolved = 0
+  for _, cw in ipairs(st.civil_wars) do
+    if cw.active and (not faction_id or cw.faction_id == faction_id) then
+      cw.active = false
+      cw.resolved_turn = st.turn_count or 1
+      st.faction_legitimacy = st.faction_legitimacy or {}
+      st.faction_legitimacy[cw.faction_id] = math.min(100, (st.faction_legitimacy[cw.faction_id] or 50) + 12)
+      local okp, pol = pcall(require, "engine.policies")
+      if okp and pol and type(pol.adjust_stability) == "function" then
+        pcall(pol.adjust_stability, st, cw.faction_id, 1)
+      end
+      if ok_state and state and type(state.log) == "function" then
+        state.log(st, string.format("[내전종결] %s 세력의 내전이 평정되었습니다. (명분 회복 +12)", cw.faction_id or "?"))
+      end
+      resolved = resolved + 1
+    end
+  end
+  if resolved == 0 then return false, "no_active_civil_war" end
+  return true, resolved
+end
+
+-- Monthly tick: maintain family index, tick down active civil wars & deterministic counter
 function M.tick_turn(st)
   local store = ensure_store(st)
   if not store then return 0 end
   st.family_tick_count = (st.family_tick_count or 0) + 1
+  if type(st.civil_wars) == "table" then
+    for _, cw in ipairs(st.civil_wars) do
+      if cw.active then
+        cw.turns_left = (cw.turns_left or 6) - 1
+        if cw.turns_left <= 0 then
+          M.resolve_civil_war(st, cw.faction_id)
+        end
+      end
+    end
+  end
   return st.family_tick_count
 end
 

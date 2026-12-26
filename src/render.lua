@@ -1248,6 +1248,13 @@ local function draw_family_screen_modal(self, g, ctx)
     primary_lbl = "1/Enter 찬탈(내전)"
     secondary_lbl = "2 명분 부여(+15)"
     local fam = self.engine and self.engine.family
+    local cws = (fam and fam.active_civil_wars and st and pf) and fam.active_civil_wars(st, pf) or {}
+    if #cws > 0 then
+      g.fill(x + 18, ry, w - 36, 20, COL_WARN_BG)
+      g.rect(x + 18, ry, w - 36, 20, COL_ENEMY)
+      g.text(x + 26, ry + 2, string.format("⚠ 내전 진행 중 (%s) · 잔여 %d턴", cws[1].war_kind or "civil_war", cws[1].turns_left or 0), COL_ENEMY)
+      ry = ry + 24
+    end
     local list = (fam and fam.heirs and st and pf) and fam.heirs(st, pf) or {}
     if #list == 0 then
       g.text(x + 24, ry + 8, "후계 후보가 없습니다.", COL_MUTED)
@@ -2783,6 +2790,21 @@ local function build_alerts(self, ctx)
         tip = string.format("%s 민심 불안 %d (클릭: 이동)", c.name or "?", c.unrest or 0),
       }
       break
+    end
+  end
+
+  -- C11b: Active civil war alert
+  local fam_a = self.engine and self.engine.family
+  if fam_a and type(fam_a.active_civil_wars) == "function" then
+    local cws = fam_a.active_civil_wars(st, pf)
+    if cws and #cws > 0 then
+      alerts[#alerts + 1] = {
+        id = "civil_war",
+        label = "내전!",
+        col = COL_ENEMY,
+        action = "family_heirs",
+        tip = string.format("내전 진행 중 (잔여 %d턴, 클릭: [T] 후계·명분)", cws[1].turns_left or 0),
+      }
     end
   end
 
