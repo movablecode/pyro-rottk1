@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.309 — 2026-12-26 (C15 Hub Court Tab Marriage Alliances & Civil War Status — Full Suite `183/183`)
+- **`C15` Hub Court Tab CK Status (`41230ef`)**:
+  - `draw_hub_modal` `court` tab: now displays active marriage alliances count (`혼인 %d쌍 (동맹 %d)`), active civil war remaining turns warning (`내전 진행 중 (%d턴 남음) — [T] 가문 화면`), and `[T] 가문·혼인·야심` quick hint.
+  - Added `tests/run_c15_hub_court_ck.lua` (`6/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.309.tar.gz`.
+- **Full Suite Verification (`183/183` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.308 — 2026-12-26 (C14 Marriage Alliance Lifecycle, Relation Drift & Bereavement — Full Suite `182/182`)
 - **`C14` Marriage Alliance Lifecycle (`3c4f167`)**:
   - `engine/marriage.lua`: added `active_alliances(st, faction_id)` and expanded `tick_turn(st)` with cross-faction relation drift (`+1` every 6 ticks, capped at `60`), clean expiration of `marriage_alliance` flags at `alliance_until`, and bereavement cleanup (clears survivor `spouse_id`, marks marriage inactive with `ended_reason = "bereavement"`).
