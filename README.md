@@ -1,6 +1,6 @@
 # ROTTK-1 (`pyro-rottk1`)
 
-Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`pyro.game` 2D framebuffer renderer** (`640×480` logical resolution, independent OS window, pixel tilemap, 64×64 portraits, bitmap dot-matrix Korean/ASCII font).
+Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`pyro.game` 2D framebuffer renderer** (`640×480` logical resolution, independent OS window, pixel tilemap, 128×128 portraits, bitmap dot-matrix Korean/ASCII font).
 
 > Zero `pyro.tui` dependencies. All pure-Lua game logic lives in `engine/`.
 
@@ -104,7 +104,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - `engine/` — pure-Lua simulation modules (`state`, `commands`, `battle`, `tactics`, `ai_tactics`, `ai`, `ai_policy`, `diplomacy`, `foreign_policy`, `imperial`, `ideas`, `events`, `save`, `personality`, `dialogue`, `dialogue_hooks`, `novel_events`, `assign`, `assignments`, `intrigue`, `policies`, `policy`, `economy`, `emergent`, `lifecycle`, `encounters`, `event_queue`)
 - `data/` — factions, 36 cities, 528 generals, 6 scenarios, 129 curated traits & voices, goods, policies, dialogues, novel/encounter/emergent/domestic pools
 - `assets/tiles/world_tiles.png` — world map pixel tileset
-- `assets/portraits/` — 528 64×64 PNG portraits
+- `assets/portraits/` — 528 128×128 PNG portraits (64-color `P` mode; 32 from `portraits_src` 256→128 LANCZOS, 496 procedural)
 - `assets/scenes/` — 130 256×144 64-color scene art PNGs
 - `tests/` — **126** headless unit, UI, strict mock, invariants, and soak test suites (`126/126` modern suites passed, `0` failed; `28,566` narrative strings)
 
