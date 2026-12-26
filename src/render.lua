@@ -1655,8 +1655,11 @@ local function draw_missions_screen_modal(self, g, ctx)
     if m.claimed == true then m_done = m_done + 1
     elseif m.ready == true or m.completed == true then m_ready = m_ready + 1 end
   end
+  local ec_m = self.engine and self.engine.event_chains
+  local ch_done = (ec_m and ec_m.history and st) and #ec_m.history(st) or 0
+  local ch_tot = (ec_m and ec_m.catalog) and #ec_m.catalog() or 0
   g.text(x + 18, y + 14, "미션 · 국가 결정", COL_GOLD)
-  g.text(x + w - 168, y + 14, string.format("달성 %d · 완료 %d/%d", m_ready, m_done, #list), (m_ready > 0) and COL_GREEN or COL_MUTED)
+  g.text(x + w - 246, y + 14, string.format("달성 %d · 완료 %d/%d · 서사 %d/%d", m_ready, m_done, #list, ch_done, ch_tot), (m_ready > 0) and COL_GREEN or COL_MUTED)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
   g.text(x + 20, y + 44, "미션명                                상태", COL_MUTED)
 
@@ -1764,11 +1767,19 @@ local function draw_estates_screen_modal(self, g, ctx)
     local inf = math.floor(tonumber(e.influence) or 30)
     local granted = (est and est.granted_list and st) and est.granted_list(st, pf, e.id) or {}
     g.text(x + 20, ry + 7, (is_sel and ">" or " ") .. u8sub(e.name or e.id, 8), COL_GOLD)
-    g.text(x + 150, ry + 7, string.format("%d%%", loy), (loy >= 60) and COL_GREEN or ((loy < 30) and COL_ENEMY or COL_TEXT))
-    g.text(x + 240, ry + 7, string.format("%d%%", inf), (inf >= 80) and COL_ENEMY or COL_PLAYER)
+    local lcol = (loy >= 60) and COL_GREEN or ((loy < 30) and COL_ENEMY or COL_TEXT)
+    local icol = (inf >= 80) and COL_ENEMY or COL_PLAYER
+    g.fill(x + 140, ry + 11, 44, 8, COL_BG)
+    if loy > 0 then g.fill(x + 140, ry + 11, math.floor(44 * math.min(100, math.max(0, loy)) / 100), 8, lcol) end
+    g.rect(x + 140, ry + 11, 44, 8, COL_BORDER)
+    g.text(x + 188, ry + 7, string.format("%d%%", loy), lcol)
+    g.fill(x + 232, ry + 11, 44, 8, COL_BG)
+    if inf > 0 then g.fill(x + 232, ry + 11, math.floor(44 * math.min(100, math.max(0, inf)) / 100), 8, icol) end
+    g.rect(x + 232, ry + 11, 44, 8, COL_BORDER)
+    g.text(x + 280, ry + 7, string.format("%d%%", inf), icol)
     g.text(x + 332, ry + 7, string.format("%d개 부여", #granted), COL_TEXT)
     if loy < 30 or inf >= 80 then
-      g.text(x + w - 42, ry + 7, "위험!", COL_ENEMY)
+      g.text(x + w - 62, ry + 7, "위험!", COL_ENEMY)
     end
     ry = ry + 34
   end
