@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.305 — 2026-12-26 (C11 Civil War Resolution Loop, Alert Pill & README Refresh — Full Suite `179/179`)
+- **`C11` Civil War Loop & Docs (`df81be9`)**:
+  - `engine/family.lua`: added `active_civil_wars(st, faction_id)` and `resolve_civil_war(st, faction_id)`; `tick_turn` auto-ticks active civil wars (`turns_left = 6` → pacified with legitimacy recovery `+12` & stability `+1`).
+  - Added clickable red `내전!` map alert pill (routes to `family_screen` `heirs` tab) and live warning banner inside the `heirs` tab showing remaining turns.
+  - Updated `README.md` with C1–C11 systems (`678` officers, `151F`, `128×128` portraits, `family`/`marriage`/`ambition`/`event_chains`, `T` Dynasty Modal).
+  - Added `tests/run_c11_civil_war.lua` (`10/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.305.tar.gz`.
+- **Full Suite Verification (`179/179` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.304 — 2026-12-26 (C10 Cross-Faction Marriage UI, Briefing CK Summary & 60-Turn Playtest — Full Suite `178/178`)
 - **`C10` Cross-Faction Marriage & Playtest (`30ce27d`)**:
   - `family_screen` `marriage` tab: added `[3]` toggle between same-faction and rival-faction marriage candidates (`[타국 동맹]`), color-coded by faction, proposing marriage alliances directly from the UI (300G dowry).
