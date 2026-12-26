@@ -1605,8 +1605,11 @@ local function draw_annual_modal(g, ctx)
     end
   end
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local bx, by, bw, bh = x + w - 148, y + h - 42, 128, 28
-  g.fill(bx, by, bw, bh, COL_PANEL_ALT)
+  local hov_b = (mmx >= bx and mmx < bx + bw and mmy >= by and mmy <= by + bh)
+  g.fill(bx, by, bw, bh, hov_b and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
   g.rect(bx, by, bw, bh, COL_GOLD)
   g.text(bx + 14, by + 7, "새해 시작 (Enter)", COL_GOLD)
   g.text(x + 18, y + h - 34, "[Enter/Space/클릭] 1월 결산 보고로 이동", COL_MUTED)
