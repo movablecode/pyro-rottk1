@@ -2202,7 +2202,7 @@ function M:hit_detail_row(ctx, mx, my)
   local idx = self:hit_list_row(mx, my, r.x, r.y, r.w, r.row_h, r.count)
   if not idx then return nil end
   local is_check = (mx < r.x + 28)
-  return idx, is_check
+  return (r.first or 1) + idx - 1, is_check
 end
 
 function M:hover_at(ctx, mx, my)
@@ -4046,12 +4046,17 @@ local function draw_detail_modal(self, g, ctx, cur)
   g.text(x + 18, gy_head, u8sub(hdr, 44), COL_GOLD)
 
   local gy = gy_head + 21
-  local visible = math.min(#gens, max_show)
-  self._detail_row_rect = { x = x + 16, y = gy - 1, w = w - 32, row_h = row_h, count = visible }
+  local first = math.max(1, math.min(sel_idx - (max_show - 1), math.max(1, #gens - (max_show - 1))))
+  local last = math.min(#gens, first + max_show - 1)
+  local visible = math.max(0, last - first + 1)
+  if #gens > max_show then
+    g.text(x + w - 76, gy_head, string.format("%d-%d/%d", first, last, #gens), COL_MUTED)
+  end
+  self._detail_row_rect = { x = x + 16, y = gy - 1, w = w - 32, row_h = row_h, count = visible, first = first }
 
   local mmx = tonumber(ctx and ctx.mouse_x) or -9999
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
-  for i = 1, visible do
+  for i = first, last do
     local r_entry = roster and roster[i] or nil
     local gen = (r_entry and r_entry.general) or gens[i]
     local gs = gen.stats or {}
@@ -4062,7 +4067,7 @@ local function draw_detail_modal(self, g, ctx, cur)
     if is_sel or hov then
       g.fill(x + 16, gy - 1, w - 32, row_h - 1, COL_HILITE or COL_BORDER)
       if hov then g.rect(x + 16, gy - 1, w - 32, row_h - 1, COL_GOLD) end
-    elseif i % 2 == 1 then
+    elseif (i - first) % 2 == 1 then
       g.fill(x + 16, gy - 1, w - 32, row_h - 1, COL_PANEL_ALT)
     end
     local mark = is_multi and "[✓]" or (is_sel and ">" or " ")
