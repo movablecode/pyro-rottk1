@@ -877,7 +877,13 @@ local function handle_family_screen_key(ctx, key)
   elseif key == "ArrowUp" then
     ctx.family_idx = math.max(1, ctx.family_idx - 1); ctx.dirty = true; return
   elseif key == "ArrowDown" then
-    ctx.family_idx = math.min(9, ctx.family_idx + 1); ctx.dirty = true; return
+    local max_idx = 9
+    if tab == "chains" then
+      local ec = ctx.engine and ctx.engine.event_chains
+      local cat = (ec and ec.catalog) and ec.catalog() or {}
+      if #cat > max_idx then max_idx = #cat end
+    end
+    ctx.family_idx = math.min(max_idx, ctx.family_idx + 1); ctx.dirty = true; return
   end
 
   if key == "1" or key == "Enter" then

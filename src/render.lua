@@ -1250,13 +1250,19 @@ function M:hit_family_screen(ctx, mx, my)
       end
     end
   end
-  -- Catalog rows when chains tab has no active chain (offset +28 for header line)
+  -- Catalog rows when chains tab has no active chain (offset +28 for header line, adjusted for scroll window)
   if ctx and ctx.family_tab == "chains" and ctx.st then
     local ec = self.engine and self.engine.event_chains
     local active = (ec and ec.active) and ec.active(ctx.st) or {}
     if not active or #active == 0 then
       local ridx = self:hit_list_row(mx, my, x + 16, y + 100, w - 32, 26, 6)
-      if ridx then return "row", ridx end
+      if ridx then
+        local cat = (ec and ec.catalog) and ec.catalog() or {}
+        local s = math.min(math.max(1, ctx.family_idx or 1), math.max(1, #cat))
+        local first = math.max(1, math.min(s - 5, math.max(1, #cat - 5)))
+        local abs_idx = first + ridx - 1
+        if abs_idx <= #cat then return "row", abs_idx end
+      end
       return nil
     end
   end
