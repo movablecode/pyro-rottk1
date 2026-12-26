@@ -213,33 +213,47 @@ function M.trigger_rebellion(st, faction_id, leader_id, city_id)
   return true, { city_id = city_id, leader_id = leader_id, deserters = deserters, msg = msg }
 end
 
--- Elect successor when ruler is absent/dead using loyalty + ambition + leadership weighting.
+-- Elect successor when ruler is absent/dead using CK-style bloodline heir priority
+-- (kin distance via engine.family) with loyalty + ambition + leadership weighting.
 function M.handle_succession(st, faction_id)
   if not st or not faction_id then return nil end
   local f = state.get_faction(st, faction_id)
   if not f then return nil end
 
-  local candidates = {}
-  for _, g in ipairs(st.generals) do
-    if g.faction_id == faction_id and g.id ~= f.ruler_id and g.alive ~= false then
-      local d = pers.derived(g)
-      local ldr = (g.stats and g.stats.ldr) or 50
-      local score = ldr * 0.45 + (g.loyalty or 70) * 0.30 + d.ambition * 0.25
-      candidates[#candidates + 1] = { gen = g, score = score }
+  local heir = nil
+  local heir_rel = nil
+  local okf, fam = pcall(require, "engine.family")
+  if okf and fam and type(fam.heirs) == "function" then
+    local ranked = fam.heirs(st, faction_id)
+    if ranked and ranked[1] and ranked[1].gen then
+      heir = ranked[1].gen
+      heir_rel = ranked[1].relation
     end
   end
-  if #candidates == 0 then return nil end
 
-  table.sort(candidates, function(a, b)
-    if a.score ~= b.score then return a.score > b.score end
-    return a.gen.id < b.gen.id
-  end)
+  if not heir then
+    local candidates = {}
+    for _, g in ipairs(st.generals) do
+      if g.faction_id == faction_id and g.id ~= f.ruler_id and g.alive ~= false then
+        local d = pers.derived(g)
+        local ldr = (g.stats and g.stats.ldr) or 50
+        local score = ldr * 0.45 + (g.loyalty or 70) * 0.30 + d.ambition * 0.25
+        candidates[#candidates + 1] = { gen = g, score = score }
+      end
+    end
+    if #candidates == 0 then return nil end
+    table.sort(candidates, function(a, b)
+      if a.score ~= b.score then return a.score > b.score end
+      return a.gen.id < b.gen.id
+    end)
+    heir = candidates[1].gen
+  end
 
   local old_ruler = f.ruler_id
-  local heir = candidates[1].gen
   f.ruler_id = heir.id
   heir.loyalty = 100
-  local msg = string.format("[계승] %s 세력의 새 군주로 %s(이)가 추대되었습니다.", f.name or faction_id, heir.name)
+  local rel_note = (heir_rel and heir_rel ~= "none" and heir_rel ~= "clan") and (" (" .. heir_rel .. ")") or ""
+  local msg = string.format("[계승] %s 세력의 새 군주로 %s%s(이)가 추대되었습니다.", f.name or faction_id, heir.name, rel_note)
   state.log(st, msg)
   push_intrigue_log(st, heir, string.format("%s 세력의 새 군주로 추대되었다.", f.name or faction_id), "succession", "계승")
   return heir, old_ruler
