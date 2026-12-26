@@ -2061,12 +2061,15 @@ function M:hit_side_quicklink(mx, my)
   return nil
 end
 
-local function draw_side_quicklinks(self, g, st)
+local function draw_side_quicklinks(self, g, st, ctx)
   local by = 272
   local bx = 456
+  local mx = tonumber(ctx and ctx.mouse_x) or -9999
+  local my = tonumber(ctx and ctx.mouse_y) or -9999
   for _, b in ipairs(SIDE_QL_BTNS) do
-    g.fill(bx, by, 40, 18, COL_PANEL_ALT)
-    g.rect(bx, by, 40, 18, (b.id == "war") and COL_ENEMY or COL_PLAYER)
+    local hov = (my >= by and my <= by + 18 and mx >= bx and mx < bx + 40)
+    g.fill(bx, by, 40, 18, hov and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(bx, by, 40, 18, hov and COL_TEXT or ((b.id == "war") and COL_ENEMY or COL_PLAYER))
     g.text(bx + 6, by + 2, b.label, (b.id == "war") and COL_ENEMY or COL_TEXT)
     bx = bx + 42
   end
@@ -5029,7 +5032,7 @@ function M:render(ctx)
   if mode == "map" or mode == "attack_select" then
     draw_alerts_strip(self, g, ctx)
     draw_map_mode_strip(g, ctx)
-    draw_side_quicklinks(self, g, ctx and ctx.st)
+    draw_side_quicklinks(self, g, ctx and ctx.st, ctx)
     draw_minimap(self, g, ctx and ctx.st, cur, ctx)
     draw_onboarding_hint(self, g, ctx)
     draw_speed_bar(g, ctx)
