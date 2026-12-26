@@ -1440,21 +1440,32 @@ local function draw_family_screen_modal(self, g, ctx)
     else
       primary_lbl = "1/Enter 서사 시작"
       local cat = (ec and ec.catalog) and ec.catalog() or {}
-      g.text(x + 24, ry + 4, "진행 중인 연쇄 서사 없음 — 아래에서 시작:", COL_MUTED)
+      local hist = (ec and ec.history and st) and ec.history(st) or {}
+      local done_map = {}
+      for _, hrec in ipairs(hist) do
+        if hrec and hrec.chain_id then done_map[hrec.chain_id] = true end
+      end
+      local done_cnt = 0
+      for _ in pairs(done_map) do done_cnt = done_cnt + 1 end
+      g.text(x + 24, ry + 4, string.format("완료 %d / %d · 진행 중인 연쇄 서사 없음 — 아래에서 시작:", done_cnt, #cat), COL_MUTED)
       ry = ry + 28
       local s = math.min(sel, math.max(1, #cat))
-      for i = 1, math.min(#cat, 6) do
+      local first = math.max(1, math.min(s - 5, math.max(1, #cat - 5)))
+      local last = math.min(#cat, first + 5)
+      for i = first, last do
         local d = cat[i]
         local is_sel = (i == s)
+        local is_done = done_map[d.id] == true
         local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 25)
         if is_sel or hov then
           g.fill(x + 16, ry - 1, w - 32, 25, COL_HILITE or COL_BORDER)
           if hov then g.rect(x + 16, ry - 1, w - 32, 25, COL_GOLD) end
-        elseif i % 2 == 1 then
+        elseif (i - first) % 2 == 1 then
           g.fill(x + 16, ry - 1, w - 32, 25, COL_PANEL_ALT)
         end
-        g.text(x + 24, ry + 4, (is_sel and ">" or " ") .. u8sub((d.title or d.id) .. " [" .. (d.category or "") .. "]", 42),
-          (is_sel or hov) and COL_GOLD or COL_TEXT)
+        local badge = is_done and " [완료]" or ""
+        g.text(x + 24, ry + 4, (is_sel and ">" or " ") .. u8sub((d.title or d.id) .. " [" .. (d.category or "") .. "]" .. badge, 44),
+          (is_sel or hov) and COL_GOLD or (is_done and COL_GREEN or COL_TEXT))
         ry = ry + 26
       end
     end
