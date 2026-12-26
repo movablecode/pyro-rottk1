@@ -48,6 +48,7 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 | Map | `B` / `b` | Officer Biography & Lifecycle (`bio`) |
 | Map | `P` / `p` | EU4 Policies & Victoria Economy (`policy`) |
 | Map | `L` / `l` | Chronicle / Event Log Viewer (`log`) |
+| Map | `T` / `t` | Dynasty Modal (`후계·명분` / `혼인·동맹` / `야심·포상` / `연쇄 서사`) |
 | Map | `Space` / `n` | End turn |
 | Map | `Enter` / `i` | City detail & officer portraits |
 | Map | `?` / `g` / `H` / `h` | Help modal |
@@ -102,16 +103,17 @@ Three Kingdoms retro grand strategy game plugin for **pyro**, built on the **`py
 - `src/render.lua` — 2D pixel renderer (tilemap, sprites, blend/alpha, portraits w/ missing warning, bitmap font, `relations`/`bio`/`policy`/`log` screens)
 - `src/input.lua` — state machine & keyboard/mouse/frame input handler
 - `engine/` — pure-Lua simulation modules (`state`, `commands`, `battle`, `tactics`, `ai_tactics`, `ai`, `ai_policy`, `diplomacy`, `foreign_policy`, `imperial`, `ideas`, `events`, `save`, `personality`, `dialogue`, `dialogue_hooks`, `novel_events`, `assign`, `assignments`, `intrigue`, `policies`, `policy`, `economy`, `emergent`, `lifecycle`, `encounters`, `event_queue`)
-- `data/` — factions, 36 cities, 528 generals, 6 scenarios, 129 curated traits & voices, goods, policies, dialogues, novel/encounter/emergent/domestic pools
+- `data/` — factions, 36 cities, **678** generals (`527M` / `151F` court/family officers), 6 scenarios, 129 curated traits & voices, goods, policies, dialogues, novel/encounter/emergent/domestic pools
 - `assets/tiles/world_tiles.png` — world map pixel tileset
 - `assets/portraits/` — 678 128×128 PNG portraits (64-color `P` mode; 527M / 151F court/family officers; 32 from `portraits_src` 256→128 LANCZOS, 646 procedural)
-- `data/families.lua` + `engine/family.lua` — CK-style family/bloodline layer, claim/legitimacy (`명분`), succession 2.0, usurpation civil-war loop
-- `engine/marriage.lua` — Marriage proposals, incest guards, dowry, cross-faction marriage alliances & divorce
-- `engine/ambition.lua` — Personal ambition goals, favor/gold rewards & kinship-aware betrayal risk
-- `data/event_chains.lua` + `engine/event_chains.lua` — 12 multi-step branching CK narrative event chains
-- Interactive 4-tab Dynasty Modal (`T`/`t` key) with full mouse support, alerts (`내전!`/`서사!`/`배반N`), bio & annual CK summaries
+- `data/families.lua` + `engine/family.lua` — CK-style family/bloodline layer, claim/legitimacy (`명분`), succession 2.0, usurpation civil-war loop, manual pacification (`pacify_civil_war`), `clan_summary`
+- `engine/marriage.lua` — Marriage proposals, incest guards, dowry, cross-faction marriage alliances, relation drift (`+1/6 ticks`), alliance expiry, bereavement cleanup & divorce
+- `engine/ambition.lua` — Personal ambition goals, favor/gold rewards (`[F]` on officer card) & kinship-aware betrayal risk
+- `engine/war.lua` — War exhaustion, warscore, peace negotiation, marriage-alliance break penalty (`-15` legitimacy, `+1.5` WE) & civil-war `claim_war` CB (`+5` opening score)
+- `data/event_chains.lua` + `engine/event_chains.lua` — 12 multi-step branching CK narrative event chains with completion counter (`N/12`), `[완료]` badges & sliding scroll window
+- Interactive 4-tab Dynasty Modal (`T`/`t` key) with full mouse parity, sliding scroll windows + `first-last/total` range indicators on all 4 tabs, alerts (`내전!`/`서사!`/`배반N`), `diplo_screen` (`혼인동맹`/`명분`), `war_screen` (`[내전!]`/`[혼인동맹]`), `장수일람` sliding scroll window & live portrait/trait preview, and Game Over CK legacy line
 - `assets/scenes/` — 130 256×144 64-color scene art PNGs
-- `tests/` — **126** headless unit, UI, strict mock, invariants, and soak test suites (`126/126` modern suites passed, `0` failed; `28,566` narrative strings)
+- `tests/` — **197** headless unit, UI, strict mock, invariants, and endurance test suites (`197/197` modern suites passed, `0` failed)
 
 ## Test
 ```bash
