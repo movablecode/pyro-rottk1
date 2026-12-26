@@ -5059,7 +5059,11 @@ local function draw_log_view(self, g, ctx, _cur)
     local y = ly + 10
     for i = scroll + 1, math.min(total, scroll + per_page) do
       local e = entries[i]
-      if i % 2 == 1 then
+      local hov = (mmx >= lx + 6 and mmx < lx + lw - 6 and mmy >= y - 1 and mmy < y + 19)
+      if hov then
+        g.fill(lx + 6, y - 1, lw - 12, 20, COL_HILITE or COL_BORDER)
+        g.rect(lx + 6, y - 1, lw - 12, 20, COL_GOLD)
+      elseif i % 2 == 1 then
         g.fill(lx + 6, y - 1, lw - 12, 20, COL_PANEL_ALT)
       end
       g.text(lx + 12, y, e.tag, e.color)
