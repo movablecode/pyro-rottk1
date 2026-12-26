@@ -246,9 +246,71 @@ function M.list(st, faction_id)
   return out
 end
 
-function M.tick_turn(st)
+function M.active_alliances(st, faction_id)
   ensure_store(st)
+  local out = {}
+  local now = st.turn_count or 1
+  for _, rec in ipairs(st.marriages or {}) do
+    if rec.active and rec.cross_faction and rec.alliance_formed then
+      local key = (rec.a_faction < rec.b_faction) and (rec.a_faction .. "|" .. rec.b_faction) or (rec.b_faction .. "|" .. rec.a_faction)
+      local d = st.diplomacy and st.diplomacy[key]
+      if d and d.alliance and (not d.alliance_until or now < d.alliance_until) then
+        if not faction_id or rec.a_faction == faction_id or rec.b_faction == faction_id then
+          out[#out + 1] = rec
+        end
+      end
+    end
+  end
+  return out
+end
+
+function M.tick_turn(st)
+  local store = ensure_store(st)
   st.marriage_tick_count = (st.marriage_tick_count or 0) + 1
+  local tc = st.marriage_tick_count
+  local now = st.turn_count or 1
+
+  for _, rec in ipairs(st.marriages or {}) do
+    if rec.active then
+      local a = get_general(st, rec.a_id)
+      local b = get_general(st, rec.b_id)
+      local a_dead = (not a) or (a.alive == false)
+      local b_dead = (not b) or (b.alive == false)
+      if a_dead or b_dead then
+        rec.active = false
+        rec.ended_reason = "bereavement"
+        if store and store.members then
+          if store.members[rec.a_id] and store.members[rec.a_id].spouse_id == rec.b_id then
+            store.members[rec.a_id].spouse_id = nil
+          end
+          if store.members[rec.b_id] and store.members[rec.b_id].spouse_id == rec.a_id then
+            store.members[rec.b_id].spouse_id = nil
+          end
+        end
+        if ok_state and state and type(state.log) == "function" then
+          state.log(st, string.format("[혼인] 사별: %s ↔ %s", rec.a_name or rec.a_id, rec.b_name or rec.b_id))
+        end
+      elseif rec.cross_faction and tc % 6 == 0 and ok_dip and diplomacy then
+        local rel_now = (type(diplomacy.get_relation) == "function") and diplomacy.get_relation(st, rec.a_faction, rec.b_faction) or 0
+        if rel_now < 60 and type(diplomacy.add_relation) == "function" then
+          diplomacy.add_relation(st, rec.a_faction, rec.b_faction, 1)
+        end
+      end
+    end
+  end
+
+  if st.diplomacy then
+    for key, d in pairs(st.diplomacy) do
+      if type(d) == "table" and d.marriage_alliance and d.alliance and d.alliance_until and now >= d.alliance_until then
+        d.alliance = false
+        d.marriage_alliance = false
+        if ok_state and state and type(state.log) == "function" then
+          state.log(st, string.format("[외교] 혼인 동맹 만료: %s", key))
+        end
+      end
+    end
+  end
+
   return st.marriage_tick_count
 end
 
