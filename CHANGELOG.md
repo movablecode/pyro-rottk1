@@ -1,5 +1,12 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.336 — 2026-12-26 (C42 Automated Bounds Audit Across All 22 Modals & Tabs — Full Suite `209/209`)
+- **`C42` Layout Bounds Regression Guard (`b64089f`)**:
+  - Added `tests/run_c42_all_modals_bounds_audit.lua` (`22/0`) asserting zero out-of-bounds text draws across all 22 modal/tab views (`hub` 5 tabs, `family_screen` 4 tabs, `inst_screen`, `missions_screen`, `estates_screen`, `diplo_screen`, `war_screen`, `settings`, `notif_feed`, `annual`, `briefing`, `end_confirm`, `officer_card`, `gameover`, `detail`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.336.tar.gz`.
+- **Full Suite Verification (`209/209` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.335 — 2026-12-26 (C41 Help View Right-Column Overflow Fix — Full Suite `208/208`)
 - **`C41` Help View Layout Fix (`e1c926e`)**:
   - Fixed a 52px vertical overflow in `draw_help_view`'s right column where section 6 rendered at `y=425/442` directly over the footer (`y=422`); tightened spacing (`sy = ry + 38`, step `49px`, line offsets `15`/`30`) so all 6 sections stay strictly above `y=400`.
