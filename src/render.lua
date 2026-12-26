@@ -1761,19 +1761,23 @@ local function draw_hud(g, engine, ctx)
         end
       end
     end
+    local mx, my = tonumber(ctx and ctx.mouse_x) or -9999, tonumber(ctx and ctx.mouse_y) or -9999
+    local hov_idle = (my >= 3 and my <= 27 and mx >= 412 and mx < 466)
+    local hov_hub  = (my >= 3 and my <= 27 and mx >= 470 and mx < 516)
+    local hov_end  = (my >= 3 and my <= 27 and mx >= 520 and mx < 578)
     local icol = (idle_cnt > 0) and COL_GOLD or COL_GREEN
-    g.fill(412, 5, 54, 20, COL_PANEL_ALT)
-    g.rect(412, 5, 54, 20, icol)
+    g.fill(412, 5, 54, 20, hov_idle and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(412, 5, 54, 20, hov_idle and COL_TEXT or icol)
     g.text(416, 7, string.format("유휴%d", idle_cnt), icol)
 
     -- U1d: One-click Action Hub button
-    g.fill(470, 5, 46, 20, COL_PANEL_ALT)
-    g.rect(470, 5, 46, 20, COL_PLAYER)
+    g.fill(470, 5, 46, 20, hov_hub and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(470, 5, 46, 20, hov_hub and COL_TEXT or COL_PLAYER)
     g.text(476, 7, "허브", COL_PLAYER)
 
     -- U1d: Prominent explicit TURN END button
-    g.fill(520, 5, 58, 20, COL_PANEL_ALT)
-    g.rect(520, 5, 58, 20, COL_GOLD)
+    g.fill(520, 5, 58, 20, hov_end and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(520, 5, 58, 20, hov_end and COL_TEXT or COL_GOLD)
     g.text(525, 7, "턴종료", COL_GOLD)
   else
     g.text(84, 7, "삼국지 2D 전략", COL_MUTED)
