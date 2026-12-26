@@ -1229,7 +1229,7 @@ function M:hit_family_screen(ctx, mx, my)
     end
     return nil
   end
-  -- Marriage tab candidate rows shift down below header + active marriages list
+  -- Marriage tab candidate rows shift down below header + active marriages list, adjusted for 5-row scroll window
   if ctx and ctx.family_tab == "marriage" and ctx.st then
     local mar = self.engine and self.engine.marriage
     local active = (mar and mar.list and ctx.st.player_faction) and mar.list(ctx.st, ctx.st.player_faction) or {}
@@ -1238,7 +1238,15 @@ function M:hit_family_screen(ctx, mx, my)
       start_y = start_y + math.min(#active, 4) * 22 + 10
     end
     local ridx = self:hit_list_row(mx, my, x + 16, start_y, w - 32, 24, 5)
-    if ridx then return "row", ridx end
+    if ridx then
+      local is_other = (ctx.marriage_scope == "other")
+      local cands = (mar and mar.candidates and ctx.st.player_faction)
+        and mar.candidates(ctx.st, ctx.st.player_faction, is_other and { gender = "F", other_factions = true } or { gender = "F", same_faction = true }) or {}
+      local s = math.min(math.max(1, ctx.family_idx or 1), math.max(1, #cands))
+      local first = math.max(1, math.min(s - 4, math.max(1, #cands - 4)))
+      local abs_idx = first + ridx - 1
+      if abs_idx <= #cands then return "row", abs_idx end
+    end
     return nil
   end
   -- Choice cards when chains tab has an active chain
@@ -1399,14 +1407,17 @@ local function draw_family_screen_modal(self, g, ctx)
       g.line(x + 20, ry + 2, x + w - 20, ry + 2, COL_BORDER)
       ry = ry + 10
     end
-    for i = 1, math.min(#cands, 5) do
+    local s_m = math.min(sel, math.max(1, #cands))
+    local first_m = math.max(1, math.min(s_m - 4, math.max(1, #cands - 4)))
+    local last_m = math.min(#cands, first_m + 4)
+    for i = first_m, last_m do
       local cg = cands[i]
-      local is_sel = (i == math.min(sel, math.max(1, #cands)))
+      local is_sel = (i == s_m)
       local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 24)
       if is_sel or hov then
         g.fill(x + 16, ry - 1, w - 32, 24, COL_HILITE or COL_BORDER)
         if hov then g.rect(x + 16, ry - 1, w - 32, 24, COL_GOLD) end
-      elseif i % 2 == 1 then
+      elseif (i - first_m) % 2 == 1 then
         g.fill(x + 16, ry - 1, w - 32, 24, COL_PANEL_ALT)
       end
       local f_obj = is_other and st and get_faction(st, cg.faction_id) or nil

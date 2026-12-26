@@ -890,6 +890,12 @@ local function handle_family_screen_key(ctx, key)
       local amb = ctx.engine and ctx.engine.ambition
       local list = (amb and amb.at_risk and st and pf) and amb.at_risk(st, pf, 0) or {}
       if #list > max_idx then max_idx = #list end
+    elseif tab == "marriage" then
+      local mar = ctx.engine and ctx.engine.marriage
+      local is_other = (ctx.marriage_scope == "other")
+      local cands = (mar and mar.candidates and st and pf)
+        and mar.candidates(st, pf, is_other and { gender = "F", other_factions = true } or { gender = "F", same_faction = true }) or {}
+      if #cands > max_idx then max_idx = #cands end
     end
     ctx.family_idx = math.min(max_idx, ctx.family_idx + 1); ctx.dirty = true; return
   end
