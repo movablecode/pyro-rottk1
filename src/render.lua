@@ -2914,6 +2914,7 @@ local function draw_start(g, ctx, engine, version)
   elseif step == "scenario" then
     g.text(80, 148, "시나리오 선택 (↑/↓)", COL_GOLD)
     local scs = list_scenarios(engine)
+    g.text(390, 148, string.format("총 %d개 시대 · [Enter] 세력 선택", #scs), COL_MUTED)
     local sel = ((tonumber(ctx and ctx.scenario_idx) or 1) - 1) % #scs + 1
     local y = 176
     for i = 1, math.min(#scs, 7) do
@@ -2932,6 +2933,7 @@ local function draw_start(g, ctx, engine, version)
       end
       y = y + 32
     end
+    g.text(80, 382, "[↑/↓/휠] 이동   [Enter/클릭] 세력 선택   [ESC/우클릭] 메뉴", COL_PLAYER)
   else
     -- Faction list (step == "faction")
     g.text(80, 148, "세력 선택 (↑/↓)", COL_GOLD)
