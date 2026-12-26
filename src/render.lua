@@ -1301,7 +1301,13 @@ local function draw_estates_screen_modal(self, g, ctx)
   g.fill(x, y, w, h, COL_PANEL)
   g.rect(x, y, w, h, COL_GOLD)
   g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  local priv_tot = 0
+  for _, e in ipairs(list) do
+    local gl = (est and est.granted_list and st) and est.granted_list(st, pf, e.id) or {}
+    priv_tot = priv_tot + #gl
+  end
   g.text(x + 18, y + 14, "조정 파벌 · 특권 관리", COL_GOLD)
+  g.text(x + w - 156, y + 14, string.format("파벌 %d · 특권 %d개", #list, priv_tot), (priv_tot > 0) and COL_PLAYER or COL_MUTED)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
   g.text(x + 20, y + 44, "파벌             충성도      영향력      특권", COL_MUTED)
 
