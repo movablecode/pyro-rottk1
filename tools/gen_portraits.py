@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """ROTTK-1 portrait generator.
 
-Builds 64x64 PNG portraits for every general, quantized to the fixed 64-color
+Builds 128x128 PNG portraits for every general, quantized to the fixed 64-color
 palette (data/palette.lua). Two sources:
 
-  * generated/<id>.png  — hand/AI-made portraits (if present, used as source)
-  * otherwise a procedural portrait is composed from face-shape, hair,
-    beard, headgear and robe primitives, parameterized deterministically by
-    the general's id (so the same general always looks the same).
+  * assets/portraits_src/<id>.png — hand/AI-made portraits (256->128 LANCZOS)
+  * otherwise a procedural portrait is composed natively at 128x128 from
+    face-shape, hair, beard, headgear and robe primitives, parameterized
+    deterministically by the general's id (so the same general always looks
+    the same).
 
-Usage:  python3 tools/gen_portraits.py [--only g001,g002] [--seed N]
-Output: assets/portraits/<id>.png  (64x64, palette index PNG-8, 64 colors)
+Usage:  python3 tools/gen_portraits.py [--only g001,g002]
+Output: assets/portraits/<id>.png  (128x128, palette index PNG-8, 64 colors)
 """
 import argparse
 import hashlib
@@ -24,7 +25,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "assets", "portraits")
 SRC = os.path.join(ROOT, "assets", "portraits_src")
-SIZE = 64
+SIZE = 128
+SCALE = SIZE // 64
 
 
 def load_palette():
@@ -76,9 +78,13 @@ BG = [0, 1, 2, 3, 8, 9, 11, 12]
 
 
 def procedural(gid):
-    """Compose a 64x64 portrait from primitives, seeded by the general id."""
+    """Compose a 128x128 portrait from primitives, seeded by the general id."""
     h = hsh(gid)
     rnd = lambda i, n: (h >> (i * 3)) % n
+    sc = SCALE
+    r = lambda x0, y0, x1, y1, col: rect(d, x0 * sc, y0 * sc, x1 * sc + (sc - 1), y1 * sc + (sc - 1), col)
+    el = lambda cx, cy, rx, ry, col: ellipse(d, cx * sc, cy * sc, rx * sc, ry * sc, col)
+    pl = lambda pts, col: poly(d, [(x * sc, y * sc) for x, y in pts], col)
 
     img = Image.new("RGB", (SIZE, SIZE), PAL[BG[rnd(0, len(BG))]])
     d = ImageDraw.Draw(img)
@@ -89,70 +95,70 @@ def procedural(gid):
     beard = PAL[BEARD[rnd(4, len(BEARD))]]
 
     # shoulders / robe
-    rect(d, 8, 46, 55, 63, robe)
-    poly(d, [(8, 63), (16, 44), (47, 44), (55, 63)], robe)
+    r(8, 46, 55, 63, robe)
+    pl([(8, 63), (16, 44), (47, 44), (55, 63)], robe)
     # collar
-    poly(d, [(24, 44), (31, 52), (39, 44), (36, 44), (31, 47), (27, 44)], PAL[63])
+    pl([(24, 44), (31, 52), (39, 44), (36, 44), (31, 47), (27, 44)], PAL[63])
 
     # neck
-    rect(d, 27, 38, 36, 47, skin)
+    r(27, 38, 36, 47, skin)
 
     # face: 3 shape variants
     shape = rnd(5, 3)
     if shape == 0:
-        ellipse(d, 32, 30, 13, 15, skin)
+        el(32, 30, 13, 15, skin)
     elif shape == 1:
-        rect(d, 20, 16, 43, 42, skin)
-        ellipse(d, 32, 30, 13, 14, skin)
+        r(20, 16, 43, 42, skin)
+        el(32, 30, 13, 14, skin)
     else:
-        poly(d, [(19, 28), (32, 12), (45, 28), (42, 43), (22, 43)], skin)
+        pl([(19, 28), (32, 12), (45, 28), (42, 43), (22, 43)], skin)
 
     # hair / headgear
     style = rnd(6, 5)
     if style == 0:  # topknot
-        rect(d, 20, 12, 43, 18, hair)
-        ellipse(d, 32, 9, 5, 5, hair)
+        r(20, 12, 43, 18, hair)
+        el(32, 9, 5, 5, hair)
     elif style == 1:  # headband
-        rect(d, 19, 14, 44, 18, PAL[62])
-        rect(d, 20, 10, 43, 14, hair)
+        r(19, 14, 44, 18, PAL[62])
+        r(20, 10, 43, 14, hair)
     elif style == 2:  # helmet
-        ellipse(d, 32, 20, 16, 12, PAL[40 + rnd(7, 8)])
-        rect(d, 17, 20, 46, 23, PAL[40 + rnd(7, 8)])
+        el(32, 20, 16, 12, PAL[40 + rnd(7, 8)])
+        r(17, 20, 46, 23, PAL[40 + rnd(7, 8)])
     elif style == 3:  # bald + crown
-        rect(d, 25, 9, 38, 12, PAL[45])
+        r(25, 9, 38, 12, PAL[45])
     else:  # long hair
-        rect(d, 17, 14, 46, 34, hair)
+        r(17, 14, 46, 34, hair)
 
     # eyes
     eye = PAL[0]
-    rect(d, 24, 28, 27, 29, eye)
-    rect(d, 36, 28, 39, 29, eye)
+    r(24, 28, 27, 29, eye)
+    r(36, 28, 39, 29, eye)
     # brows (fierce vs calm)
     if rnd(8, 2) == 0:
-        rect(d, 22, 25, 28, 26, hair)
-        rect(d, 35, 25, 41, 26, hair)
+        r(22, 25, 28, 26, hair)
+        r(35, 25, 41, 26, hair)
     else:
-        poly(d, [(22, 27), (28, 24), (28, 25), (22, 28)], hair)
-        poly(d, [(41, 27), (35, 24), (35, 25), (41, 28)], hair)
+        pl([(22, 27), (28, 24), (28, 25), (22, 28)], hair)
+        pl([(41, 27), (35, 24), (35, 25), (41, 28)], hair)
 
     # nose + mouth
-    rect(d, 31, 30, 32, 35, PAL[55])
-    rect(d, 28, 37, 35, 38, PAL[54])
+    r(31, 30, 32, 35, PAL[55])
+    r(28, 37, 35, 38, PAL[54])
 
     # beard
     b = rnd(9, 4)
     if b == 0:
-        rect(d, 24, 38, 39, 42, beard)
-        poly(d, [(24, 42), (39, 42), (32, 52)], beard)
+        r(24, 38, 39, 42, beard)
+        pl([(24, 42), (39, 42), (32, 52)], beard)
     elif b == 1:
-        rect(d, 26, 38, 37, 40, beard)
+        r(26, 38, 37, 40, beard)
     elif b == 2:
-        poly(d, [(22, 38), (41, 38), (32, 58)], beard)
+        pl([(22, 38), (41, 38), (32, 58)], beard)
     # b == 3: none
 
     # highlight / shadow for depth
-    ellipse(d, 26, 24, 4, 3, PAL[63])
-    rect(d, 43, 30, 44, 40, PAL[54])
+    el(26, 24, 4, 3, PAL[63])
+    r(43, 30, 44, 40, PAL[54])
 
     return img
 
@@ -186,7 +192,7 @@ def main():
     for gid in ids:
         src = os.path.join(SRC, gid + ".png")
         if os.path.exists(src):
-            img = Image.open(src).convert("RGB").resize((SIZE, SIZE), Image.NEAREST)
+            img = Image.open(src).convert("RGB").resize((SIZE, SIZE), Image.LANCZOS)
         else:
             img = procedural(gid)
         q = quantize(img)
