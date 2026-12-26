@@ -739,6 +739,14 @@ local function draw_hub_modal(self, g, ctx, cur)
   g.text(x + 16, y + 12, string.format("행동 허브 — %s (%d년 %d월)",
     cur and u8sub(cur.name or "?", 6) or "?", st and st.year or 0, st and st.month or 0), COL_GOLD)
   g.text(x + w - 188, y + 12, "[Z]제도 [P]정책 [J]알림 [O]설정", COL_MUTED)
+  -- UX_PROGRESSION_UI: Visible victory / unification progress bar
+  if st and st.cities and #st.cities > 0 then
+    local p_cnt, p_tr, p_g = faction_summary(self.engine, st)
+    local total_c = #st.cities
+    local score = p_cnt * 100 + math.floor(p_tr / 100) + math.floor(p_g / 1000)
+    g.text(x + 18, y + h - 56, string.format("통일 진행: %d/%d 도시 (%d%%) · 점수 %d",
+      p_cnt, total_c, math.floor(p_cnt * 100 / total_c), score), COL_PLAYER)
+  end
 
   -- Tab strip
   local tx = x + 14
@@ -918,6 +926,11 @@ local function draw_briefing_modal(self, g, ctx)
   g.line(x + 14, y + h - 88, x + w - 14, y + h - 88, COL_BORDER)
   local ev_cnt = (type(b.events) == "table") and #b.events or 0
   g.text(x + 18, y + h - 78, string.format("사건 %d건 · AI 행동 %d건", ev_cnt, b.ai_actions or 0), COL_PLAYER)
+  -- UX_PROGRESSION_UI: Clear next-action hint summarizing what to do next
+  local next_hint = ((b.idle_count or 0) > 0)
+    and string.format("다음 추천: 유휴 장수 %d명 임무 배정 ([유휴N]/W)", b.idle_count or 0)
+    or "다음 추천: 허브([U])에서 외교·미션·전쟁 기회를 점검하세요."
+  g.text(x + 18, y + h - 58, u8sub(next_hint, 52), COL_GREEN)
 
   -- Next button
   local bx, by, bw, bh = x + w - 138, y + h - 40, 118, 28
@@ -2308,10 +2321,22 @@ local function build_tooltip(self, ctx)
   local mx, my = tonumber(ctx.mouse_x), tonumber(ctx.mouse_y)
   if not mx or not my or mx < 0 or my < 0 then return nil end
   local st = ctx.st
-  -- 1. Top bar pills
+  -- 1. Top bar pills & summary numbers explanation
   local top = self:hit_top_bar(mx, my)
   if top and TOP_TIPS[top] then
     return { title = "HUD 안내", lines = { TOP_TIPS[top] }, mx = mx, my = my }
+  end
+  if my >= 3 and my <= 27 and mx >= 120 and mx < 410 then
+    return {
+      title = "세력 자원 요약",
+      lines = {
+        "도: 보유 도시 수 (전 도시 통일 시 승리)",
+        "병/금/식: 총 병력 · 국고 · 군량 합계",
+        "안: 국가 안정도 (-3~+3, 수입/반란 영향)",
+      },
+      mx = mx,
+      my = my,
+    }
   end
   -- 2. Map mode pills
   local mm = self:hit_map_mode(mx, my)
