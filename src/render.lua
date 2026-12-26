@@ -938,6 +938,59 @@ local function war_factions_list(engine, st)
   return out
 end
 
+-- UX_SETTINGS_SAVE: Quick Settings / Save-Load screen
+function M:hit_settings(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 110, 76, 420, 316
+  local ridx = self:hit_list_row(mx, my, x + 20, y + 58, w - 40, 34, 5)
+  if ridx then return ridx end
+  if mx >= x + w - 126 and mx < x + w - 20 and my >= y + h - 42 and my <= y + h - 18 then
+    return "close"
+  end
+  return nil
+end
+
+local function draw_settings_modal(g, ctx)
+  local x, y, w, h = 110, 76, 420, 316
+  local st = ctx and ctx.st
+  local sa_on = not (st and st.settings and st.settings.scene_art == false)
+  local sp = (ctx and ctx.anim_speed)
+  if sp == nil then sp = 1 end
+  local sp_lbl = (sp == 0) and "스킵" or (tostring(sp) .. "x")
+  local ic_on = not (ctx and ctx.idle_confirm == false)
+  local rows = {
+    { "삽화 이벤트 표시", sa_on and "켜짐" or "꺼짐", sa_on and COL_GREEN or COL_MUTED },
+    { "전황 연출 속도",   sp_lbl, (sp == 0) and COL_GOLD or COL_PLAYER },
+    { "턴종료 유휴 확인", ic_on and "켜짐" or "꺼짐", ic_on and COL_GREEN or COL_MUTED },
+    { "빠른 저장",        "슬롯 1", COL_GOLD },
+    { "불러오기",         "슬롯 목록", COL_PLAYER },
+  }
+  local sel = math.max(1, math.min(5, (ctx and ctx.settings_idx) or 1))
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  g.text(x + 18, y + 16, "설정 · 저장 / 불러오기", COL_GOLD)
+  g.line(x + 16, y + 40, x + w - 16, y + 40, COL_BORDER)
+
+  local ry = y + 58
+  for i, row in ipairs(rows) do
+    local is_sel = (i == sel)
+    if is_sel then
+      g.fill(x + 20, ry - 1, w - 40, 30, COL_HILITE or COL_BORDER)
+    elseif i % 2 == 1 then
+      g.fill(x + 20, ry - 1, w - 40, 30, COL_PANEL_ALT)
+    end
+    g.text(x + 28, ry + 7, (is_sel and ">" or " ") .. row[1], COL_TEXT)
+    g.text(x + w - 110, ry + 7, row[2], row[3])
+    ry = ry + 34
+  end
+
+  g.fill(x + w - 126, y + h - 42, 106, 24, COL_PANEL_ALT)
+  g.rect(x + w - 126, y + h - 42, 106, 24, COL_BORDER)
+  g.text(x + w - 102, y + h - 37, "ESC 닫기", COL_MUTED)
+end
+
 -- UX_INSTITUTIONS: Institutions / Tech Spread screen
 function M:hit_inst_screen(ctx, mx, my)
   mx = tonumber(mx) or -9999
@@ -4565,6 +4618,8 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "settings" then
+    draw_settings_modal(g, ctx)
   elseif mode == "inst_screen" then
     draw_inst_screen_modal(self, g, ctx)
   elseif mode == "missions_screen" then

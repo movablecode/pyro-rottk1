@@ -244,6 +244,7 @@ function M.new_ctx(opts)
     start_grace = skip_start and 0 or ((opts.start_grace ~= nil) and opts.start_grace or 0.35),
     battle = nil,
     battle_unit = 1,
+    idle_confirm = true,
     anim_speed = 1,
     map_mode = "political",
     phase = "action",
@@ -614,6 +615,9 @@ end
 
 function M.request_end_turn(ctx)
   if not ctx or not ctx.st then return false end
+  if ctx.idle_confirm == false then
+    return M.commit_end_turn(ctx)
+  end
   local idle = M.count_idle_officers(ctx)
   if idle > 0 then
     ctx.end_confirm_idle = idle
@@ -684,6 +688,10 @@ local function handle_hub_key(ctx, key)
     elseif ctx.hub_tab == "missions" then ctx.mode = "missions_screen"; ctx.mission_idx = ctx.mission_idx or 1
     else ctx.mode = "detail" end
     ctx.dirty = true
+  elseif key == "o" or key == "O" then
+    ctx.mode = "settings"
+    ctx.settings_idx = ctx.settings_idx or 1
+    set_msg(ctx, "설정 · 저장/불러오기 (↑↓ 선택, Enter 변경, ESC 지도)", "info")
   elseif key == "z" or key == "Z" then
     ctx.mode = "inst_screen"; ctx.inst_idx = ctx.inst_idx or 1; ctx.dirty = true
   elseif key == "p" or key == "P" then
@@ -742,6 +750,38 @@ local function inst_rows(ctx)
   local ok, list = pcall(inst.list, st, st.player_faction)
   if ok and type(list) == "table" then return list end
   return {}
+end
+
+local function handle_settings_key(ctx, key)
+  ctx.settings_idx = math.max(1, math.min(5, ctx.settings_idx or 1))
+  if key == "ArrowUp" then
+    ctx.settings_idx = (ctx.settings_idx > 1) and (ctx.settings_idx - 1) or 5; ctx.dirty = true
+  elseif key == "ArrowDown" then
+    ctx.settings_idx = (ctx.settings_idx < 5) and (ctx.settings_idx + 1) or 1; ctx.dirty = true
+  elseif key == "Enter" or key == "Space" or key == " " then
+    local idx = ctx.settings_idx
+    if idx == 1 then
+      ctx.st.settings = ctx.st.settings or {}
+      local cur = (ctx.st.settings.scene_art ~= false)
+      ctx.st.settings.scene_art = not cur
+      set_msg(ctx, "삽화 표시: " .. (ctx.st.settings.scene_art and "켜짐" or "꺼짐"), "ok")
+    elseif idx == 2 then
+      local sp = (ctx.anim_speed == nil) and 1 or ctx.anim_speed
+      ctx.anim_speed = (sp == 1) and 2 or ((sp == 2) and 0 or 1)
+      set_msg(ctx, "전황 연출 속도: " .. ((ctx.anim_speed == 0) and "스킵" or (tostring(ctx.anim_speed) .. "x")), "ok")
+    elseif idx == 3 then
+      ctx.idle_confirm = (ctx.idle_confirm == false) and true or false
+      set_msg(ctx, "유휴 장수 확인: " .. (ctx.idle_confirm and "켜짐" or "꺼짐"), "ok")
+    elseif idx == 4 then
+      M.exec_action(ctx, "save")
+    elseif idx == 5 then
+      M.exec_action(ctx, "load")
+    end
+    ctx.dirty = true
+  elseif key == "Escape" or key == "o" or key == "O" then
+    ctx.mode = "map"
+    ctx.dirty = true
+  end
 end
 
 local function handle_inst_screen_key(ctx, key)
@@ -978,6 +1018,10 @@ local function handle_gallery_key(ctx, key)
     if idx > total then idx = 1 end
     ctx.gallery_idx = idx
     ctx.dirty = true
+  elseif key == "o" or key == "O" then
+    ctx.mode = "settings"
+    ctx.settings_idx = ctx.settings_idx or 1
+    set_msg(ctx, "설정 · 저장/불러오기 (↑↓ 선택, Enter 변경, ESC 지도)", "info")
   elseif key == "z" or key == "Z" then
     ctx.mode = "inst_screen"
     ctx.inst_idx = ctx.inst_idx or 1
@@ -1193,6 +1237,10 @@ local function handle_map_key(ctx, key)
   elseif key == "F3" then ctx.map_mode = "troops"; set_msg(ctx, "지도 모드: 병력", "info")
   elseif key == "F4" then ctx.map_mode = "unrest"; set_msg(ctx, "지도 모드: 불안", "info")
   elseif key == "F5" then ctx.map_mode = "diplomacy"; set_msg(ctx, "지도 모드: 외교", "info")
+  elseif key == "o" or key == "O" then
+    ctx.mode = "settings"
+    ctx.settings_idx = ctx.settings_idx or 1
+    set_msg(ctx, "설정 · 저장/불러오기 (↑↓ 선택, Enter 변경, ESC 지도)", "info")
   elseif key == "z" or key == "Z" then
     ctx.mode = "inst_screen"
     ctx.inst_idx = ctx.inst_idx or 1
@@ -2019,6 +2067,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_map_key(ctx, k)
   elseif ctx.mode == "attack_select" then
     handle_attack_select_key(ctx, k)
+  elseif ctx.mode == "settings" then
+    handle_settings_key(ctx, k)
   elseif ctx.mode == "inst_screen" then
     handle_inst_screen_key(ctx, k)
   elseif ctx.mode == "missions_screen" then
@@ -2251,6 +2301,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     elseif ctx.mode == "attack_select" then
       handle_attack_select_key(ctx, "Escape")
       return true
+    elseif ctx.mode == "settings" then
+      handle_settings_key(ctx, "Escape")
+      return true
     elseif ctx.mode == "inst_screen" then
       handle_inst_screen_key(ctx, "Escape")
       return true
@@ -2448,6 +2501,22 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
         elseif act == "attack" then handle_battle_key(ctx, "Enter")
         elseif act == "end_turn" then handle_battle_key(ctx, "Space")
         elseif act == "retreat" then handle_battle_key(ctx, "Escape") end
+        return true
+      end
+    end
+    return false
+  end
+
+  if ctx.mode == "settings" then
+    if renderer and type(renderer.hit_settings) == "function" then
+      local ok, idx = pcall(renderer.hit_settings, renderer, mx, my)
+      if ok and idx then
+        if idx == "close" then
+          handle_settings_key(ctx, "Escape")
+        else
+          ctx.settings_idx = idx
+          handle_settings_key(ctx, "Enter")
+        end
         return true
       end
     end
