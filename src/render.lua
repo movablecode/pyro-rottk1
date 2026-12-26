@@ -4774,16 +4774,19 @@ local function draw_policy_view(self, g, ctx, cur)
   if n == 0 then
     g.text(lx + 14, ly + 20, "정책/디시전 데이터 없음", COL_MUTED)
   else
+    local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+    local mmy = tonumber(ctx and ctx.mouse_y) or -9999
     local y = ly + 10
     for i = 1, math.min(n, 14) do
       local it = items[i]
       local is_sel = (sec == "policies" and i == sel)
-      if is_sel then
+      local hov = (mmx >= lx + 6 and mmx < lx + lw - 6 and mmy >= y - 2 and mmy < y + 18)
+      if is_sel or hov then
         g.fill(lx + 6, y - 2, lw - 12, 20, COL_PANEL_ALT)
-        g.rect(lx + 6, y - 2, lw - 12, 20, COL_GOLD)
+        g.rect(lx + 6, y - 2, lw - 12, 20, (is_sel or hov) and COL_GOLD or COL_BORDER)
       end
       local sc = it.active and COL_GREEN or (it.avail and COL_PLAYER or COL_MUTED)
-      g.text(lx + 12, y, string.format("[%s] %s", it.kind, u8sub(it.name or it.id, 10)), is_sel and COL_GOLD or COL_TEXT)
+      g.text(lx + 12, y, string.format("[%s] %s", it.kind, u8sub(it.name or it.id, 10)), (is_sel or hov) and COL_GOLD or COL_TEXT)
       g.text(lx + lw - 54, y, it.status, sc)
       y = y + 23
     end
