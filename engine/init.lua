@@ -53,6 +53,7 @@ local ok_sg, siege = pcall(require, "engine.siege")
 local ok_inst, institutions = pcall(require, "engine.institutions")
 local ok_fam, family = pcall(require, "engine.family")
 local ok_mar, marriage = pcall(require, "engine.marriage")
+local ok_amb, ambition = pcall(require, "engine.ambition")
 
 local M = {
   version = "0.1.0",
@@ -109,6 +110,7 @@ local M = {
   institutions = (ok_inst and type(institutions) == "table") and institutions or nil,
   family = (ok_fam and type(family) == "table") and family or nil,
   marriage = (ok_mar and type(marriage) == "table") and marriage or nil,
+  ambition = (ok_amb and type(ambition) == "table") and ambition or nil,
 }
 
 function M.new(opts)
