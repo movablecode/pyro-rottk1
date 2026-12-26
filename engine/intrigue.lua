@@ -222,12 +222,16 @@ function M.handle_succession(st, faction_id)
 
   local heir = nil
   local heir_rel = nil
+  local heir_claim = nil
+  local is_usurper = false
   local okf, fam = pcall(require, "engine.family")
   if okf and fam and type(fam.heirs) == "function" then
     local ranked = fam.heirs(st, faction_id)
     if ranked and ranked[1] and ranked[1].gen then
       heir = ranked[1].gen
       heir_rel = ranked[1].relation
+      heir_claim = ranked[1].claim or ranked[1].legitimacy_score
+      is_usurper = (ranked[1].is_usurper == true)
     end
   end
 
@@ -252,11 +256,34 @@ function M.handle_succession(st, faction_id)
   local old_ruler = f.ruler_id
   f.ruler_id = heir.id
   heir.loyalty = 100
+
+  -- C2: Record succession legitimacy (명분) & handle weak-claim/usurper succession
+  if heir_claim ~= nil then
+    st.faction_legitimacy = st.faction_legitimacy or {}
+    st.faction_legitimacy[faction_id] = math.max(15, math.min(100, math.floor(heir_claim)))
+    st.last_succession = st.last_succession or {}
+    st.last_succession[faction_id] = {
+      heir_id = heir.id,
+      old_ruler_id = old_ruler,
+      relation = heir_rel or "none",
+      claim = heir_claim,
+      is_usurper = is_usurper,
+    }
+    if is_usurper then
+      local okp, pol = pcall(require, "engine.policies")
+      if okp and pol and type(pol.adjust_stability) == "function" then
+        pcall(pol.adjust_stability, st, faction_id, -1)
+      end
+    end
+  end
+
   local rel_note = (heir_rel and heir_rel ~= "none" and heir_rel ~= "clan") and (" (" .. heir_rel .. ")") or ""
-  local msg = string.format("[계승] %s 세력의 새 군주로 %s%s(이)가 추대되었습니다.", f.name or faction_id, heir.name, rel_note)
+  local claim_note = (heir_claim ~= nil) and string.format(" [명분 %d]", math.floor(heir_claim)) or ""
+  local msg = string.format("[계승] %s 세력의 새 군주로 %s%s%s(이)가 추대되었습니다.",
+    f.name or faction_id, heir.name, rel_note, claim_note)
   state.log(st, msg)
-  push_intrigue_log(st, heir, string.format("%s 세력의 새 군주로 추대되었다.", f.name or faction_id), "succession", "계승")
-  return heir, old_ruler
+  push_intrigue_log(st, heir, string.format("%s 세력의 새 군주로 추대되었다.%s", f.name or faction_id, claim_note), "succession", "계승")
+  return heir, old_ruler, { relation = heir_rel, claim = heir_claim, is_usurper = is_usurper }
 end
 
 -- Monthly tick: slight deterministic relation drift + plot eval + rare guarded rebellion.

@@ -300,14 +300,24 @@ function M.tick_year(st)
   for _, f in ipairs(st.factions or {}) do
     local rg = f.ruler_id and state.get_general(st, f.ruler_id) or nil
     if not rg or rg.alive == false then
-      local best, best_score = nil, -1
-      for _, g in ipairs(st.generals) do
-        if g.faction_id == f.id and g.alive ~= false then
-          local d = pers.derived(g)
-          local ldr = (g.stats and g.stats.ldr) or 50
-          local score = ldr * 0.45 + (g.loyalty or 70) * 0.30 + d.ambition * 0.25
-          if score > best_score or (score == best_score and (best == nil or tostring(g.id) < tostring(best.id))) then
-            best, best_score = g, score
+      local best = nil
+      local okf, fam = pcall(require, "engine.family")
+      if okf and fam and type(fam.heirs) == "function" then
+        local ranked = fam.heirs(st, f.id)
+        if ranked and ranked[1] and ranked[1].gen then
+          best = ranked[1].gen
+        end
+      end
+      if not best then
+        local best_score = -1
+        for _, g in ipairs(st.generals) do
+          if g.faction_id == f.id and g.alive ~= false then
+            local d = pers.derived(g)
+            local ldr = (g.stats and g.stats.ldr) or 50
+            local score = ldr * 0.45 + (g.loyalty or 70) * 0.30 + d.ambition * 0.25
+            if score > best_score or (score == best_score and (best == nil or tostring(g.id) < tostring(best.id))) then
+              best, best_score = g, score
+            end
           end
         end
       end
