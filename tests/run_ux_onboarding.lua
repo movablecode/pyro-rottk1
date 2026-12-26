@@ -35,7 +35,7 @@ local r = render.new({ game = mock_game, engine = engine, asset_root = "." })
 texts = {}
 r:render(ctx)
 local saw_tip = false
-for _, s in ipairs(texts) do if s:find("팁:", 1, true) then saw_tip = true end end
+for _, s in ipairs(texts) do if s:find("1단계:", 1, true) then saw_tip = true end end
 check("turn 1 shows onboarding tip banner", saw_tip)
 
 local mr = render.MAP_RECT

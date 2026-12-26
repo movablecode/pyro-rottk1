@@ -2048,6 +2048,55 @@ local function draw_minimap(self, g, st, cur, ctx)
   end
 end
 
+-- UX_ENTRY_FLOW: Optional 2-screen skippable intro briefing overlay (rendered over map)
+function M:hit_intro_brief(ctx, mx, my)
+  if not ctx or (ctx.intro_step or 0) <= 0 then return nil end
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 92, 92, 456, 268
+  local by = y + h - 42
+  if my < by or my > by + 26 then return nil end
+  if mx >= x + 22 and mx < x + 132 then return "skip" end
+  if mx >= x + w - 142 and mx < x + w - 22 then return "next" end
+  return nil
+end
+
+local function draw_intro_brief(self, g, ctx)
+  local step = ctx and ctx.intro_step or 0
+  if step <= 0 then return end
+  local st = ctx and ctx.st
+  local x, y, w, h = 92, 92, 456, 268
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_PLAYER)
+
+  local fac = st and get_faction(st, st.player_faction) or nil
+  local fname = fac and fac.name or (st and st.player_faction or "?")
+  local cnt, troops, gold, food = faction_summary(self.engine, st)
+
+  if step == 1 then
+    g.text(x + 18, y + 16, string.format("출사표 · %d년 %s (%d/2)", st and st.year or 190, u8sub(fname, 6), step), COL_GOLD)
+    g.line(x + 14, y + 40, x + w - 14, y + 40, COL_BORDER)
+    g.text(x + 20, y + 58, string.format("보유 도시: %d개   ·   병력: %s", cnt, format_num(troops)), COL_TEXT)
+    g.text(x + 20, y + 82, string.format("국고: 금 %s   ·   군량: 식 %s", format_num(gold), format_num(food)), COL_TEXT)
+    g.text(x + 20, y + 114, "목표: 모든 적 세력을 통합하여 천하를 통일하십시오.", COL_PLAYER)
+    g.text(x + 20, y + 138, "매달 장수에게 임무를 맡기고, 결산을 거쳐 세력을 키우세요.", COL_MUTED)
+  else
+    g.text(x + 18, y + 16, string.format("첫 턴 안내 · 핵심 조작 (%d/2)", step), COL_GOLD)
+    g.line(x + 14, y + 40, x + w - 14, y + 40, COL_BORDER)
+    g.text(x + 20, y + 58, "1. 상단 [유휴N] 클릭 → 장수일람에서 임무 배정 (W 자동배정)", COL_TEXT)
+    g.text(x + 20, y + 82, "2. [U] 행동 허브 · [V] 전쟁/강화 · [Y] 외교 · [E] 파벌 · [K] 미션", COL_TEXT)
+    g.text(x + 20, y + 106, "3. [F1~F5] 지도 모드 · [J] 알림 피드 · [O] 설정/저장", COL_TEXT)
+    g.text(x + 20, y + 138, "4. 준비가 끝나면 우상단 [턴종료] 또는 Space로 월말 결산!", COL_GOLD)
+  end
+
+  local by = y + h - 42
+  g.fill(x + 22, by, 110, 26, COL_PANEL_ALT); g.rect(x + 22, by, 110, 26, COL_BORDER)
+  g.text(x + 36, by + 6, "건너뛰기", COL_MUTED)
+  g.fill(x + w - 142, by, 120, 26, COL_PANEL_ALT); g.rect(x + w - 142, by, 120, 26, COL_GOLD)
+  g.text(x + w - 116, by + 6, (step == 1) and "다음 →" or "캠페인 시작", COL_GOLD)
+end
+
 -- UX_ONBOARDING: Non-blocking first-turn flow hint banner (dismissible via [X])
 function M:hit_onboarding_close(ctx, mx, my)
   if not ctx or ctx.onboarding_dismissed then return false end
@@ -2060,19 +2109,35 @@ function M:hit_onboarding_close(ctx, mx, my)
   return (mx >= bx and mx <= bx + 18 and my >= by and my <= by + 18)
 end
 
-local function draw_onboarding_hint(g, ctx)
-  if not ctx or ctx.onboarding_dismissed then return end
+local function draw_onboarding_hint(self, g, ctx)
+  if not ctx or ctx.onboarding_dismissed or (ctx.intro_step or 0) > 0 then return end
   if not (ctx.st and (ctx.st.turn_count or 1) <= 1) then return end
+  local idle_cnt = 0
+  if self.engine and self.engine.assignments and type(self.engine.assignments.get_city_roster) == "function"
+    and self.engine.state and type(self.engine.state.faction_cities) == "function" then
+    local okc, pcs = pcall(self.engine.state.faction_cities, ctx.st, ctx.st.player_faction)
+    if okc and type(pcs) == "table" then
+      for _, c in ipairs(pcs) do
+        local okr, roster = pcall(self.engine.assignments.get_city_roster, ctx.st, c.id)
+        if okr and type(roster) == "table" then
+          for _, row in ipairs(roster) do if row.idle then idle_cnt = idle_cnt + 1 end end
+        end
+      end
+    end
+  end
   local mr = M.MAP_RECT
   local hx = mr.x + 6
   local hy = mr.y + mr.h - 46
   local hw = mr.w - 12
-  if type(g.alpha) == "function" then g.alpha(0.90) end
+  if type(g.alpha) == "function" then g.alpha(0.92) end
   g.fill(hx, hy, hw, 18, COL_PANEL)
   if type(g.alpha) == "function" then g.alpha(1.0) end
-  g.rect(hx, hy, hw, 18, COL_PLAYER)
-  g.text(hx + 6, hy + 2, "팁: [유휴]장수일람 · [U]허브 · [F1-5]지도 · [Spc]턴종료", COL_PLAYER)
-  g.text(hx + hw - 16, hy + 2, "X", COL_GOLD)
+  g.rect(hx, hy, hw, 18, (idle_cnt > 0) and COL_GOLD or COL_GREEN)
+  local txt = (idle_cnt > 0)
+    and string.format("1단계: 상단 [유휴%d] 클릭 → 장수일람 임무 배정 (W 자동)", idle_cnt)
+    or  "2단계: 모든 장수 배치 완료! [Spc/턴종료]로 첫 달 결산하기"
+  g.text(hx + 6, hy + 2, u8sub(txt, 46), (idle_cnt > 0) and COL_GOLD or COL_GREEN)
+  g.text(hx + hw - 16, hy + 2, "X", COL_MUTED)
 end
 
 -- UX_SPEED_BAR: Speed toggle (1x/2x/skip) & quick-save pills in bottom-right of MAP_RECT
@@ -4765,8 +4830,9 @@ function M:render(ctx)
     draw_alerts_strip(self, g, ctx)
     draw_map_mode_strip(g, ctx)
     draw_minimap(self, g, ctx and ctx.st, cur, ctx)
-    draw_onboarding_hint(g, ctx)
+    draw_onboarding_hint(self, g, ctx)
     draw_speed_bar(g, ctx)
+    draw_intro_brief(self, g, ctx)
     draw_tooltip(self, g, ctx)
   end
   draw_command_bar(g, ctx, hint)

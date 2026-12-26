@@ -213,6 +213,7 @@ local function start_new_game(ctx)
   ctx.battle = nil
   ctx.battle_unit = 1
   ctx.mode = "map"
+  ctx.intro_step = ctx.skip_start and 0 or 1
   local sname = (sc and sc.name) and (sc.name .. " ") or ""
   set_msg(ctx, sname .. "새 캠페인을 시작했습니다.", "ok")
   return true
@@ -244,6 +245,8 @@ function M.new_ctx(opts)
     start_grace = skip_start and 0 or ((opts.start_grace ~= nil) and opts.start_grace or 0.35),
     battle = nil,
     battle_unit = 1,
+    skip_start = skip_start,
+    intro_step = 0,
     map_ox = 0,
     map_oy = 0,
     map_dragging = false,
@@ -2799,6 +2802,20 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       elseif act == "end_turn" then
         M.request_end_turn(ctx)
       end
+      return true
+    end
+  end
+
+  -- UX_ENTRY_FLOW: optional 2-screen skippable intro briefing overlay
+  if ctx.mode == "map" and (ctx.intro_step or 0) > 0 and renderer and type(renderer.hit_intro_brief) == "function" then
+    local ok, act = pcall(renderer.hit_intro_brief, renderer, ctx, mx, my)
+    if ok and act then
+      if act == "skip" then
+        ctx.intro_step = 0
+      elseif act == "next" then
+        ctx.intro_step = (ctx.intro_step == 1) and 2 or 0
+      end
+      ctx.dirty = true
       return true
     end
   end
