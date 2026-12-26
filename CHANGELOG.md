@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.299 — 2026-12-26 (C5 서사 이벤트 체인: Multi-step CK Narrative Event Chains — Full Suite `174/174`)
+- **`C5` 서사 이벤트 체인 (`305b399`, `fd79e6d`)**:
+  - Added `data/event_chains.lua` (6 multi-step branching CK narrative chains: `후계자 제왕학`, `성대한 혼례와 사신단`, `형제의 알력`, `섭정의 야심`, `궁중 밀담과 소문`, `가문의 유산`).
+  - Added `engine/event_chains.lua` (`catalog`, `start`, `active`, `current_step`, `choose`, `history`, `tick_turn`).
+  - Wired `engine.event_chains` into `engine/init.lua` and `engine/turn.lua` (auto-triggers when idle every 6 turns).
+  - Added `tests/run_c5_event_chains.lua` (`15/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.299.tar.gz`.
+- **Full Suite Verification (`174/174` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.298 — 2026-12-26 (C4 야심·충성: Ambition, Favor & Kinship Betrayal Risk — Full Suite `173/173`)
 - **`C4` 야심·충성 (`10d12d3`, `2541be2`)**:
   - Added `engine/ambition.lua` (`get`, `betrayal_risk`, `reward`, `at_risk`, `tick_turn`).
