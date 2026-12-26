@@ -1338,6 +1338,9 @@ local function draw_estates_screen_modal(self, g, ctx)
     g.text(x + 150, ry + 7, string.format("%d%%", loy), (loy >= 60) and COL_GREEN or ((loy < 30) and COL_ENEMY or COL_TEXT))
     g.text(x + 240, ry + 7, string.format("%d%%", inf), (inf >= 80) and COL_ENEMY or COL_PLAYER)
     g.text(x + 332, ry + 7, string.format("%d개 부여", #granted), COL_TEXT)
+    if loy < 30 or inf >= 80 then
+      g.text(x + w - 42, ry + 7, "위험!", COL_ENEMY)
+    end
     ry = ry + 34
   end
 
