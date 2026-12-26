@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.321 — 2026-12-26 (C27 War Declaration Marriage-Alliance Break & Civil-War CB — Full Suite `195/195`)
+- **`C27` War Declaration CK Mechanics (`f145579`)**:
+  - `engine/war.lua`: declaring war on a marriage ally breaks the alliance flag with `-15` legitimacy and `+1.5` war exhaustion (logged).
+  - Declaring war on a rival in active civil war grants `+5` opening warscore and defaults `cb` to `"claim_war"`.
+  - Added `tests/run_c27_war_declare_ck.lua` (`7/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.321.tar.gz`.
+- **Full Suite Verification (`195/195` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.320 — 2026-12-26 (C26 War Screen Rival CK Status Column — Full Suite `194/194`)
 - **`C26` War Screen CK Status (`eaaba96`)**:
   - `draw_war_screen_modal`: added a `동향` column displaying rival `[내전!]` (opportunity indicator during civil war), `[혼인동맹]` (marriage alliance warning), or `명분 N` legitimacy score.
