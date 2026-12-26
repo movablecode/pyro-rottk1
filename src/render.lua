@@ -1694,10 +1694,12 @@ local function draw_end_confirm_modal(self, g, ctx)
 
   g.text(x + 22, y + 18, all_clear and "턴 종료 확인 · 준비 완료" or "턴 종료 확인 · 미처리 항목", all_clear and COL_GREEN or COL_GOLD)
   g.line(x + 16, y + 40, x + w - 16, y + 40, COL_BORDER)
-  g.text(x + 22, y + 52, string.format("• 유휴 장수: %d명", idle), (idle > 0) and COL_GOLD or COL_GREEN)
-  g.text(x + 22, y + 72, string.format("• 미사용 국고: 금 %s", format_num(gold_tot)), (gold_tot >= 2000) and COL_PLAYER or COL_TEXT)
-  g.text(x + 22, y + 92, string.format("• 음모 징후: %d건", plot_cnt), (plot_cnt > 0) and COL_ENEMY or COL_MUTED)
-  g.text(x + 22, y + 110, all_clear and "모든 준비 완료 — 바로 턴을 종료할 수 있습니다." or "그래도 이번 턴을 종료하시겠습니까?", all_clear and COL_GREEN or COL_MUTED)
+  g.fill(x + 16, y + 46, w - 32, 62, COL_PANEL_ALT)
+  g.rect(x + 16, y + 46, w - 32, 62, COL_BORDER)
+  g.text(x + 24, y + 51, string.format("• 유휴 장수: %d명", idle), (idle > 0) and COL_GOLD or COL_GREEN)
+  g.text(x + 24, y + 70, string.format("• 미사용 국고: 금 %s", format_num(gold_tot)), (gold_tot >= 2000) and COL_PLAYER or COL_TEXT)
+  g.text(x + 24, y + 89, string.format("• 음모 징후: %d건", plot_cnt), (plot_cnt > 0) and COL_ENEMY or COL_MUTED)
+  g.text(x + 22, y + 111, all_clear and "모든 준비 완료 — 바로 턴을 종료할 수 있습니다." or "그래도 이번 턴을 종료하시겠습니까?", all_clear and COL_GREEN or COL_MUTED)
 
   local mmx = tonumber(ctx and ctx.mouse_x) or -9999
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
