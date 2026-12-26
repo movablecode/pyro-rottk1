@@ -952,16 +952,20 @@ local function draw_briefing_modal(self, g, ctx)
     or "다음 추천: 허브([U])에서 외교·미션·전쟁 기회를 점검하세요."
   g.text(x + 18, y + h - 58, u8sub(next_hint, 52), COL_GREEN)
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   -- Optional direct jump to 장수일람 when idle officers remain
   if (b.idle_count or 0) > 0 then
-    local rx, ry, rw, rh = x + w - 266, y + h - 40, 118, 28
-    g.fill(rx, ry, rw, rh, COL_PANEL_ALT)
-    g.rect(rx, ry, rw, rh, COL_PLAYER)
-    g.text(rx + 12, ry + 7, "유휴장수 (R)", COL_PLAYER)
+    local rx, rby, rw, rh = x + w - 266, y + h - 40, 118, 28
+    local hov_r = (mmx >= rx and mmx < rx + rw and mmy >= rby and mmy <= rby + rh)
+    g.fill(rx, rby, rw, rh, hov_r and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(rx, rby, rw, rh, hov_r and COL_GOLD or COL_PLAYER)
+    g.text(rx + 12, rby + 7, "유휴장수 (R)", hov_r and COL_GOLD or COL_PLAYER)
   end
   -- Next button
   local bx, by, bw, bh = x + w - 138, y + h - 40, 118, 28
-  g.fill(bx, by, bw, bh, COL_PANEL_ALT)
+  local hov_n = (mmx >= bx and mmx < bx + bw and mmy >= by and mmy <= by + bh)
+  g.fill(bx, by, bw, bh, hov_n and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
   g.rect(bx, by, bw, bh, COL_GOLD)
   g.text(bx + 18, by + 7, "다음 (Enter)", COL_GOLD)
   g.text(x + 18, y + h - 32, "[Enter/Space/클릭] 행동 단계로 이동", COL_MUTED)
