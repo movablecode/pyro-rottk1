@@ -688,6 +688,10 @@ local function handle_hub_key(ctx, key)
     elseif ctx.hub_tab == "missions" then ctx.mode = "missions_screen"; ctx.mission_idx = ctx.mission_idx or 1
     else ctx.mode = "detail" end
     ctx.dirty = true
+  elseif key == "j" or key == "J" then
+    ctx.mode = "notif_feed"
+    ctx.notif_scroll = 0
+    set_msg(ctx, "알림 기록 피드 (↑↓/휠 스크롤, ESC 지도)", "info")
   elseif key == "o" or key == "O" then
     ctx.mode = "settings"
     ctx.settings_idx = ctx.settings_idx or 1
@@ -750,6 +754,19 @@ local function inst_rows(ctx)
   local ok, list = pcall(inst.list, st, st.player_faction)
   if ok and type(list) == "table" then return list end
   return {}
+end
+
+local function handle_notif_feed_key(ctx, key)
+  local max_lines = (ctx.st and type(ctx.st.logs) == "table") and #ctx.st.logs or 0
+  local max_scroll = math.max(0, max_lines - 11)
+  ctx.notif_scroll = math.max(0, math.min(max_scroll, ctx.notif_scroll or 0))
+  if key == "ArrowUp" then
+    ctx.notif_scroll = math.min(max_scroll, ctx.notif_scroll + 1); ctx.dirty = true
+  elseif key == "ArrowDown" then
+    ctx.notif_scroll = math.max(0, ctx.notif_scroll - 1); ctx.dirty = true
+  elseif key == "Escape" or key == "j" or key == "J" then
+    ctx.mode = "map"; ctx.dirty = true
+  end
 end
 
 local function handle_settings_key(ctx, key)
@@ -1018,6 +1035,10 @@ local function handle_gallery_key(ctx, key)
     if idx > total then idx = 1 end
     ctx.gallery_idx = idx
     ctx.dirty = true
+  elseif key == "j" or key == "J" then
+    ctx.mode = "notif_feed"
+    ctx.notif_scroll = 0
+    set_msg(ctx, "알림 기록 피드 (↑↓/휠 스크롤, ESC 지도)", "info")
   elseif key == "o" or key == "O" then
     ctx.mode = "settings"
     ctx.settings_idx = ctx.settings_idx or 1
@@ -1237,6 +1258,10 @@ local function handle_map_key(ctx, key)
   elseif key == "F3" then ctx.map_mode = "troops"; set_msg(ctx, "지도 모드: 병력", "info")
   elseif key == "F4" then ctx.map_mode = "unrest"; set_msg(ctx, "지도 모드: 불안", "info")
   elseif key == "F5" then ctx.map_mode = "diplomacy"; set_msg(ctx, "지도 모드: 외교", "info")
+  elseif key == "j" or key == "J" then
+    ctx.mode = "notif_feed"
+    ctx.notif_scroll = 0
+    set_msg(ctx, "알림 기록 피드 (↑↓/휠 스크롤, ESC 지도)", "info")
   elseif key == "o" or key == "O" then
     ctx.mode = "settings"
     ctx.settings_idx = ctx.settings_idx or 1
@@ -2067,6 +2092,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_map_key(ctx, k)
   elseif ctx.mode == "attack_select" then
     handle_attack_select_key(ctx, k)
+  elseif ctx.mode == "notif_feed" then
+    handle_notif_feed_key(ctx, k)
   elseif ctx.mode == "settings" then
     handle_settings_key(ctx, k)
   elseif ctx.mode == "inst_screen" then
@@ -2259,6 +2286,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     elseif ctx.mode == "inst_screen" then
       handle_inst_screen_key(ctx, dir_key)
       return true
+    elseif ctx.mode == "notif_feed" then
+      handle_notif_feed_key(ctx, dir_key)
+      return true
     elseif ctx.mode == "hub" then
       handle_hub_key(ctx, up and "ArrowLeft" or "ArrowRight")
       return true
@@ -2301,6 +2331,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     elseif ctx.mode == "attack_select" then
       handle_attack_select_key(ctx, "Escape")
       return true
+    elseif ctx.mode == "notif_feed" then
+      handle_notif_feed_key(ctx, "Escape")
+      return true
     elseif ctx.mode == "settings" then
       handle_settings_key(ctx, "Escape")
       return true
@@ -2318,6 +2351,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       return true
     elseif ctx.mode == "war_screen" then
       handle_war_screen_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "notif_feed" then
+      handle_notif_feed_key(ctx, dir_key)
       return true
     elseif ctx.mode == "hub" then
       handle_hub_key(ctx, "Escape")
@@ -2505,6 +2541,11 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       end
     end
     return false
+  end
+
+  if ctx.mode == "notif_feed" then
+    handle_notif_feed_key(ctx, "Escape")
+    return true
   end
 
   if ctx.mode == "settings" then

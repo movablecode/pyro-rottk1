@@ -938,6 +938,47 @@ local function war_factions_list(engine, st)
   return out
 end
 
+-- UX_NOTIF_FEED: Recent notifications / alerts history feed
+local function draw_notif_feed_modal(g, ctx)
+  local x, y, w, h = 56, 52, 528, 372
+  local st = ctx and ctx.st
+  local logs = (st and type(st.logs) == "table") and st.logs or {}
+  local scroll = math.max(0, (ctx and ctx.notif_scroll) or 0)
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  g.text(x + 18, y + 14, string.format("알림 · 사건 기록 피드 (%d건)", #logs), COL_GOLD)
+  g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
+
+  local show = 11
+  local last_idx = math.max(0, #logs - scroll)
+  local ry = y + 48
+  if #logs == 0 then
+    g.text(x + 22, ry, "아직 기록된 알림이 없습니다.", COL_MUTED)
+  else
+    for i = 0, show - 1 do
+      local idx = last_idx - i
+      if idx < 1 then break end
+      local line = tostring(logs[idx] or "")
+      if i % 2 == 1 then
+        g.fill(x + 16, ry - 2, w - 32, 22, COL_PANEL_ALT)
+      end
+      local col = COL_TEXT
+      if line:find("함락", 1, true) or line:find("공격", 1, true) or line:find("음모", 1, true) then
+        col = COL_ENEMY
+      elseif line:find("대성공", 1, true) or line:find("동맹", 1, true) then
+        col = COL_GREEN
+      elseif line:find("자율", 1, true) then
+        col = COL_PLAYER
+      end
+      g.text(x + 22, ry + 2, u8sub(line, 56), col)
+      ry = ry + 24
+    end
+  end
+
+  g.text(x + 18, y + h - 32, "[↑/↓/휠] 스크롤   [ESC/우클릭/클릭] 닫기", COL_MUTED)
+end
+
 -- UX_SETTINGS_SAVE: Quick Settings / Save-Load screen
 function M:hit_settings(mx, my)
   mx = tonumber(mx) or -9999
@@ -4668,6 +4709,8 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "notif_feed" then
+    draw_notif_feed_modal(g, ctx)
   elseif mode == "settings" then
     draw_settings_modal(g, ctx)
   elseif mode == "inst_screen" then
