@@ -1235,6 +1235,16 @@ function M:hit_family_screen(ctx, mx, my)
       end
     end
   end
+  -- Catalog rows when chains tab has no active chain (offset +28 for header line)
+  if ctx and ctx.family_tab == "chains" and ctx.st then
+    local ec = self.engine and self.engine.event_chains
+    local active = (ec and ec.active) and ec.active(ctx.st) or {}
+    if not active or #active == 0 then
+      local ridx = self:hit_list_row(mx, my, x + 16, y + 100, w - 32, 26, 6)
+      if ridx then return "row", ridx end
+      return nil
+    end
+  end
   -- Rows
   local ridx = self:hit_list_row(mx, my, x + 16, y + 72, w - 32, 26, 9)
   if ridx then return "row", ridx end
@@ -1255,7 +1265,14 @@ local function draw_family_screen_modal(self, g, ctx)
   g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
   local leg = (st and st.faction_legitimacy and pf and st.faction_legitimacy[pf]) or 70
   g.text(x + 18, y + 12, "가문 · 혼인 · 야심 · 서사", COL_GOLD)
-  g.text(x + w - 140, y + 12, string.format("명분 %d/100", math.floor(tonumber(leg) or 70)),
+  local fam_hdr = self.engine and self.engine.family
+  if fam_hdr and type(fam_hdr.clan_summary) == "function" and st and pf then
+    local cs = fam_hdr.clan_summary(st, pf)
+    local h_txt = string.format("일족 %d · 기혼 %d", cs.members or 0, cs.married or 0)
+    if (cs.civil_wars or 0) > 0 then h_txt = h_txt .. string.format(" · 내전 %d", cs.civil_wars) end
+    g.text(x + 214, y + 12, h_txt, (cs.civil_wars or 0) > 0 and COL_ENEMY or COL_MUTED)
+  end
+  g.text(x + w - 120, y + 12, string.format("명분 %d/100", math.floor(tonumber(leg) or 70)),
     (leg >= 60) and COL_GREEN or ((leg < 35) and COL_ENEMY or COL_PLAYER))
 
   -- Tabs
@@ -1414,6 +1431,9 @@ local function draw_family_screen_modal(self, g, ctx)
         local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 25)
         if is_sel or hov then
           g.fill(x + 16, ry - 1, w - 32, 25, COL_HILITE or COL_BORDER)
+          if hov then g.rect(x + 16, ry - 1, w - 32, 25, COL_GOLD) end
+        elseif i % 2 == 1 then
+          g.fill(x + 16, ry - 1, w - 32, 25, COL_PANEL_ALT)
         end
         g.text(x + 24, ry + 4, (is_sel and ">" or " ") .. u8sub((d.title or d.id) .. " [" .. (d.category or "") .. "]", 42),
           (is_sel or hov) and COL_GOLD or COL_TEXT)
