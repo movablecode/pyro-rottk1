@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.337 — 2026-12-26 (C43 Milestone #210: 10-Year CK Soak, Trait Immutability & Final Wrap-Up — Full Suite `210/210`)
+- **`C43` Final CK Soak & Trait-Immutability Guard (`e837b05`)**:
+  - Added our **210th test suite** `tests/run_c43_final_soak_traits.lua` (`18/0`): 120-turn (10 full years) CK soak exercising `assignments`, `event_chains`, cross-faction `marriage`, `attempt_usurp`, `ambition.reward`, `pacify_civil_war`, save/load round-trip, and post-soak rendering of 11 UI views.
+  - Confirmed **zero 6-axis MBTI trait mutations** across all 678 officers and **zero court officers** promoted into military commands.
+  - Synced `README.md` test suite count to `210/210`.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.337.tar.gz`.
+- **Full Suite Verification (`210/210` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.336 — 2026-12-26 (C42 Automated Bounds Audit Across All 22 Modals & Tabs — Full Suite `209/209`)
 - **`C42` Layout Bounds Regression Guard (`b64089f`)**:
   - Added `tests/run_c42_all_modals_bounds_audit.lua` (`22/0`) asserting zero out-of-bounds text draws across all 22 modal/tab views (`hub` 5 tabs, `family_screen` 4 tabs, `inst_screen`, `missions_screen`, `estates_screen`, `diplo_screen`, `war_screen`, `settings`, `notif_feed`, `annual`, `briefing`, `end_confirm`, `officer_card`, `gameover`, `detail`).
