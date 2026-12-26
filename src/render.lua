@@ -1390,6 +1390,9 @@ local function draw_diplo_screen_modal(self, g, ctx)
   local list = war_factions_list(self.engine, st)
   local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.diplo_idx) or 1))
   local ry = y + 66
+  if #list == 0 then
+    g.text(x + 22, ry + 8, "외교 대상 세력이 없습니다.", COL_MUTED)
+  end
   for i = 1, math.min(#list, 10) do
     local f = list[i].fac
     local is_sel = (i == sel)
@@ -1484,6 +1487,9 @@ local function draw_war_screen_modal(self, g, ctx)
   local list = war_factions_list(self.engine, st)
   local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.war_idx) or 1))
   local ry = y + 66
+  if #list == 0 then
+    g.text(x + 22, ry + 8, "전쟁·강화 대상 세력이 없습니다.", COL_MUTED)
+  end
   for i = 1, math.min(#list, 10) do
     local entry = list[i]
     local f = entry.fac
