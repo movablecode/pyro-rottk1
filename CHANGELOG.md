@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.304 — 2026-12-26 (C10 Cross-Faction Marriage UI, Briefing CK Summary & 60-Turn Playtest — Full Suite `178/178`)
+- **`C10` Cross-Faction Marriage & Playtest (`30ce27d`)**:
+  - `family_screen` `marriage` tab: added `[3]` toggle between same-faction and rival-faction marriage candidates (`[타국 동맹]`), color-coded by faction, proposing marriage alliances directly from the UI (300G dowry).
+  - Monthly Briefing modal (`draw_briefing_modal`): added CK health status line (`명분 N · 위험 M · 서사 K`).
+  - Added `tests/run_c10_cross_marriage_playtest.lua` (`10/0`), including a **60-turn (5 full years)** headless campaign playtest with auto-triggered & completed narrative event chains and save/load round-trip.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.304.tar.gz`.
+- **Full Suite Verification (`178/178` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.303 — 2026-12-26 (C9 Narrative Event Chain Expansion 6→12 & Annual CK Summary — Full Suite `177/177`)
 - **`C9` Content & UI Density (`6044ef2`)**:
   - Expanded `data/event_chains.lua` from 6 → **12** multi-step CK narrative chains (`혼인 동맹 파기 위기`, `서량 명마 진상`, `황실 옥새 수색`, `선왕의 충신 청원`, `내명부의 자선`, `왕자·공주 유학`).
