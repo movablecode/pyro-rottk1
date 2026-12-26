@@ -2963,6 +2963,18 @@ local function draw_info_panel(self, g, ctx, cur)
       g.fill(sx, y - 1, 78, 17, COL_PANEL_ALT)
       g.rect(sx, y - 1, 78, 17, tcol)
       g.text(sx + 6, y, tag, tcol)
+      if cur.faction_id == st.player_faction and self.engine and self.engine.assignments and type(self.engine.assignments.get_city_roster) == "function" then
+        local okr, rr = pcall(self.engine.assignments.get_city_roster, st, cur.id)
+        if okr and type(rr) == "table" then
+          local ic = 0
+          for _, rrow in ipairs(rr) do if rrow.idle then ic = ic + 1 end end
+          if ic > 0 then
+            g.fill(sx + 84, y - 1, 52, 17, COL_PANEL_ALT)
+            g.rect(sx + 84, y - 1, 52, 17, COL_GOLD)
+            g.text(sx + 89, y, string.format("유휴%d", ic), COL_GOLD)
+          end
+        end
+      end
     end
   else
     g.text(sx, y, "배치 장수 없음", COL_MUTED)
