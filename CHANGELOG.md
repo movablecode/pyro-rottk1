@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.325 — 2026-12-26 (C31 Estates Mini-Bars, Warning Margin & Missions Chain Header — Full Suite `198/198`)
+- **`C31` Estates & Missions Polish (`4014ec9`)**:
+  - `draw_estates_screen_modal`: added `44×8` color mini-bars for loyalty (`충성도`) and influence (`영향력`), and shifted `"위험!"` from `x + w - 42` to `x + w - 62` for clean right margin inside the border.
+  - `draw_missions_screen_modal`: added live narrative event chain progress (`서사 K/12`) to the header bar.
+  - Added `tests/run_c31_estates_missions_polish.lua` (`5/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.325.tar.gz`.
+- **Full Suite Verification (`198/198` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.324 — 2026-12-26 (C30 README.md Refresh for C1–C29 — Full Suite `197/197`)
 - **`C30` Documentation Refresh (`93ac041`)**:
   - Updated `README.md`: added `T` / `t` Dynasty Modal to Controls table, updated officer count to `678` (`527M` / `151F`), documented C1–C29 systems (`family`, `marriage`, `ambition`, `war`, `event_chains`, UI modals & scrolling), and updated suite count to `197/197`.
