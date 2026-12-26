@@ -2851,6 +2851,19 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     end
   end
 
+  -- UX_SIDE_QUICKLINKS: clickable EU4 screen shortcuts in side panel
+  if (ctx.mode == "map" or ctx.mode == "attack_select") and renderer and type(renderer.hit_side_quicklink) == "function" then
+    local ok, act = pcall(renderer.hit_side_quicklink, renderer, mx, my)
+    if ok and act then
+      if act == "diplo" then ctx.mode = "diplo_screen"; ctx.diplo_idx = ctx.diplo_idx or 1
+      elseif act == "war" then ctx.mode = "war_screen"; ctx.war_idx = ctx.war_idx or 1
+      elseif act == "estates" then ctx.mode = "estates_screen"; ctx.estate_idx = ctx.estate_idx or 1
+      elseif act == "missions" then ctx.mode = "missions_screen"; ctx.mission_idx = ctx.mission_idx or 1 end
+      ctx.dirty = true
+      return true
+    end
+  end
+
   -- UX_MINIMAP: click faction minimap dot to jump to player city
   if (ctx.mode == "map" or ctx.mode == "attack_select") and ctx.st and renderer and type(renderer.hit_minimap) == "function" then
     local ok, cid = pcall(renderer.hit_minimap, renderer, ctx.st, mx, my)

@@ -2036,6 +2036,44 @@ local TOP_TIPS = {
   end_turn    = "턴 종료 (Space/N, 유휴 장수 확인)",
 }
 
+-- UX_SIDE_QUICKLINKS: Clickable EU4 screen pills + victory tracker above minimap
+local SIDE_QL_BTNS = {
+  { id = "diplo",    label = "외교" },
+  { id = "war",      label = "전쟁" },
+  { id = "estates",  label = "파벌" },
+  { id = "missions", label = "미션" },
+}
+
+function M:hit_side_quicklink(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local by = 272
+  if my < by or my > by + 18 then return nil end
+  local bx = 456
+  for _, b in ipairs(SIDE_QL_BTNS) do
+    if mx >= bx and mx < bx + 40 then return b.id end
+    bx = bx + 42
+  end
+  return nil
+end
+
+local function draw_side_quicklinks(self, g, st)
+  local by = 272
+  local bx = 456
+  for _, b in ipairs(SIDE_QL_BTNS) do
+    g.fill(bx, by, 40, 18, COL_PANEL_ALT)
+    g.rect(bx, by, 40, 18, (b.id == "war") and COL_ENEMY or COL_PLAYER)
+    g.text(bx + 6, by + 2, b.label, (b.id == "war") and COL_ENEMY or COL_TEXT)
+    bx = bx + 42
+  end
+  if st and st.cities and #st.cities > 0 then
+    local p_cnt, p_tr, p_g = faction_summary(self.engine, st)
+    local tot = #st.cities
+    local score = p_cnt * 100 + math.floor(p_tr / 100) + math.floor(p_g / 1000)
+    g.text(456, 294, u8sub(string.format("통일 %d/%d · %d점", p_cnt, tot, score), 22), COL_GOLD)
+  end
+end
+
 -- UX_MINIMAP: Compact clickable faction-colored minimap in bottom of PANEL_RECT
 local MINIMAP_RECT = { x = 456, y = 316, w = 168, h = 64 }
 M.MINIMAP_RECT = MINIMAP_RECT
@@ -4976,6 +5014,7 @@ function M:render(ctx)
   if mode == "map" or mode == "attack_select" then
     draw_alerts_strip(self, g, ctx)
     draw_map_mode_strip(g, ctx)
+    draw_side_quicklinks(self, g, ctx and ctx.st)
     draw_minimap(self, g, ctx and ctx.st, cur, ctx)
     draw_onboarding_hint(self, g, ctx)
     draw_speed_bar(g, ctx)
