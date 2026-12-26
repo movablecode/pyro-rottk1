@@ -1128,19 +1128,23 @@ local function draw_inst_screen_modal(self, g, ctx)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
   g.text(x + 20, y + 44, "제도명               전파율          상태", COL_MUTED)
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.inst_idx) or 1))
   local ry = y + 66
   for i = 1, math.min(#list, 7) do
     local it = list[i]
     local is_sel = (i == sel)
-    if is_sel then
+    local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 29)
+    if is_sel or hov then
       g.fill(x + 16, ry - 1, w - 32, 30, COL_HILITE or COL_BORDER)
+      if hov then g.rect(x + 16, ry - 1, w - 32, 30, COL_GOLD) end
     elseif i % 2 == 1 then
       g.fill(x + 16, ry - 1, w - 32, 30, COL_PANEL_ALT)
     end
     local pct = math.max(0, math.min(100, math.floor(tonumber(it.progress or it.spread) or 0)))
     local emb = (it.embraced == true)
-    g.text(x + 20, ry + 7, (is_sel and ">" or " ") .. u8sub(it.name or it.id or "?", 12), COL_TEXT)
+    g.text(x + 20, ry + 7, (is_sel and ">" or " ") .. u8sub(it.name or it.id or "?", 12), hov and COL_GOLD or COL_TEXT)
     -- Progress bar
     g.fill(x + 168, ry + 9, 130, 12, COL_BG)
     local fw = math.floor(130 * pct / 100)
@@ -1152,10 +1156,14 @@ local function draw_inst_screen_modal(self, g, ctx)
   end
 
   local by = y + h - 38
-  g.fill(x + 16, by, 150, 24, COL_PANEL_ALT); g.rect(x + 16, by, 150, 24, COL_GOLD)
+  local hov_e = (mmx >= x + 16 and mmx < x + 166 and mmy >= by and mmy <= by + 24)
+  g.fill(x + 16, by, 150, 24, hov_e and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 16, by, 150, 24, COL_GOLD)
   g.text(x + 28, by + 5, "1/Enter 제도수용", COL_GOLD)
-  g.fill(x + w - 126, by, 110, 24, COL_PANEL_ALT); g.rect(x + w - 126, by, 110, 24, COL_BORDER)
-  g.text(x + w - 102, by + 5, "ESC 닫기", COL_MUTED)
+  local hov_c = (mmx >= x + w - 126 and mmx < x + w - 16 and mmy >= by and mmy <= by + 24)
+  g.fill(x + w - 126, by, 110, 24, hov_c and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 126, by, 110, 24, hov_c and COL_GOLD or COL_BORDER)
+  g.text(x + w - 102, by + 5, "ESC 닫기", hov_c and COL_GOLD or COL_MUTED)
 end
 
 -- UX_MISSIONS: Missions & Decisions screen
