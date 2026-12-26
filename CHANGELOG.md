@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.318 — 2026-12-26 (C24 Family Screen 4-Tab Scroll Range Indicators — Full Suite `192/192`)
+- **`C24` Scroll Range Indicators (`0a72240`)**:
+  - `draw_family_screen_modal`: renders a live `first-last/total` scroll range indicator inside the bottom-right corner of the content frame whenever any of the 4 tabs (`heirs`, `marriage`, `ambition`, `chains`) exceeds its visible window.
+  - Added `tests/run_c24_scroll_indicators.lua` (`8/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.318.tar.gz`.
+- **Full Suite Verification (`192/192` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.317 — 2026-12-26 (C23 Game Over / Victory CK Dynasty Legacy Summary — Full Suite `191/191`)
 - **`C23` Campaign Legacy Summary (`dfe7afc`)**:
   - `draw_gameover_modal`: now displays a CK dynasty legacy line (`왕조 기록: 명분 N · 혼인 M쌍 · 서사 완결 K`) on both victory and defeat screens.
