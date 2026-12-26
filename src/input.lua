@@ -2559,6 +2559,23 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "notif_feed" then
+    if renderer and type(renderer.hit_notif_row) == "function" then
+      local ok, line = pcall(renderer.hit_notif_row, renderer, ctx, mx, my)
+      if ok and type(line) == "string" and line ~= "" then
+        local cname = line:match("^%[(.-)%]")
+        if cname then
+          for i, c in ipairs(M.player_cities(ctx)) do
+            if c.name == cname then
+              ctx.sel = i
+              ctx.mode = "map"
+              set_msg(ctx, cname .. " 도시로 이동했습니다.", "ok")
+              ctx.dirty = true
+              return true
+            end
+          end
+        end
+      end
+    end
     handle_notif_feed_key(ctx, "Escape")
     return true
   end

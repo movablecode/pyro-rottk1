@@ -940,6 +940,19 @@ local function war_factions_list(engine, st)
 end
 
 -- UX_NOTIF_FEED: Recent notifications / alerts history feed
+function M:hit_notif_row(ctx, mx, my)
+  local st = ctx and ctx.st
+  local logs = (st and type(st.logs) == "table") and st.logs or {}
+  if #logs == 0 then return nil end
+  local x, y, w = 56, 52, 528
+  local ridx = self:hit_list_row(mx, my, x + 16, y + 46, w - 32, 24, 11)
+  if not ridx then return nil end
+  local scroll = math.max(0, (ctx and ctx.notif_scroll) or 0)
+  local idx = (#logs - scroll) - (ridx - 1)
+  if idx < 1 or idx > #logs then return nil end
+  return tostring(logs[idx] or "")
+end
+
 local function draw_notif_feed_modal(g, ctx)
   local x, y, w, h = 56, 52, 528, 372
   local st = ctx and ctx.st

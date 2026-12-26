@@ -32,7 +32,8 @@ local mock_game = {
 local ctx = input.new_ctx({ engine = engine, skip_start = true, no_dialogue = true, seed = 70715 })
 local r = render.new({ game = mock_game, engine = engine, asset_root = "." })
 
-ctx.st.logs = { "[성도] 농업 대성공 +6", "[허창] 낙양 공격 함락!", "[자율] 상업 성공 +4" }
+local pc = engine.state.faction_cities(ctx.st, ctx.st.player_faction)[1]
+ctx.st.logs = { "[허창] 낙양 공격 함락!", "[" .. pc.name .. "] 농업 대성공 +6" }
 input.on_key(ctx, "j")
 check("key 'j' opens notif_feed", ctx.mode == "notif_feed")
 
@@ -42,6 +43,12 @@ local joined = table.concat(texts, " | ")
 check("notif_feed renders header", joined:find("알림 · 사건 기록 피드", 1, true) ~= nil)
 check("notif_feed renders recent logs", joined:find("함락!", 1, true) ~= nil)
 
+local hit_ln = r:hit_notif_row(ctx, 120, 52 + 46 + 10)
+check("hit_notif_row returns top log line", hit_ln ~= nil and hit_ln:find(pc.name, 1, true) ~= nil, tostring(hit_ln))
+input.on_mouse(ctx, 120, 52 + 46 + 10, "left", true, r)
+check("clicking city log jumps to map & city", ctx.mode == "map" and ctx.sel == 1)
+
+input.on_key(ctx, "j")
 input.on_mouse(ctx, 100, 100, "wheel_up", true, r)
 check("wheel_up handled on notif_feed", ctx.mode == "notif_feed")
 input.on_mouse(ctx, 100, 100, "right", true, r)
