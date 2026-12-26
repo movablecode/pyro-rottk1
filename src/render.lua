@@ -4551,6 +4551,17 @@ local function draw_gameover_modal(g, ctx)
     local score = p_cnt * 100 + math.floor(p_tr / 100) + math.floor(p_g / 1000)
     g.text(x + 70, y + 112, string.format("전투:%d회  점령:%d성  최종점수:%d",
       (st.stats and st.stats.battles) or 0, (st.stats and st.stats.captures) or 0, score), COL_GOLD)
+    local pf = st.player_faction
+    local leg = (st.faction_legitimacy and pf and st.faction_legitimacy[pf]) or 70
+    local mar_n = 0
+    if type(st.marriages) == "table" then
+      for _, m in ipairs(st.marriages) do
+        if m.a_faction == pf or m.b_faction == pf then mar_n = mar_n + 1 end
+      end
+    end
+    local ch_done = (st.event_chains and type(st.event_chains.history) == "table") and #st.event_chains.history or 0
+    g.text(x + 70, y + 134, string.format("왕조 기록: 명분 %d · 혼인 %d쌍 · 서사 완결 %d",
+      math.floor(tonumber(leg) or 70), mar_n, ch_done), COL_PLAYER)
   end
   local mmx = tonumber(ctx and ctx.mouse_x) or -9999
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
