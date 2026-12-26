@@ -3110,14 +3110,17 @@ local function draw_load_screen(g, ctx)
     { id = 3, label = "슬롯 3", exists = false },
     { id = "auto", label = "자동저장", exists = false },
   }
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local sel = ((tonumber(ctx and ctx.save_slot_idx) or 1) - 1) % math.max(1, #slots) + 1
   local y = 128
   for i, slot in ipairs(slots) do
     local is_sel = (i == sel)
-    g.fill(88, y - 4, 464, 42, is_sel and COL_PANEL_ALT or COL_BG)
-    g.rect(88, y - 4, 464, 42, is_sel and COL_GOLD or COL_BORDER)
+    local hov = (mmx >= 88 and mmx < 552 and mmy >= y - 4 and mmy < y + 38)
+    g.fill(88, y - 4, 464, 42, (is_sel or hov) and (COL_HILITE or COL_PANEL_ALT) or COL_BG)
+    g.rect(88, y - 4, 464, 42, (is_sel or hov) and COL_GOLD or COL_BORDER)
     local title = (is_sel and "▶ " or "  ") .. (slot.label or ("슬롯 " .. tostring(i)))
-    g.text(102, y + 2, title, is_sel and COL_GOLD or COL_TEXT)
+    g.text(102, y + 2, title, (is_sel or hov) and COL_GOLD or COL_TEXT)
     if slot.exists then
       local info = slot.summary or (tostring(slot.year or "") .. "년 " .. tostring(slot.faction or ""))
       g.text(120, y + 20, u8sub(info, 34), COL_GREEN)
