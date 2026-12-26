@@ -775,6 +775,8 @@ local function draw_hub_modal(self, g, ctx, cur)
     tx = tx + 102
   end
 
+  g.fill(x + 14, y + 66, w - 28, h - 130, COL_BG)
+  g.rect(x + 14, y + 66, w - 28, h - 130, COL_BORDER)
   local cy = y + 74
   if tab == "domestic" then
     local asgs = self.engine and self.engine.assignments
