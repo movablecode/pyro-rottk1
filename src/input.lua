@@ -2439,6 +2439,20 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     return true
   end
 
+  if ctx.mode == "battle" then
+    if renderer and type(renderer.hit_battle_action) == "function" then
+      local ok, act = pcall(renderer.hit_battle_action, renderer, mx, my)
+      if ok and act then
+        if act == "next_unit" then handle_battle_key(ctx, "Tab")
+        elseif act == "attack" then handle_battle_key(ctx, "Enter")
+        elseif act == "end_turn" then handle_battle_key(ctx, "Space")
+        elseif act == "retreat" then handle_battle_key(ctx, "Escape") end
+        return true
+      end
+    end
+    return false
+  end
+
   if ctx.mode == "inst_screen" then
     if renderer and type(renderer.hit_inst_screen) == "function" then
       local ok, kind, val = pcall(renderer.hit_inst_screen, renderer, ctx, mx, my)

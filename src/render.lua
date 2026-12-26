@@ -2973,6 +2973,38 @@ local function draw_scene_event_overlay(renderer, g, ctx, ev, badge_label)
   return true
 end
 
+-- UX_BATTLE: Clickable tactical battle control buttons in right panel
+local BATTLE_BTNS = {
+  { id = "next_unit", label = "Tab 다음부대" },
+  { id = "attack",    label = "Ent 공격실행" },
+  { id = "end_turn",  label = "Spc 턴종료" },
+  { id = "retreat",   label = "Esc 후퇴" },
+}
+
+function M:hit_battle_action(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local px, py, pw = 456, 308, 174
+  if mx < px + 8 or mx > px + pw - 8 then return nil end
+  local by = py
+  for _, b in ipairs(BATTLE_BTNS) do
+    if my >= by and my <= by + 22 then return b.id end
+    by = by + 25
+  end
+  return nil
+end
+
+local function draw_battle_buttons(g)
+  local px, py, pw = 456, 308, 174
+  local by = py
+  for _, b in ipairs(BATTLE_BTNS) do
+    g.fill(px + 8, by, pw - 16, 22, COL_PANEL_ALT)
+    g.rect(px + 8, by, pw - 16, 22, (b.id == "retreat") and COL_ENEMY or ((b.id == "end_turn") and COL_GOLD or COL_PLAYER))
+    g.text(px + 18, by + 4, b.label, (b.id == "retreat") and COL_ENEMY or ((b.id == "end_turn") and COL_GOLD or COL_TEXT))
+    by = by + 25
+  end
+end
+
 local function draw_battle_view(g, ctx, engine, renderer)
   g.clear(COL_BG)
   draw_hud(g, nil, ctx)
@@ -3108,6 +3140,7 @@ local function draw_battle_view(g, ctx, engine, renderer)
   g.text(px + 10, py + 250, string.format("생존 부대: %d", #units), COL_MUTED)
 
   -- Bottom legend / hint strip
+  draw_battle_buttons(g)
   draw_command_bar(g, ctx, "[Tab]부대  [↑↓←→]이동  [Enter]공격  [Space]턴종료  [Esc]후퇴")
 
   -- S31: Optional post-battle historical debrief illustration overlay (silent fallback if absent)
