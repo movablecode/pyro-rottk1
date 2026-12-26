@@ -1407,6 +1407,20 @@ local function draw_war_anim_overlay(self, g, ctx)
   g.fill(mr.x + 8, mr.y + 6, mr.w - 16, 22, COL_PANEL)
   g.rect(mr.x + 8, mr.y + 6, mr.w - 16, 22, COL_GOLD)
   g.text(mr.x + 16, mr.y + 10, u8sub(ticker, 48), COL_GOLD)
+  -- Visible skip indicator badge in bottom-right of map
+  local sp = (ctx and ctx.anim_speed)
+  if sp == nil then sp = 1 end
+  local sx = mr.x + mr.w - 148
+  local sy = mr.y + mr.h - 26
+  g.fill(sx, sy, 140, 20, COL_PANEL)
+  g.rect(sx, sy, 140, 20, COL_GOLD)
+  g.text(sx + 8, sy + 3, string.format("클릭/키: 스킵 (%dx)", math.max(1, sp)), COL_GOLD)
+  -- Impact casualty badge if reported
+  if impact and c2 and ((tonumber(w.def_loss) or 0) > 0 or (tonumber(w.att_loss) or 0) > 0) then
+    local x2, y2 = self:city_pos(c2)
+    local loss_txt = string.format("피해 -%d", math.floor(tonumber(w.def_loss) or tonumber(w.att_loss) or 0))
+    g.text(math.max(4, math.min(368, x2 - 18)), math.max(36, y2 + 12), loss_txt, COL_ENEMY)
+  end
 end
 
 local function draw_annual_modal(g, ctx)

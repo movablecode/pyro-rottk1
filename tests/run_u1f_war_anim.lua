@@ -53,13 +53,20 @@ for _, s in ipairs(texts) do if s:find("공격", 1, true) and s:find("3,000", 1,
 check("war_anim renders marching dots", circles >= 4, tostring(circles))
 check("war_anim renders ticker line", saw_ticker)
 
--- 2. Impact phase renders 함락! flash
+-- 2. Impact phase renders 함락! flash + skip badge + casualty badge
 ctx.war_anim_t = 0.9
+ctx.war_anims[1].def_loss = 450
 texts = {}
 r:render(ctx)
-local saw_cap = false
-for _, s in ipairs(texts) do if s:find("함락!", 1, true) then saw_cap = true end end
+local saw_cap, saw_skip, saw_loss = false, false, false
+for _, s in ipairs(texts) do
+  if s:find("함락!", 1, true) then saw_cap = true end
+  if s:find("스킵", 1, true) then saw_skip = true end
+  if s:find("피해 -450", 1, true) then saw_loss = true end
+end
 check("impact phase renders 함락! flash", saw_cap)
+check("war_anim renders visible skip indicator", saw_skip)
+check("impact phase renders casualty badge", saw_loss)
 
 -- 3. 30fps stepping advances to war 2 and then briefing
 for i = 1, 12 do input.on_frame(ctx, 1 / 30) end
