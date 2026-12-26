@@ -3313,7 +3313,13 @@ local function draw_officer_card_modal(self, g, ctx)
   local task_rec = (asgs and asgs.get_officer_task and st) and asgs.get_officer_task(st, gen.id) or nil
   local ttxt = task_rec and ("현재 임무: " .. (task_rec.full_label or task_rec.label or task_rec.task)) or "현재 임무: 유휴 (미배정)"
   g.text(x + 22, y + h - 54, u8sub(ttxt, 46), task_rec and COL_GREEN or COL_GOLD)
-  g.text(x + 22, y + h - 30, "[ESC / C / 클릭 / 우클릭] 장수일람으로 복귀", COL_MUTED)
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
+  local hov_c = (mmx >= x + w - 108 and mmx < x + w - 18 and mmy >= y + h - 36 and mmy <= y + h - 12)
+  g.fill(x + w - 108, y + h - 36, 90, 24, hov_c and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 108, y + h - 36, 90, 24, hov_c and COL_GOLD or COL_BORDER)
+  g.text(x + w - 92, y + h - 31, "ESC 닫기", hov_c and COL_GOLD or COL_MUTED)
+  g.text(x + 22, y + h - 30, "[ESC / C / 클릭 / 우클릭] 장수일람 복귀", COL_MUTED)
 end
 
 local function draw_detail_modal(self, g, ctx, cur)
