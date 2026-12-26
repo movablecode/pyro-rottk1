@@ -1575,6 +1575,13 @@ local function draw_end_confirm_modal(self, g, ctx)
   g.text(x + 278, by + 6, "취소 (ESC)", COL_MUTED)
 end
 
+function M:hit_detail_card_btn(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w = DETAIL_BOX.x, DETAIL_BOX.y, DETAIL_BOX.w
+  return (mx >= x + w - 92 and mx <= x + w - 16 and my >= y + 14 and my <= y + 36)
+end
+
 function M:hit_detail_row(ctx, mx, my)
   if not ctx or not self._detail_row_rect then return nil end
   local r = self._detail_row_rect
@@ -3071,6 +3078,9 @@ local function draw_detail_modal(self, g, ctx, cur)
 
   local fac = get_faction(st, cur.faction_id)
   g.text(x + 96, y + 18, u8sub(cur.name or "?", 8), COL_GOLD)
+  g.fill(x + w - 92, y + 14, 76, 22, COL_PANEL_ALT)
+  g.rect(x + w - 92, y + 14, 76, 22, COL_PLAYER)
+  g.text(x + w - 82, y + 18, "상세카드(C)", COL_PLAYER)
   g.text(x + 96, y + 40, (fac and fac.name or "중립") .. " | " .. (cur.region or ""), FACTION_COLORS[cur.faction_id] or COL_MUTED)
   g.text(x + 96, y + 62, string.format("병:%d 금:%d 식:%d 인구:%d",
     cur.troops or 0, cur.gold or 0, cur.food or 0, cur.pop or 0), COL_TEXT)

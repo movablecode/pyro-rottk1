@@ -46,5 +46,10 @@ check("officer_card renders task status", joined:find("현재 임무:", 1, true)
 input.on_mouse(ctx, 200, 200, "right", true, r)
 check("right-click closes officer_card back to detail", ctx.mode == "detail")
 
+-- Clickable [상세카드(C)] button in detail modal header
+check("hit_detail_card_btn detects button", r:hit_detail_card_btn(80 + 480 - 50, 56 + 24) == true)
+input.on_mouse(ctx, 80 + 480 - 50, 56 + 24, "left", true, r)
+check("clicking 상세카드(C) opens officer_card", ctx.mode == "officer_card")
+
 print(string.format("ROTTK-1 UX_OFFICER_CARD tests: %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)

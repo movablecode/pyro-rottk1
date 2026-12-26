@@ -2770,6 +2770,13 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "detail" then
+    if renderer and type(renderer.hit_detail_card_btn) == "function" then
+      local ok, hit = pcall(renderer.hit_detail_card_btn, renderer, mx, my)
+      if ok and hit then
+        handle_detail_key(ctx, "c")
+        return true
+      end
+    end
     if renderer and type(renderer.hit_detail_task) == "function" then
       local ok, task = pcall(renderer.hit_detail_task, renderer, mx, my)
       if ok and task then
