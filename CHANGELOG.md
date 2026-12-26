@@ -1,5 +1,22 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.286 — 2026-12-26 (U1a–U1f EU4 Flow Redesign + P471: `3,068 / 2,510 / 3,076` — `129/129 ≥ 97`!)
+- **U1a–U1f Game Flow & UI Redesign (`bdb7eb2`, `dfc54cb`, `b86878d`, `82e88e4`)**:
+  - **U1a**: EU4 flow state machine (`briefing`/`action`/`end_confirm`/`annual`), monthly briefing screen (`금`/`식량`/`병력`/`인구`/`불안` deltas + completed tasks + events), explicit turn-end confirmation when idle officers remain (`run_u1a_flow`: **8/0**).
+  - **U1b**: 5-tab Action Hub (`내정` / `외교` / `군사` / `궁정` / `미션`) with mouse/keyboard parity (`run_u1b_hub`: **16/0**).
+  - **U1c**: January annual settlement screen with succession, institutions, and war exhaustion summary (`run_u1c_annual`: **5/0**).
+  - **U1d**: Persistent top bar showing date, cities, troops, gold, food, stability, clickable `유휴N` pill, `허브` pill, and prominent `턴종료` button (`run_u1d_topbar`: **10/0**).
+  - **U1e**: Strong Voronoi faction territory fill over `432×352` map (`0.56` other factions, `0.68` player faction, solid `0.90` faction borders & `1.0` 2px gold player border, cached by ownership signature, faction legend) (`run_u1e_territory`: **6/0**).
+  - **U1f**: 30fps skippable war-room animation overlay for AI/city-to-city wars (marching dots, pulsing impact flash, `'A군 3,000 → B성 공격 (함락!/격퇴)'` ticker) (`run_u1f_war_anim`: **7/0**).
+- **P471 Content Expansion (`total_texts = 50,598`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 521`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 3,058 → **3,068** unique pairs (+10, `run_p15_encounters`: **6,175 passed**).
+  - `data/novel_events.lua`: 2,502 → **2,510** scenes (+8, `run_p3_novel`: **24,674 passed**).
+  - `data/dialogues.lua`: 3,066 → **3,076** dialogues (+10, `run_p2_dialogue`: **29,589 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 97**.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.286.tar.gz`.
+- **Full Suite Verification (`143/143` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.285 — 2026-12-26 (Court Office Bonus Fix + P469: `3,058 / 2,502 / 3,066` — `novel 2,500+`!)
 - **Fix: `domain.office_bonus()` wired into task resolution (`engine/assignments.lua`)**:
   - Court office bonuses (승상 `pol +10%`, 대장군 `ldr +8%`, 군사 `int +8%`) now scale task outputs (`develop`/`agri`, `commerce`, `fortify`) and expose `report.office_bonus`.
