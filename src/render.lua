@@ -5888,16 +5888,16 @@ local function draw_help_view(self, g, ctx, _cur)
     { "지방 경제 (Victoria)", "#58a6ff",
       "도로·시장·수리·학당 인프라와 세율 조절",
       "지역 특산품과 계절 시세로 교역 수익" },
-    { "수명 / 은퇴 / 계승", COL_TEXT,
-      "매년 1월 나이 증가 · 고령 은퇴/별세",
-      "군주 퇴장 시 자동 후계 선출 진행" },
+    { "가문 / 혼인 / 계승 (CK)", COL_TEXT,
+      "[T] 후계·명분·혼인 동맹·연쇄 서사 관리",
+      "군주 퇴장 시 혈연·명분 기반 후계 선출" },
   }
-  local sy = ry + 42
+  local sy = ry + 38
   for _, sec in ipairs(sections) do
     g.text(rx + 12, sy, u8sub(sec[1], 18), sec[2])
-    g.text(rx + 12, sy + 18, u8sub(sec[3], 22), COL_TEXT)
-    g.text(rx + 12, sy + 35, u8sub(sec[4], 22), COL_MUTED)
-    sy = sy + 59
+    g.text(rx + 12, sy + 15, u8sub(sec[3], 22), COL_TEXT)
+    g.text(rx + 12, sy + 30, u8sub(sec[4], 22), COL_MUTED)
+    sy = sy + 49
   end
 
   -- Footer
