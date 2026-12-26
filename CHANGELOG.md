@@ -1,5 +1,11 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.338 — 2026-12-26 (ComfyUI v3 Portrait Pack — 678 Portraits at 128x128 — Full Suite `210/210`)
+- **Portrait Pipeline Switch**: all 646 user-produced ComfyUI portraits (`g033`–`g678`, incl. 150 female officers) applied from `assets/portraits_src/` and regenerated through `tools/gen_portraits.py`; `assets/portraits/` now holds **678** 128×128 64-color-palette (P-mode) PNGs matching every id in `data/generals.lua`.
+- **`tests/run_p97_manifest_sync.lua`**: portrait manifest sync audit now tracks the current 678-file inventory (was pinned at 528).
+- **Release Packaging**: includes tracked `dist/rottk-1-0.122.338.tar.gz`.
+- **Full Suite Verification (`210/210` modern suites green)**.
+
 ## v0.122.337 — 2026-12-26 (C43 Milestone #210: 10-Year CK Soak, Trait Immutability & Final Wrap-Up — Full Suite `210/210`)
 - **`C43` Final CK Soak & Trait-Immutability Guard (`e837b05`)**:
   - Added our **210th test suite** `tests/run_c43_final_soak_traits.lua` (`18/0`): 120-turn (10 full years) CK soak exercising `assignments`, `event_chains`, cross-faction `marriage`, `attempt_usurp`, `ambition.reward`, `pacify_civil_war`, save/load round-trip, and post-soak rendering of 11 UI views.
