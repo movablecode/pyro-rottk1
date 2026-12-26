@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.326 — 2026-12-26 (C32 Relations Bloodline/Spouse Edges & Bio Ambition Line — Full Suite `199/199`)
+- **`C32` Relations & Bio CK Integration (`30ebd52`)**:
+  - `draw_relations_view`: now draws gold edges for married spouses and sky-blue edges for close kin (`parent`/`child`/`sibling`) from `engine.family` when no intrigue relation edge exists.
+  - `draw_bio_view`: displays `야심 N · 위험 M%` (color-coded by betrayal risk) directly below the family/spouse summary.
+  - Added `tests/run_c32_relations_bio_ck.lua` (`4/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.326.tar.gz`.
+- **Full Suite Verification (`199/199` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.325 — 2026-12-26 (C31 Estates Mini-Bars, Warning Margin & Missions Chain Header — Full Suite `198/198`)
 - **`C31` Estates & Missions Polish (`4014ec9`)**:
   - `draw_estates_screen_modal`: added `44×8` color mini-bars for loyalty (`충성도`) and influence (`영향력`), and shifted `"위험!"` from `x + w - 42` to `x + w - 62` for clean right margin inside the border.
