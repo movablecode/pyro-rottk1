@@ -3226,10 +3226,13 @@ local function draw_detail_modal(self, g, ctx, cur)
   draw_portrait_box(self, g, ctx, pid, x + 18, y + 18, 64)
 
   local fac = get_faction(st, cur.faction_id)
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
+  local hov_card = (mmx >= x + w - 92 and mmx <= x + w - 16 and mmy >= y + 14 and mmy <= y + 36)
   g.text(x + 96, y + 18, u8sub(cur.name or "?", 8), COL_GOLD)
-  g.fill(x + w - 92, y + 14, 76, 22, COL_PANEL_ALT)
-  g.rect(x + w - 92, y + 14, 76, 22, COL_PLAYER)
-  g.text(x + w - 82, y + 18, "상세카드(C)", COL_PLAYER)
+  g.fill(x + w - 92, y + 14, 76, 22, hov_card and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 92, y + 14, 76, 22, hov_card and COL_GOLD or COL_PLAYER)
+  g.text(x + w - 82, y + 18, "상세카드(C)", hov_card and COL_GOLD or COL_PLAYER)
   g.text(x + 96, y + 40, (fac and fac.name or "중립") .. " | " .. (cur.region or ""), FACTION_COLORS[cur.faction_id] or COL_MUTED)
   g.text(x + 96, y + 62, string.format("병:%d 금:%d 식:%d 인구:%d",
     cur.troops or 0, cur.gold or 0, cur.food or 0, cur.pop or 0), COL_TEXT)
