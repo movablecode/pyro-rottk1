@@ -4630,8 +4630,13 @@ local function draw_bio_view(self, g, ctx, cur)
   g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
 
   if not active then
+    local b_mmx = tonumber(ctx and ctx.mouse_x) or -9999
+    local b_mmy = tonumber(ctx and ctx.mouse_y) or -9999
+    local hov_cls = (b_mmx >= x + w - 108 and b_mmx < x + w - 16 and b_mmy >= y + h - 34 and b_mmy <= y + h - 10)
     g.text(x + 20, y + 24, "표시할 인물 정보가 없습니다.", COL_MUTED)
-    g.text(x + 20, y + h - 26, "[ESC/Enter] 복귀", COL_MUTED)
+    g.fill(x + w - 108, y + h - 34, 92, 24, hov_cls and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(x + w - 108, y + h - 34, 92, 24, hov_cls and COL_GOLD or COL_BORDER)
+    g.text(x + w - 94, y + h - 29, "ESC 복귀", hov_cls and COL_GOLD or COL_MUTED)
     return
   end
 
