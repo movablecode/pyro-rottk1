@@ -866,6 +866,15 @@ function M:hit_end_confirm(mx, my)
   return nil
 end
 
+function M:hit_briefing_roster(ctx, mx, my)
+  local b = ctx and ctx.briefing
+  if not b or (b.idle_count or 0) <= 0 then return false end
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 92, 68, 456, 336
+  return (mx >= x + w - 266 and mx < x + w - 148 and my >= y + h - 40 and my <= y + h - 12)
+end
+
 function M:hit_briefing_next(mx, my)
   mx = tonumber(mx) or -9999
   my = tonumber(my) or -9999
@@ -932,6 +941,13 @@ local function draw_briefing_modal(self, g, ctx)
     or "다음 추천: 허브([U])에서 외교·미션·전쟁 기회를 점검하세요."
   g.text(x + 18, y + h - 58, u8sub(next_hint, 52), COL_GREEN)
 
+  -- Optional direct jump to 장수일람 when idle officers remain
+  if (b.idle_count or 0) > 0 then
+    local rx, ry, rw, rh = x + w - 266, y + h - 40, 118, 28
+    g.fill(rx, ry, rw, rh, COL_PANEL_ALT)
+    g.rect(rx, ry, rw, rh, COL_PLAYER)
+    g.text(rx + 12, ry + 7, "유휴장수 (R)", COL_PLAYER)
+  end
   -- Next button
   local bx, by, bw, bh = x + w - 138, y + h - 40, 118, 28
   g.fill(bx, by, bw, bh, COL_PANEL_ALT)

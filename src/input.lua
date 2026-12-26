@@ -637,6 +637,12 @@ function M.request_end_turn(ctx)
 end
 
 local function handle_briefing_key(ctx, key)
+  if key == "r" or key == "R" then
+    ctx.phase = "action"
+    ctx.mode = "detail"
+    ctx.dirty = true
+    return
+  end
   if key == "Enter" or key == "Space" or key == " " or key == "Escape" then
     ctx.phase = "action"
     if not ctx.no_dialogue and ctx.st and ctx.st.active_dialogue then
@@ -2742,6 +2748,13 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "briefing" then
+    if renderer and type(renderer.hit_briefing_roster) == "function" then
+      local ok, hit = pcall(renderer.hit_briefing_roster, renderer, ctx, mx, my)
+      if ok and hit then
+        handle_briefing_key(ctx, "r")
+        return true
+      end
+    end
     handle_briefing_key(ctx, "Enter")
     return true
   end
