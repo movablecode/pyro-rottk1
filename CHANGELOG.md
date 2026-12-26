@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.329 — 2026-12-26 (C35 Start Menu Dynamic Scene Count & Faction Breakdown — Full Suite `202/202`)
+- **`C35` Entry Screen Polish (`9c27e88`)**:
+  - Start menu `삽화 도감` description now reads the dynamic `data.scene_art` key count (`130선`) instead of stale `"100선"`.
+  - Faction select summary card now displays `인물 N명 (무장 M · 궁정 C)` from `data/generals.lua` so the full 678-officer military/court roster is visible before campaign start.
+  - Added `tests/run_c35_start_menu_faction_counts.lua` (`5/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.329.tar.gz`.
+- **Full Suite Verification (`202/202` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.328 — 2026-12-26 (C34 Chronicle CK Category Tags — Full Suite `201/201`)
 - **`C34` Chronicle CK Tags (`f07174c`)**:
   - `draw_log_view`: color-codes CK dynastic log entries with `[혼인]` (gold), `[서사]` (sky-blue), `[찬탈]` (red), `[평정]` (green), `[포상]` (green), and `[외교]` (gold) tags instead of generic `[기록]`.
