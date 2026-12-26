@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.300 — 2026-12-26 (C6 CK UI Integration: Officer Card & Hub Court Tab — Full Suite `174/174`)
+- **`C6` CK UI Integration (`5581173`)**:
+  - Officer Detail Card (`draw_officer_card_modal`): gender/role tag (`[궁정]`/`[여]`), family/clan & spouse line, and ambition goal / favor / color-coded betrayal risk.
+  - Action Hub `court` tab (`draw_hub_modal`): top bloodline heir (`후계 1순위` with relation & `명분`), active marriage count (`혼인 N쌍`), at-risk ambition count (`이탈 위험 N명`), and active narrative event chain title.
+  - Verified headless 12-turn playtest & full C1–C5 save/load round-trip.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.300.tar.gz`.
+- **Full Suite Verification (`174/174` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.299 — 2026-12-26 (C5 서사 이벤트 체인: Multi-step CK Narrative Event Chains — Full Suite `174/174`)
 - **`C5` 서사 이벤트 체인 (`305b399`, `fd79e6d`)**:
   - Added `data/event_chains.lua` (6 multi-step branching CK narrative chains: `후계자 제왕학`, `성대한 혼례와 사신단`, `형제의 알력`, `섭정의 야심`, `궁중 밀담과 소문`, `가문의 유산`).
