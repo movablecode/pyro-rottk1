@@ -1656,8 +1656,10 @@ local function draw_annual_modal(g, ctx)
     tonumber(rep.war_exhaustion) or 0, rep.institutions_adopted or 0, rep.idle_count or 0), COL_PLAYER)
 
   g.line(x + 14, y + 106, x + w - 14, y + 106, COL_BORDER)
-  g.text(x + 18, y + 116, "승계 · 제도 · 휴전 기록", COL_GOLD)
-  local ny = y + 140
+  g.text(x + 18, y + 114, "승계 · 제도 · 휴전 기록", COL_GOLD)
+  g.fill(x + 14, y + 134, w - 28, 128, COL_BG)
+  g.rect(x + 14, y + 134, w - 28, 128, COL_BORDER)
+  local ny = y + 142
   local notes = rep.notes or {}
   if #notes == 0 then
     g.text(x + 22, ny, "금년 특별한 승계·휴전 변동 사항이 없습니다.", COL_MUTED)
