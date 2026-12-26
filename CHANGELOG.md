@@ -1,5 +1,12 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.324 — 2026-12-26 (C30 README.md Refresh for C1–C29 — Full Suite `197/197`)
+- **`C30` Documentation Refresh (`93ac041`)**:
+  - Updated `README.md`: added `T` / `t` Dynasty Modal to Controls table, updated officer count to `678` (`527M` / `151F`), documented C1–C29 systems (`family`, `marriage`, `ambition`, `war`, `event_chains`, UI modals & scrolling), and updated suite count to `197/197`.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.324.tar.gz`.
+- **Full Suite Verification (`197/197` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.323 — 2026-12-26 (C29 Live Portrait & 6-Axis Trait Chart Preview — Full Suite `197/197`)
 - **`C29` Live Officer Preview (`d519e31`)**:
   - `draw_detail_modal` (`장수일람`) and the city side panel now update the displayed portrait and 6-axis personality trait mini bar chart to match the currently selected officer (`ctx.detail_idx`) instead of staying fixed on `gens[1]`.
