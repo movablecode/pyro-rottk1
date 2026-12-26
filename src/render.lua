@@ -1352,14 +1352,18 @@ local function draw_diplo_screen_modal(self, g, ctx)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
   g.text(x + 20, y + 44, "세력         우호도       AE   상태", COL_MUTED)
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local list = war_factions_list(self.engine, st)
   local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.diplo_idx) or 1))
   local ry = y + 66
   for i = 1, math.min(#list, 10) do
     local f = list[i].fac
     local is_sel = (i == sel)
-    if is_sel then
+    local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 23)
+    if is_sel or hov then
       g.fill(x + 16, ry - 1, w - 32, 23, COL_HILITE or COL_BORDER)
+      if hov then g.rect(x + 16, ry - 1, w - 32, 23, COL_GOLD) end
     elseif i % 2 == 1 then
       g.fill(x + 16, ry - 1, w - 32, 23, COL_PANEL_ALT)
     end
@@ -1379,9 +1383,10 @@ local function draw_diplo_screen_modal(self, g, ctx)
   local by = y + h - 38
   local bx = x + 16
   for _, b in ipairs(DIPLO_BTNS) do
-    g.fill(bx, by, 96, 24, COL_PANEL_ALT)
-    g.rect(bx, by, 96, 24, (b.id == "alliance") and COL_GREEN or ((b.id == "close") and COL_BORDER or COL_GOLD))
-    g.text(bx + 6, by + 5, b.label, (b.id == "alliance") and COL_GREEN or ((b.id == "close") and COL_MUTED or COL_TEXT))
+    local hov_b = (mmx >= bx and mmx < bx + 96 and mmy >= by and mmy <= by + 24)
+    g.fill(bx, by, 96, 24, hov_b and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(bx, by, 96, 24, hov_b and COL_GOLD or ((b.id == "alliance") and COL_GREEN or ((b.id == "close") and COL_BORDER or COL_GOLD)))
+    g.text(bx + 6, by + 5, b.label, hov_b and COL_GOLD or ((b.id == "alliance") and COL_GREEN or ((b.id == "close") and COL_MUTED or COL_TEXT)))
     bx = bx + 100
   end
 end
