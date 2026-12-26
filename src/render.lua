@@ -1197,13 +1197,17 @@ local function draw_missions_screen_modal(self, g, ctx)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
   g.text(x + 20, y + 44, "미션명                                상태", COL_MUTED)
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.mission_idx) or 1))
   local ry = y + 66
   for i = 1, math.min(#list, 9) do
     local m = list[i]
     local is_sel = (i == sel)
-    if is_sel then
+    local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 25)
+    if is_sel or hov then
       g.fill(x + 16, ry - 1, w - 32, 26, COL_HILITE or COL_BORDER)
+      if hov then g.rect(x + 16, ry - 1, w - 32, 26, COL_GOLD) end
     elseif i % 2 == 1 then
       g.fill(x + 16, ry - 1, w - 32, 26, COL_PANEL_ALT)
     end
@@ -1211,16 +1215,20 @@ local function draw_missions_screen_modal(self, g, ctx)
     local ready = (m.ready == true or m.completed == true) and not done
     local st_lbl = done and "수령완료" or (ready and "달성!" or "진행 중")
     local st_col = done and COL_MUTED or (ready and COL_GREEN or COL_PLAYER)
-    g.text(x + 20, ry + 5, (is_sel and ">" or " ") .. u8sub(m.title or m.name or m.id or "?", 30), COL_TEXT)
+    g.text(x + 20, ry + 5, (is_sel and ">" or " ") .. u8sub(m.title or m.name or m.id or "?", 30), hov and COL_GOLD or COL_TEXT)
     g.text(x + w - 108, ry + 5, st_lbl, st_col)
     ry = ry + 28
   end
 
   local by = y + h - 38
-  g.fill(x + 16, by, 150, 24, COL_PANEL_ALT); g.rect(x + 16, by, 150, 24, COL_GOLD)
+  local hov_c = (mmx >= x + 16 and mmx < x + 166 and mmy >= by and mmy <= by + 24)
+  g.fill(x + 16, by, 150, 24, hov_c and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 16, by, 150, 24, COL_GOLD)
   g.text(x + 28, by + 5, "1/Enter 보상수령", COL_GOLD)
-  g.fill(x + w - 126, by, 110, 24, COL_PANEL_ALT); g.rect(x + w - 126, by, 110, 24, COL_BORDER)
-  g.text(x + w - 102, by + 5, "ESC 닫기", COL_MUTED)
+  local hov_x = (mmx >= x + w - 126 and mmx < x + w - 16 and mmy >= by and mmy <= by + 24)
+  g.fill(x + w - 126, by, 110, 24, hov_x and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 126, by, 110, 24, hov_x and COL_GOLD or COL_BORDER)
+  g.text(x + w - 102, by + 5, "ESC 닫기", hov_x and COL_GOLD or COL_MUTED)
 end
 
 -- UX_ESTATES: Estates / Court Factions screen (loyalty, influence, privileges)
