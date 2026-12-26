@@ -3124,8 +3124,14 @@ local function draw_detail_modal(self, g, ctx, cur)
     cur.troops or 0, cur.gold or 0, cur.food or 0, cur.pop or 0), COL_TEXT)
 
   g.line(x + 14, y + 96, x + w - 14, y + 96, COL_BORDER)
-  g.text(x + 18, y + 104, string.format("개발 %d   상업 %d   농업 %d   방어 %d",
-    cur.dev or 0, cur.commerce or 0, cur.agri or 0, cur.defense or 0), COL_TEXT)
+  -- UX_CITY_INCOME: EU4 monthly net gold/food forecast matching engine/turn.lua
+  local m = (st and st.month) or 1
+  local sm = (m == 9 or m == 10) and 1.35 or ((m == 12 or m == 1 or m == 2) and 0.85 or 1.0)
+  local g_net = math.floor((cur.commerce or 0) * 5 + (cur.pop or 0) / 160) - math.floor((cur.troops or 0) * 0.02)
+  local f_net = math.floor(((cur.agri or 0) * 13 + (cur.pop or 0) / 90) * sm) - math.floor((cur.troops or 0) * 0.06)
+  g.text(x + 18, y + 104, string.format("개%d 상%d 농%d 방%d  월수지 금%+d 식%+d",
+    cur.dev or 0, cur.commerce or 0, cur.agri or 0, cur.defense or 0, g_net, f_net),
+    (g_net < 0 or f_net < 0) and COL_ENEMY or COL_TEXT)
 
   g.line(x + 14, y + 128, x + w - 14, y + 128, COL_BORDER)
   local gy_head = y + 136
