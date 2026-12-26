@@ -4017,21 +4017,24 @@ function M:render_dialogue(g, ctx)
     ty = ty + 20
   end
 
-  -- Choices (with optional effect preview tags) or blinking continue indicator
+  -- Choices (with optional effect preview tags & mouse hover highlight) or blinking continue indicator
   if has_choices then
     local cidx = ((math.floor(tonumber(dlg.choice_idx) or 1) - 1) % #dlg.choices) + 1
+    local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+    local mmy = tonumber(ctx and ctx.mouse_y) or -9999
     local cy = by + 84
     for i = 1, math.min(#dlg.choices, 3) do
       local ch = dlg.choices[i]
       local clabel = type(ch) == "table" and (ch.label or ch.text or ch.id) or tostring(ch)
       local eff_txt = format_choice_effect(ch)
-      local is_sel = (i == cidx)
+      local is_hov = (mmx >= bx + 14 and mmx <= bx + bw - 14 and mmy >= cy - 2 and mmy <= cy + 16)
+      local is_sel = (i == cidx) or is_hov
       if is_sel then
-        g.fill(bx + 14, cy - 2, bw - 28, 18, "#2a3548")
-        g.rect(bx + 14, cy - 2, bw - 28, 18, is_novel and COL_PLAYER or COL_GOLD)
+        g.fill(bx + 14, cy - 2, bw - 28, 18, is_hov and "#33445e" or "#2a3548")
+        g.rect(bx + 14, cy - 2, bw - 28, 18, is_hov and COL_TEXT or (is_novel and COL_PLAYER or COL_GOLD))
       end
       local label_max = (eff_txt ~= "") and 18 or 28
-      g.text(bx + 22, cy, (is_sel and "▶ " or "  ") .. u8sub(clabel, label_max), is_sel and COL_GOLD or COL_TEXT)
+      g.text(bx + 22, cy, (is_sel and "▶ " or "  ") .. tostring(i) .. ". " .. u8sub(clabel, label_max), is_sel and COL_GOLD or COL_TEXT)
       if eff_txt ~= "" then
         g.text(bx + bw - 190, cy, u8sub(eff_txt, 16), COL_GREEN)
       end
