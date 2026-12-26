@@ -2775,6 +2775,9 @@ local function draw_map_view(self, g, ctx, cur, targets_map, active_target)
       if cur and c.id == cur.id then
         g.circle(cx, cy, 9, COL_TEXT)
       end
+      if ctx and ctx.hover_city == c.id then
+        g.circle(cx, cy, 11, COL_GOLD)
+      end
       if active_target and c.id == active_target.id then
         g.circle(cx, cy, 10, COL_GOLD)
       end
@@ -2789,8 +2792,13 @@ local function draw_map_view(self, g, ctx, cur, targets_map, active_target)
       if lx < mr.x + 2 then lx = mr.x + 2 end
       if lx + 34 > mr.x + mr.w - 2 then lx = mr.x + mr.w - 36 end
       if ly + 16 > mr.y + mr.h - 2 then ly = cy - 22 end
-      g.fill(lx - 1, ly + 1, 34, 14, "#0d1117b0")
-      local tcol = (cur and c.id == cur.id) and COL_GOLD or COL_TEXT
+      local is_hov = (ctx and ctx.hover_city == c.id)
+      local is_cur = (cur and c.id == cur.id)
+      g.fill(lx - 1, ly + 1, 34, 14, is_hov and "#1e293be0" or "#0d1117b0")
+      if is_hov or is_cur then
+        g.rect(lx - 1, ly + 1, 34, 14, is_hov and COL_GOLD or COL_BORDER_HI)
+      end
+      local tcol = (is_cur or is_hov) and COL_GOLD or COL_TEXT
       if active_target and c.id == active_target.id then
         tcol = COL_ENEMY
       end
