@@ -4768,7 +4768,12 @@ local function draw_policy_view(self, g, ctx, cur)
   end
   local stab_col = (stab >= 70) and COL_GREEN or ((stab <= 35) and COL_ENEMY or COL_PLAYER)
   g.text(hx + 392, hy + 6, string.format("안정도:%d", stab), stab_col)
-  g.text(hx + 492, hy + 6, "[P/Esc] 지도", COL_MUTED)
+  local p_mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local p_mmy = tonumber(ctx and ctx.mouse_y) or -9999
+  local hov_pclose = (p_mmx >= hx + 486 and p_mmx < hx + hw - 6 and p_mmy >= hy + 3 and p_mmy <= hy + 25)
+  g.fill(hx + 486, hy + 3, hw - 492, 22, hov_pclose and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(hx + 486, hy + 3, hw - 492, 22, hov_pclose and COL_GOLD or COL_BORDER)
+  g.text(hx + 494, hy + 6, "[P/Esc] 지도", hov_pclose and COL_GOLD or COL_MUTED)
 
   local sec = (ctx and ctx.policy_section == "ideas") and "ideas" or "policies"
 

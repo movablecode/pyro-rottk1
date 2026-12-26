@@ -2533,6 +2533,10 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "policy" then
+    if mx >= 498 and mx < 622 and my >= 39 and my <= 61 then
+      handle_policy_key(ctx, "Escape")
+      return true
+    end
     if renderer and type(renderer.hit_policy_tab) == "function" then
       local sec = renderer:hit_policy_tab(mx, my)
       if sec then
