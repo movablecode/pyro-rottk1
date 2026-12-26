@@ -952,7 +952,9 @@ local function draw_briefing_modal(self, g, ctx)
   end
 
   g.line(x + 14, y + 92, x + w - 14, y + 92, COL_BORDER)
-  g.text(x + 18, y + 100, "완료된 임무", COL_GOLD)
+  g.text(x + 18, y + 98, "완료된 임무", COL_GOLD)
+  g.fill(x + 16, y + 116, w - 32, 128, COL_BG)
+  g.rect(x + 16, y + 116, w - 32, 128, COL_BORDER)
   local ry = y + 122
   local reps = b.reports or {}
   if #reps == 0 then
