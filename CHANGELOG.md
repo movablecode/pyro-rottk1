@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.315 — 2026-12-26 (C21 Heirs & Ambition Sliding Scroll Windows & Click Sync — Full Suite `189/189`)
+- **`C21` Heirs & Ambition Scrolling (`c46b595`)**:
+  - `family_screen` `heirs` and `ambition` tabs: added sliding 9-row scroll windows, raised `ArrowDown` caps to full list lengths, and updated `hit_family_screen` to map scrolled row clicks to absolute indices (`first + ridx - 1`).
+  - Added `tests/run_c21_heirs_ambition_scroll.lua` (`8/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.315.tar.gz`.
+- **Full Suite Verification (`189/189` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.314 — 2026-12-26 (C20 Chains Tab ArrowDown Cap & Scrolled Click Sync — Full Suite `188/188`)
 - **`C20` Chains Tab Scroll Cap & Click Sync (`1f3ab44`)**:
   - `src/input.lua`: `ArrowDown` in `family_screen` `chains` tab now scales to `#event_chains.catalog()` (all 12 chains) instead of capping at `9`.
