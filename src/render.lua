@@ -926,6 +926,96 @@ local function draw_briefing_modal(self, g, ctx)
   g.text(x + 18, y + h - 32, "[Enter/Space/클릭] 행동 단계로 이동", COL_MUTED)
 end
 
+-- UX_WAR_PEACE: Dedicated War & Peace negotiation screen
+local WAR_BTNS = {
+  { id = "declare",     label = "1 선전포고" },
+  { id = "white_peace", label = "2 백지강화" },
+  { id = "tribute",     label = "3 조공요구" },
+  { id = "cede_city",   label = "4 영토할양" },
+  { id = "close",       label = "ESC 닫기" },
+}
+
+local function war_factions_list(engine, st)
+  if not st or not st.factions then return {} end
+  local out = {}
+  for _, f in ipairs(st.factions) do
+    if f.id ~= st.player_faction then
+      local cs = (engine and engine.state and engine.state.faction_cities) and engine.state.faction_cities(st, f.id) or {}
+      if #cs > 0 then out[#out + 1] = { fac = f, cities = #cs } end
+    end
+  end
+  return out
+end
+
+function M:hit_war_screen(ctx, mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 56, 48, 528, 384
+  local list = war_factions_list(self.engine, ctx and ctx.st)
+  local ridx = self:hit_list_row(mx, my, x + 16, y + 66, w - 32, 24, math.min(#list, 10))
+  if ridx then return "row", ridx end
+  local by = y + h - 38
+  if my >= by and my <= by + 24 then
+    local bx = x + 16
+    for _, b in ipairs(WAR_BTNS) do
+      if mx >= bx and mx < bx + 96 then return "action", b.id end
+      bx = bx + 100
+    end
+  end
+  return nil
+end
+
+local function draw_war_screen_modal(self, g, ctx)
+  local x, y, w, h = 56, 48, 528, 384
+  local st = ctx and ctx.st
+  local pf = st and st.player_faction
+  local war = self.engine and self.engine.war
+  local we = (war and war.exhaustion and st) and war.exhaustion(st, pf) or 0
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+
+  g.text(x + 18, y + 14, "전쟁 · 강화 협상", COL_GOLD)
+  g.text(x + w - 160, y + 14, string.format("전쟁피로도: %.1f", tonumber(we) or 0),
+    (we >= 10) and COL_ENEMY or COL_TEXT)
+  g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
+  g.text(x + 20, y + 44, "세력         도시   상태         승점", COL_MUTED)
+
+  local list = war_factions_list(self.engine, st)
+  local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.war_idx) or 1))
+  local ry = y + 66
+  for i = 1, math.min(#list, 10) do
+    local entry = list[i]
+    local f = entry.fac
+    local is_sel = (i == sel)
+    if is_sel then
+      g.fill(x + 16, ry - 1, w - 32, 23, COL_HILITE or COL_BORDER)
+    elseif i % 2 == 1 then
+      g.fill(x + 16, ry - 1, w - 32, 23, COL_PANEL_ALT)
+    end
+    local wobj = (war and war.get and st) and war.get(st, pf, f.id) or nil
+    local active_war = wobj and wobj.active == true
+    local truce = (war and war.in_truce and st) and war.in_truce(st, pf, f.id) or false
+    local status = active_war and "전쟁 중" or (truce and "휴전 중" or "평화")
+    local scol = active_war and COL_ENEMY or (truce and COL_GOLD or COL_GREEN)
+    local score = active_war and (tonumber(wobj.score) or 0) or 0
+    g.text(x + 20, ry + 3, (is_sel and ">" or " ") .. u8sub(f.name or f.id, 6), FACTION_COLORS[f.id] or COL_TEXT)
+    g.text(x + 132, ry + 3, tostring(entry.cities), COL_TEXT)
+    g.text(x + 188, ry + 3, status, scol)
+    g.text(x + 292, ry + 3, string.format("%+d", score), (score > 0) and COL_GREEN or ((score < 0) and COL_ENEMY or COL_MUTED))
+    ry = ry + 24
+  end
+
+  local by = y + h - 38
+  local bx = x + 16
+  for _, b in ipairs(WAR_BTNS) do
+    g.fill(bx, by, 96, 24, COL_PANEL_ALT)
+    g.rect(bx, by, 96, 24, (b.id == "declare") and COL_ENEMY or ((b.id == "close") and COL_BORDER or COL_GOLD))
+    g.text(bx + 8, by + 5, b.label, (b.id == "declare") and COL_ENEMY or ((b.id == "close") and COL_MUTED or COL_TEXT))
+    bx = bx + 100
+  end
+end
+
 -- U1f: War-room indicator animation overlay for AI & city-to-city wars
 local function draw_war_anim_overlay(self, g, ctx)
   local list = ctx and ctx.war_anims
@@ -4131,6 +4221,8 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "war_screen" then
+    draw_war_screen_modal(self, g, ctx)
   elseif mode == "war_anim" then
     draw_war_anim_overlay(self, g, ctx)
   elseif mode == "hub" then

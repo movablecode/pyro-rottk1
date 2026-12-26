@@ -697,6 +697,44 @@ local function handle_hub_key(ctx, key)
   end
 end
 
+local function war_factions(ctx)
+  local st = ctx and ctx.st
+  if not st or not st.factions then return {} end
+  local out = {}
+  local pf = st.player_faction
+  for _, f in ipairs(st.factions) do
+    if f.id ~= pf then
+      local cities = ctx.engine and ctx.engine.state and ctx.engine.state.faction_cities(st, f.id) or {}
+      if #cities > 0 then out[#out + 1] = f end
+    end
+  end
+  return out
+end
+
+local function handle_war_screen_key(ctx, key)
+  local facs = war_factions(ctx)
+  local n = #facs
+  ctx.war_idx = math.max(1, math.min(math.max(1, n), ctx.war_idx or 1))
+  local target = facs[ctx.war_idx]
+  local war = ctx.engine and ctx.engine.war
+  local pf = ctx.st and ctx.st.player_faction
+  if key == "ArrowUp" or key == "k" then
+    if n > 0 then ctx.war_idx = (ctx.war_idx > 1) and (ctx.war_idx - 1) or n; ctx.dirty = true end
+  elseif key == "ArrowDown" or key == "j" then
+    if n > 0 then ctx.war_idx = (ctx.war_idx < n) and (ctx.war_idx + 1) or 1; ctx.dirty = true end
+  elseif key == "1" and target and war and war.declare then
+    local ok, msg = war.declare(ctx.st, pf, target.id, "conquest")
+    set_msg(ctx, tostring(msg or (ok and "선전포고!" or "선전포고 불가")), ok and "ok" or "err")
+  elseif (key == "2" or key == "3" or key == "4") and target and war and war.negotiate_peace then
+    local term = (key == "2") and "white_peace" or ((key == "3") and "tribute" or "cede_city")
+    local ok, msg = war.negotiate_peace(ctx.st, pf, target.id, term)
+    set_msg(ctx, tostring(msg or (ok and "강화 협상 완료" or "강화 실패")), ok and "ok" or "err")
+  elseif key == "Escape" or key == "v" or key == "V" then
+    ctx.mode = "map"
+    ctx.dirty = true
+  end
+end
+
 local function handle_annual_key(ctx, key)
   if key == "Enter" or key == "Space" or key == " " or key == "Escape" then
     ctx.phase = "briefing"
@@ -1004,6 +1042,10 @@ local function handle_map_key(ctx, key)
   elseif key == "F3" then ctx.map_mode = "troops"; set_msg(ctx, "지도 모드: 병력", "info")
   elseif key == "F4" then ctx.map_mode = "unrest"; set_msg(ctx, "지도 모드: 불안", "info")
   elseif key == "F5" then ctx.map_mode = "diplomacy"; set_msg(ctx, "지도 모드: 외교", "info")
+  elseif key == "v" or key == "V" then
+    ctx.mode = "war_screen"
+    ctx.war_idx = ctx.war_idx or 1
+    set_msg(ctx, "전쟁 · 강화 화면 (↑↓ 선택, 1선전 2백지 3조공 4할양, ESC 지도)", "info")
   elseif key == "u" or key == "U" then
     ctx.mode = "hub"
     ctx.hub_tab = ctx.hub_tab or "domestic"
@@ -1810,6 +1852,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_map_key(ctx, k)
   elseif ctx.mode == "attack_select" then
     handle_attack_select_key(ctx, k)
+  elseif ctx.mode == "war_screen" then
+    handle_war_screen_key(ctx, k)
   elseif ctx.mode == "war_anim" then
     -- Any key skips war-room animation immediately
     local nm = ctx.war_next_mode or "briefing"
@@ -2014,6 +2058,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     elseif ctx.mode == "attack_select" then
       handle_attack_select_key(ctx, "Escape")
       return true
+    elseif ctx.mode == "war_screen" then
+      handle_war_screen_key(ctx, "Escape")
+      return true
     elseif ctx.mode == "hub" then
       handle_hub_key(ctx, "Escape")
       return true
@@ -2186,6 +2233,26 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     ctx.mode = "map"
     ctx.dirty = true
     return true
+  end
+
+  if ctx.mode == "war_screen" then
+    if renderer and type(renderer.hit_war_screen) == "function" then
+      local ok, kind, val = pcall(renderer.hit_war_screen, renderer, ctx, mx, my)
+      if ok and kind then
+        if kind == "row" then
+          ctx.war_idx = val
+          ctx.dirty = true
+        elseif kind == "action" then
+          if val == "declare" then handle_war_screen_key(ctx, "1")
+          elseif val == "white_peace" then handle_war_screen_key(ctx, "2")
+          elseif val == "tribute" then handle_war_screen_key(ctx, "3")
+          elseif val == "cede_city" then handle_war_screen_key(ctx, "4")
+          elseif val == "close" then handle_war_screen_key(ctx, "Escape") end
+        end
+        return true
+      end
+    end
+    return false
   end
 
   if ctx.mode == "war_anim" then
