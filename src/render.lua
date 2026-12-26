@@ -1641,9 +1641,11 @@ local function draw_annual_modal(g, ctx)
   g.text(x + 18, y + 16, string.format("%d년 신년 결산 (%d년 마감)", rep.year or 0, rep.prev_year or 0), COL_GOLD)
   g.line(x + 14, y + 40, x + w - 14, y + 40, COL_BORDER)
 
-  g.text(x + 18, y + 54, string.format("영토 %d개 · 병력 %d · 금 %d · 식량 %d",
+  g.fill(x + 14, y + 46, w - 28, 54, COL_PANEL_ALT)
+  g.rect(x + 14, y + 46, w - 28, 54, COL_BORDER)
+  g.text(x + 22, y + 54, string.format("영토 %d개 · 병력 %d · 금 %d · 식량 %d",
     rep.cities or 0, rep.troops or 0, rep.gold or 0, rep.food or 0), COL_TEXT)
-  g.text(x + 18, y + 78, string.format("전쟁피로도: %.1f   ·   수용 제도: %d개   ·   유휴 장수: %d명",
+  g.text(x + 22, y + 78, string.format("전쟁피로도: %.1f   ·   수용 제도: %d개   ·   유휴 장수: %d명",
     tonumber(rep.war_exhaustion) or 0, rep.institutions_adopted or 0, rep.idle_count or 0), COL_PLAYER)
 
   g.line(x + 14, y + 106, x + w - 14, y + 106, COL_BORDER)
