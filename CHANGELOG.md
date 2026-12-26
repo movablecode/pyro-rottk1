@@ -1,5 +1,20 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.283 — 2026-12-26 (A1 Officer-Centric Tasks + P465: `3,038 / 2,486 / 3,046` — `50,112` texts!)
+- **A1 Officer-Centric Tasks (`8d9ab37`)**:
+  - `engine/assignments.lua`: Officer is the primary unit (`st.officer_tasks[general_id]`, 1 officer = 1 task/month); stacked teams up to 3 per `(city_id, task)` with diminishing returns (`{ 1.0, 0.72, 0.52 }`); `autonomous` task mode; stat-dominant + slight trait-modified performance; officer-based `W` auto-assign for all idle officers.
+  - `engine/save.lua`: Backward-compatible `st.officer_tasks` default and one-time migration from legacy `city.assignments`.
+  - `src/render.lua` & `src/input.lua`: Upgraded `detail` modal to **`장수일람` (Officer Roster)** with `[유휴]` badges, team/progress display, multi-select (`Space`/click), clickable bottom task bar (`1개발 2상업 3농업 4징병 5축성 6치안 7자율 0해제 W자동`), keyboard & mouse support.
+  - `tests/run_a1_officer_tasks.lua`: **34 passed, 0 failed**.
+- **P465 Content Expansion (`total_texts = 50,112`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 521`)**:
+  - `data/encounter_lines.lua` `PAIRS`: 3,028 → **3,038** unique pairs (+10, `run_p15_encounters`: **6,115 passed**).
+  - `data/novel_events.lua`: 2,478 → **2,486** scenes (+8, `run_p3_novel`: **24,434 passed**).
+  - `data/dialogues.lua`: 3,036 → **3,046** dialogues (+10, `run_p2_dialogue`: **29,289 passed**).
+  - Roster coverage (`run_p91_roster_coverage`): **all 129/129 curated officers ≥ 96**.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.283.tar.gz`.
+- **Full Suite Verification (`136/136` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.282 — 2026-12-26 (P463: `3,028 / 2,478 / 3,036` — `129/129 ≥ 96`!)
 - **P463 Content Expansion (`total_texts = 49,950`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 505`)**:
   - `data/encounter_lines.lua` `PAIRS`: 3,018 → **3,028** unique pairs (+10, `run_p15_encounters`: **6,095 passed**).
