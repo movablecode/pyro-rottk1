@@ -1148,7 +1148,10 @@ local function draw_inst_screen_modal(self, g, ctx)
   g.fill(x, y, w, h, COL_PANEL)
   g.rect(x, y, w, h, COL_GOLD)
   g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  local emb_cnt = 0
+  for _, it in ipairs(list) do if it.embraced == true then emb_cnt = emb_cnt + 1 end end
   g.text(x + 18, y + 14, "제도 · 기술 전파", COL_GOLD)
+  g.text(x + w - 120, y + 14, string.format("수용 %d/%d", emb_cnt, #list), (emb_cnt > 0) and COL_GREEN or COL_MUTED)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
   g.text(x + 20, y + 44, "제도명               전파율          상태", COL_MUTED)
 
