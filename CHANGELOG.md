@@ -1,5 +1,18 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.293 — 2026-12-26 (UX Batch 4: 7 Milestones — Full Suite `165/165`)
+- **UX Batch 4 (`c4ef30f` → `969d46a`)**:
+  - `UX_MAP_DRAG` (`c4ef30f`): Map pan clamping (`[-48,48]`), drag-scroll, `Home` reset, minimap camera box + gallery key fix.
+  - `UX_NOTIF_JUMP` (`123b8e9`): Clickable jump-to-city inside notification feed.
+  - `UX_ENTRY_FLOW` (`d1dc45b`): Optional 2-screen skippable intro briefing (`1/2 → 2/2`) & turn-1 guided steps (`1단계 → 2단계`).
+  - `UX_PROGRESSION_UI` (`5d301fd`): Hub unification progress/score bar, briefing `다음 추천:` hints, resource summary tooltip.
+  - `UX_WAR_ANIM_FLAGS` (`594c7d2`): Dashed march path markers, lead unit flag pennant & shockwave ring.
+  - `UX_END_CONFIRM_ITEMS` (`e0183ed`): Turn-end confirm checklist (idle officers, unspent gold, active plots).
+  - `UX_OFFICER_CARD` (`969d46a`): Dedicated Officer Detail Card (`c`/`C` from `장수일람`: portrait, loyalty, 5 ability & 6-axis trait bars).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.293.tar.gz`.
+- **Full Suite Verification (`165/165` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.292 — 2026-12-26 (UX Batch 3: 5 Milestones — Full Suite `161/161`)
 - **UX Batch 3 (`0ed926d` → `4540b72`)**:
   - `UX_WAR_ANIM_POLISH` (`0ed926d`): Visible `클릭/키: 스킵` badge & impact casualty label (`피해 -N`).
