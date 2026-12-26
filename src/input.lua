@@ -711,6 +711,48 @@ local function war_factions(ctx)
   return out
 end
 
+local function estates_rows(ctx)
+  local est = ctx and ctx.engine and ctx.engine.estates
+  local st = ctx and ctx.st
+  if not st or not est or type(est.list) ~= "function" then return {} end
+  local ok, list = pcall(est.list, st, st.player_faction)
+  if ok and type(list) == "table" then return list end
+  return {}
+end
+
+local function handle_estates_screen_key(ctx, key)
+  local list = estates_rows(ctx)
+  local n = #list
+  ctx.estate_idx = math.max(1, math.min(math.max(1, n), ctx.estate_idx or 1))
+  local cur_e = list[ctx.estate_idx]
+  local est = ctx.engine and ctx.engine.estates
+  local pf = ctx.st and ctx.st.player_faction
+  if key == "ArrowUp" or key == "k" then
+    if n > 0 then ctx.estate_idx = (ctx.estate_idx > 1) and (ctx.estate_idx - 1) or n; ctx.dirty = true end
+  elseif key == "ArrowDown" or key == "j" then
+    if n > 0 then ctx.estate_idx = (ctx.estate_idx < n) and (ctx.estate_idx + 1) or 1; ctx.dirty = true end
+  elseif key == "1" and cur_e and est and est.grant_privilege then
+    local priv = (cur_e.privileges and cur_e.privileges[1] and cur_e.privileges[1].id) or "tax_relief"
+    local ok, msg = est.grant_privilege(ctx.st, pf, cur_e.id, priv)
+    set_msg(ctx, tostring(msg or (ok and "특권 부여 완료" or "특권 부여 불가")), ok and "ok" or "err")
+  elseif key == "2" and cur_e and est and est.revoke_privilege then
+    local granted = est.granted_list and est.granted_list(ctx.st, pf, cur_e.id) or {}
+    local priv = granted[1] and (granted[1].id or granted[1])
+    if priv then
+      local ok, msg = est.revoke_privilege(ctx.st, pf, cur_e.id, priv)
+      set_msg(ctx, tostring(msg or (ok and "특권 회수 완료" or "회수 불가")), ok and "ok" or "err")
+    else
+      set_msg(ctx, "회수할 특권이 없습니다.", "info")
+    end
+  elseif key == "3" and cur_e and est and est.adjust then
+    est.adjust(ctx.st, pf, cur_e.id, 8, 4)
+    set_msg(ctx, string.format("%s 우대 (충성 +8, 영향 +4)", cur_e.name or cur_e.id), "ok")
+  elseif key == "Escape" or key == "e" or key == "E" then
+    ctx.mode = "map"
+    ctx.dirty = true
+  end
+end
+
 local function handle_diplo_screen_key(ctx, key)
   local facs = war_factions(ctx)
   local n = #facs
@@ -872,6 +914,10 @@ local function handle_gallery_key(ctx, key)
     if idx > total then idx = 1 end
     ctx.gallery_idx = idx
     ctx.dirty = true
+  elseif key == "e" or key == "E" then
+    ctx.mode = "estates_screen"
+    ctx.estate_idx = ctx.estate_idx or 1
+    set_msg(ctx, "조정 파벌 · 특권 (↑↓ 선택, 1부여 2회수 3우대, ESC 지도)", "info")
   elseif key == "y" or key == "Y" then
     ctx.mode = "diplo_screen"
     ctx.diplo_idx = ctx.diplo_idx or 1
@@ -1075,6 +1121,10 @@ local function handle_map_key(ctx, key)
   elseif key == "F3" then ctx.map_mode = "troops"; set_msg(ctx, "지도 모드: 병력", "info")
   elseif key == "F4" then ctx.map_mode = "unrest"; set_msg(ctx, "지도 모드: 불안", "info")
   elseif key == "F5" then ctx.map_mode = "diplomacy"; set_msg(ctx, "지도 모드: 외교", "info")
+  elseif key == "e" or key == "E" then
+    ctx.mode = "estates_screen"
+    ctx.estate_idx = ctx.estate_idx or 1
+    set_msg(ctx, "조정 파벌 · 특권 (↑↓ 선택, 1부여 2회수 3우대, ESC 지도)", "info")
   elseif key == "y" or key == "Y" then
     ctx.mode = "diplo_screen"
     ctx.diplo_idx = ctx.diplo_idx or 1
@@ -1889,6 +1939,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_map_key(ctx, k)
   elseif ctx.mode == "attack_select" then
     handle_attack_select_key(ctx, k)
+  elseif ctx.mode == "estates_screen" then
+    handle_estates_screen_key(ctx, k)
   elseif ctx.mode == "diplo_screen" then
     handle_diplo_screen_key(ctx, k)
   elseif ctx.mode == "war_screen" then
@@ -2097,6 +2149,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     elseif ctx.mode == "attack_select" then
       handle_attack_select_key(ctx, "Escape")
       return true
+    elseif ctx.mode == "estates_screen" then
+      handle_estates_screen_key(ctx, "Escape")
+      return true
     elseif ctx.mode == "diplo_screen" then
       handle_diplo_screen_key(ctx, "Escape")
       return true
@@ -2275,6 +2330,23 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     ctx.mode = "map"
     ctx.dirty = true
     return true
+  end
+
+  if ctx.mode == "estates_screen" then
+    if renderer and type(renderer.hit_estates_screen) == "function" then
+      local ok, kind, val = pcall(renderer.hit_estates_screen, renderer, ctx, mx, my)
+      if ok and kind then
+        if kind == "row" then ctx.estate_idx = val; ctx.dirty = true
+        elseif kind == "action" then
+          if val == "grant" then handle_estates_screen_key(ctx, "1")
+          elseif val == "revoke" then handle_estates_screen_key(ctx, "2")
+          elseif val == "favor" then handle_estates_screen_key(ctx, "3")
+          elseif val == "close" then handle_estates_screen_key(ctx, "Escape") end
+        end
+        return true
+      end
+    end
+    return false
   end
 
   if ctx.mode == "diplo_screen" then

@@ -938,6 +938,77 @@ local function war_factions_list(engine, st)
   return out
 end
 
+-- UX_ESTATES: Estates / Court Factions screen (loyalty, influence, privileges)
+local ESTATE_BTNS = {
+  { id = "grant",  label = "1 특권부여" },
+  { id = "revoke", label = "2 특권회수" },
+  { id = "favor",  label = "3 충성우대" },
+  { id = "close",  label = "ESC 닫기" },
+}
+
+function M:hit_estates_screen(ctx, mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 56, 56, 528, 360
+  local est = self.engine and self.engine.estates
+  local list = (est and est.list and ctx and ctx.st) and est.list(ctx.st, ctx.st.player_faction) or {}
+  local ridx = self:hit_list_row(mx, my, x + 16, y + 66, w - 32, 34, math.min(#list, 6))
+  if ridx then return "row", ridx end
+  local by = y + h - 38
+  if my >= by and my <= by + 24 then
+    local bx = x + 16
+    for _, b in ipairs(ESTATE_BTNS) do
+      if mx >= bx and mx < bx + 118 then return "action", b.id end
+      bx = bx + 124
+    end
+  end
+  return nil
+end
+
+local function draw_estates_screen_modal(self, g, ctx)
+  local x, y, w, h = 56, 56, 528, 360
+  local st = ctx and ctx.st
+  local pf = st and st.player_faction
+  local est = self.engine and self.engine.estates
+  local list = (est and est.list and st) and est.list(st, pf) or {}
+
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  g.text(x + 18, y + 14, "조정 파벌 · 특권 관리", COL_GOLD)
+  g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
+  g.text(x + 20, y + 44, "파벌             충성도      영향력      특권", COL_MUTED)
+
+  local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.estate_idx) or 1))
+  local ry = y + 66
+  for i = 1, math.min(#list, 6) do
+    local e = list[i]
+    local is_sel = (i == sel)
+    if is_sel then
+      g.fill(x + 16, ry - 1, w - 32, 32, COL_HILITE or COL_BORDER)
+    elseif i % 2 == 1 then
+      g.fill(x + 16, ry - 1, w - 32, 32, COL_PANEL_ALT)
+    end
+    local loy = math.floor(tonumber(e.loyalty) or 50)
+    local inf = math.floor(tonumber(e.influence) or 30)
+    local granted = (est and est.granted_list and st) and est.granted_list(st, pf, e.id) or {}
+    g.text(x + 20, ry + 7, (is_sel and ">" or " ") .. u8sub(e.name or e.id, 8), COL_GOLD)
+    g.text(x + 150, ry + 7, string.format("%d%%", loy), (loy >= 60) and COL_GREEN or ((loy < 30) and COL_ENEMY or COL_TEXT))
+    g.text(x + 240, ry + 7, string.format("%d%%", inf), (inf >= 80) and COL_ENEMY or COL_PLAYER)
+    g.text(x + 332, ry + 7, string.format("%d개 부여", #granted), COL_TEXT)
+    ry = ry + 34
+  end
+
+  local by = y + h - 38
+  local bx = x + 16
+  for _, b in ipairs(ESTATE_BTNS) do
+    g.fill(bx, by, 118, 24, COL_PANEL_ALT)
+    g.rect(bx, by, 118, 24, (b.id == "close") and COL_BORDER or COL_GOLD)
+    g.text(bx + 12, by + 5, b.label, (b.id == "close") and COL_MUTED or COL_TEXT)
+    bx = bx + 124
+  end
+end
+
 -- UX_DIPLOMACY: Dedicated Diplomacy & Aggressive Expansion / Coalition screen
 local DIPLO_BTNS = {
   { id = "alliance",       label = "1 동맹제의" },
@@ -4312,6 +4383,8 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "estates_screen" then
+    draw_estates_screen_modal(self, g, ctx)
   elseif mode == "diplo_screen" then
     draw_diplo_screen_modal(self, g, ctx)
   elseif mode == "war_screen" then
