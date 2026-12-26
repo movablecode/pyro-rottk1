@@ -1871,6 +1871,36 @@ local TOP_TIPS = {
   end_turn    = "턴 종료 (Space/N, 유휴 장수 확인)",
 }
 
+-- UX_SPEED_BAR: Speed toggle (1x/2x/skip) & quick-save pills in bottom-right of MAP_RECT
+function M:hit_speed_bar(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local mr = M.MAP_RECT
+  local by = mr.y + mr.h - 23
+  if my < by or my > by + 18 then return nil end
+  local sx = mr.x + mr.w - 114
+  if mx >= sx and mx < sx + 54 then return "speed" end
+  if mx >= sx + 58 and mx < sx + 110 then return "qsave" end
+  return nil
+end
+
+local function draw_speed_bar(g, ctx)
+  local mr = M.MAP_RECT
+  local by = mr.y + mr.h - 23
+  local sx = mr.x + mr.w - 114
+  local sp = (ctx and ctx.anim_speed)
+  if sp == nil then sp = 1 end
+  local slbl = (sp == 0) and "스킵" or (tostring(sp) .. "x")
+  if type(g.alpha) == "function" then g.alpha(0.90) end
+  g.fill(sx, by, 54, 18, COL_PANEL)
+  g.fill(sx + 58, by, 52, 18, COL_PANEL)
+  if type(g.alpha) == "function" then g.alpha(1.0) end
+  g.rect(sx, by, 54, 18, (sp == 0) and COL_GOLD or COL_PLAYER)
+  g.text(sx + 8, by + 2, "속도:" .. slbl, (sp == 0) and COL_GOLD or COL_TEXT)
+  g.rect(sx + 58, by, 52, 18, COL_GREEN)
+  g.text(sx + 70, by + 2, "저장", COL_GREEN)
+end
+
 -- UX_NOTIFICATIONS: EU4-style clickable alert banners in top-left of MAP_RECT
 local function build_alerts(self, ctx)
   local st = ctx and ctx.st
@@ -4522,6 +4552,7 @@ function M:render(ctx)
   if mode == "map" or mode == "attack_select" then
     draw_alerts_strip(self, g, ctx)
     draw_map_mode_strip(g, ctx)
+    draw_speed_bar(g, ctx)
     draw_tooltip(self, g, ctx)
   end
   draw_command_bar(g, ctx, hint)

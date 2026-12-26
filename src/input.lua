@@ -244,6 +244,7 @@ function M.new_ctx(opts)
     start_grace = skip_start and 0 or ((opts.start_grace ~= nil) and opts.start_grace or 0.35),
     battle = nil,
     battle_unit = 1,
+    anim_speed = 1,
     map_mode = "political",
     phase = "action",
     briefing = nil,
@@ -2660,6 +2661,21 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     end
   end
 
+  -- UX_SPEED_BAR: speed toggle & quick-save pills
+  if (ctx.mode == "map" or ctx.mode == "attack_select") and renderer and type(renderer.hit_speed_bar) == "function" then
+    local ok, act = pcall(renderer.hit_speed_bar, renderer, mx, my)
+    if ok and act then
+      if act == "speed" then
+        local sp = (ctx.anim_speed == nil) and 1 or ctx.anim_speed
+        ctx.anim_speed = (sp == 1) and 2 or ((sp == 2) and 0 or 1)
+        set_msg(ctx, "전황 연출 속도: " .. ((ctx.anim_speed == 0) and "스킵" or (tostring(ctx.anim_speed) .. "x")), "info")
+      elseif act == "qsave" then
+        M.exec_action(ctx, "save")
+      end
+      return true
+    end
+  end
+
   -- UX_NOTIFICATIONS: clickable alert banners
   if (ctx.mode == "map" or ctx.mode == "attack_select") and renderer and type(renderer.hit_alert) == "function" then
     local ok, al = pcall(renderer.hit_alert, renderer, ctx, mx, my)
@@ -2755,7 +2771,8 @@ function M.on_frame(ctx, dt)
   if ctx.mode == "war_anim" then
     local list = ctx.war_anims or {}
     local idx = ctx.war_anim_idx or 1
-    if #list == 0 or idx > #list then
+    local sp = (ctx.anim_speed == nil) and 1 or ctx.anim_speed
+    if #list == 0 or idx > #list or sp == 0 then
       local nm = ctx.war_next_mode or "briefing"
       ctx.war_anims = nil
       ctx.phase = nm
@@ -2763,7 +2780,7 @@ function M.on_frame(ctx, dt)
       ctx.dirty = true
       return true
     end
-    ctx.war_anim_t = (ctx.war_anim_t or 0) + d
+    ctx.war_anim_t = (ctx.war_anim_t or 0) + d * sp
     ctx.dirty = true
     if ctx.war_anim_t >= 1.2 then
       ctx.war_anim_t = 0
