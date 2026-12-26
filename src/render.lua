@@ -926,6 +926,97 @@ local function draw_briefing_modal(self, g, ctx)
   g.text(x + 18, y + h - 32, "[Enter/Space/클릭] 행동 단계로 이동", COL_MUTED)
 end
 
+local function war_factions_list(engine, st)
+  if not st or not st.factions then return {} end
+  local out = {}
+  for _, f in ipairs(st.factions) do
+    if f.id ~= st.player_faction then
+      local cs = (engine and engine.state and engine.state.faction_cities) and engine.state.faction_cities(st, f.id) or {}
+      if #cs > 0 then out[#out + 1] = { fac = f, cities = #cs } end
+    end
+  end
+  return out
+end
+
+-- UX_DIPLOMACY: Dedicated Diplomacy & Aggressive Expansion / Coalition screen
+local DIPLO_BTNS = {
+  { id = "alliance",       label = "1 동맹제의" },
+  { id = "gift",           label = "2 선물(300)" },
+  { id = "truce",          label = "3 휴전제의" },
+  { id = "break_alliance", label = "4 동맹파기" },
+  { id = "close",          label = "ESC 닫기" },
+}
+
+function M:hit_diplo_screen(ctx, mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 56, 48, 528, 384
+  local list = war_factions_list(self.engine, ctx and ctx.st)
+  local ridx = self:hit_list_row(mx, my, x + 16, y + 66, w - 32, 24, math.min(#list, 10))
+  if ridx then return "row", ridx end
+  local by = y + h - 38
+  if my >= by and my <= by + 24 then
+    local bx = x + 16
+    for _, b in ipairs(DIPLO_BTNS) do
+      if mx >= bx and mx < bx + 96 then return "action", b.id end
+      bx = bx + 100
+    end
+  end
+  return nil
+end
+
+local function draw_diplo_screen_modal(self, g, ctx)
+  local x, y, w, h = 56, 48, 528, 384
+  local st = ctx and ctx.st
+  local pf = st and st.player_faction
+  local dip = self.engine and self.engine.diplomacy
+  local coal = self.engine and self.engine.coalition
+  local coal_active = (coal and coal.is_active and st) and coal.is_active(st, pf) or false
+
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+
+  g.text(x + 18, y + 14, "외교 · 반포위망", COL_GOLD)
+  g.text(x + w - 180, y + 14, coal_active and "⚠ 반포위망 결성됨!" or "포위망: 평온",
+    coal_active and COL_ENEMY or COL_GREEN)
+  g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
+  g.text(x + 20, y + 44, "세력         우호도       AE   상태", COL_MUTED)
+
+  local list = war_factions_list(self.engine, st)
+  local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.diplo_idx) or 1))
+  local ry = y + 66
+  for i = 1, math.min(#list, 10) do
+    local f = list[i].fac
+    local is_sel = (i == sel)
+    if is_sel then
+      g.fill(x + 16, ry - 1, w - 32, 23, COL_HILITE or COL_BORDER)
+    elseif i % 2 == 1 then
+      g.fill(x + 16, ry - 1, w - 32, 23, COL_PANEL_ALT)
+    end
+    local rel = (dip and dip.get_relation and st) and dip.get_relation(st, pf, f.id) or 0
+    local ae = (coal and coal.get_ae and st) and coal.get_ae(st, pf, f.id) or 0
+    local allied = (dip and dip.allied and st) and dip.allied(st, pf, f.id) or false
+    local truced = (dip and dip.truced and st) and dip.truced(st, pf, f.id) or false
+    local status = allied and "동맹" or (truced and "휴전" or ((rel <= -20) and "적대" or "보통"))
+    local scol = allied and COL_GREEN or (truced and COL_GOLD or ((rel <= -20) and COL_ENEMY or COL_TEXT))
+    g.text(x + 20, ry + 3, (is_sel and ">" or " ") .. u8sub(f.name or f.id, 6), FACTION_COLORS[f.id] or COL_TEXT)
+    g.text(x + 132, ry + 3, string.format("%+d", rel), (rel >= 20) and COL_GREEN or ((rel <= -20) and COL_ENEMY or COL_TEXT))
+    g.text(x + 228, ry + 3, tostring(math.floor(tonumber(ae) or 0)), (ae >= 50) and COL_ENEMY or COL_MUTED)
+    g.text(x + 286, ry + 3, status, scol)
+    ry = ry + 24
+  end
+
+  local by = y + h - 38
+  local bx = x + 16
+  for _, b in ipairs(DIPLO_BTNS) do
+    g.fill(bx, by, 96, 24, COL_PANEL_ALT)
+    g.rect(bx, by, 96, 24, (b.id == "alliance") and COL_GREEN or ((b.id == "close") and COL_BORDER or COL_GOLD))
+    g.text(bx + 6, by + 5, b.label, (b.id == "alliance") and COL_GREEN or ((b.id == "close") and COL_MUTED or COL_TEXT))
+    bx = bx + 100
+  end
+end
+
 -- UX_WAR_PEACE: Dedicated War & Peace negotiation screen
 local WAR_BTNS = {
   { id = "declare",     label = "1 선전포고" },
@@ -4221,6 +4312,8 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "diplo_screen" then
+    draw_diplo_screen_modal(self, g, ctx)
   elseif mode == "war_screen" then
     draw_war_screen_modal(self, g, ctx)
   elseif mode == "war_anim" then
