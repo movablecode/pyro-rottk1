@@ -1208,6 +1208,16 @@ function M:hit_family_screen(ctx, mx, my)
     if mx >= x + 206 and mx < x + 366 then return "action", "secondary" end
     if mx >= x + w - 126 and mx < x + w - 16 then return "action", "close" end
   end
+  -- Civil war pacify banner in heirs tab
+  if ctx and ctx.family_tab == "heirs" and ctx.st then
+    local fam = self.engine and self.engine.family
+    local cws = (fam and fam.active_civil_wars and ctx.st.player_faction) and fam.active_civil_wars(ctx.st, ctx.st.player_faction) or {}
+    if #cws > 0 then
+      if mx >= x + 18 and mx < x + w - 18 and my >= y + 72 and my <= y + 92 then
+        return "pacify"
+      end
+    end
+  end
   -- Choice cards when chains tab has an active chain
   if ctx and ctx.family_tab == "chains" and ctx.st then
     local ec = self.engine and self.engine.event_chains
@@ -1273,9 +1283,10 @@ local function draw_family_screen_modal(self, g, ctx)
     local fam = self.engine and self.engine.family
     local cws = (fam and fam.active_civil_wars and st and pf) and fam.active_civil_wars(st, pf) or {}
     if #cws > 0 then
-      g.fill(x + 18, ry, w - 36, 20, COL_WARN_BG)
-      g.rect(x + 18, ry, w - 36, 20, COL_ENEMY)
-      g.text(x + 26, ry + 2, string.format("⚠ 내전 진행 중 (%s) · 잔여 %d턴", cws[1].war_kind or "civil_war", cws[1].turns_left or 0), COL_ENEMY)
+      local hov_cw = (mmx >= x + 18 and mmx < x + w - 18 and mmy >= ry and mmy <= ry + 20)
+      g.fill(x + 18, ry, w - 36, 20, hov_cw and (COL_HILITE or COL_BORDER) or COL_WARN_BG)
+      g.rect(x + 18, ry, w - 36, 20, hov_cw and COL_GOLD or COL_ENEMY)
+      g.text(x + 26, ry + 2, string.format("⚠ 내전 진행 중 (%s) · 잔여 %d턴  [클릭/P] 평정 500G", cws[1].war_kind or "civil_war", cws[1].turns_left or 0), hov_cw and COL_GOLD or COL_ENEMY)
       ry = ry + 24
     end
     local list = (fam and fam.heirs and st and pf) and fam.heirs(st, pf) or {}

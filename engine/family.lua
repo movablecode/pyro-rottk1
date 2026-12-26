@@ -436,6 +436,44 @@ function M.resolve_civil_war(st, faction_id)
   return true, resolved
 end
 
+-- C16: Manually pacify an active civil war by spending gold from faction's largest city
+function M.pacify_civil_war(st, faction_id, gold_cost)
+  if not st or not faction_id then return false, "invalid_args" end
+  local cws = M.active_civil_wars(st, faction_id)
+  if #cws == 0 then return false, "no_active_civil_war" end
+  local cost = math.max(100, math.floor(tonumber(gold_cost) or 500))
+  local payer = nil
+  for _, c in ipairs(st.cities or {}) do
+    if c.faction_id == faction_id and (c.gold or 0) >= cost and (not payer or (c.gold or 0) > (payer.gold or 0)) then
+      payer = c
+    end
+  end
+  if not payer then return false, "insufficient_gold" end
+  payer.gold = payer.gold - cost
+  local ok, resolved = M.resolve_civil_war(st, faction_id)
+  if ok and ok_state and state and type(state.log) == "function" then
+    state.log(st, string.format("[평정] 군자금 %d 투입으로 %s 세력 내전 조기 평정!", cost, faction_id))
+  end
+  return ok, resolved
+end
+
+-- C16: Dynasty health snapshot for a faction
+function M.clan_summary(st, faction_id)
+  local store = ensure_store(st)
+  if not store then return { members = 0, married = 0, military = 0, court = 0, civil_wars = 0 } end
+  local members, married, military, court = 0, 0, 0, 0
+  for _, g in ipairs(st.generals or {}) do
+    if g.alive ~= false and (not faction_id or g.faction_id == faction_id) then
+      members = members + 1
+      local m = store.members[g.id]
+      if m and m.spouse_id then married = married + 1 end
+      if M.is_military_eligible(g) then military = military + 1 else court = court + 1 end
+    end
+  end
+  local cw_n = #M.active_civil_wars(st, faction_id)
+  return { members = members, married = married, military = military, court = court, civil_wars = cw_n }
+end
+
 -- Monthly tick: maintain family index, tick down active civil wars & deterministic counter
 function M.tick_turn(st)
   local store = ensure_store(st)

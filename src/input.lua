@@ -865,6 +865,15 @@ local function handle_family_screen_key(ctx, key)
     for i, tid in ipairs(FAMILY_TABS) do if tid == tab then pi = i; break end end
     ctx.family_tab = FAMILY_TABS[((pi - 2) % #FAMILY_TABS) + 1]
     ctx.family_idx = 1; ctx.dirty = true; return
+  elseif key == "p" or key == "P" then
+    if tab == "heirs" then
+      local fam = ctx.engine and ctx.engine.family
+      if fam and fam.pacify_civil_war and st and pf then
+        local ok, res = fam.pacify_civil_war(st, pf, 500)
+        set_msg(ctx, ok and "군자금 500 투입: 내전 조기 평정! (명분 +12)" or tostring(res), ok and "ok" or "err")
+        ctx.dirty = true
+      end
+    end
   elseif key == "ArrowUp" then
     ctx.family_idx = math.max(1, ctx.family_idx - 1); ctx.dirty = true; return
   elseif key == "ArrowDown" then
@@ -2845,6 +2854,8 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
           ctx.family_tab = val; ctx.family_idx = 1; ctx.dirty = true
         elseif kind == "choice" then
           handle_family_screen_key(ctx, tostring(val))
+        elseif kind == "pacify" then
+          handle_family_screen_key(ctx, "p")
         elseif kind == "row" then
           ctx.family_idx = val; ctx.dirty = true
         elseif kind == "action" then
