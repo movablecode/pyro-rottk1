@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.322 — 2026-12-26 (C28 Detail Modal `장수일람` Sliding Scroll Window & Click Sync — Full Suite `196/196`)
+- **`C28` Officer Roster Scrolling (`0d50c3a`)**:
+  - `draw_detail_modal` (`장수일람`): added a sliding scroll window (`max_show`), header `first-last/total` scroll range indicator, and updated `hit_detail_row` to return absolute officer indices (`(r.first or 1) + idx - 1`) — fixing cities with 20+ officers after the C1 female-officer expansion.
+  - Added `tests/run_c28_detail_roster_scroll.lua` (`8/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.322.tar.gz`.
+- **Full Suite Verification (`196/196` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.321 — 2026-12-26 (C27 War Declaration Marriage-Alliance Break & Civil-War CB — Full Suite `195/195`)
 - **`C27` War Declaration CK Mechanics (`f145579`)**:
   - `engine/war.lua`: declaring war on a marriage ally breaks the alliance flag with `-15` legitimacy and `+1.5` war exhaustion (logged).
