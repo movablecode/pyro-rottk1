@@ -1007,6 +1007,8 @@ local function draw_notif_feed_modal(g, ctx)
   local show = 11
   local last_idx = math.max(0, #logs - scroll)
   local ry = y + 48
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   if #logs == 0 then
     g.text(x + 22, ry, "아직 기록된 알림이 없습니다.", COL_MUTED)
   else
@@ -1014,7 +1016,11 @@ local function draw_notif_feed_modal(g, ctx)
       local idx = last_idx - i
       if idx < 1 then break end
       local line = tostring(logs[idx] or "")
-      if i % 2 == 1 then
+      local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 2 and mmy < ry + 20)
+      if hov then
+        g.fill(x + 16, ry - 2, w - 32, 22, COL_HILITE or COL_BORDER)
+        g.rect(x + 16, ry - 2, w - 32, 22, COL_GOLD)
+      elseif i % 2 == 1 then
         g.fill(x + 16, ry - 2, w - 32, 22, COL_PANEL_ALT)
       end
       local col = COL_TEXT
