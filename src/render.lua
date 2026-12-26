@@ -907,8 +907,14 @@ local function draw_briefing_modal(self, g, ctx)
   g.rect(x, y, w, h, COL_GOLD)
   g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
 
+  local dg = tonumber(b.delta_gold) or 0
+  local df = tonumber(b.delta_food) or 0
+  local bal_lbl = (dg > 0 and df >= 0) and "흑자" or ((dg < 0 or df < 0) and "적자" or "균형")
+  local bal_col = (bal_lbl == "흑자") and COL_GREEN or ((bal_lbl == "적자") and COL_ENEMY or COL_MUTED)
   g.text(x + 18, y + 14, string.format("%d년 %d월 결산 보고", b.year or 0, b.month or 0), COL_GOLD)
-  g.text(x + w - 126, y + 14, string.format("유휴 %d명", b.idle_count or 0),
+  g.text(x + w - 188, y + 14, "[" .. bal_lbl .. "]", bal_col)
+  g.text(x + w - 126, y + 14,
+    ((b.idle_count or 0) > 0) and string.format("유휴 %d명", b.idle_count or 0) or "배치 완료",
     ((b.idle_count or 0) > 0) and COL_GOLD or COL_GREEN)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
 
