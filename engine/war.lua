@@ -44,12 +44,34 @@ function M.declare(st, att, def, cb)
   if (st.truces[k] or 0) > 0 then
     M.add_exhaustion(st, att, 2.0) -- truce-break penalty
   end
+  local broke_marriage = false
+  local d = st.diplomacy and st.diplomacy[k]
+  if type(d) == "table" and d.alliance and d.marriage_alliance then
+    d.alliance = false
+    d.marriage_alliance = false
+    broke_marriage = true
+    st.faction_legitimacy = st.faction_legitimacy or {}
+    st.faction_legitimacy[att] = math.max(0, (st.faction_legitimacy[att] or 70) - 15)
+    M.add_exhaustion(st, att, 1.5)
+    local ok_s, state = pcall(require, "engine.state")
+    if ok_s and state and type(state.log) == "function" then
+      state.log(st, string.format("[외교] 혼인 동맹 파기 및 개전: %s → %s (명분 -15, 피로 +1.5)", att, def))
+    end
+  end
+  local init_score = 0
+  local use_cb = cb or "conquest"
+  local ok_f, family = pcall(require, "engine.family")
+  if ok_f and family and type(family.active_civil_wars) == "function" and #family.active_civil_wars(st, def) > 0 then
+    init_score = 5
+    if not cb then use_cb = "claim_war" end
+  end
   st.wars[k] = {
     key = k,
     attacker = att,
     defender = def,
-    cb = cb or "conquest",
-    score = 0, -- positive favors attacker (-100..+100)
+    cb = use_cb,
+    broke_marriage_alliance = broke_marriage,
+    score = init_score, -- positive favors attacker (-100..+100)
     months = 0,
     active = true,
   }
