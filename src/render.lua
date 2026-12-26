@@ -938,6 +938,63 @@ local function war_factions_list(engine, st)
   return out
 end
 
+-- UX_MISSIONS: Missions & Decisions screen
+function M:hit_missions_screen(ctx, mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 56, 52, 528, 372
+  local mis = self.engine and self.engine.missions
+  local list = (mis and mis.list and ctx and ctx.st) and mis.list(ctx.st, ctx.st.player_faction) or {}
+  local ridx = self:hit_list_row(mx, my, x + 16, y + 66, w - 32, 28, math.min(#list, 9))
+  if ridx then return "row", ridx end
+  local by = y + h - 38
+  if my >= by and my <= by + 24 then
+    if mx >= x + 16 and mx < x + 166 then return "action", "claim" end
+    if mx >= x + w - 126 and mx < x + w - 16 then return "action", "close" end
+  end
+  return nil
+end
+
+local function draw_missions_screen_modal(self, g, ctx)
+  local x, y, w, h = 56, 52, 528, 372
+  local st = ctx and ctx.st
+  local pf = st and st.player_faction
+  local mis = self.engine and self.engine.missions
+  local list = (mis and mis.list and st) and mis.list(st, pf) or {}
+
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  g.text(x + 18, y + 14, "미션 · 국가 결정", COL_GOLD)
+  g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
+  g.text(x + 20, y + 44, "미션명                                상태", COL_MUTED)
+
+  local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.mission_idx) or 1))
+  local ry = y + 66
+  for i = 1, math.min(#list, 9) do
+    local m = list[i]
+    local is_sel = (i == sel)
+    if is_sel then
+      g.fill(x + 16, ry - 1, w - 32, 26, COL_HILITE or COL_BORDER)
+    elseif i % 2 == 1 then
+      g.fill(x + 16, ry - 1, w - 32, 26, COL_PANEL_ALT)
+    end
+    local done = (m.claimed == true)
+    local ready = (m.ready == true or m.completed == true) and not done
+    local st_lbl = done and "수령완료" or (ready and "달성!" or "진행 중")
+    local st_col = done and COL_MUTED or (ready and COL_GREEN or COL_PLAYER)
+    g.text(x + 20, ry + 5, (is_sel and ">" or " ") .. u8sub(m.title or m.name or m.id or "?", 30), COL_TEXT)
+    g.text(x + w - 108, ry + 5, st_lbl, st_col)
+    ry = ry + 28
+  end
+
+  local by = y + h - 38
+  g.fill(x + 16, by, 150, 24, COL_PANEL_ALT); g.rect(x + 16, by, 150, 24, COL_GOLD)
+  g.text(x + 28, by + 5, "1/Enter 보상수령", COL_GOLD)
+  g.fill(x + w - 126, by, 110, 24, COL_PANEL_ALT); g.rect(x + w - 126, by, 110, 24, COL_BORDER)
+  g.text(x + w - 102, by + 5, "ESC 닫기", COL_MUTED)
+end
+
 -- UX_ESTATES: Estates / Court Factions screen (loyalty, influence, privileges)
 local ESTATE_BTNS = {
   { id = "grant",  label = "1 특권부여" },
@@ -4383,6 +4440,8 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "missions_screen" then
+    draw_missions_screen_modal(self, g, ctx)
   elseif mode == "estates_screen" then
     draw_estates_screen_modal(self, g, ctx)
   elseif mode == "diplo_screen" then
