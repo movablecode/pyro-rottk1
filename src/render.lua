@@ -739,7 +739,7 @@ local function draw_hub_modal(self, g, ctx, cur)
 
   g.text(x + 16, y + 12, string.format("행동 허브 — %s (%d년 %d월)",
     cur and u8sub(cur.name or "?", 6) or "?", st and st.year or 0, st and st.month or 0), COL_GOLD)
-  g.text(x + w - 188, y + 12, "[Z]제도 [P]정책 [J]알림 [O]설정", COL_MUTED)
+  g.text(x + w - 216, y + 12, "[T]가문 [Z]제도 [P]정책 [J]알림 [O]설정", COL_MUTED)
   -- UX_PROGRESSION_UI: Visible victory / unification progress bar
   if st and st.cities and #st.cities > 0 then
     local p_cnt, p_tr, p_g = faction_summary(self.engine, st)
@@ -1160,6 +1160,225 @@ local function draw_settings_modal(g, ctx)
   g.fill(x + w - 126, y + h - 42, 106, 24, hov_close and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
   g.rect(x + w - 126, y + h - 42, 106, 24, hov_close and COL_GOLD or COL_BORDER)
   g.text(x + w - 102, y + h - 37, "ESC 닫기", hov_close and COL_GOLD or COL_MUTED)
+end
+
+-- C7: Interactive Family / Marriage / Ambition / Event-Chain Modal (T key)
+local FAMILY_TAB_DEFS = {
+  { id = "heirs",    label = "후계·명분" },
+  { id = "marriage", label = "혼인·동맹" },
+  { id = "ambition", label = "야심·포상" },
+  { id = "chains",   label = "연쇄 서사" },
+}
+
+function M:hit_family_screen(ctx, mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 48, 44, 544, 388
+  -- Tab strip
+  if my >= y + 36 and my <= y + 60 then
+    local tx = x + 16
+    for _, t in ipairs(FAMILY_TAB_DEFS) do
+      if mx >= tx and mx < tx + 124 then return "tab", t.id end
+      tx = tx + 128
+    end
+  end
+  -- Bottom buttons
+  local by = y + h - 38
+  if my >= by and my <= by + 24 then
+    if mx >= x + 16 and mx < x + 196 then return "action", "primary" end
+    if mx >= x + 206 and mx < x + 366 then return "action", "secondary" end
+    if mx >= x + w - 126 and mx < x + w - 16 then return "action", "close" end
+  end
+  -- Rows
+  local ridx = self:hit_list_row(mx, my, x + 16, y + 72, w - 32, 26, 9)
+  if ridx then return "row", ridx end
+  return nil
+end
+
+local function draw_family_screen_modal(self, g, ctx)
+  local x, y, w, h = 48, 44, 544, 388
+  local st = ctx and ctx.st
+  local pf = st and st.player_faction
+  local tab = (ctx and ctx.family_tab) or "heirs"
+  local sel = math.max(1, (ctx and ctx.family_idx) or 1)
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
+
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  local leg = (st and st.faction_legitimacy and pf and st.faction_legitimacy[pf]) or 70
+  g.text(x + 18, y + 12, "가문 · 혼인 · 야심 · 서사", COL_GOLD)
+  g.text(x + w - 140, y + 12, string.format("명분 %d/100", math.floor(tonumber(leg) or 70)),
+    (leg >= 60) and COL_GREEN or ((leg < 35) and COL_ENEMY or COL_PLAYER))
+
+  -- Tabs
+  local tx = x + 16
+  for _, t in ipairs(FAMILY_TAB_DEFS) do
+    local act = (t.id == tab)
+    local hov = (mmx >= tx and mmx < tx + 124 and mmy >= y + 36 and mmy <= y + 60)
+    g.fill(tx, y + 36, 124, 24, (act or hov) and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(tx, y + 36, 124, 24, (act or hov) and COL_GOLD or COL_BORDER)
+    g.text(tx + 22, y + 41, t.label, (act or hov) and COL_GOLD or COL_TEXT)
+    tx = tx + 128
+  end
+
+  -- Content frame
+  g.fill(x + 14, y + 66, w - 28, h - 114, COL_BG)
+  g.rect(x + 14, y + 66, w - 28, h - 114, COL_BORDER)
+
+  local primary_lbl = "1/Enter 실행"
+  local secondary_lbl = ""
+  local ry = y + 72
+
+  if tab == "heirs" then
+    primary_lbl = "1/Enter 찬탈(내전)"
+    secondary_lbl = "2 명분 부여(+15)"
+    local fam = self.engine and self.engine.family
+    local list = (fam and fam.heirs and st and pf) and fam.heirs(st, pf) or {}
+    if #list == 0 then
+      g.text(x + 24, ry + 8, "후계 후보가 없습니다.", COL_MUTED)
+    else
+      local s = math.min(sel, #list)
+      for i = 1, math.min(#list, 9) do
+        local h_row = list[i]
+        local is_sel = (i == s)
+        local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 25)
+        if is_sel or hov then
+          g.fill(x + 16, ry - 1, w - 32, 25, COL_HILITE or COL_BORDER)
+          if hov then g.rect(x + 16, ry - 1, w - 32, 25, COL_GOLD) end
+        elseif i % 2 == 1 then
+          g.fill(x + 16, ry - 1, w - 32, 25, COL_PANEL_ALT)
+        end
+        local gname = h_row.gen and h_row.gen.name or h_row.id
+        local rel_c = (h_row.relation == "child" or h_row.relation == "sibling") and COL_GREEN
+          or ((h_row.is_usurper) and COL_ENEMY or COL_PLAYER)
+        g.text(x + 22, ry + 4, (is_sel and ">" or " ") .. u8sub(gname, 5), hov and COL_GOLD or COL_TEXT)
+        g.text(x + 132, ry + 4, u8sub(h_row.relation or "none", 12), rel_c)
+        g.text(x + 280, ry + 4, string.format("명분 %d", math.floor(h_row.claim or 0)), COL_GOLD)
+        g.text(x + 380, ry + 4, string.format("통솔 %d · 충성 %d",
+          (h_row.gen and h_row.gen.stats and h_row.gen.stats.ldr) or 0,
+          (h_row.gen and h_row.gen.loyalty) or 0), COL_MUTED)
+        ry = ry + 26
+      end
+    end
+  elseif tab == "marriage" then
+    primary_lbl = "1/Enter 혼인 성사"
+    secondary_lbl = "2 혼인 파기"
+    local mar = self.engine and self.engine.marriage
+    local active = (mar and mar.list and st and pf) and mar.list(st, pf) or {}
+    local cands = (mar and mar.candidates and st and pf) and mar.candidates(st, pf, { gender = "F", same_faction = true }) or {}
+    g.text(x + 22, ry + 2, string.format("활성 혼인 %d쌍 · 미혼 여성 후보 %d명", #active, #cands), COL_GOLD)
+    ry = ry + 24
+    if #active > 0 then
+      for i = 1, math.min(#active, 4) do
+        local m = active[i]
+        local tag = m.alliance_formed and " [동맹]" or (m.cross_faction and " [타국]" or "")
+        g.text(x + 24, ry + 2, u8sub(string.format("%s ↔ %s%s", m.a_name or m.a_id, m.b_name or m.b_id, tag), 44), COL_GREEN)
+        ry = ry + 22
+      end
+      g.line(x + 20, ry + 2, x + w - 20, ry + 2, COL_BORDER)
+      ry = ry + 10
+    end
+    for i = 1, math.min(#cands, 5) do
+      local cg = cands[i]
+      local is_sel = (i == math.min(sel, math.max(1, #cands)))
+      local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 24)
+      if is_sel or hov then
+        g.fill(x + 16, ry - 1, w - 32, 24, COL_HILITE or COL_BORDER)
+      end
+      g.text(x + 24, ry + 3, (is_sel and ">" or " ") .. u8sub(cg.name or cg.id, 6) .. " (미혼 · 궁정)",
+        (is_sel or hov) and COL_GOLD or COL_TEXT)
+      g.text(x + 310, ry + 3, string.format("매력 %d · 정치 %d",
+        (cg.stats and cg.stats.cha) or 0, (cg.stats and cg.stats.pol) or 0), COL_MUTED)
+      ry = ry + 24
+    end
+  elseif tab == "ambition" then
+    primary_lbl = "1/Enter 포상(200G)"
+    local amb = self.engine and self.engine.ambition
+    local list = (amb and amb.at_risk and st and pf) and amb.at_risk(st, pf, 0) or {}
+    if #list == 0 then
+      g.text(x + 24, ry + 8, "표시할 장수가 없습니다.", COL_MUTED)
+    else
+      local s = math.min(sel, #list)
+      for i = 1, math.min(#list, 9) do
+        local row = list[i]
+        local is_sel = (i == s)
+        local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 25)
+        if is_sel or hov then
+          g.fill(x + 16, ry - 1, w - 32, 25, COL_HILITE or COL_BORDER)
+          if hov then g.rect(x + 16, ry - 1, w - 32, 25, COL_GOLD) end
+        elseif i % 2 == 1 then
+          g.fill(x + 16, ry - 1, w - 32, 25, COL_PANEL_ALT)
+        end
+        local rcol = (row.betrayal_risk >= 60) and COL_ENEMY or ((row.betrayal_risk >= 35) and COL_GOLD or COL_GREEN)
+        g.text(x + 22, ry + 4, (is_sel and ">" or " ") .. u8sub(row.name or row.id, 5), hov and COL_GOLD or COL_TEXT)
+        g.text(x + 132, ry + 4, string.format("야심 %d (%s)", row.ambition or 0, row.goal or "-"), COL_PLAYER)
+        g.text(x + 300, ry + 4, string.format("총애 %d · 충성 %d", row.favor or 0, row.loyalty or 0), COL_MUTED)
+        g.text(x + w - 98, ry + 4, string.format("위험 %d%%", row.betrayal_risk or 0), rcol)
+        ry = ry + 26
+      end
+    end
+  elseif tab == "chains" then
+    local ec = self.engine and self.engine.event_chains
+    local active = (ec and ec.active and st) and ec.active(st) or {}
+    if active and #active > 0 then
+      local cur_c = active[1]
+      local step, def = ec.current_step(st, cur_c.chain_id)
+      primary_lbl = "1 선택지 1"
+      secondary_lbl = (step and step.choices and #step.choices >= 2) and "2 선택지 2" or ""
+      g.text(x + 24, ry + 6, u8sub((def and def.title or cur_c.chain_id) .. " — " .. (step and step.title or ""), 48), COL_GOLD)
+      ry = ry + 32
+      if step and step.text then
+        g.text(x + 24, ry, u8sub(step.text, 52), COL_TEXT)
+        ry = ry + 26
+      end
+      if step and step.choices then
+        for i, ch in ipairs(step.choices) do
+          g.fill(x + 22, ry, w - 44, 28, COL_PANEL_ALT)
+          g.rect(x + 22, ry, w - 44, 28, (i == 1) and COL_GOLD or COL_PLAYER)
+          g.text(x + 32, ry + 6, string.format("[%d] %s", i, u8sub(ch.label or "", 44)), (i == 1) and COL_GOLD or COL_TEXT)
+          ry = ry + 34
+        end
+      end
+    else
+      primary_lbl = "1/Enter 서사 시작"
+      local cat = (ec and ec.catalog) and ec.catalog() or {}
+      g.text(x + 24, ry + 4, "진행 중인 연쇄 서사 없음 — 아래에서 시작:", COL_MUTED)
+      ry = ry + 28
+      local s = math.min(sel, math.max(1, #cat))
+      for i = 1, math.min(#cat, 6) do
+        local d = cat[i]
+        local is_sel = (i == s)
+        local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= ry - 1 and mmy < ry + 25)
+        if is_sel or hov then
+          g.fill(x + 16, ry - 1, w - 32, 25, COL_HILITE or COL_BORDER)
+        end
+        g.text(x + 24, ry + 4, (is_sel and ">" or " ") .. u8sub((d.title or d.id) .. " [" .. (d.category or "") .. "]", 42),
+          (is_sel or hov) and COL_GOLD or COL_TEXT)
+        ry = ry + 26
+      end
+    end
+  end
+
+  -- Bottom action bar
+  local by = y + h - 38
+  local hov_p = (mmx >= x + 16 and mmx < x + 196 and mmy >= by and mmy <= by + 24)
+  g.fill(x + 16, by, 180, 24, hov_p and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 16, by, 180, 24, COL_GOLD)
+  g.text(x + 24, by + 5, u8sub(primary_lbl, 20), COL_GOLD)
+
+  if secondary_lbl ~= "" then
+    local hov_s = (mmx >= x + 206 and mmx < x + 366 and mmy >= by and mmy <= by + 24)
+    g.fill(x + 206, by, 160, 24, hov_s and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(x + 206, by, 160, 24, hov_s and COL_GOLD or COL_PLAYER)
+    g.text(x + 216, by + 5, u8sub(secondary_lbl, 18), hov_s and COL_GOLD or COL_PLAYER)
+  end
+
+  local hov_c = (mmx >= x + w - 126 and mmx < x + w - 16 and mmy >= by and mmy <= by + 24)
+  g.fill(x + w - 126, by, 110, 24, hov_c and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 126, by, 110, 24, hov_c and COL_GOLD or COL_BORDER)
+  g.text(x + w - 102, by + 5, "ESC 닫기", hov_c and COL_GOLD or COL_MUTED)
 end
 
 -- UX_INSTITUTIONS: Institutions / Tech Spread screen
@@ -5523,6 +5742,8 @@ function M:render(ctx)
     draw_notif_feed_modal(g, ctx)
   elseif mode == "settings" then
     draw_settings_modal(g, ctx)
+  elseif mode == "family_screen" then
+    draw_family_screen_modal(self, g, ctx)
   elseif mode == "inst_screen" then
     draw_inst_screen_modal(self, g, ctx)
   elseif mode == "missions_screen" then

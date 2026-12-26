@@ -713,6 +713,11 @@ local function handle_hub_key(ctx, key)
     set_msg(ctx, "설정 · 저장/불러오기 (↑↓ 선택, Enter 변경, ESC 지도)", "info")
   elseif key == "z" or key == "Z" then
     ctx.mode = "inst_screen"; ctx.inst_idx = ctx.inst_idx or 1; ctx.dirty = true
+  elseif key == "t" or key == "T" then
+    ctx.mode = "family_screen"
+    ctx.family_tab = ctx.family_tab or "heirs"
+    ctx.family_idx = ctx.family_idx or 1
+    set_msg(ctx, "가문 · 혼인 · 야심 · 서사 (←→탭, ↑↓선택, 1/2/Enter 실행, ESC 지도)", "info")
   elseif key == "p" or key == "P" then
     ctx.mode = "policy"; ctx.policy_idx = ctx.policy_idx or 1; ctx.dirty = true
   elseif key == "j" or key == "J" then
@@ -835,6 +840,115 @@ local function handle_settings_key(ctx, key)
     ctx.dirty = true
   elseif key == "Escape" or key == "o" or key == "O" then
     ctx.mode = "map"
+    ctx.dirty = true
+  end
+end
+
+local FAMILY_TABS = { "heirs", "marriage", "ambition", "chains" }
+
+local function handle_family_screen_key(ctx, key)
+  local st = ctx.st
+  local pf = st and st.player_faction
+  ctx.family_tab = ctx.family_tab or "heirs"
+  ctx.family_idx = math.max(1, ctx.family_idx or 1)
+  local tab = ctx.family_tab
+
+  if key == "Escape" or key == "t" or key == "T" then
+    ctx.mode = "map"; ctx.dirty = true; return
+  elseif key == "Tab" or key == "ArrowRight" then
+    local pi = 1
+    for i, tid in ipairs(FAMILY_TABS) do if tid == tab then pi = i; break end end
+    ctx.family_tab = FAMILY_TABS[(pi % #FAMILY_TABS) + 1]
+    ctx.family_idx = 1; ctx.dirty = true; return
+  elseif key == "ArrowLeft" then
+    local pi = 1
+    for i, tid in ipairs(FAMILY_TABS) do if tid == tab then pi = i; break end end
+    ctx.family_tab = FAMILY_TABS[((pi - 2) % #FAMILY_TABS) + 1]
+    ctx.family_idx = 1; ctx.dirty = true; return
+  elseif key == "ArrowUp" then
+    ctx.family_idx = math.max(1, ctx.family_idx - 1); ctx.dirty = true; return
+  elseif key == "ArrowDown" then
+    ctx.family_idx = math.min(9, ctx.family_idx + 1); ctx.dirty = true; return
+  end
+
+  if key == "1" or key == "Enter" then
+    if tab == "heirs" then
+      local fam = ctx.engine and ctx.engine.family
+      local list = (fam and fam.heirs and st and pf) and fam.heirs(st, pf) or {}
+      local row = list[math.min(ctx.family_idx, math.max(1, #list))]
+      if row and fam.attempt_usurp then
+        local ok, res = fam.attempt_usurp(st, pf, row.id)
+        set_msg(ctx, ok and ("찬탈 발발: " .. tostring(res and res.claimant_name or row.id)) or tostring(res), ok and "ok" or "err")
+      end
+    elseif tab == "marriage" then
+      local mar = ctx.engine and ctx.engine.marriage
+      if mar and st and pf then
+        local fc = mar.candidates(st, pf, { gender = "F", same_faction = true })
+        local mc = mar.candidates(st, pf, { gender = "M", same_faction = true })
+        local f_pick = fc[math.min(ctx.family_idx, math.max(1, #fc))]
+        if f_pick then
+          local chosen = nil
+          for _, mg in ipairs(mc) do
+            if mar.can_marry(st, mg.id, f_pick.id) then chosen = mg; break end
+          end
+          if chosen then
+            local ok, res = mar.propose(st, chosen.id, f_pick.id, { dowry = 200 })
+            set_msg(ctx, ok and ("혼인 성사: " .. (chosen.name or "") .. " ↔ " .. (f_pick.name or "")) or tostring(res), ok and "ok" or "err")
+          else
+            set_msg(ctx, "혼인 가능한 배우자 후보 없음", "err")
+          end
+        end
+      end
+    elseif tab == "ambition" then
+      local amb = ctx.engine and ctx.engine.ambition
+      local list = (amb and amb.at_risk and st and pf) and amb.at_risk(st, pf, 0) or {}
+      local row = list[math.min(ctx.family_idx, math.max(1, #list))]
+      if row and amb.reward then
+        local ok, res = amb.reward(st, row.id, 200)
+        set_msg(ctx, ok and ("포상 완료: " .. tostring(row.name or row.id)) or tostring(res), ok and "ok" or "err")
+      end
+    elseif tab == "chains" then
+      local ec = ctx.engine and ctx.engine.event_chains
+      if ec and st then
+        local act = ec.active(st)
+        if act and #act > 0 then
+          local ok, res = ec.choose(st, act[1].chain_id, 1)
+          set_msg(ctx, ok and (res.completed and "연쇄 서사 완결!" or "다음 단계로 진행") or tostring(res), ok and "ok" or "err")
+        else
+          local cat = ec.catalog()
+          local pick = cat[math.min(ctx.family_idx, math.max(1, #cat))]
+          if pick then
+            local ok, res = ec.start(st, pick.id, { faction_id = pf })
+            set_msg(ctx, ok and ("연쇄 서사 시작: " .. (pick.title or pick.id)) or tostring(res), ok and "ok" or "err")
+          end
+        end
+      end
+    end
+    ctx.dirty = true
+  elseif key == "2" then
+    if tab == "heirs" then
+      local fam = ctx.engine and ctx.engine.family
+      local list = (fam and fam.heirs and st and pf) and fam.heirs(st, pf) or {}
+      local row = list[math.min(ctx.family_idx, math.max(1, #list))]
+      if row and fam.grant_claim then
+        fam.grant_claim(st, pf, row.id, 15, "조정 추대")
+        set_msg(ctx, "명분 부여(+15): " .. tostring(row.gen and row.gen.name or row.id), "ok")
+      end
+    elseif tab == "marriage" then
+      local mar = ctx.engine and ctx.engine.marriage
+      local act = (mar and mar.list and st and pf) and mar.list(st, pf) or {}
+      if act and #act > 0 then
+        local ok = mar.divorce(st, act[1].a_id)
+        set_msg(ctx, ok and "혼인 파기 완료" or "파기 실패", ok and "ok" or "err")
+      end
+    elseif tab == "chains" then
+      local ec = ctx.engine and ctx.engine.event_chains
+      local act = (ec and ec.active and st) and ec.active(st) or {}
+      if act and #act > 0 then
+        local ok, res = ec.choose(st, act[1].chain_id, 2)
+        set_msg(ctx, ok and (res.completed and "연쇄 서사 완결!" or "다음 단계로 진행") or tostring(res), ok and "ok" or "err")
+      end
+    end
     ctx.dirty = true
   end
 end
@@ -1287,6 +1401,11 @@ local function handle_map_key(ctx, key)
     ctx.mode = "inst_screen"
     ctx.inst_idx = ctx.inst_idx or 1
     set_msg(ctx, "제도 · 기술 전파 (↑↓ 선택, Enter/1 수용, ESC 지도)", "info")
+  elseif key == "t" or key == "T" then
+    ctx.mode = "family_screen"
+    ctx.family_tab = ctx.family_tab or "heirs"
+    ctx.family_idx = ctx.family_idx or 1
+    set_msg(ctx, "가문 · 혼인 · 야심 · 서사 (←→탭, ↑↓선택, 1/2/Enter 실행, ESC 지도)", "info")
   elseif key == "k" or key == "K" then
     ctx.mode = "missions_screen"
     ctx.mission_idx = ctx.mission_idx or 1
@@ -2127,6 +2246,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_notif_feed_key(ctx, k)
   elseif ctx.mode == "settings" then
     handle_settings_key(ctx, k)
+  elseif ctx.mode == "family_screen" then
+    handle_family_screen_key(ctx, k)
   elseif ctx.mode == "inst_screen" then
     handle_inst_screen_key(ctx, k)
   elseif ctx.mode == "missions_screen" then
@@ -2323,6 +2444,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     elseif ctx.mode == "missions_screen" then
       handle_missions_screen_key(ctx, dir_key)
       return true
+    elseif ctx.mode == "family_screen" then
+      handle_family_screen_key(ctx, dir_key)
+      return true
     elseif ctx.mode == "inst_screen" then
       handle_inst_screen_key(ctx, dir_key)
       return true
@@ -2376,6 +2500,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       return true
     elseif ctx.mode == "settings" then
       handle_settings_key(ctx, "Escape")
+      return true
+    elseif ctx.mode == "family_screen" then
+      handle_family_screen_key(ctx, "Escape")
       return true
     elseif ctx.mode == "inst_screen" then
       handle_inst_screen_key(ctx, "Escape")
@@ -2677,6 +2804,25 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
         else
           ctx.settings_idx = idx
           handle_settings_key(ctx, "Enter")
+        end
+        return true
+      end
+    end
+    return false
+  end
+
+  if ctx.mode == "family_screen" then
+    if renderer and type(renderer.hit_family_screen) == "function" then
+      local ok, kind, val = pcall(renderer.hit_family_screen, renderer, ctx, mx, my)
+      if ok and kind then
+        if kind == "tab" then
+          ctx.family_tab = val; ctx.family_idx = 1; ctx.dirty = true
+        elseif kind == "row" then
+          ctx.family_idx = val; ctx.dirty = true
+        elseif kind == "action" then
+          if val == "primary" then handle_family_screen_key(ctx, "1")
+          elseif val == "secondary" then handle_family_screen_key(ctx, "2")
+          elseif val == "close" then handle_family_screen_key(ctx, "Escape") end
         end
         return true
       end
