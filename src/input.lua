@@ -883,7 +883,8 @@ local function handle_family_screen_key(ctx, key)
     elseif tab == "marriage" then
       local mar = ctx.engine and ctx.engine.marriage
       if mar and st and pf then
-        local fc = mar.candidates(st, pf, { gender = "F", same_faction = true })
+        local is_other = (ctx.marriage_scope == "other")
+        local fc = mar.candidates(st, pf, is_other and { gender = "F", other_factions = true } or { gender = "F", same_faction = true })
         local mc = mar.candidates(st, pf, { gender = "M", same_faction = true })
         local f_pick = fc[math.min(ctx.family_idx, math.max(1, #fc))]
         if f_pick then
@@ -892,8 +893,8 @@ local function handle_family_screen_key(ctx, key)
             if mar.can_marry(st, mg.id, f_pick.id) then chosen = mg; break end
           end
           if chosen then
-            local ok, res = mar.propose(st, chosen.id, f_pick.id, { dowry = 200 })
-            set_msg(ctx, ok and ("혼인 성사: " .. (chosen.name or "") .. " ↔ " .. (f_pick.name or "")) or tostring(res), ok and "ok" or "err")
+            local ok, res = mar.propose(st, chosen.id, f_pick.id, { dowry = is_other and 300 or 200, force = is_other })
+            set_msg(ctx, ok and ("혼인 성사: " .. (chosen.name or "") .. " ↔ " .. (f_pick.name or "") .. (res and res.alliance_formed and " [동맹]" or "")) or tostring(res), ok and "ok" or "err")
           else
             set_msg(ctx, "혼인 가능한 배우자 후보 없음", "err")
           end
@@ -949,6 +950,11 @@ local function handle_family_screen_key(ctx, key)
         set_msg(ctx, ok and (res.completed and "연쇄 서사 완결!" or "다음 단계로 진행") or tostring(res), ok and "ok" or "err")
       end
     end
+    ctx.dirty = true
+  elseif key == "3" and tab == "marriage" then
+    ctx.marriage_scope = (ctx.marriage_scope == "other") and "same" or "other"
+    ctx.family_idx = 1
+    set_msg(ctx, (ctx.marriage_scope == "other") and "타국 동맹 혼인 후보 표시" or "자국 혼인 후보 표시", "info")
     ctx.dirty = true
   end
 end

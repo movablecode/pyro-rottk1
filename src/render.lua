@@ -1004,6 +1004,19 @@ local function draw_briefing_modal(self, g, ctx)
   g.line(x + 14, y + h - 88, x + w - 14, y + h - 88, COL_BORDER)
   local ev_cnt = (type(b.events) == "table") and #b.events or 0
   g.text(x + 18, y + h - 78, string.format("사건 %d건 · AI 행동 %d건", ev_cnt, b.ai_actions or 0), COL_PLAYER)
+  -- C10b: CK dynastic health summary in monthly briefing
+  local st_b = ctx and ctx.st
+  local pf_b = st_b and st_b.player_faction
+  if st_b and pf_b then
+    local leg_b = (st_b.faction_legitimacy and st_b.faction_legitimacy[pf_b]) or 70
+    local risk_b = (self.engine and self.engine.ambition and self.engine.ambition.at_risk)
+      and #self.engine.ambition.at_risk(st_b, pf_b, 60) or 0
+    local ch_b = (self.engine and self.engine.event_chains and self.engine.event_chains.active)
+      and #self.engine.event_chains.active(st_b) or 0
+    g.text(x + w - 216, y + h - 78,
+      string.format("명분 %d · 위험 %d · 서사 %d", math.floor(tonumber(leg_b) or 70), risk_b, ch_b),
+      (risk_b > 0) and COL_ENEMY or COL_GOLD)
+  end
   -- UX_PROGRESSION_UI: Clear next-action hint summarizing what to do next
   local next_hint = ((b.idle_count or 0) > 0)
     and string.format("다음 추천: 유휴 장수 %d명 임무 배정 ([유휴N]/W)", b.idle_count or 0)
@@ -1263,12 +1276,16 @@ local function draw_family_screen_modal(self, g, ctx)
       end
     end
   elseif tab == "marriage" then
-    primary_lbl = "1/Enter 혼인 성사"
-    secondary_lbl = "2 혼인 파기"
+    local m_scope = (ctx and ctx.marriage_scope) or "same"
+    local is_other = (m_scope == "other")
+    primary_lbl = is_other and "1/Enter 동맹혼인" or "1/Enter 혼인 성사"
+    secondary_lbl = "2 파기 · 3 전환"
     local mar = self.engine and self.engine.marriage
     local active = (mar and mar.list and st and pf) and mar.list(st, pf) or {}
-    local cands = (mar and mar.candidates and st and pf) and mar.candidates(st, pf, { gender = "F", same_faction = true }) or {}
-    g.text(x + 22, ry + 2, string.format("활성 혼인 %d쌍 · 미혼 여성 후보 %d명", #active, #cands), COL_GOLD)
+    local cands = (mar and mar.candidates and st and pf)
+      and mar.candidates(st, pf, is_other and { gender = "F", other_factions = true } or { gender = "F", same_faction = true }) or {}
+    g.text(x + 22, ry + 2, string.format("[%s] 활성 혼인 %d쌍 · 후보 %d명 (3: 타국/자국 전환)",
+      is_other and "타국 동맹" or "자국 혼인", #active, #cands), COL_GOLD)
     ry = ry + 24
     if #active > 0 then
       for i = 1, math.min(#active, 4) do
@@ -1287,8 +1304,10 @@ local function draw_family_screen_modal(self, g, ctx)
       if is_sel or hov then
         g.fill(x + 16, ry - 1, w - 32, 24, COL_HILITE or COL_BORDER)
       end
-      g.text(x + 24, ry + 3, (is_sel and ">" or " ") .. u8sub(cg.name or cg.id, 6) .. " (미혼 · 궁정)",
-        (is_sel or hov) and COL_GOLD or COL_TEXT)
+      local f_obj = is_other and st and get_faction(st, cg.faction_id) or nil
+      local f_tag = f_obj and (" [" .. u8sub(f_obj.name or cg.faction_id, 2) .. "]") or " (미혼)"
+      g.text(x + 24, ry + 3, (is_sel and ">" or " ") .. u8sub(cg.name or cg.id, 6) .. f_tag,
+        (is_sel or hov) and COL_GOLD or (is_other and (FACTION_COLORS[cg.faction_id] or COL_TEXT) or COL_TEXT))
       g.text(x + 310, ry + 3, string.format("매력 %d · 정치 %d",
         (cg.stats and cg.stats.cha) or 0, (cg.stats and cg.stats.pol) or 0), COL_MUTED)
       ry = ry + 24
