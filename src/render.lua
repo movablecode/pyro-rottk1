@@ -1434,22 +1434,35 @@ local function draw_war_anim_overlay(self, g, ctx)
     local x1, y1 = self:city_pos(c1)
     local x2, y2 = self:city_pos(c2)
     local fcol = FACTION_COLORS[w.attacker_faction] or COL_ENEMY
-    -- Route line
+    -- Route line + dashed march path markers
     g.line(x1, y1, x2, y2, fcol)
-    -- Marching dots from attacker toward target
+    for d = 1, 5 do
+      local df = d / 6
+      local dx = math.floor(x1 + (x2 - x1) * df + 0.5)
+      local dy = math.floor(y1 + (y2 - y1) * df + 0.5)
+      g.fill(dx - 1, dy - 1, 2, 2, COL_TEXT)
+    end
+    -- Marching dots + lead unit flag pennant from attacker toward target
     for k = 0, 3 do
       local f = math.max(0, math.min(1, prog - k * 0.14))
       local mx = math.floor(x1 + (x2 - x1) * f + 0.5)
       local my = math.floor(y1 + (y2 - y1) * f + 0.5)
       g.fill_circle(mx, my, (k == 0) and 4 or 2, (k == 0) and COL_GOLD or fcol)
+      if k == 0 then
+        -- Unit flag pole & triangular/rectangular pennant
+        g.line(mx, my - 2, mx, my - 13, COL_TEXT)
+        g.fill(mx + 1, my - 13, 8, 6, fcol)
+        g.rect(mx + 1, my - 13, 8, 6, COL_GOLD)
+      end
     end
-    -- Pulsing impact flash at battle/siege city
+    -- Pulsing impact flash + shockwave ring at battle/siege city
     if impact then
       local blink = (math.floor(t * 16) % 2 == 0)
       local rad = blink and 14 or 9
       if type(g.alpha) == "function" then g.alpha(0.55) end
       g.fill_circle(x2, y2, rad, w.captured and COL_GOLD or COL_ENEMY)
       if type(g.alpha) == "function" then g.alpha(1.0) end
+      g.circle(x2, y2, rad + 4, w.captured and COL_GOLD or COL_TEXT)
       local tag = w.captured and "함락!" or "격퇴"
       g.text(math.max(4, math.min(380, x2 - 14)), math.max(36, y2 - 24), tag, w.captured and COL_GOLD or COL_TEXT)
     end
