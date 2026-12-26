@@ -2752,6 +2752,36 @@ local function build_alerts(self, ctx)
     end
   end
 
+  -- C8a: Active narrative event chain alert
+  local ec_m = self.engine and self.engine.event_chains
+  if ec_m and type(ec_m.active) == "function" then
+    local act = ec_m.active(st)
+    if act and #act > 0 then
+      alerts[#alerts + 1] = {
+        id = "chain",
+        label = "서사!",
+        col = COL_PLAYER,
+        action = "family_chains",
+        tip = string.format("연쇄 서사 진행 중: %s (클릭: [T] 서사)", act[1].title or act[1].chain_id),
+      }
+    end
+  end
+
+  -- C8a: High betrayal risk officer alert
+  local amb_m = self.engine and self.engine.ambition
+  if amb_m and type(amb_m.at_risk) == "function" then
+    local risks = amb_m.at_risk(st, pf, 60)
+    if risks and #risks > 0 then
+      alerts[#alerts + 1] = {
+        id = "betrayal",
+        label = "배반" .. tostring(#risks),
+        col = COL_ENEMY,
+        action = "family_ambition",
+        tip = string.format("배반 위험 장수 %d명 (클릭: [T] 포상)", #risks),
+      }
+    end
+  end
+
   -- 3. Low food city
   for _, c in ipairs(pcs) do
     if (c.food or 0) < 400 then
@@ -4256,6 +4286,7 @@ local function draw_help_modal(g)
     "←/→, h/l, Tab   도시 선택 전환",
     "Enter / R       장수일람 · 임무 배정 (W 자동)",
     "U               행동 허브 (내정/외교/군사/궁정/미션)",
+    "T               가문·혼인·야심·연쇄 서사",
     "V / Y / E / K   전쟁·강화 / 외교 / 파벌 / 미션",
     "Z / P / J / O   제도 / 정책 / 알림 / 설정·저장",
     "F1~F5           지도 모드 (정치/개발/병력/불안/외교)",
@@ -4975,6 +5006,21 @@ local function draw_bio_view(self, g, ctx, cur)
   local gs = active.stats or {}
   g.text(x + 20, y + 210, string.format("무:%2d  지:%2d  정:%2d", gs.war or 0, gs.int or 0, gs.pol or 0), COL_TEXT)
   g.text(x + 20, y + 230, string.format("통:%2d  매:%2d  충:%2d", gs.ldr or 0, gs.cha or 0, active.loyalty or 0), COL_MUTED)
+  -- C8b: CK family / spouse / role summary in bio view
+  local fam_b = self.engine and self.engine.family
+  if fam_b and type(fam_b.of) == "function" and st then
+    local fi = fam_b.of(st, active.id)
+    if fi then
+      local rtag = (active.role == "court") and " [궁정]" or ((active.gender == "F") and " [여]" or "")
+      g.text(x + 20, y + 252, u8sub((fi.family_name or "?") .. rtag, 18), COL_GOLD)
+      local sp = fi.spouse_id and self.engine.state.get_general(st, fi.spouse_id) or nil
+      if sp then
+        g.text(x + 20, y + 270, u8sub("배우자: " .. (sp.name or fi.spouse_id), 16), COL_PLAYER)
+      elseif fi.children and #fi.children > 0 then
+        g.text(x + 20, y + 270, string.format("자녀: %d명", #fi.children), COL_PLAYER)
+      end
+    end
+  end
 
   -- Right column: lifecycle bio summary + personality summary + 6-axis trait bars
   local rx = x + 178

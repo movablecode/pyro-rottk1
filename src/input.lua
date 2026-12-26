@@ -3148,6 +3148,18 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
       end
       if al.action == "roster" or al.action == "city_detail" then
         ctx.mode = "detail"
+      elseif al.action == "family_chains" then
+        ctx.mode = "family_screen"
+        ctx.family_tab = "chains"
+        ctx.family_idx = 1
+        ctx.dirty = true
+        return true
+      elseif al.action == "family_ambition" then
+        ctx.mode = "family_screen"
+        ctx.family_tab = "ambition"
+        ctx.family_idx = 1
+        ctx.dirty = true
+        return true
       elseif al.action == "city_unrest" then
         ctx.map_mode = "unrest"
         ctx.mode = "map"
