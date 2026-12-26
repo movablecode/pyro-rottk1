@@ -1931,7 +1931,7 @@ local function draw_war_screen_modal(self, g, ctx)
   g.text(x + w - 160, y + 14, string.format("전쟁피로도: %.1f", tonumber(we) or 0),
     (we >= 10) and COL_ENEMY or COL_TEXT)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
-  g.text(x + 20, y + 44, "세력         도시   상태         승점", COL_MUTED)
+  g.text(x + 20, y + 44, "세력         도시   상태         승점     동향", COL_MUTED)
   g.fill(x + 12, y + 61, w - 24, 248, COL_BG)
   g.rect(x + 12, y + 61, w - 24, 248, COL_BORDER)
 
@@ -1960,10 +1960,18 @@ local function draw_war_screen_modal(self, g, ctx)
     local status = active_war and "전쟁 중" or (truce and "휴전 중" or "평화")
     local scol = active_war and COL_ENEMY or (truce and COL_GOLD or COL_GREEN)
     local score = active_war and (tonumber(wobj.score) or 0) or 0
+    local fam = self.engine and self.engine.family
+    local r_cw = (fam and fam.active_civil_wars and st) and #fam.active_civil_wars(st, f.id) > 0 or false
+    local dkey = (pf and f.id) and ((pf < f.id) and (pf .. "|" .. f.id) or (f.id .. "|" .. pf)) or nil
+    local mar_allied = dkey and st and st.diplomacy and st.diplomacy[dkey] and st.diplomacy[dkey].alliance and st.diplomacy[dkey].marriage_alliance == true
+    local f_leg = (st and st.faction_legitimacy and st.faction_legitimacy[f.id]) or 70
+    local ck_tag = r_cw and "[내전!]" or (mar_allied and "[혼인동맹]" or string.format("명분 %d", math.floor(tonumber(f_leg) or 70)))
+    local ck_col = r_cw and COL_ENEMY or (mar_allied and COL_GOLD or ((f_leg < 35) and COL_ENEMY or ((f_leg >= 60) and COL_GREEN or COL_MUTED)))
     g.text(x + 20, ry + 3, (is_sel and ">" or " ") .. u8sub(f.name or f.id, 6), FACTION_COLORS[f.id] or COL_TEXT)
     g.text(x + 132, ry + 3, tostring(entry.cities), COL_TEXT)
     g.text(x + 188, ry + 3, status, scol)
     g.text(x + 292, ry + 3, string.format("%+d", score), (score > 0) and COL_GREEN or ((score < 0) and COL_ENEMY or COL_MUTED))
+    g.text(x + 362, ry + 3, ck_tag, ck_col)
     ry = ry + 24
   end
 
