@@ -1325,6 +1325,8 @@ local function draw_estates_screen_modal(self, g, ctx)
   g.text(x + w - 156, y + 14, string.format("파벌 %d · 특권 %d개", #list, priv_tot), (priv_tot > 0) and COL_PLAYER or COL_MUTED)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
   g.text(x + 20, y + 44, "파벌             충성도      영향력      특권", COL_MUTED)
+  g.fill(x + 12, y + 61, w - 24, 212, COL_BG)
+  g.rect(x + 12, y + 61, w - 24, 212, COL_BORDER)
 
   local mmx = tonumber(ctx and ctx.mouse_x) or -9999
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
@@ -1408,6 +1410,8 @@ local function draw_diplo_screen_modal(self, g, ctx)
     coal_active and COL_ENEMY or COL_GREEN)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
   g.text(x + 20, y + 44, "세력         우호도       AE   상태", COL_MUTED)
+  g.fill(x + 12, y + 61, w - 24, 248, COL_BG)
+  g.rect(x + 12, y + 61, w - 24, 248, COL_BORDER)
 
   local mmx = tonumber(ctx and ctx.mouse_x) or -9999
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
@@ -1505,6 +1509,8 @@ local function draw_war_screen_modal(self, g, ctx)
     (we >= 10) and COL_ENEMY or COL_TEXT)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
   g.text(x + 20, y + 44, "세력         도시   상태         승점", COL_MUTED)
+  g.fill(x + 12, y + 61, w - 24, 248, COL_BG)
+  g.rect(x + 12, y + 61, w - 24, 248, COL_BORDER)
 
   local mmx = tonumber(ctx and ctx.mouse_x) or -9999
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
