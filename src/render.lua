@@ -1034,6 +1034,8 @@ local function draw_notif_feed_modal(g, ctx)
   g.text(x + 18, y + 14, string.format("알림 · 사건 기록 피드 (%d건)", #logs), COL_GOLD)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
 
+  g.fill(x + 12, y + 42, w - 24, 286, COL_BG)
+  g.rect(x + 12, y + 42, w - 24, 286, COL_BORDER)
   local show = 11
   local last_idx = math.max(0, #logs - scroll)
   local ry = y + 48
