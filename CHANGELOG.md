@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.328 — 2026-12-26 (C34 Chronicle CK Category Tags — Full Suite `201/201`)
+- **`C34` Chronicle CK Tags (`f07174c`)**:
+  - `draw_log_view`: color-codes CK dynastic log entries with `[혼인]` (gold), `[서사]` (sky-blue), `[찬탈]` (red), `[평정]` (green), `[포상]` (green), and `[외교]` (gold) tags instead of generic `[기록]`.
+  - Added `tests/run_c34_log_ck_tags.lua` (`8/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.328.tar.gz`.
+- **Full Suite Verification (`201/201` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.327 — 2026-12-26 (C33 Milestone #200: Relations Legend & Full CK E2E Audit — Full Suite `200/200`)
 - **`C33` Relations Legend & Full CK E2E (`41761ed`)**:
   - `draw_relations_view`: added inline edge legend (`─ 배우자` gold, `─ 혈연` sky-blue) inside the graph panel bottom-left.
