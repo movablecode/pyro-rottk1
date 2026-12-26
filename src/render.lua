@@ -2328,6 +2328,8 @@ local function draw_intro_brief(self, g, ctx)
   else
     g.text(x + 18, y + 16, string.format("첫 턴 안내 · 핵심 조작 (%d/2)", step), COL_GOLD)
     g.line(x + 14, y + 40, x + w - 14, y + 40, COL_BORDER)
+    g.fill(x + 16, y + 48, w - 32, 122, COL_PANEL_ALT)
+    g.rect(x + 16, y + 48, w - 32, 122, COL_BORDER)
     g.text(x + 20, y + 58, "1. 상단 [유휴N] 클릭 → 장수일람에서 임무 배정 (W 자동배정)", COL_TEXT)
     g.text(x + 20, y + 82, "2. [U] 행동 허브 · [V] 전쟁/강화 · [Y] 외교 · [E] 파벌 · [K] 미션", COL_TEXT)
     g.text(x + 20, y + 106, "3. [F1~F5] 지도 모드 · [J] 알림 피드 · [O] 설정/저장", COL_TEXT)
