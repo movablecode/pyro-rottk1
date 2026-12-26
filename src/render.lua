@@ -5731,7 +5731,14 @@ local function draw_log_view(self, g, ctx, _cur)
       for i = #st.logs, 1, -1 do
         local ln = st.logs[i]
         if type(ln) == "string" and ln ~= "" then
-          entries[#entries + 1] = { tag = "[기록]", color = COL_TEXT, text = ln }
+          local tag, tcol = "[기록]", COL_TEXT
+          if ln:find("[혼인]", 1, true) then tag, tcol = "[혼인]", COL_GOLD
+          elseif ln:find("[서사]", 1, true) then tag, tcol = "[서사]", COL_PLAYER
+          elseif ln:find("[찬탈]", 1, true) then tag, tcol = "[찬탈]", COL_ENEMY
+          elseif ln:find("[내전종결]", 1, true) or ln:find("[평정]", 1, true) then tag, tcol = "[평정]", COL_GREEN
+          elseif ln:find("[포상]", 1, true) then tag, tcol = "[포상]", COL_GREEN
+          elseif ln:find("[외교]", 1, true) then tag, tcol = "[외교]", COL_GOLD end
+          entries[#entries + 1] = { tag = tag, color = tcol, text = ln }
         end
       end
     end
