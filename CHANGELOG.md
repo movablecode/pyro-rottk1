@@ -1,5 +1,22 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.290 — 2026-12-26 (EU4 UX Suite: 10 Milestones + P479 `3,108 / 2,542 / 3,116`)
+- **EU4 Flow & UI/UX Suite (10 milestones, `646a973` → `fd846dd`)**:
+  - `UX_MAP_MODES` (`646a973`): `정치`/`개발`/`병력`/`불안`/`외교` map modes (`F1..F5`, `m`, clickable pills, dynamic legends).
+  - `UX_TOOLTIPS` (`20a939f`): Rich bounds-clamped hover tooltips on cities, top-bar pills, map modes, and alerts.
+  - `UX_NOTIFICATIONS` (`87e3190`): Clickable EU4 alert banners (`유휴N`, `불안!`, `식량!`, `음모!`, `임무`).
+  - `UX_WAR_PEACE` (`790d9d1`): Dedicated War & Peace negotiation screen (`v`/`V`, warscore, exhaustion, truce, peace terms).
+  - `UX_DIPLOMACY` (`a113a0b`): Dedicated Diplomacy & AE/Coalition screen (`y`/`Y`, alliance/gift/truce/break).
+  - `UX_ESTATES` (`0d2a193`): Estates / Court Factions screen (`e`/`E`, loyalty, influence, privileges).
+  - `UX_MISSIONS` (`e8b76cc`): Missions & Decisions screen (`k`/`K`, status & claim rewards).
+  - `UX_INSTITUTIONS` (`a81a559`): Institutions & Tech Spread screen (`z`/`Z`, progress bars & embrace).
+  - `UX_HUB_LINKS` (`6fe8a56`): Action Hub tabs linked directly to dedicated screens + mouse wheel scrolling on all 6 modals.
+  - `UX_HELP_REFRESH` (`fd846dd`): Refreshed Help screen with all new EU4 flow, map-mode, and officer hotkeys.
+- **P479 Content Expansion (`total_texts = 51,246`, `pairs = 3,108` [3,100+], `novel = 2,542`, `dialogues = 3,116`, `129/129 ≥ 98`)**.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.290.tar.gz`.
+- **Full Suite Verification (`153/153` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.289 — 2026-12-26 (P477: `3,098 / 2,534 / 3,106` — `51,084` texts, `129/129 ≥ 98`!)
 - **P477 Content Expansion (`total_texts = 51,084`, `empty = 0`, `bad_utf8 = 0`, `repeated_3plus = 521`)**:
   - `data/encounter_lines.lua` `PAIRS`: 3,088 → **3,098** unique pairs (+10, `run_p15_encounters`: **6,235 passed**).
