@@ -4457,6 +4457,12 @@ local function draw_relations_view(self, g, ctx, cur)
   g.fill(gx, gy, gw, gh, COL_PANEL)
   g.rect(gx, gy, gw, gh, COL_BORDER)
   g.text(gx + 12, gy + 8, "인물 관계망" .. (cur and (" · " .. u8sub(cur.name or "", 6)) or ""), COL_GOLD)
+  local r_mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local r_mmy = tonumber(ctx and ctx.mouse_y) or -9999
+  local hov_rclose = (r_mmx >= gx + gw - 96 and r_mmx < gx + gw - 8 and r_mmy >= gy + 5 and r_mmy <= gy + 25)
+  g.fill(gx + gw - 96, gy + 5, 88, 20, hov_rclose and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(gx + gw - 96, gy + 5, 88, 20, hov_rclose and COL_GOLD or COL_BORDER)
+  g.text(gx + gw - 84, gy + 7, "[Esc] 지도", hov_rclose and COL_GOLD or COL_MUTED)
 
   local cx, cy, rad = gx + 196, gy + 178, 114
   local pos = {}

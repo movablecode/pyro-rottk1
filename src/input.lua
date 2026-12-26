@@ -2575,6 +2575,10 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "relations" then
+    if mx >= 308 and mx < 396 and my >= 45 and my <= 65 then
+      handle_relations_key(ctx, "Escape")
+      return true
+    end
     if renderer and type(renderer.hit_relations_node) == "function" then
       local ok, node_i = pcall(renderer.hit_relations_node, renderer, ctx, mx, my)
       if ok and node_i then
