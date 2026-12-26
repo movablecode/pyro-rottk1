@@ -1,5 +1,23 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.296 — 2026-12-26 (P485 128×128 Portraits + C1 Family/Bloodline + C2 계승 2.0 — Full Suite `171/171`)
+- **`P485` 128×128 Portraits (`fb2375c` → `99b4e88`)**:
+  - Upgraded `tools/gen_portraits.py` to output `128×128` 64-color `P`-mode PNGs (`portraits_src` 256→128 `Image.LANCZOS`, procedural native `128×128`).
+  - Updated `src/render.lua` to cache sprite dimensions and display `128px` portraits at `{ sx = 0.5, sy = 0.5 }` in 64×64 boxes and 1:1 native in 128×128 dialogue/bio views.
+  - Updated `docs/design.md` & `README.md`.
+- **`C1` CK-Style Family / Bloodline & >=150 Female Officers (`4554f42`, `e4de1ee`, `add84e9`)**:
+  - Added `gender` field (`M`/`F`) across all generals + **150 new Korean-named female court/family officers** (`g529..g678`, `role = "court"`, excluded from general-only military commands). Total roster: **678 (`527M` / `151F`)**, `678/678` valid `128×128` `P`-mode PNG portraits.
+  - Added `data/families.lua` (historical clans & links) and `engine/family.lua` (`of`, `siblings`, `kin`, `heirs`, `is_military_eligible`, `tick_turn`).
+  - Fixed `engine/assignments.lua` so `W` auto-assign routes overflow officers (beyond 18 capped team slots) to `autonomous`.
+  - Added `tests/run_c1_family.lua` (`31/0`).
+- **`C2` 계승 2.0 (`fe05419`, `472356a`, `4b579ad`)**:
+  - Added claim/legitimacy (`명분`) scoring (`claim_score`, `grant_claim`, `claims`), enriched `family.heirs` with `claim`/`legitimacy_score`/`is_usurper`, and added usurpation civil-war path (`attempt_usurp` → `usurpation` / `legitimacy_war` with stability hit, loyalist desertion, unrest & `st.civil_wars`).
+  - Integrated into `engine/intrigue.lua` (`handle_succession`) and `engine/lifecycle.lua` (safety sweep).
+  - Added `tests/run_c2_succession.lua` (`21/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.296.tar.gz`.
+- **Full Suite Verification (`171/171` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.295 — 2026-12-26 (Final UX Framing & Empty-State Polish — Full Suite `169/169`)
 - **Final UX Polish (`be1ea84` → `ba90857`)**:
   - `UX_BIO_EMPTY_BTN` (`be1ea84`): Hover-highlighted `ESC 복귀` button on empty bio view.
