@@ -5094,7 +5094,12 @@ local function draw_help_view(self, g, ctx, _cur)
   g.fill(hx, hy, hw, hh, COL_PANEL)
   g.rect(hx, hy, hw, hh, COL_GOLD)
   g.text(hx + 10, hy + 6, "도움말 / 조작 안내", COL_GOLD)
-  g.text(hx + 436, hy + 6, "[Esc / H / ?] 지도", COL_MUTED)
+  local h_mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local h_mmy = tonumber(ctx and ctx.mouse_y) or -9999
+  local hov_hclose = (h_mmx >= hx + 430 and h_mmx < hx + hw - 6 and h_mmy >= hy + 3 and h_mmy <= hy + 25)
+  g.fill(hx + 430, hy + 3, hw - 436, 22, hov_hclose and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(hx + 430, hy + 3, hw - 436, 22, hov_hclose and COL_GOLD or COL_BORDER)
+  g.text(hx + 440, hy + 6, "[Esc / H / ?] 지도", hov_hclose and COL_GOLD or COL_MUTED)
 
   -- Left column: keybindings reference
   local lx, ly, lw, lh = 12, 70, 304, 344
