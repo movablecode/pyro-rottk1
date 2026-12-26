@@ -2308,6 +2308,31 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     end
   end
 
+  -- UX_NOTIFICATIONS: clickable alert banners
+  if (ctx.mode == "map" or ctx.mode == "attack_select") and renderer and type(renderer.hit_alert) == "function" then
+    local ok, al = pcall(renderer.hit_alert, renderer, ctx, mx, my)
+    if ok and al then
+      if al.city_id then
+        for i, c in ipairs(M.player_cities(ctx)) do
+          if c.id == al.city_id then ctx.sel = i; break end
+        end
+      end
+      if al.action == "roster" or al.action == "city_detail" then
+        ctx.mode = "detail"
+      elseif al.action == "city_unrest" then
+        ctx.map_mode = "unrest"
+        ctx.mode = "map"
+      elseif al.action == "hub_missions" then
+        ctx.hub_tab = "missions"
+        ctx.mode = "hub"
+      else
+        ctx.mode = "map"
+      end
+      ctx.dirty = true
+      return true
+    end
+  end
+
   -- UX_MAP_MODES: clickable map mode pills
   if (ctx.mode == "map" or ctx.mode == "attack_select") and renderer and type(renderer.hit_map_mode) == "function" then
     local ok, mm = pcall(renderer.hit_map_mode, renderer, mx, my)

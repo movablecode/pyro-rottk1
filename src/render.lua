@@ -1501,6 +1501,139 @@ local TOP_TIPS = {
   end_turn    = "턴 종료 (Space/N, 유휴 장수 확인)",
 }
 
+-- UX_NOTIFICATIONS: EU4-style clickable alert banners in top-left of MAP_RECT
+local function build_alerts(self, ctx)
+  local st = ctx and ctx.st
+  if not st or not st.cities then return {} end
+  local alerts = {}
+  local pf = st.player_faction
+  local pcs = {}
+  if self.engine and self.engine.state and type(self.engine.state.faction_cities) == "function" then
+    local ok, list = pcall(self.engine.state.faction_cities, st, pf)
+    if ok and type(list) == "table" then pcs = list end
+  end
+
+  -- 1. Idle officers
+  local idle_cnt = 0
+  local asgs = self.engine and self.engine.assignments
+  if asgs and type(asgs.get_city_roster) == "function" then
+    for _, c in ipairs(pcs) do
+      local okr, roster = pcall(asgs.get_city_roster, st, c.id)
+      if okr and type(roster) == "table" then
+        for _, row in ipairs(roster) do if row.idle then idle_cnt = idle_cnt + 1 end end
+      end
+    end
+  end
+  if idle_cnt > 0 then
+    alerts[#alerts + 1] = {
+      id = "idle",
+      label = "유휴" .. tostring(idle_cnt),
+      col = COL_GOLD,
+      action = "roster",
+      tip = string.format("유휴 장수 %d명 대기 중 (클릭: 장수일람)", idle_cnt),
+    }
+  end
+
+  -- 2. High unrest city
+  for _, c in ipairs(pcs) do
+    if (c.unrest or 0) >= 30 then
+      alerts[#alerts + 1] = {
+        id = "unrest",
+        label = "불안!",
+        col = COL_ENEMY,
+        action = "city_unrest",
+        city_id = c.id,
+        tip = string.format("%s 민심 불안 %d (클릭: 이동)", c.name or "?", c.unrest or 0),
+      }
+      break
+    end
+  end
+
+  -- 3. Low food city
+  for _, c in ipairs(pcs) do
+    if (c.food or 0) < 400 then
+      alerts[#alerts + 1] = {
+        id = "food",
+        label = "식량!",
+        col = "#ea580c",
+        action = "city_focus",
+        city_id = c.id,
+        tip = string.format("%s 식량 부족 %d (클릭: 이동)", c.name or "?", c.food or 0),
+      }
+      break
+    end
+  end
+
+  -- 4. Active plot warning
+  if type(st.active_plots) == "table" and #st.active_plots > 0 then
+    for _, pl in ipairs(st.active_plots) do
+      local pc = pl.city_id and get_city(st, pl.city_id)
+      if pc and pc.faction_id == pf then
+        alerts[#alerts + 1] = {
+          id = "plot",
+          label = "음모!",
+          col = "#dc2626",
+          action = "city_detail",
+          city_id = pc.id,
+          tip = string.format("%s 음모 징후 감지 (클릭: 확인)", pc.name or "?"),
+        }
+        break
+      end
+    end
+  end
+
+  -- 5. Available mission
+  local mis = self.engine and self.engine.missions
+  if mis and type(mis.get_available) == "function" then
+    local okm, list = pcall(mis.get_available, st, pf)
+    if okm and type(list) == "table" and #list > 0 then
+      alerts[#alerts + 1] = {
+        id = "mission",
+        label = "임무",
+        col = COL_PLAYER,
+        action = "hub_missions",
+        tip = string.format("수행 가능 임무 %d건 (클릭: 허브)", #list),
+      }
+    end
+  end
+  return alerts
+end
+
+function M:hit_alert(ctx, mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local mr = M.MAP_RECT
+  local by = mr.y + 4
+  if my < by or my > by + 18 then return nil end
+  local alerts = build_alerts(self, ctx)
+  local ax = mr.x + 4
+  for _, al in ipairs(alerts) do
+    if mx >= ax and mx < ax + 46 then
+      return al
+    end
+    ax = ax + 49
+  end
+  return nil
+end
+
+local function draw_alerts_strip(self, g, ctx)
+  local alerts = build_alerts(self, ctx)
+  self._last_alerts = alerts
+  if #alerts == 0 then return end
+  local mr = M.MAP_RECT
+  local ax = mr.x + 4
+  local ay = mr.y + 4
+  for _, al in ipairs(alerts) do
+    if ax + 46 > mr.x + mr.w - 224 then break end
+    if type(g.alpha) == "function" then g.alpha(0.92) end
+    g.fill(ax, ay, 46, 18, COL_PANEL)
+    if type(g.alpha) == "function" then g.alpha(1.0) end
+    g.rect(ax, ay, 46, 18, al.col or COL_GOLD)
+    g.text(ax + 4, ay + 2, u8sub(al.label, 5), al.col or COL_TEXT)
+    ax = ax + 49
+  end
+end
+
 local function build_tooltip(self, ctx)
   if not ctx then return nil end
   local mx, my = tonumber(ctx.mouse_x), tonumber(ctx.mouse_y)
@@ -1515,6 +1648,11 @@ local function build_tooltip(self, ctx)
   local mm = self:hit_map_mode(mx, my)
   if mm and MODE_TIPS[mm] then
     return { title = "지도 모드", lines = { MODE_TIPS[mm] }, mx = mx, my = my }
+  end
+  -- 2b. Alert banner pills
+  local al = self:hit_alert(ctx, mx, my)
+  if al and al.tip then
+    return { title = "알림", lines = { al.tip }, mx = mx, my = my }
   end
   -- 3. City marker
   if st and st.cities then
@@ -3979,6 +4117,7 @@ function M:render(ctx)
 
   draw_faction_legend(g, ctx and ctx.st, ctx and ctx.map_mode or "political")
   if mode == "map" or mode == "attack_select" then
+    draw_alerts_strip(self, g, ctx)
     draw_map_mode_strip(g, ctx)
     draw_tooltip(self, g, ctx)
   end
