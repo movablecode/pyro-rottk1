@@ -4574,16 +4574,16 @@ local function draw_help_modal(g)
 
   local lines = {
     "←/→, h/l, Tab   도시 선택 전환",
-    "Enter / R       장수일람 · 임무 배정 (W 자동)",
+    "Enter / i       장수일람 (C 카드·F 포상·W 자동)",
     "U               행동 허브 (내정/외교/군사/궁정/미션)",
-    "T               가문·혼인·야심·연쇄 서사",
+    "T               가문·혼인·야심·연쇄 서사 (P 평정)",
     "V / Y / E / K   전쟁·강화 / 외교 / 파벌 / 미션",
     "Z / P / J / O   제도 / 정책 / 알림 / 설정·저장",
     "F1~F5           지도 모드 (정치/개발/병력/불안/외교)",
     "1~6 / x         내정 단축키 / 인접 도시 출진",
     "Space / n       턴 종료 (유휴 장수 확인)",
     "마우스 / 휠     전체 클릭·호버·스크롤 (우클릭=뒤로)",
-    "Ctrl+K / Ctrl+0 키 모드 전환 / 창 크기 1:1",
+    "Ctrl+K / 0·2·3  키 모드 / 창 배율 (1x·2x·3x)",
     "Q / ESC         닫기 / 종료",
   }
   local ly = y + 52
@@ -4591,7 +4591,7 @@ local function draw_help_modal(g)
     g.text(x + 24, ly, line, COL_TEXT)
     ly = ly + 19
   end
-  g.text(x + 24, y + h - 28, "아무 키나 클릭하면 닫힙니다.", COL_MUTED)
+  g.text(x + 24, y + h - 28, "아무 키 또는 클릭으로 닫힙니다.", COL_MUTED)
 end
 
 function M:hit_gameover(mx, my)
@@ -5846,6 +5846,7 @@ local function draw_help_view(self, g, ctx, _cur)
     { "U / u",   "행동 허브 (5탭)" },
     { "T / t",   "가문·혼인·야심·서사" },
     { "Enter/i", "장수일람 · 임무 배정" },
+    { "C / F",   "상세카드 · 포상 200G" },
     { "W",       "유휴 장수 자동 배정" },
     { "V / v",   "전쟁 · 강화 협상" },
     { "Y / y",   "외교 · 반포위망" },
@@ -5861,7 +5862,7 @@ local function draw_help_view(self, g, ctx, _cur)
   for _, row in ipairs(keys) do
     g.text(lx + 12, ky, row[1], COL_PLAYER)
     g.text(lx + 92, ky, u8sub(row[2], 14), COL_TEXT)
-    ky = ky + 21
+    ky = ky + 19
   end
 
   -- Right column: core game systems guide
