@@ -938,6 +938,67 @@ local function war_factions_list(engine, st)
   return out
 end
 
+-- UX_INSTITUTIONS: Institutions / Tech Spread screen
+function M:hit_inst_screen(ctx, mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 56, 56, 528, 360
+  local inst = self.engine and self.engine.institutions
+  local list = (inst and inst.list and ctx and ctx.st) and inst.list(ctx.st, ctx.st.player_faction) or {}
+  local ridx = self:hit_list_row(mx, my, x + 16, y + 66, w - 32, 32, math.min(#list, 7))
+  if ridx then return "row", ridx end
+  local by = y + h - 38
+  if my >= by and my <= by + 24 then
+    if mx >= x + 16 and mx < x + 166 then return "action", "embrace" end
+    if mx >= x + w - 126 and mx < x + w - 16 then return "action", "close" end
+  end
+  return nil
+end
+
+local function draw_inst_screen_modal(self, g, ctx)
+  local x, y, w, h = 56, 56, 528, 360
+  local st = ctx and ctx.st
+  local pf = st and st.player_faction
+  local inst = self.engine and self.engine.institutions
+  local list = (inst and inst.list and st) and inst.list(st, pf) or {}
+
+  g.fill(x, y, w, h, COL_PANEL)
+  g.rect(x, y, w, h, COL_GOLD)
+  g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  g.text(x + 18, y + 14, "제도 · 기술 전파", COL_GOLD)
+  g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
+  g.text(x + 20, y + 44, "제도명               전파율          상태", COL_MUTED)
+
+  local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.inst_idx) or 1))
+  local ry = y + 66
+  for i = 1, math.min(#list, 7) do
+    local it = list[i]
+    local is_sel = (i == sel)
+    if is_sel then
+      g.fill(x + 16, ry - 1, w - 32, 30, COL_HILITE or COL_BORDER)
+    elseif i % 2 == 1 then
+      g.fill(x + 16, ry - 1, w - 32, 30, COL_PANEL_ALT)
+    end
+    local pct = math.max(0, math.min(100, math.floor(tonumber(it.progress or it.spread) or 0)))
+    local emb = (it.embraced == true)
+    g.text(x + 20, ry + 7, (is_sel and ">" or " ") .. u8sub(it.name or it.id or "?", 12), COL_TEXT)
+    -- Progress bar
+    g.fill(x + 168, ry + 9, 130, 12, COL_BG)
+    local fw = math.floor(130 * pct / 100)
+    if fw > 0 then g.fill(x + 168, ry + 9, fw, 12, emb and COL_GREEN or COL_PLAYER) end
+    g.rect(x + 168, ry + 9, 130, 12, COL_BORDER)
+    g.text(x + 306, ry + 7, string.format("%d%%", pct), COL_TEXT)
+    g.text(x + w - 96, ry + 7, emb and "수용됨" or "전파중", emb and COL_GREEN or COL_GOLD)
+    ry = ry + 32
+  end
+
+  local by = y + h - 38
+  g.fill(x + 16, by, 150, 24, COL_PANEL_ALT); g.rect(x + 16, by, 150, 24, COL_GOLD)
+  g.text(x + 28, by + 5, "1/Enter 제도수용", COL_GOLD)
+  g.fill(x + w - 126, by, 110, 24, COL_PANEL_ALT); g.rect(x + w - 126, by, 110, 24, COL_BORDER)
+  g.text(x + w - 102, by + 5, "ESC 닫기", COL_MUTED)
+end
+
 -- UX_MISSIONS: Missions & Decisions screen
 function M:hit_missions_screen(ctx, mx, my)
   mx = tonumber(mx) or -9999
@@ -4440,6 +4501,8 @@ function M:render(ctx)
     if det_ev then
       draw_scene_event_overlay(self, g, ctx, det_ev, "인사 회고")
     end
+  elseif mode == "inst_screen" then
+    draw_inst_screen_modal(self, g, ctx)
   elseif mode == "missions_screen" then
     draw_missions_screen_modal(self, g, ctx)
   elseif mode == "estates_screen" then

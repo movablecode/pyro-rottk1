@@ -729,6 +729,35 @@ local function missions_rows(ctx)
   return {}
 end
 
+local function inst_rows(ctx)
+  local inst = ctx and ctx.engine and ctx.engine.institutions
+  local st = ctx and ctx.st
+  if not st or not inst or type(inst.list) ~= "function" then return {} end
+  local ok, list = pcall(inst.list, st, st.player_faction)
+  if ok and type(list) == "table" then return list end
+  return {}
+end
+
+local function handle_inst_screen_key(ctx, key)
+  local list = inst_rows(ctx)
+  local n = #list
+  ctx.inst_idx = math.max(1, math.min(math.max(1, n), ctx.inst_idx or 1))
+  local cur_i = list[ctx.inst_idx]
+  local inst = ctx.engine and ctx.engine.institutions
+  local pf = ctx.st and ctx.st.player_faction
+  if key == "ArrowUp" then
+    if n > 0 then ctx.inst_idx = (ctx.inst_idx > 1) and (ctx.inst_idx - 1) or n; ctx.dirty = true end
+  elseif key == "ArrowDown" then
+    if n > 0 then ctx.inst_idx = (ctx.inst_idx < n) and (ctx.inst_idx + 1) or 1; ctx.dirty = true end
+  elseif (key == "1" or key == "Enter") and cur_i and inst and inst.embrace then
+    local ok, msg = inst.embrace(ctx.st, pf, cur_i.id)
+    set_msg(ctx, tostring(msg or (ok and "제도 수용 완료!" or "수용 조건 미달")), ok and "ok" or "err")
+  elseif key == "Escape" or key == "z" or key == "Z" then
+    ctx.mode = "map"
+    ctx.dirty = true
+  end
+end
+
 local function handle_missions_screen_key(ctx, key)
   local list = missions_rows(ctx)
   local n = #list
@@ -943,6 +972,10 @@ local function handle_gallery_key(ctx, key)
     if idx > total then idx = 1 end
     ctx.gallery_idx = idx
     ctx.dirty = true
+  elseif key == "z" or key == "Z" then
+    ctx.mode = "inst_screen"
+    ctx.inst_idx = ctx.inst_idx or 1
+    set_msg(ctx, "제도 · 기술 전파 (↑↓ 선택, Enter/1 수용, ESC 지도)", "info")
   elseif key == "k" or key == "K" then
     ctx.mode = "missions_screen"
     ctx.mission_idx = ctx.mission_idx or 1
@@ -1154,6 +1187,10 @@ local function handle_map_key(ctx, key)
   elseif key == "F3" then ctx.map_mode = "troops"; set_msg(ctx, "지도 모드: 병력", "info")
   elseif key == "F4" then ctx.map_mode = "unrest"; set_msg(ctx, "지도 모드: 불안", "info")
   elseif key == "F5" then ctx.map_mode = "diplomacy"; set_msg(ctx, "지도 모드: 외교", "info")
+  elseif key == "z" or key == "Z" then
+    ctx.mode = "inst_screen"
+    ctx.inst_idx = ctx.inst_idx or 1
+    set_msg(ctx, "제도 · 기술 전파 (↑↓ 선택, Enter/1 수용, ESC 지도)", "info")
   elseif key == "k" or key == "K" then
     ctx.mode = "missions_screen"
     ctx.mission_idx = ctx.mission_idx or 1
@@ -1976,6 +2013,8 @@ function M.on_key(ctx, key, mods, pressed)
     handle_map_key(ctx, k)
   elseif ctx.mode == "attack_select" then
     handle_attack_select_key(ctx, k)
+  elseif ctx.mode == "inst_screen" then
+    handle_inst_screen_key(ctx, k)
   elseif ctx.mode == "missions_screen" then
     handle_missions_screen_key(ctx, k)
   elseif ctx.mode == "estates_screen" then
@@ -2188,6 +2227,9 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     elseif ctx.mode == "attack_select" then
       handle_attack_select_key(ctx, "Escape")
       return true
+    elseif ctx.mode == "inst_screen" then
+      handle_inst_screen_key(ctx, "Escape")
+      return true
     elseif ctx.mode == "missions_screen" then
       handle_missions_screen_key(ctx, "Escape")
       return true
@@ -2372,6 +2414,21 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
     ctx.mode = "map"
     ctx.dirty = true
     return true
+  end
+
+  if ctx.mode == "inst_screen" then
+    if renderer and type(renderer.hit_inst_screen) == "function" then
+      local ok, kind, val = pcall(renderer.hit_inst_screen, renderer, ctx, mx, my)
+      if ok and kind then
+        if kind == "row" then ctx.inst_idx = val; ctx.dirty = true
+        elseif kind == "action" then
+          if val == "embrace" then handle_inst_screen_key(ctx, "1")
+          elseif val == "close" then handle_inst_screen_key(ctx, "Escape") end
+        end
+        return true
+      end
+    end
+    return false
   end
 
   if ctx.mode == "missions_screen" then
