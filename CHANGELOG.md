@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.310 — 2026-12-26 (C16 Manual Civil War Pacification & Clan Summary — Full Suite `184/184`)
+- **`C16` Civil War Pacification & Dynasty Snapshot (`78b0e65`)**:
+  - `engine/family.lua`: added `pacify_civil_war(st, faction_id, gold_cost)` (spends 500G from largest city to resolve active civil war early) and `clan_summary(st, faction_id)` (`members`, `married`, `military`, `court`, `civil_wars`).
+  - `family_screen` `heirs` tab: active civil war warning banner now shows `[클릭/P] 평정 500G` with hover highlight and direct click / `p` key routing via `hit_family_screen` (`"pacify"`).
+  - Added `tests/run_c16_pacify_and_clan_summary.lua` (`11/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.310.tar.gz`.
+- **Full Suite Verification (`184/184` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.309 — 2026-12-26 (C15 Hub Court Tab Marriage Alliances & Civil War Status — Full Suite `183/183`)
 - **`C15` Hub Court Tab CK Status (`41230ef`)**:
   - `draw_hub_modal` `court` tab: now displays active marriage alliances count (`혼인 %d쌍 (동맹 %d)`), active civil war remaining turns warning (`내전 진행 중 (%d턴 남음) — [T] 가문 화면`), and `[T] 가문·혼인·야심` quick hint.
