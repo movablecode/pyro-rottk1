@@ -3271,7 +3271,11 @@ local function draw_load_screen(g, ctx)
     y = y + 54
   end
 
-  g.text(90, 382, "[↑/↓] 슬롯 선택   [Enter] 불러오기   [ESC] 뒤로", COL_MUTED)
+  local hov_back = (mmx >= 460 and mmx < 552 and mmy >= 376 and mmy <= 400)
+  g.fill(460, 376, 92, 24, hov_back and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(460, 376, 92, 24, hov_back and COL_GOLD or COL_BORDER)
+  g.text(476, 381, "ESC 뒤로", hov_back and COL_GOLD or COL_MUTED)
+  g.text(90, 382, "[↑/↓] 슬롯 선택   [Enter] 불러오기", COL_MUTED)
 end
 
 -- UX_OFFICER_CARD: Detailed officer card (ability bars, 6-axis traits, loyalty, task)

@@ -2484,6 +2484,10 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "load" then
+    if mx >= 460 and mx < 552 and my >= 376 and my <= 400 then
+      handle_load_key(ctx, "Escape")
+      return true
+    end
     local slot = renderer and type(renderer.hit_load_slot) == "function" and renderer:hit_load_slot(mx, my) or nil
     if slot then
       ctx.save_slot_idx = slot
