@@ -2525,6 +2525,26 @@ local function build_tooltip(self, ctx)
   if al and al.tip then
     return { title = "알림", lines = { al.tip }, mx = mx, my = my }
   end
+  -- 2c. Speed bar pills
+  local sb = self:hit_speed_bar(mx, my)
+  if sb == "speed" then
+    return { title = "전황 연출 속도", lines = { "클릭: 1x → 2x → 스킵 전환" }, mx = mx, my = my }
+  elseif sb == "qsave" then
+    return { title = "빠른 저장", lines = { "클릭: 슬롯 1에 현재 진행 즉시 저장" }, mx = mx, my = my }
+  end
+  -- 2d. Side panel quick-link pills
+  local ql = self:hit_side_quicklink(mx, my)
+  if ql then
+    local qtips = {
+      diplo    = "외교·반포위망 화면 열기 [Y]",
+      war      = "전쟁·강화 협상 화면 열기 [V]",
+      estates  = "조정 파벌·특권 관리 화면 열기 [E]",
+      missions = "미션·국가 결정 화면 열기 [K]",
+    }
+    if qtips[ql] then
+      return { title = "바로가기", lines = { qtips[ql] }, mx = mx, my = my }
+    end
+  end
   -- 3. City marker
   if st and st.cities then
     local cid = self:hit_city(st, mx, my)
