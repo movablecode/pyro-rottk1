@@ -3392,6 +3392,8 @@ local function draw_detail_modal(self, g, ctx, cur)
   local visible = math.min(#gens, max_show)
   self._detail_row_rect = { x = x + 16, y = gy - 1, w = w - 32, row_h = row_h, count = visible }
 
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   for i = 1, visible do
     local r_entry = roster and roster[i] or nil
     local gen = (r_entry and r_entry.general) or gens[i]
@@ -3399,8 +3401,10 @@ local function draw_detail_modal(self, g, ctx, cur)
     local loy = tonumber(gen.loyalty) or 0
     local is_sel = (i == sel_idx)
     local is_multi = (multi_map[gen.id] == true)
-    if is_sel then
+    local hov = (mmx >= x + 16 and mmx < x + w - 16 and mmy >= gy - 1 and mmy < gy - 1 + row_h)
+    if is_sel or hov then
       g.fill(x + 16, gy - 1, w - 32, row_h - 1, COL_HILITE or COL_BORDER)
+      if hov then g.rect(x + 16, gy - 1, w - 32, row_h - 1, COL_GOLD) end
     elseif i % 2 == 1 then
       g.fill(x + 16, gy - 1, w - 32, row_h - 1, COL_PANEL_ALT)
     end
