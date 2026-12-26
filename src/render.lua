@@ -1159,6 +1159,9 @@ local function draw_inst_screen_modal(self, g, ctx)
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.inst_idx) or 1))
   local ry = y + 66
+  if #list == 0 then
+    g.text(x + 22, ry + 8, "표시할 제도 정보가 없습니다.", COL_MUTED)
+  end
   for i = 1, math.min(#list, 7) do
     local it = list[i]
     local is_sel = (i == sel)
@@ -1234,6 +1237,9 @@ local function draw_missions_screen_modal(self, g, ctx)
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local sel = math.max(1, math.min(math.max(1, #list), (ctx and ctx.mission_idx) or 1))
   local ry = y + 66
+  if #list == 0 then
+    g.text(x + 22, ry + 8, "진행 중인 미션이 없습니다.", COL_MUTED)
+  end
   for i = 1, math.min(#list, 9) do
     local m = list[i]
     local is_sel = (i == sel)
