@@ -150,6 +150,8 @@ function M.end_turn(st)
   if okmar and mar.tick_turn then mar.tick_turn(st) end
   local okamb, amb = pcall(require, "engine.ambition")
   if okamb and amb.tick_turn then amb.tick_turn(st) end
+  local okec, ec = pcall(require, "engine.event_chains")
+  if okec and ec.tick_turn then ec.tick_turn(st) end
   local okeco, eco = pcall(require, "engine.economy")
   if okeco and eco.tick_turn then eco.tick_turn(st) end
   local okenc, enc = pcall(require, "engine.encounters")

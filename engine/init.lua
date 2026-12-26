@@ -54,6 +54,7 @@ local ok_inst, institutions = pcall(require, "engine.institutions")
 local ok_fam, family = pcall(require, "engine.family")
 local ok_mar, marriage = pcall(require, "engine.marriage")
 local ok_amb, ambition = pcall(require, "engine.ambition")
+local ok_ec, event_chains = pcall(require, "engine.event_chains")
 
 local M = {
   version = "0.1.0",
@@ -111,6 +112,7 @@ local M = {
   family = (ok_fam and type(family) == "table") and family or nil,
   marriage = (ok_mar and type(marriage) == "table") and marriage or nil,
   ambition = (ok_amb and type(ambition) == "table") and ambition or nil,
+  event_chains = (ok_ec and type(event_chains) == "table") and event_chains or nil,
 }
 
 function M.new(opts)
