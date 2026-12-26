@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.323 — 2026-12-26 (C29 Live Portrait & 6-Axis Trait Chart Preview — Full Suite `197/197`)
+- **`C29` Live Officer Preview (`d519e31`)**:
+  - `draw_detail_modal` (`장수일람`) and the city side panel now update the displayed portrait and 6-axis personality trait mini bar chart to match the currently selected officer (`ctx.detail_idx`) instead of staying fixed on `gens[1]`.
+  - Added `tests/run_c29_detail_live_preview.lua` (`5/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.323.tar.gz`.
+- **Full Suite Verification (`197/197` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.322 — 2026-12-26 (C28 Detail Modal `장수일람` Sliding Scroll Window & Click Sync — Full Suite `196/196`)
 - **`C28` Officer Roster Scrolling (`0d50c3a`)**:
   - `draw_detail_modal` (`장수일람`): added a sliding scroll window (`max_show`), header `first-last/total` scroll range indicator, and updated `hit_detail_row` to return absolute officer indices (`(r.first or 1) + idx - 1`) — fixing cities with 20+ officers after the C1 female-officer expansion.
