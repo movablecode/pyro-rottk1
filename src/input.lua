@@ -2558,6 +2558,19 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
         return true
       end
     end
+    if renderer and type(renderer.hit_list_row) == "function" then
+      local irow = renderer:hit_list_row(mx, my, 370, 263, 252, 18, 3)
+      if irow then
+        ctx.policy_section = "ideas"
+        if ctx.idea_idx == irow then
+          handle_policy_key(ctx, "Enter")
+        else
+          ctx.idea_idx = irow
+          ctx.dirty = true
+        end
+        return true
+      end
+    end
     return false
   end
 
