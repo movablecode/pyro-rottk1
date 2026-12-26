@@ -2583,6 +2583,23 @@ local function build_tooltip(self, ctx)
   if mr_mm and mx >= mr_mm.x and mx <= mr_mm.x + mr_mm.w and my >= mr_mm.y and my <= mr_mm.y + mr_mm.h then
     return { title = "미니맵", lines = { "클릭: 해당 지역으로 도시 선택 이동", "[Home] 지도 원위치 복귀" }, mx = mx, my = my }
   end
+  -- 2f. Bottom command bar button tooltips
+  if my >= 402 and my <= 426 then
+    local cmd_tips = {
+      develop  = "개발 [1/d]: 정치력 기반 도시 개발도 상승 (세입 증가)",
+      commerce = "상업 [2/c]: 지력 기반 상업도 상승 (금 수입 증가)",
+      agri     = "농업 [3/a]: 정치력 기반 농업도 상승 (식량 수입 증가)",
+      recruit  = "징병 [4/r]: 매력 기반 병력 모집 (금·식량 소모)",
+      fortify  = "축성 [5/f]: 통솔 기반 방어력 상승 (공성 피해 감소)",
+      attack   = "출진 [6/x]: 인접 적 도시로 공격 출진",
+      end_turn = "턴 종료 [Space/n]: 월말 결산 · AI 턴 · 전황 연출 진행",
+    }
+    for _, b in ipairs(M.BUTTONS) do
+      if mx >= b.x and mx <= b.x + b.w and cmd_tips[b.id] then
+        return { title = b.label, lines = { cmd_tips[b.id] }, mx = mx, my = my }
+      end
+    end
+  end
   -- 3. City marker
   if st and st.cities then
     local cid = self:hit_city(st, mx, my)
