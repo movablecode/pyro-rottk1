@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.335 — 2026-12-26 (C41 Help View Right-Column Overflow Fix — Full Suite `208/208`)
+- **`C41` Help View Layout Fix (`e1c926e`)**:
+  - Fixed a 52px vertical overflow in `draw_help_view`'s right column where section 6 rendered at `y=425/442` directly over the footer (`y=422`); tightened spacing (`sy = ry + 38`, step `49px`, line offsets `15`/`30`) so all 6 sections stay strictly above `y=400`.
+  - Updated section 6 to `가문 / 혼인 / 계승 (CK)` referencing `[T]`.
+  - Added `tests/run_c41_help_layout_bounds.lua` (`4/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.335.tar.gz`.
+- **Full Suite Verification (`208/208` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.334 — 2026-12-26 (C40 Help Modal & Help View Refresh — Full Suite `207/207`)
 - **`C40` In-Game Help Sync (`3b91000`)**:
   - `draw_help_modal`: documented `C 카드·F 포상`, `P 평정`, `Ctrl+0/2/3` (`1x·2x·3x`), and fixed footer phrasing (`아무 키 또는 클릭으로 닫힙니다.`).
