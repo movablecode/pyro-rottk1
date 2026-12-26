@@ -1,5 +1,20 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.294 — 2026-12-26 (UX Full Mouse, Hover & Clarity Suite — Full Suite `169/169`)
+- **Full Hover Feedback & Mouse Parity (`7e1b698` → `19a4483`)**:
+  - Start/scenario/faction select polish, city-card mouse controls, side quick-links, city income breakdown, scenario summary, top-bar & dialogue hover highlights.
+  - Hover highlights across Action Hub tabs/buttons, Notification Feed rows, Settings rows, Institutions, Missions, Estates, Diplomacy, War/Peace, Turn-End Confirm, Monthly Briefing, Annual Settlement, Intro Briefing, Onboarding dismiss, Officer Card button, Load screen slots, Tactical Battle buttons/tiles/units, Chronicle Log tabs/rows, Policy/Ideas rows, Relations nodes, and Help view.
+  - Click-to-select & action wiring: Gameover restart/quit (`UX_GAMEOVER_CLICK`), Policy/Decision & Ideas row clicks (`UX_POLICY_CLICK`, `UX_POLICY_IDEAS_CLICK`), circular hit-test on Relations graph nodes (`UX_RELATIONS_CLICK`), clickable close buttons in Log/Policy/Relations/Bio views, aligned `hit_policy_tab` coordinates (`UX_POLICY_TAB_HIT_FIX`).
+- **Contextual Clarity & Empty States**:
+  - Tooltips for speed bar, quick-save, side quick-links, minimap, and all 7 bottom command-bar buttons.
+  - Net balance badge (`[흑자]`/`[적자]`/`[균형]`) in briefing, contextual next-action hint in Action Hub, active map-mode title in legend, green all-clear state in turn-end confirm modal, refreshed help modal hotkeys.
+  - Gold map hover ring & highlighted label, war-room ticker progress bar, minimap hover border/dot highlight, inline unrest/idle/stat-tier badges in city info panel, gameover final score & turn count.
+  - Fixed 2px overlap between legacy `내정담당` and A1 `추천:` hint in detail modal (`UX_DETAIL_OVERLAP_FIX`).
+  - Header count summaries & empty-state messages across Institutions, Missions, Estates, Diplomacy, and War/Peace modals; risk warning badge (`위험!`) for unstable estates.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.294.tar.gz`.
+- **Full Suite Verification (`169/169` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.293 — 2026-12-26 (UX Batch 4: 7 Milestones — Full Suite `165/165`)
 - **UX Batch 4 (`c4ef30f` → `969d46a`)**:
   - `UX_MAP_DRAG` (`c4ef30f`): Map pan clamping (`[-48,48]`), drag-scroll, `Home` reset, minimap camera box + gallery key fix.
