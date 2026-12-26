@@ -3609,13 +3609,16 @@ function M:hit_battle_action(mx, my)
   return nil
 end
 
-local function draw_battle_buttons(g)
+local function draw_battle_buttons(g, ctx)
   local px, py, pw = 456, 308, 174
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
   local by = py
   for _, b in ipairs(BATTLE_BTNS) do
-    g.fill(px + 8, by, pw - 16, 22, COL_PANEL_ALT)
-    g.rect(px + 8, by, pw - 16, 22, (b.id == "retreat") and COL_ENEMY or ((b.id == "end_turn") and COL_GOLD or COL_PLAYER))
-    g.text(px + 18, by + 4, b.label, (b.id == "retreat") and COL_ENEMY or ((b.id == "end_turn") and COL_GOLD or COL_TEXT))
+    local hov = (mmx >= px + 8 and mmx <= px + pw - 8 and mmy >= by and mmy <= by + 22)
+    g.fill(px + 8, by, pw - 16, 22, hov and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+    g.rect(px + 8, by, pw - 16, 22, hov and COL_GOLD or ((b.id == "retreat") and COL_ENEMY or ((b.id == "end_turn") and COL_GOLD or COL_PLAYER)))
+    g.text(px + 18, by + 4, b.label, hov and COL_GOLD or ((b.id == "retreat") and COL_ENEMY or ((b.id == "end_turn") and COL_GOLD or COL_TEXT)))
     by = by + 25
   end
 end
@@ -3755,7 +3758,7 @@ local function draw_battle_view(g, ctx, engine, renderer)
   g.text(px + 10, py + 250, string.format("생존 부대: %d", #units), COL_MUTED)
 
   -- Bottom legend / hint strip
-  draw_battle_buttons(g)
+  draw_battle_buttons(g, ctx)
   draw_command_bar(g, ctx, "[Tab]부대  [↑↓←→]이동  [Enter]공격  [Space]턴종료  [Esc]후퇴")
 
   -- S31: Optional post-battle historical debrief illustration overlay (silent fallback if absent)
