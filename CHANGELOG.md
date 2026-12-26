@@ -1,5 +1,16 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.291 — 2026-12-26 (UX Batch 2: 5 Milestones — Full Suite `158/158`)
+- **UX Batch 2 (`ffa07f0` → `e1834f7`)**:
+  - `UX_BATTLE` (`ffa07f0`): Clickable tactical battle controls (`Tab 다음부대`, `Ent 공격실행`, `Spc 턴종료`, `Esc 후퇴`).
+  - `UX_SPEED_BAR` (`37657eb`): `속도:1x/2x/스킵` toggle + `저장` quick-save pill on map (instant `war_anim` skip when `0`).
+  - `UX_SETTINGS_SAVE` (`3b96ca9`): Quick Settings & Save/Load screen (`o`/`O`, toggles `scene_art`, `anim_speed`, `idle_confirm`, quick-save/load).
+  - `UX_ONBOARDING` (`d621e64`): Dismissible first-turn EU4 flow onboarding hint banner.
+  - `UX_ROSTER_POLISH` (`e1834f7`): Selected officer best-fit `추천:` hint & inline shortcut guide in `장수일람`.
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.291.tar.gz`.
+- **Full Suite Verification (`158/158` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.290 — 2026-12-26 (EU4 UX Suite: 10 Milestones + P479 `3,108 / 2,542 / 3,116`)
 - **EU4 Flow & UI/UX Suite (10 milestones, `646a973` → `fd846dd`)**:
   - `UX_MAP_MODES` (`646a973`): `정치`/`개발`/`병력`/`불안`/`외교` map modes (`F1..F5`, `m`, clickable pills, dynamic legends).
