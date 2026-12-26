@@ -1220,7 +1220,13 @@ local function draw_missions_screen_modal(self, g, ctx)
   g.fill(x, y, w, h, COL_PANEL)
   g.rect(x, y, w, h, COL_GOLD)
   g.rect(x + 2, y + 2, w - 4, h - 4, COL_BORDER)
+  local m_ready, m_done = 0, 0
+  for _, m in ipairs(list) do
+    if m.claimed == true then m_done = m_done + 1
+    elseif m.ready == true or m.completed == true then m_ready = m_ready + 1 end
+  end
   g.text(x + 18, y + 14, "미션 · 국가 결정", COL_GOLD)
+  g.text(x + w - 168, y + 14, string.format("달성 %d · 완료 %d/%d", m_ready, m_done, #list), (m_ready > 0) and COL_GREEN or COL_MUTED)
   g.line(x + 14, y + 36, x + w - 14, y + 36, COL_BORDER)
   g.text(x + 20, y + 44, "미션명                                상태", COL_MUTED)
 
