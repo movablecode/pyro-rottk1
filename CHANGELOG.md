@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.331 — 2026-12-26 (C37 Hub Military Exhaustion Fix & Hub Diplomacy CK Tags — Full Suite `204/204`)
+- **`C37` Action Hub Fixes (`09da273`)**:
+  - `draw_hub_modal` `military` tab: fixed call to non-existent `war.get_exhaustion` → `war.exhaustion` so real war exhaustion is displayed instead of `0.0`.
+  - `draw_hub_modal` `diplomacy` tab: switched to `diplomacy.get_relation(st, fid, f.id)` and added rival `[내전!]` (red) and `[혼인동맹]` (gold) tags.
+  - Added `tests/run_c37_hub_diplo_mil_fix.lua` (`6/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.331.tar.gz`.
+- **Full Suite Verification (`204/204` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.330 — 2026-12-26 (C36 Family Header Ruler Name & Detail `[궁정]` Badge — Full Suite `203/203`)
 - **`C36` Ruler Name & Court Officer Visuals (`2efeaf3`)**:
   - `draw_family_screen_modal`: header bar now displays the current ruler name (`군주 <name> · 일족 N · 기혼 M · 내전 K`).
