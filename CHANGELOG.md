@@ -1,5 +1,13 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.308 — 2026-12-26 (C14 Marriage Alliance Lifecycle, Relation Drift & Bereavement — Full Suite `182/182`)
+- **`C14` Marriage Alliance Lifecycle (`3c4f167`)**:
+  - `engine/marriage.lua`: added `active_alliances(st, faction_id)` and expanded `tick_turn(st)` with cross-faction relation drift (`+1` every 6 ticks, capped at `60`), clean expiration of `marriage_alliance` flags at `alliance_until`, and bereavement cleanup (clears survivor `spouse_id`, marks marriage inactive with `ended_reason = "bereavement"`).
+  - Added `tests/run_c14_marriage_lifecycle.lua` (`10/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.308.tar.gz`.
+- **Full Suite Verification (`182/182` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.307 — 2026-12-26 (C13 Officer Card Direct Reward & Dynasty Quick-Link — Full Suite `181/181`)
 - **`C13` Officer Card Actions (`a7c0834`)**:
   - `draw_officer_card_modal`: added `[F] 포상 200G` (for player officers, directly invokes `ambition.reward` without leaving the card), `[T] 가문` (opens `family_screen` `ambition` tab), and `ESC 닫기` buttons with full hover highlights.
