@@ -2867,6 +2867,14 @@ local function draw_detail_modal(self, g, ctx, cur)
   end
 
   -- A1: Clickable task assignment bar at bottom of detail modal
+  if roster and roster[sel_idx] then
+    local rr = roster[sel_idx]
+    local blbl = (asgs and asgs.LABELS and asgs.LABELS[rr.best_task]) or tostring(rr.best_task or "?")
+    local slbl = (asgs and asgs.STAT_LABELS and asgs.STAT_LABELS[rr.best_stat_key]) or tostring(rr.best_stat_key or "")
+    local hint_txt = string.format("추천:%s(%s%d) · Spc선택 1-6배정 7자율 0해제 W자동",
+      blbl, slbl, rr.best_stat_val or 0)
+    g.text(x + 18, y + h - 46, u8sub(hint_txt, 56), COL_PLAYER)
+  end
   do
     local by = y + h - 28
     local bx = x + 14
