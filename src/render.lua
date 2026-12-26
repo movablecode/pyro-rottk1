@@ -3921,11 +3921,31 @@ local function draw_gameover_modal(g, ctx)
 
   g.text(x + 100, y + 32, won and "천하 통일" or "세력 멸망", won and COL_GOLD or COL_ENEMY, { scale = 2 })
   if st then
-    g.text(x + 70, y + 92, string.format("%d년 %d월 종료", st.year or 0, st.month or 0), COL_TEXT)
-    g.text(x + 70, y + 116, string.format("전투:%d회  점령:%d성",
-      (st.stats and st.stats.battles) or 0, (st.stats and st.stats.captures) or 0), COL_MUTED)
+    g.text(x + 70, y + 88, string.format("%d년 %d월 종료 · 총 %d턴", st.year or 0, st.month or 0, st.turn_count or 1), COL_TEXT)
+    local p_cnt, p_tr, p_g = 0, 0, 0
+    if st.cities then
+      for _, c in ipairs(st.cities) do
+        if c.faction_id == st.player_faction then
+          p_cnt = p_cnt + 1
+          p_tr = p_tr + (c.troops or 0)
+          p_g = p_g + (c.gold or 0)
+        end
+      end
+    end
+    local score = p_cnt * 100 + math.floor(p_tr / 100) + math.floor(p_g / 1000)
+    g.text(x + 70, y + 112, string.format("전투:%d회  점령:%d성  최종점수:%d",
+      (st.stats and st.stats.battles) or 0, (st.stats and st.stats.captures) or 0, score), COL_GOLD)
   end
-  g.text(x + 64, y + 168, "[R/Enter] 재시작   [Q] 종료", COL_TEXT)
+  local mmx = tonumber(ctx and ctx.mouse_x) or -9999
+  local mmy = tonumber(ctx and ctx.mouse_y) or -9999
+  local hov_r = (mmx >= x + 48 and mmx < x + 178 and mmy >= y + 162 and mmy <= y + 188)
+  local hov_q = (mmx >= x + 194 and mmx < x + 312 and mmy >= y + 162 and mmy <= y + 188)
+  g.fill(x + 48, y + 162, 130, 26, hov_r and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 48, y + 162, 130, 26, COL_GOLD)
+  g.text(x + 62, y + 168, "[R/Enter] 재시작", COL_GOLD)
+  g.fill(x + 194, y + 162, 118, 26, hov_q and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 194, y + 162, 118, 26, hov_q and COL_GOLD or COL_BORDER)
+  g.text(x + 216, y + 168, "[Q] 종료", hov_q and COL_GOLD or COL_MUTED)
 end
 
 -- UTF-8 safe line wrapper (LuaJIT / Lua 5.1 compatible)
