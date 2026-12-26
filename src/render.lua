@@ -4902,12 +4902,13 @@ local function draw_policy_view(self, g, ctx, cur)
     if type(id_it) == "table" then
       local is_open = (id_it.unlocked == true or id_it.active == true)
       local is_cur_idea = (sec == "ideas" and i == isel)
-      if is_cur_idea then
+      local hov_idea = (p_mmx >= rx + 6 and p_mmx < rx + rw - 6 and p_mmy >= iy - 1 and p_mmy < iy + 16)
+      if is_cur_idea or hov_idea then
         g.fill(rx + 6, iy - 1, rw - 12, 17, COL_PANEL_ALT)
         g.rect(rx + 6, iy - 1, rw - 12, 17, COL_GOLD)
       end
       local badge = is_open and "[개방]" or (id_it.cost and string.format("금%d", math.floor(id_it.cost)) or "[미개]")
-      local tcol = is_cur_idea and COL_GOLD or (is_open and COL_GREEN or COL_MUTED)
+      local tcol = (is_cur_idea or hov_idea) and COL_GOLD or (is_open and COL_GREEN or COL_MUTED)
       g.text(rx + 12, iy, u8sub(id_it.name or id_it.id or "?", 6), tcol)
       g.text(rx + 108, iy, u8sub(id_it.effect or id_it.desc or "-", 8), is_open and COL_TEXT or COL_MUTED)
       g.text(rx + rw - 54, iy, u8sub(badge, 6), is_open and COL_GREEN or COL_PLAYER)
