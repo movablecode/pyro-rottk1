@@ -1,5 +1,14 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.330 — 2026-12-26 (C36 Family Header Ruler Name & Detail `[궁정]` Badge — Full Suite `203/203`)
+- **`C36` Ruler Name & Court Officer Visuals (`2efeaf3`)**:
+  - `draw_family_screen_modal`: header bar now displays the current ruler name (`군주 <name> · 일족 N · 기혼 M · 내전 K`).
+  - `draw_detail_modal` (`장수일람`): displays `[궁정]` in the trait header when inspecting a court officer and tints court-officer rows with `COL_PLAYER`.
+  - Added `tests/run_c36_ruler_hdr_court_tint.lua` (`4/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.330.tar.gz`.
+- **Full Suite Verification (`203/203` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.329 — 2026-12-26 (C35 Start Menu Dynamic Scene Count & Faction Breakdown — Full Suite `202/202`)
 - **`C35` Entry Screen Polish (`9c27e88`)**:
   - Start menu `삽화 도감` description now reads the dynamic `data.scene_art` key count (`130선`) instead of stale `"100선"`.
