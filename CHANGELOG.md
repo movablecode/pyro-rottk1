@@ -1,5 +1,15 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.312 — 2026-12-26 (C18 Family Screen 4-Tab Hit-Test Offset Fix & Hover Polish — Full Suite `186/186`)
+- **`C18` Family Screen Mouse Audit (`e775143`)**:
+  - Fixed `hit_family_screen` row offset on `heirs` tab during active civil war (`y + 96` below the warning banner).
+  - Fixed `hit_family_screen` candidate row offset on `marriage` tab (`y + 96` + dynamic active-marriages block height, row height `24`).
+  - Added zebra striping and gold hover border on `marriage` candidate rows.
+  - Added `tests/run_c18_family_mouse_audit.lua` (`10/0`).
+- **Release Packaging**: Includes tracked `dist/rottk-1-0.122.312.tar.gz`.
+- **Full Suite Verification (`186/186` modern suites green)**.
+- **Zero trait mutations**: 6-axis MBTI traits remain strictly read-only.
+
 ## v0.122.311 — 2026-12-26 (C17 Family Screen Header Clan Summary & Chains Hit-Test Fix — Full Suite `185/185`)
 - **`C17` Family Screen Header & Catalog Hit-Test Fix (`6527159`)**:
   - `draw_family_screen_modal`: displays live `family.clan_summary` counts (`일족 N · 기혼 M`, plus `· 내전 K` in red when active) in the header bar across all four tabs.
