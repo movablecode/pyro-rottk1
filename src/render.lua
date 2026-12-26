@@ -1487,6 +1487,91 @@ local function draw_territory_overlay(self, g, st, map_mode)
   g.clip()
 end
 
+-- UX_TOOLTIPS: Rich hover tooltips on map cities, top-bar pills, and map-mode pills
+local MODE_TIPS = {
+  political = "정치 지도 (F1): 세력별 영토 색상",
+  dev       = "개발 지도 (F2): 개발·상업·농업 평균",
+  troops    = "병력 지도 (F3): 도시별 주둔 병력",
+  unrest    = "불안 지도 (F4): 민심 불안도",
+  diplomacy = "외교 지도 (F5): 자국/동맹/우호/적대",
+}
+local TOP_TIPS = {
+  idle_roster = "유휴 장수 수 (클릭: 장수일람 열기)",
+  hub         = "행동 허브 열기 (U)",
+  end_turn    = "턴 종료 (Space/N, 유휴 장수 확인)",
+}
+
+local function build_tooltip(self, ctx)
+  if not ctx then return nil end
+  local mx, my = tonumber(ctx.mouse_x), tonumber(ctx.mouse_y)
+  if not mx or not my or mx < 0 or my < 0 then return nil end
+  local st = ctx.st
+  -- 1. Top bar pills
+  local top = self:hit_top_bar(mx, my)
+  if top and TOP_TIPS[top] then
+    return { title = "HUD 안내", lines = { TOP_TIPS[top] }, mx = mx, my = my }
+  end
+  -- 2. Map mode pills
+  local mm = self:hit_map_mode(mx, my)
+  if mm and MODE_TIPS[mm] then
+    return { title = "지도 모드", lines = { MODE_TIPS[mm] }, mx = mx, my = my }
+  end
+  -- 3. City marker
+  if st and st.cities then
+    local cid = self:hit_city(st, mx, my)
+    if type(cid) == "table" then cid = cid.id end
+    if cid then
+      local c = get_city(st, cid)
+      if c then
+        local fac = get_faction(st, c.faction_id)
+        local fname = fac and fac.name or "중립"
+        local lines = {
+          string.format("병 %s · 금 %s · 식 %s",
+            format_num(c.troops or 0), format_num(c.gold or 0), format_num(c.food or 0)),
+          string.format("개%d 상%d 농%d 방%d 불%d",
+            c.dev or 0, c.commerce or 0, c.agri or 0, c.defense or 0, c.unrest or 0),
+        }
+        local asgs = self.engine and self.engine.assignments
+        if asgs and type(asgs.get_city_roster) == "function" then
+          local okr, roster = pcall(asgs.get_city_roster, st, c.id)
+          if okr and type(roster) == "table" then
+            local idle_n = 0
+            for _, row in ipairs(roster) do if row.idle then idle_n = idle_n + 1 end end
+            lines[#lines + 1] = string.format("장수 %d명 · 유휴 %d명", #roster, idle_n)
+          end
+        end
+        return {
+          title = u8sub(c.name or "?", 6) .. " (" .. u8sub(fname, 4) .. ")",
+          lines = lines,
+          mx = mx,
+          my = my,
+        }
+      end
+    end
+  end
+  return nil
+end
+
+local function draw_tooltip(self, g, ctx)
+  local tip = build_tooltip(self, ctx)
+  self._last_tooltip = tip
+  if not tip then return end
+  local w = 224
+  local h = 24 + (#tip.lines * 15)
+  local tx = tip.mx + 14
+  local ty = tip.my + 14
+  if tx + w > M.W - 4 then tx = math.max(4, tip.mx - w - 10) end
+  if ty + h > M.H - 4 then ty = math.max(4, tip.my - h - 10) end
+  if type(g.alpha) == "function" then g.alpha(0.94) end
+  g.fill(tx, ty, w, h, COL_PANEL)
+  if type(g.alpha) == "function" then g.alpha(1.0) end
+  g.rect(tx, ty, w, h, COL_GOLD)
+  g.text(tx + 8, ty + 5, u8sub(tip.title, 26), COL_GOLD)
+  for i, ln in ipairs(tip.lines) do
+    g.text(tx + 8, ty + 21 + (i - 1) * 15, u8sub(ln, 28), COL_TEXT)
+  end
+end
+
 local function draw_faction_legend(g, st, map_mode)
   if not st or not st.cities then return end
   map_mode = map_mode or "political"
@@ -3895,6 +3980,7 @@ function M:render(ctx)
   draw_faction_legend(g, ctx and ctx.st, ctx and ctx.map_mode or "political")
   if mode == "map" or mode == "attack_select" then
     draw_map_mode_strip(g, ctx)
+    draw_tooltip(self, g, ctx)
   end
   draw_command_bar(g, ctx, hint)
 
