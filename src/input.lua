@@ -244,6 +244,9 @@ function M.new_ctx(opts)
     start_grace = skip_start and 0 or ((opts.start_grace ~= nil) and opts.start_grace or 0.35),
     battle = nil,
     battle_unit = 1,
+    map_ox = 0,
+    map_oy = 0,
+    map_dragging = false,
     idle_confirm = true,
     anim_speed = 1,
     map_mode = "political",
@@ -688,6 +691,9 @@ local function handle_hub_key(ctx, key)
     elseif ctx.hub_tab == "missions" then ctx.mode = "missions_screen"; ctx.mission_idx = ctx.mission_idx or 1
     else ctx.mode = "detail" end
     ctx.dirty = true
+  elseif key == "Home" then
+    M.reset_map_pan(ctx)
+    set_msg(ctx, "지도 시점을 중앙으로 복귀했습니다.", "info")
   elseif key == "j" or key == "J" then
     ctx.mode = "notif_feed"
     ctx.notif_scroll = 0
@@ -758,6 +764,25 @@ local function inst_rows(ctx)
   local ok, list = pcall(inst.list, st, st.player_faction)
   if ok and type(list) == "table" then return list end
   return {}
+end
+
+function M.pan_map(ctx, dx, dy)
+  if not ctx then return false end
+  local ox = (ctx.map_ox or 0) + (tonumber(dx) or 0)
+  local oy = (ctx.map_oy or 0) + (tonumber(dy) or 0)
+  ctx.map_ox = math.max(-48, math.min(48, ox))
+  ctx.map_oy = math.max(-48, math.min(48, oy))
+  ctx.dirty = true
+  return true
+end
+
+function M.reset_map_pan(ctx)
+  if not ctx then return false end
+  ctx.map_ox = 0
+  ctx.map_oy = 0
+  ctx.map_dragging = false
+  ctx.dirty = true
+  return true
 end
 
 local function handle_notif_feed_key(ctx, key)
@@ -1039,30 +1064,6 @@ local function handle_gallery_key(ctx, key)
     if idx > total then idx = 1 end
     ctx.gallery_idx = idx
     ctx.dirty = true
-  elseif key == "j" or key == "J" then
-    ctx.mode = "notif_feed"
-    ctx.notif_scroll = 0
-    set_msg(ctx, "알림 기록 피드 (↑↓/휠 스크롤, ESC 지도)", "info")
-  elseif key == "o" or key == "O" then
-    ctx.mode = "settings"
-    ctx.settings_idx = ctx.settings_idx or 1
-    set_msg(ctx, "설정 · 저장/불러오기 (↑↓ 선택, Enter 변경, ESC 지도)", "info")
-  elseif key == "z" or key == "Z" then
-    ctx.mode = "inst_screen"
-    ctx.inst_idx = ctx.inst_idx or 1
-    set_msg(ctx, "제도 · 기술 전파 (↑↓ 선택, Enter/1 수용, ESC 지도)", "info")
-  elseif key == "k" or key == "K" then
-    ctx.mode = "missions_screen"
-    ctx.mission_idx = ctx.mission_idx or 1
-    set_msg(ctx, "미션 · 결정 (↑↓ 선택, Enter/1 보상수령, ESC 지도)", "info")
-  elseif key == "e" or key == "E" then
-    ctx.mode = "estates_screen"
-    ctx.estate_idx = ctx.estate_idx or 1
-    set_msg(ctx, "조정 파벌 · 특권 (↑↓ 선택, 1부여 2회수 3우대, ESC 지도)", "info")
-  elseif key == "y" or key == "Y" then
-    ctx.mode = "diplo_screen"
-    ctx.diplo_idx = ctx.diplo_idx or 1
-    set_msg(ctx, "외교 · 포위망 (↑↓ 선택, 1동맹 2선물 3휴전 4파기, ESC 지도)", "info")
   elseif key == "v" or key == "V" then
     -- S52: Toggle persisted '삽화 표시' (scene_art on/off, default on)
     if type(ctx.st) == "table" then
@@ -1262,6 +1263,9 @@ local function handle_map_key(ctx, key)
   elseif key == "F3" then ctx.map_mode = "troops"; set_msg(ctx, "지도 모드: 병력", "info")
   elseif key == "F4" then ctx.map_mode = "unrest"; set_msg(ctx, "지도 모드: 불안", "info")
   elseif key == "F5" then ctx.map_mode = "diplomacy"; set_msg(ctx, "지도 모드: 외교", "info")
+  elseif key == "Home" then
+    M.reset_map_pan(ctx)
+    set_msg(ctx, "지도 시점을 중앙으로 복귀했습니다.", "info")
   elseif key == "j" or key == "J" then
     ctx.mode = "notif_feed"
     ctx.notif_scroll = 0
@@ -2243,6 +2247,13 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
 
   -- Hover tracking (non-button motion or pressed == nil)
   if btn == "move" or btn == "motion" or btn == "none" or (btn == "" and pressed == nil) then
+    if ctx.map_dragging and ctx.mode == "map" then
+      local dx = mx - (ctx.map_drag_x or mx)
+      local dy = my - (ctx.map_drag_y or my)
+      ctx.map_drag_x = mx
+      ctx.map_drag_y = my
+      M.pan_map(ctx, dx, dy)
+    end
     if renderer and type(renderer.hover_at) == "function" then
       local ok, changed = pcall(renderer.hover_at, renderer, ctx, mx, my)
       return ok and changed and true or false

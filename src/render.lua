@@ -2012,7 +2012,7 @@ function M:hit_minimap(st, mx, my)
   return best_id
 end
 
-local function draw_minimap(self, g, st, cur)
+local function draw_minimap(self, g, st, cur, ctx)
   if not st or not st.cities then return end
   local mm = MINIMAP_RECT
   g.fill(mm.x, mm.y, mm.w, mm.h, "#0b1420")
@@ -2025,6 +2025,13 @@ local function draw_minimap(self, g, st, cur)
       g.fill_circle(px, py, 4, COL_GOLD)
     end
     g.fill_circle(px, py, 2, col)
+  end
+  local ox = (ctx and ctx.map_ox) or 0
+  local oy = (ctx and ctx.map_oy) or 0
+  if ox ~= 0 or oy ~= 0 then
+    local vx = math.max(mm.x + 2, math.min(mm.x + mm.w - 30, mm.x + 6 - math.floor(ox * 0.25)))
+    local vy = math.max(mm.y + 2, math.min(mm.y + mm.h - 20, mm.y + 6 - math.floor(oy * 0.25)))
+    g.rect(vx, vy, 28, 18, COL_GOLD)
   end
 end
 
@@ -4744,7 +4751,7 @@ function M:render(ctx)
   if mode == "map" or mode == "attack_select" then
     draw_alerts_strip(self, g, ctx)
     draw_map_mode_strip(g, ctx)
-    draw_minimap(self, g, ctx and ctx.st, cur)
+    draw_minimap(self, g, ctx and ctx.st, cur, ctx)
     draw_onboarding_hint(g, ctx)
     draw_speed_bar(g, ctx)
     draw_tooltip(self, g, ctx)
