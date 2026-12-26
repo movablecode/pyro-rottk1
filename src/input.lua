@@ -2537,6 +2537,19 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
         return true
       end
     end
+    if renderer and type(renderer.hit_list_row) == "function" and (ctx.policy_section or "policies") == "policies" then
+      local row = renderer:hit_list_row(mx, my, 18, 78, 332, 23, 14)
+      if row then
+        ctx.policy_section = "policies"
+        if ctx.policy_idx == row then
+          handle_policy_key(ctx, "Enter")
+        else
+          ctx.policy_idx = row
+          ctx.dirty = true
+        end
+        return true
+      end
+    end
     return false
   end
 
