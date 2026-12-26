@@ -2575,6 +2575,11 @@ local function build_tooltip(self, ctx)
       return { title = "바로가기", lines = { qtips[ql] }, mx = mx, my = my }
     end
   end
+  -- 2e. Minimap hover tooltip
+  local mr_mm = MINIMAP_RECT
+  if mr_mm and mx >= mr_mm.x and mx <= mr_mm.x + mr_mm.w and my >= mr_mm.y and my <= mr_mm.y + mr_mm.h then
+    return { title = "미니맵", lines = { "클릭: 해당 지역으로 도시 선택 이동", "[Home] 지도 원위치 복귀" }, mx = mx, my = my }
+  end
   -- 3. City marker
   if st and st.cities then
     local cid = self:hit_city(st, mx, my)
