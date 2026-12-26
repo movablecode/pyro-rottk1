@@ -3677,6 +3677,19 @@ local function draw_load_screen(g, ctx)
 end
 
 -- UX_OFFICER_CARD: Detailed officer card (ability bars, 6-axis traits, loyalty, task)
+function M:hit_officer_card(mx, my)
+  mx = tonumber(mx) or -9999
+  my = tonumber(my) or -9999
+  local x, y, w, h = 92, 52, 456, 376
+  local by = y + h - 36
+  if my >= by and my <= by + 24 then
+    if mx >= x + 22 and mx < x + 136 then return "reward" end
+    if mx >= x + 144 and mx < x + 230 then return "family" end
+    if mx >= x + w - 108 and mx < x + w - 18 then return "close" end
+  end
+  return nil
+end
+
 local function draw_officer_card_modal(self, g, ctx)
   local x, y, w, h = 92, 52, 456, 376
   local st = ctx and ctx.st
@@ -3776,11 +3789,20 @@ local function draw_officer_card_modal(self, g, ctx)
   g.text(x + 22, y + h - 54, u8sub(ttxt, 46), task_rec and COL_GREEN or COL_GOLD)
   local mmx = tonumber(ctx and ctx.mouse_x) or -9999
   local mmy = tonumber(ctx and ctx.mouse_y) or -9999
-  local hov_c = (mmx >= x + w - 108 and mmx < x + w - 18 and mmy >= y + h - 36 and mmy <= y + h - 12)
-  g.fill(x + w - 108, y + h - 36, 90, 24, hov_c and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
-  g.rect(x + w - 108, y + h - 36, 90, 24, hov_c and COL_GOLD or COL_BORDER)
-  g.text(x + w - 92, y + h - 31, "ESC 닫기", hov_c and COL_GOLD or COL_MUTED)
-  g.text(x + 22, y + h - 30, "[ESC / C / 클릭 / 우클릭] 장수일람 복귀", COL_MUTED)
+  local by = y + h - 36
+  local is_pf = (st and gen.faction_id == st.player_faction)
+  local hov_r = is_pf and (mmx >= x + 22 and mmx < x + 136 and mmy >= by and mmy <= by + 24)
+  g.fill(x + 22, by, 114, 24, hov_r and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 22, by, 114, 24, is_pf and (hov_r and COL_GOLD or COL_GREEN) or COL_BORDER)
+  g.text(x + 30, by + 5, "[F] 포상 200G", is_pf and (hov_r and COL_GOLD or COL_GREEN) or COL_MUTED)
+  local hov_f = (mmx >= x + 144 and mmx < x + 230 and mmy >= by and mmy <= by + 24)
+  g.fill(x + 144, by, 86, 24, hov_f and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + 144, by, 86, 24, hov_f and COL_GOLD or COL_PLAYER)
+  g.text(x + 154, by + 5, "[T] 가문", hov_f and COL_GOLD or COL_PLAYER)
+  local hov_c = (mmx >= x + w - 108 and mmx < x + w - 18 and mmy >= by and mmy <= by + 24)
+  g.fill(x + w - 108, by, 90, 24, hov_c and (COL_HILITE or COL_BORDER) or COL_PANEL_ALT)
+  g.rect(x + w - 108, by, 90, 24, hov_c and COL_GOLD or COL_BORDER)
+  g.text(x + w - 92, by + 5, "ESC 닫기", hov_c and COL_GOLD or COL_MUTED)
 end
 
 local function draw_detail_modal(self, g, ctx, cur)

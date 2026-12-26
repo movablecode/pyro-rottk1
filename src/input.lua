@@ -1741,6 +1741,26 @@ local function handle_officer_card_key(ctx, key)
   if key == "Escape" or key == "c" or key == "C" or key == "Enter" then
     ctx.mode = "detail"
     ctx.dirty = true
+  elseif key == "f" or key == "F" then
+    local st = ctx.st
+    local gen = ctx.officer_card_gen
+    local amb = ctx.engine and ctx.engine.ambition
+    if st and gen and gen.faction_id == st.player_faction and amb and type(amb.reward) == "function" then
+      local ok, res = amb.reward(st, gen.id, 200)
+      if ok then
+        set_msg(ctx, string.format("%s 포상 (금 200 · 총애 %d · 충성 %d)", gen.name or gen.id, res and res.favor or 0, gen.loyalty or 0), "ok")
+      else
+        set_msg(ctx, "포상 실패: " .. tostring(res or "자금 부족"), "err")
+      end
+      ctx.dirty = true
+    else
+      set_msg(ctx, "아군 장수만 포상할 수 있습니다.", "err")
+    end
+  elseif key == "t" or key == "T" then
+    ctx.mode = "family_screen"
+    ctx.family_tab = "ambition"
+    ctx.family_idx = 1
+    ctx.dirty = true
   end
 end
 
@@ -2992,6 +3012,19 @@ function M.on_mouse(ctx, x, y, button, pressed, renderer)
   end
 
   if ctx.mode == "officer_card" then
+    if renderer and type(renderer.hit_officer_card) == "function" then
+      local ok, act = pcall(renderer.hit_officer_card, renderer, mx, my)
+      if ok and act == "reward" then
+        handle_officer_card_key(ctx, "f")
+        return true
+      elseif ok and act == "family" then
+        handle_officer_card_key(ctx, "t")
+        return true
+      elseif ok and act == "close" then
+        handle_officer_card_key(ctx, "Escape")
+        return true
+      end
+    end
     handle_officer_card_key(ctx, "Escape")
     return true
   end
