@@ -3460,7 +3460,8 @@ local function draw_info_panel(self, g, ctx, cur)
 
   local st = ctx.st
   local gens = city_generals(self.engine, st, cur.id, cur.faction_id)
-  local lead = gens[1]
+  local sel_idx = math.max(1, math.min(math.max(1, #gens), (ctx and ctx.detail_idx) or 1))
+  local lead = gens[sel_idx] or gens[1]
   local pid = lead and (lead.portrait_id or lead.id) or nil
 
   -- Portrait slot 64x64 at (460, 48)
@@ -3954,7 +3955,8 @@ local function draw_detail_modal(self, g, ctx, cur)
 
   local st = ctx.st
   local gens = city_generals(self.engine, st, cur.id, cur.faction_id)
-  local lead = gens[1]
+  local sel_idx = math.max(1, math.min(math.max(1, #gens), (ctx and ctx.detail_idx) or 1))
+  local lead = gens[sel_idx] or gens[1]
   local pid = lead and (lead.portrait_id or lead.id) or nil
 
   draw_portrait_box(self, g, ctx, pid, x + 18, y + 18, 64)
