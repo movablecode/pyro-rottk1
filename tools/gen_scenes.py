@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ROTTK-1 scene illustration pipeline (S1).
 
-Converts raw AI-generated illustrations from /tmp/mgr/rottk1_grand/scenes_raw/<key>.png
+Converts raw AI-generated illustrations from assets/scenes_src/<key>.png
 into 256x144 pixel-art PNG assets at assets/scenes/<key>.png:
   1. Center cover-crop to 16:9 aspect ratio (256x144).
   2. LANCZOS downscale to 256x144.
@@ -21,7 +21,7 @@ from PIL import Image, ImageFilter, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DEFAULT_RAW = "/tmp/mgr/rottk1_grand/scenes_raw"
+DEFAULT_RAW = os.path.join(ROOT, "assets", "scenes_src")
 DEFAULT_OUT = os.path.join(ROOT, "assets", "scenes")
 SIZE = (256, 144)
 COLORS = 64

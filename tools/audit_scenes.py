@@ -3,7 +3,7 @@
 
 Checks:
   - Prompt keys in /tmp/mgr/rottk1_grand/scene_prompts.txt
-  - Raw AI PNGs in /tmp/mgr/rottk1_grand/scenes_raw/<key>.png
+  - Raw AI PNGs in assets/scenes_src/<key>.png
   - Converted 256x144 assets in assets/scenes/<key>.png
   - Mapped target scene keys in data/scene_art.lua
   - Any asset key not mapped in data/scene_art.lua
@@ -16,7 +16,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DEFAULT_PROMPTS = "/tmp/mgr/rottk1_grand/scene_prompts.txt"
-DEFAULT_RAW = "/tmp/mgr/rottk1_grand/scenes_raw"
+DEFAULT_RAW = os.path.join(ROOT, "assets", "scenes_src")
 DEFAULT_ASSETS = os.path.join(ROOT, "assets", "scenes")
 DEFAULT_MAP = os.path.join(ROOT, "data", "scene_art.lua")
 

@@ -75,7 +75,7 @@ This proposal adds **30 new pixel-art scene keys** (`assets/scenes/<key>.png`, t
 ---
 
 ## Integration Notes (When Generated)
-1. Save raw AI PNGs under `/tmp/mgr/rottk1_grand/scenes_raw/<key>.png`.
+1. Save raw AI PNGs under `assets/scenes_src/<key>.png`.
 2. Append the 30 `key|prompt` lines to `/tmp/mgr/rottk1_grand/scene_prompts.txt`.
 3. Run `python3 tools/gen_scenes.py`, `python3 tools/audit_scenes.py`, and `python3 tools/audit_scene_quality.py`.
 4. Add mappings in `data/scene_art.lua` (`M.SCENES`, `M.DOMESTIC_SCENES`, `M.TITLES`, `M.BLURBS`) and run `luajit tests/run_s1_scene_art.lua`.

@@ -6,7 +6,7 @@ ROTTK-1의 연의 이벤트·조우 대화 모달은 장면 키(`scene_key`)에 
 
 ```text
 AI 원본 생성 (16:9 / 임의 해상도)
-  └─> /tmp/mgr/rottk1_grand/scenes_raw/<key>.png
+  └─> assets/scenes_src/<key>.png
         └─> tools/gen_scenes.py (중앙 커버 크롭 → LANCZOS 256x144 → SHARPEN → 64색 양자화, dither=NONE)
               └─> assets/scenes/<key>.png
                     └─> data/scene_art.lua (event_id / pair_key → <key> 매핑)
@@ -15,7 +15,7 @@ AI 원본 생성 (16:9 / 임의 해상도)
 
 ### 단계별 상세
 1. **프롬프트 목록**: `/tmp/mgr/rottk1_grand/scene_prompts.txt`에 `<key>|<prompt>` 형식으로 총 **130개** 장면 키가 정의되어 있습니다(기존 100 + S78 Batch 2 30종).
-2. **원본 보관**: 생성된 AI 원본 이미지는 `/tmp/mgr/rottk1_grand/scenes_raw/<key>.png`에 저장합니다(레포 외부 임시 경로).
+2. **원본 보관**: 생성된 AI 원본 이미지는 `assets/scenes_src/<key>.png`에 저장합니다(레포 외부 임시 경로).
 3. **픽셀 아트 변환 (`tools/gen_scenes.py`)**:
    - `ImageOps.fit(..., (256, 144), LANCZOS, centering=(0.5, 0.5))`로 16:9 중앙 커버 크롭 및 축소.
    - `ImageFilter.SHARPEN` 1회 적용으로 고밀도 픽셀 아트 경계선 강화.
@@ -32,7 +32,7 @@ AI 원본 생성 (16:9 / 임의 해상도)
 ## 2. 새 장면 추가 방법
 
 1. `/tmp/mgr/rottk1_grand/scene_prompts.txt`에 `<key>|<영문 프롬프트>` 한 줄을 추가합니다.
-2. 원본 PNG를 `/tmp/mgr/rottk1_grand/scenes_raw/<key>.png`에 저장합니다.
+2. 원본 PNG를 `assets/scenes_src/<key>.png`에 저장합니다.
 3. 변환 스크립트를 실행해 에셋을 생성합니다:
    ```bash
    python3 tools/gen_scenes.py <key>
