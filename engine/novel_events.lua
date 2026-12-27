@@ -70,6 +70,36 @@ local function build_dialogue_payload(entry, speaker_g, listener_g)
   }
 end
 
+local function side_has_general(rec, side, g)
+  if not rec or not g then return false end
+  if side == "attacker" then
+    if (rec.attacker_general_id and rec.attacker_general_id == g.id)
+      or (rec.attacker_general and rec.attacker_general == g.name) then
+      return true
+    end
+    if type(rec.attacker_generals) == "table" then
+      for _, p in ipairs(rec.attacker_generals) do
+        if type(p) == "table" and ((p.id and p.id == g.id) or (p.name and p.name == g.name)) then
+          return true
+        end
+      end
+    end
+  elseif side == "defender" then
+    if (rec.defender_general_id and rec.defender_general_id == g.id)
+      or (rec.defender_general and rec.defender_general == g.name) then
+      return true
+    end
+    if type(rec.defender_generals) == "table" then
+      for _, p in ipairs(rec.defender_generals) do
+        if type(p) == "table" and ((p.id and p.id == g.id) or (p.name and p.name == g.name)) then
+          return true
+        end
+      end
+    end
+  end
+  return false
+end
+
 local function battle_causality_ok(st, entry)
   if not entry or entry.battle_type ~= true then return true end
   local hist = st and st.battle_history
@@ -89,33 +119,56 @@ local function battle_causality_ok(st, entry)
       end
     end
   end
-  -- Rule 2: 2+ required generals must currently belong to different factions
-  if #req_gens >= 2 and fac_count < 2 then
-    return false
+
+  local same_faction_group = (#req_gens >= 2 and fac_count == 1)
+  local sp_g = entry.speaker and find_general_by_name(st, entry.speaker) or nil
+  local victor_faction_req = nil
+  if entry.battle_require_win and sp_g and sp_g.faction_id then
+    victor_faction_req = sp_g.faction_id
   end
 
   local cur_turn = tonumber(st.turn_count) or 1
   local min_turn = cur_turn - M.BATTLE_LOOKBACK_TURNS
 
-  -- Rule 1: Must have a matching battle within the last BATTLE_LOOKBACK_TURNS turns
+  -- Scan recent battles within BATTLE_LOOKBACK_TURNS turns
   for i = #hist, 1, -1 do
     local rec = hist[i]
     if type(rec) == "table" and (tonumber(rec.turn) or 0) >= min_turn then
       local has_opponent = (rec.attacker_faction ~= nil and rec.defender_faction ~= nil and rec.attacker_faction ~= rec.defender_faction)
       if has_opponent then
-        for _, g in ipairs(req_gens) do
-          local is_att = (rec.attacker_general_id and rec.attacker_general_id == g.id)
-            or (rec.attacker_general and rec.attacker_general == g.name)
-          local is_def = (rec.defender_general_id and rec.defender_general_id == g.id)
-            or (rec.defender_general and rec.defender_general == g.name)
-          local side_ok = (is_att and rec.attacker_faction == g.faction_id)
-            or (is_def and rec.defender_faction == g.faction_id)
-          if side_ok then
-            if entry.battle_require_win then
-              local won = (is_att and rec.winner == "attacker") or (is_def and rec.winner == "defender")
-              if won then return true end
-            else
-              return true
+        if same_faction_group then
+          -- R3-1: Same-faction co-battle rule — ALL required_generals must appear on the SAME side
+          local fac = req_gens[1].faction_id
+          local att_all = (rec.attacker_faction == fac)
+          local def_all = (rec.defender_faction == fac)
+          if att_all then
+            for _, g in ipairs(req_gens) do
+              if not side_has_general(rec, "attacker", g) then att_all = false; break end
+            end
+          end
+          if def_all then
+            for _, g in ipairs(req_gens) do
+              if not side_has_general(rec, "defender", g) then def_all = false; break end
+            end
+          end
+          if att_all then
+            if not entry.battle_require_win or rec.winner == "attacker" then return true end
+          elseif def_all then
+            if not entry.battle_require_win or rec.winner == "defender" then return true end
+          end
+        else
+          -- R2 / R3-2: Adversarial (or solo) battle rule — at least 1 required general fought on their current faction's side
+          for _, g in ipairs(req_gens) do
+            local is_att = side_has_general(rec, "attacker", g) and (rec.attacker_faction == g.faction_id)
+            local is_def = side_has_general(rec, "defender", g) and (rec.defender_faction == g.faction_id)
+            if is_att or is_def then
+              if entry.battle_require_win then
+                local won = (is_att and rec.winner == "attacker") or (is_def and rec.winner == "defender")
+                local fac_ok = (not victor_faction_req) or (g.faction_id == victor_faction_req)
+                if won and fac_ok then return true end
+              else
+                return true
+              end
             end
           end
         end

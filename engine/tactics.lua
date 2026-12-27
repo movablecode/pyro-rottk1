@@ -418,16 +418,40 @@ function M.finish(st, b)
       end
     end
   end
-  -- R2-1: Record completed tactical battle into st.battle_history
+  -- R2-1 / R3-1: Record completed tactical battle into st.battle_history
   local att_g, def_g = b.att_general, b.def_general
-  for _, u in ipairs(b.units or {}) do
-    if u.general_id then
-      if not att_g and u.side == "attacker" then att_g = state.get_general(st, u.general_id) end
-      if not def_g and u.side == "defender" then def_g = state.get_general(st, u.general_id) end
+  local att_list, def_list = {}, {}
+  local att_seen, def_seen = {}, {}
+  local function push_g(list, seen, g)
+    if not g then return end
+    local key = g.id or g.name
+    if key and not seen[key] then
+      seen[key] = true
+      list[#list + 1] = { id = g.id, name = g.name }
     end
   end
-  if not att_g and b.attacker_general_id then att_g = state.get_general(st, b.attacker_general_id) end
-  if not def_g and b.defender_general_id then def_g = state.get_general(st, b.defender_general_id) end
+  push_g(att_list, att_seen, att_g)
+  push_g(def_list, def_seen, def_g)
+  for _, u in ipairs(b.units or {}) do
+    if u.general_id then
+      local ug = state.get_general(st, u.general_id)
+      if u.side == "attacker" then
+        if not att_g then att_g = ug end
+        push_g(att_list, att_seen, ug)
+      elseif u.side == "defender" then
+        if not def_g then def_g = ug end
+        push_g(def_list, def_seen, ug)
+      end
+    end
+  end
+  if not att_g and b.attacker_general_id then
+    att_g = state.get_general(st, b.attacker_general_id)
+    push_g(att_list, att_seen, att_g)
+  end
+  if not def_g and b.defender_general_id then
+    def_g = state.get_general(st, b.defender_general_id)
+    push_g(def_list, def_seen, def_g)
+  end
   if type(state.record_battle) == "function" then
     state.record_battle(st, {
       turn = st.turn_count or 0,
@@ -441,6 +465,8 @@ function M.finish(st, b)
       defender_general = def_g and def_g.name or nil,
       attacker_general_id = att_g and att_g.id or nil,
       defender_general_id = def_g and def_g.id or nil,
+      attacker_generals = att_list,
+      defender_generals = def_list,
       winner = b.winner,
       captured = b.captured and true or false,
     })

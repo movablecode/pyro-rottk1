@@ -250,6 +250,8 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
       defender_general = def_gen and def_gen.name or nil,
       attacker_general_id = att_gen and att_gen.id or nil,
       defender_general_id = def_gen and def_gen.id or nil,
+      attacker_generals = att_gen and { { id = att_gen.id, name = att_gen.name } } or {},
+      defender_generals = def_gen and { { id = def_gen.id, name = def_gen.name } } or {},
       winner = winner,
       captured = captured and true or false,
     })

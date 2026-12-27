@@ -318,10 +318,36 @@ function M.log(st, msg)
   return entry
 end
 
--- R2-1: Record a completed battle in st.battle_history (ring cap 40)
+local function normalize_battle_generals(list, fallback_id, fallback_name)
+  local out, seen = {}, {}
+  if type(list) == "table" then
+    for _, item in ipairs(list) do
+      if type(item) == "table" then
+        local gid = item.id
+        local gname = item.name
+        local key = gid or gname
+        if key and not seen[key] then
+          seen[key] = true
+          out[#out + 1] = { id = gid, name = gname }
+        end
+      end
+    end
+  end
+  if fallback_id or fallback_name then
+    local key = fallback_id or fallback_name
+    if not seen[key] then
+      out[#out + 1] = { id = fallback_id, name = fallback_name }
+    end
+  end
+  return out
+end
+
+-- R2-1 / R3-1: Record a completed battle in st.battle_history (ring cap 40)
 function M.record_battle(st, rec)
   if not st or type(rec) ~= "table" then return nil end
   if type(st.battle_history) ~= "table" then st.battle_history = {} end
+  local att_list = normalize_battle_generals(rec.attacker_generals, rec.attacker_general_id, rec.attacker_general)
+  local def_list = normalize_battle_generals(rec.defender_generals, rec.defender_general_id, rec.defender_general)
   local entry = {
     turn = rec.turn or st.turn_count or 0,
     year = rec.year or st.year,
@@ -334,6 +360,8 @@ function M.record_battle(st, rec)
     defender_general = rec.defender_general,
     attacker_general_id = rec.attacker_general_id,
     defender_general_id = rec.defender_general_id,
+    attacker_generals = att_list,
+    defender_generals = def_list,
     winner = rec.winner,
     captured = rec.captured and true or false,
   }

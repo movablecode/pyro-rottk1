@@ -127,6 +127,18 @@ function M.loads(text)
   if type(st.logs) ~= "table" then st.logs = {} end
   if type(st.battle_history) ~= "table" then st.battle_history = {} end
   while #st.battle_history > 40 do table.remove(st.battle_history, 1) end
+  for _, rec in ipairs(st.battle_history) do
+    if type(rec) == "table" then
+      if type(rec.attacker_generals) ~= "table" then
+        rec.attacker_generals = (rec.attacker_general_id or rec.attacker_general)
+          and { { id = rec.attacker_general_id, name = rec.attacker_general } } or {}
+      end
+      if type(rec.defender_generals) ~= "table" then
+        rec.defender_generals = (rec.defender_general_id or rec.defender_general)
+          and { { id = rec.defender_general_id, name = rec.defender_general } } or {}
+      end
+    end
+  end
   -- A1: Backward-compatible default & migration for officer-centric task assignments
   if type(st.officer_tasks) ~= "table" then st.officer_tasks = {} end
   if type(st.cities) == "table" then

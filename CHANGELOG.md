@@ -1,5 +1,19 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.341 — 2026-12-27 (GOAL R3 — Same-Faction Co-Battle Events & Victory Direction — Full Suite `215/215`)
+- **R3-1 Same-Faction Co-Battle Rule (`engine/state.lua`, `engine/battle.lua`, `engine/tactics.lua`, `engine/save.lua`, `engine/novel_events.lua`, `data/novel_events.lua`)**:
+  - Added deduplicated `attacker_generals` / `defender_generals` participant lists (`{ id, name }`) to `st.battle_history` records in `state.record_battle`, populated by `battle.attack` and `tactics.finish` (collecting all units' `general_id` per side) and normalized in `save.loads`.
+  - Updated `battle_causality_ok` so that when 2+ `required_generals` belong to the **same faction**, the event is eligible if **all** of them fought on the **same side** of a battle against an opposing faction within the last 6 turns.
+  - Tagged the **6** verified same-faction combat events with `battle_type = true`: `nov_caocao_baima_relief`, `nov_caocao_xuchu_river`, `nov_zhaoyun_han_river`, `nov_sima_xincheng_raid`, `nov_caocao_wu_huan`, `nov_simayi_meng_da` (total **`28`** `battle_type` events).
+- **R3-2 Victory Direction (`data/novel_events.lua`, `engine/novel_events.lua`)**:
+  - Enabled `battle_require_win = true` on **7** unambiguous victory/fire-attack events: `nov_red_cliffs_fire`, `nov_guandu_supply_burn`, `nov_hefei_800`, `nov_yiling_fire`, `nov_bowang_fire`, `nov_wuchao_fire`, `nov_guandu_victory`.
+  - `battle_causality_ok` enforces that the speaker's side won the matching battle (preventing an opposing general's victory from firing the event).
+- **Tests & Docs**:
+  - Expanded [run_r2_event_causality.lua](tests/run_r2_event_causality.lua) (`49/0`) with same-faction co-battle (1-only blocked, opposite-side blocked, both-attacker allowed, both-defender allowed, save roundtrip) and `battle_require_win` (loss blocked, win allowed) checks.
+  - Updated `docs/scene-usage.md`, `tools/dump_scene_meta.lua`, and `tools/make_scene_usage_xlsx.py` (regenerated `/tmp/scene_meta.json` and `/tmp/rottk1_scene_usage.xlsx`).
+- **Release Packaging**: Built via `bash scripts/package.sh` (excludes `dist/`, `portraits_src`, `scenes_src`); includes tracked `dist/rottk-1-0.122.341.tar.gz`.
+- **Full Suite Verification (`215/215` modern suites green)**.
+
 ## v0.122.340 — 2026-12-27 (GOAL R2 Event Causality — Battle History Ring Buffer & Causal Battle Events — Full Suite `215/215`)
 - **R2-1 Battle History Recording (`engine/state.lua`, `engine/battle.lua`, `engine/tactics.lua`, `engine/save.lua`)**:
   - Added `st.battle_history` ring buffer (`MAX_BATTLE_HISTORY = 40`), initialized in `state.new`, normalized/trimmed in `save.loads`, and populated via `state.record_battle(st, rec)`.

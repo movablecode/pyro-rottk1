@@ -71,6 +71,7 @@ return {
   {
     id = "nov_red_cliffs_fire",
     battle_type = true,
+    battle_require_win = true,
     title = "적벽대전 화공",
     min_year = 208, max_year = 220,
     required_generals = { "주유", "제갈량", "조조" },
@@ -88,6 +89,7 @@ return {
   {
     id = "nov_guandu_supply_burn",
     battle_type = true,
+    battle_require_win = true,
     title = "관도대전 병량 소각",
     min_year = 200, max_year = 210,
     required_generals = { "조조", "원소" },
@@ -396,6 +398,7 @@ return {
   {
     id = "nov_hefei_800",
     battle_type = true,
+    battle_require_win = true,
     title = "합비의 팔백 기병",
     min_year = 212, max_year = 222,
     required_generals = { "장료" },
@@ -413,6 +416,7 @@ return {
   {
     id = "nov_yiling_fire",
     battle_type = true,
+    battle_require_win = true,
     title = "이릉의 화염",
     min_year = 219, max_year = 226,
     required_generals = { "육손", "유비" },
@@ -527,6 +531,7 @@ return {
   {
     id = "nov_bowang_fire",
     battle_type = true,
+    battle_require_win = true,
     title = "박망파의 화공",
     min_year = 200, max_year = 208,
     required_generals = { "제갈량", "하후돈" },
@@ -610,6 +615,7 @@ return {
   {
     id = "nov_wuchao_fire",
     battle_type = true,
+    battle_require_win = true,
     title = "오소의 군량 화공",
     min_year = 198, max_year = 206,
     required_generals = { "조조", "장합" },
@@ -627,6 +633,7 @@ return {
   {
     id = "nov_guandu_victory",
     battle_type = true,
+    battle_require_win = true,
     title = "관도대전의 결말",
     min_year = 199, max_year = 207,
     required_generals = { "조조", "원소" },
@@ -1097,6 +1104,7 @@ return {
   },
   {
     id = "nov_zhaoyun_han_river",
+    battle_type = true,
     title = "한수공성계",
     min_year = 218, max_year = 221,
     required_generals = { "조운", "황충" },
@@ -1435,6 +1443,7 @@ return {
   },
   {
     id = "nov_caocao_baima_relief",
+    battle_type = true,
     title = "백마포위 구출",
     min_year = 199, max_year = 202,
     required_generals = { "조조", "장료" },
@@ -1821,6 +1830,7 @@ return {
   },
   {
     id = "nov_sima_xincheng_raid",
+    battle_type = true,
     title = "신성 기습의 속도",
     min_year = 226, max_year = 229,
     required_generals = { "사마의", "장합" },
@@ -1853,6 +1863,7 @@ return {
   },
   {
     id = "nov_caocao_wu_huan",
+    battle_type = true,
     title = "백랑산의 원정",
     min_year = 206, max_year = 209,
     required_generals = { "조조", "장료" },
@@ -1917,6 +1928,7 @@ return {
   },
   {
     id = "nov_simayi_meng_da",
+    battle_type = true,
     title = "맹달의 토벌",
     min_year = 227, max_year = 230,
     required_generals = { "사마의", "장합" },
@@ -3389,6 +3401,7 @@ return {
   },
   {
     id = "nov_caocao_xuchu_river",
+    battle_type = true,
     title = "위수 도강의 방패",
     min_year = 210, max_year = 213,
     required_generals = { "조조", "허저" },

@@ -7,7 +7,7 @@
 ## 발동 규칙
 - **소설 이벤트 (`data/novel_events.lua` → `data/scene_art.lua M.SCENES`)**: 턴 종료 후 `engine/novel_events.lua check()`가 미발동 이벤트를 순서대로 검사.
   - 공통 조건: `min_year ≤ 연도 ≤ max_year`, `scenario` 일치, `required_generals` 전원이 현재 세력 장수로 존재.
-  - **전투 일화(`battle_type = true`, 22건) 인과 조건 (R2)**: 위 공통 조건에 더해 ① `st.battle_history` 최근 **6턴 이내**(`turn ≥ turn_count - 6`) 전투 중 `required_generals` 최소 1명이 현재 소속 세력 편으로 실제 교전에 참가했고 ② `required_generals`가 2명 이상이면 현재 **서로 다른 세력** 소속이어야 발동한다. 미충족 시 `seen_novel_events`에 기록하지 않고 건너뛴다.
+  - **전투 일화(`battle_type = true`, 28건) 인과 조건 (R2/R3)**: 위 공통 조건에 더해 ① `st.battle_history` 최근 **6턴 이내**(`turn ≥ turn_count - 6`) 상대 세력이 존재하는 실제 교전 기록이 있어야 한다. ② `required_generals`가 2명 이상이고 **서로 다른 세력**이면 최소 1명이 자기 세력 편으로 참전해야 하며, **같은 세력**이면 전원(2명 이상)이 같은 편(`attacker_generals`/`defender_generals`)에 **공동 참전**해야 한다. ③ 승리/화공 일화(`battle_require_win = true`, 7건)는 화자 세력이 해당 전투에서 승리한 경우에만 발동한다. 미충족 시 `seen_novel_events`에 기록하지 않고 건너뛴다.
   - 1턴 최대 1개, 발동 후 `seen_novel_events`에 기록되어 1회성. 대화 모달에 삽화 표시.
 - **조우 대화 (`M.PAIR_SCENES`)**: 두 장수 이름 쌍(`A|B`)으로 매칭.
 - **내정/기질 (`M.DOMESTIC_SCENES`)**: task(agri/commerce/develop/fortify/order/recruit), axis(cold/daring/dominance/principle/social/suspicion), task:axis 조합.
@@ -21,7 +21,7 @@
 
 - **소설 이벤트**: 턴을 끝낼 때(`engine/turn.lua` 턴 종료 → `engine/novel_events.lua check()`) 엔진이 아직 안 본 소설 이벤트를 `data/novel_events.lua` 파일 순서로 검사한다.
   - 공통 조건: ①현재 연도가 `min_year`~`max_year` 안 ②`scenario` 지정이 있으면 그 시나리오일 때 ③`required_generals`의 모든 인물이 현재 **어느 세력에든** 장수로 재직 중(`faction_id ≠ nil`).
-  - **전투 일화(`battle_type = true`) 추가 조건 (R2)**: ④최근 **6턴 이내** `st.battle_history`에 `required_generals` 중 최소 1명이 현재 소속 세력 편으로 실제 참가한 전투 기록이 있고(상대 세력이 존재하는 교전) ⑤`required_generals`가 2명 이상이면 현재 **서로 다른 세력**에 있어야 한다. 조건 미충족 시 건너뛰고 `seen_novel_events`에 기록하지 않으며, 연도 범위가 지나면 자연스럽게 미발동 처리된다.
+  - **전투 일화(`battle_type = true`) 추가 조건 (R2/R3)**: ④최근 **6턴 이내** `st.battle_history`에 상대 세력이 존재하는 교전 중, 서로 다른 세력 구성이면 `required_generals` 최소 1명이 현재 소속 세력 편으로 참가했고, **같은 세력 구성**이면 전원(`attacker_generals`/`defender_generals`)이 같은 편에 **공동 참전**한 기록이 있어야 한다. ⑤`battle_require_win = true` 이벤트(화공/대승 7건)는 화자 측이 승리한 전투여야 한다. 조건 미충족 시 건너뛰고 `seen_novel_events`에 기록하지 않으며, 연도 범위가 지나면 자연스럽게 미발동 처리된다.
   - 맞는 첫 1개만 그 턴에 발동하고(1턴 최대 1개), 한 번 발동한 이벤트는 `seen_novel_events`에 기록되어 다시 안 뜬다.
 - `화자 → 청자`는 대화창 좌우에 누구 초상화를 띄울지일 뿐 **발동 조건이 아니다.**
 

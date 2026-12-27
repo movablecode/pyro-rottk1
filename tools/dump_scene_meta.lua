@@ -13,7 +13,7 @@ end
 for eid, key in pairs(sa.SCENES) do
   local e = ev_by_id[eid]
   local gens = e and e.required_generals and table.concat(e.required_generals, "/") or ""
-  add(key, "novel", eid, (e and e.title or "") .. "\t" .. (e and tostring(e.min_year or "") or "") .. "\t" .. (e and tostring(e.max_year or "") or "") .. "\t" .. gens .. "\t" .. (e and (e.speaker or "") or "") .. "\t" .. (e and (e.listener or "") or "") .. "\t" .. (e and (e.context or "") or "") .. "\t" .. (e and e.battle_type == true and "battle" or ""))
+  add(key, "novel", eid, (e and e.title or "") .. "\t" .. (e and tostring(e.min_year or "") or "") .. "\t" .. (e and tostring(e.max_year or "") or "") .. "\t" .. gens .. "\t" .. (e and (e.speaker or "") or "") .. "\t" .. (e and (e.listener or "") or "") .. "\t" .. (e and (e.context or "") or "") .. "\t" .. (e and e.battle_type == true and (e.battle_require_win == true and "battle_win" or "battle") or ""))
 end
 for pk, key in pairs(sa.PAIR_SCENES) do add(key, "pair", pk, "") end
 for k, key in pairs(sa.DOMESTIC_SCENES) do add(key, "domestic", k, "") end

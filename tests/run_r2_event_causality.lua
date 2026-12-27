@@ -196,5 +196,94 @@ check("s208 has no battle_history", #st208.battle_history == 0)
 local ev208 = nov.check(st208)
 check("nov_three_visits fires without battle_history", ev208 ~= nil and ev208.id == "nov_three_visits", ev208 and ev208.id)
 
+-- 9. R3-1: Same-faction co-battle rule (attacker_generals / defender_generals)
+local baima_ev = find_entry("nov_caocao_baima_relief")
+check("nov_caocao_baima_relief is battle_type", baima_ev and baima_ev.battle_type == true)
+local st_co = engine.new({ scenario = "s200", seed = 400 })
+local cc_co = find_gen(st_co, "조조")
+local zl_co = find_gen(st_co, "장료")
+local ys_co = find_gen(st_co, "원소")
+check("조조 and 장료 share faction in s200", cc_co and zl_co and cc_co.faction_id == zl_co.faction_id)
+-- Only 1 fought -> blocked
+state.record_battle(st_co, {
+  turn = st_co.turn_count or 0, year = st_co.year, month = st_co.month,
+  attacker_faction = cc_co.faction_id, defender_faction = ys_co.faction_id,
+  attacker_general = cc_co.name, attacker_general_id = cc_co.id,
+  attacker_generals = { { id = cc_co.id, name = cc_co.name } },
+  defender_generals = { { id = ys_co.id, name = ys_co.name } },
+  winner = "attacker", captured = false,
+})
+check("same-faction co-battle blocked when only 1 fought", nov.battle_causality_ok(st_co, baima_ev) == false)
+-- Opposite sides -> blocked
+st_co.battle_history = {}
+state.record_battle(st_co, {
+  turn = st_co.turn_count or 0, year = st_co.year, month = st_co.month,
+  attacker_faction = cc_co.faction_id, defender_faction = ys_co.faction_id,
+  attacker_generals = { { id = cc_co.id, name = cc_co.name } },
+  defender_generals = { { id = zl_co.id, name = zl_co.name } },
+  winner = "attacker", captured = false,
+})
+check("same-faction co-battle blocked when on opposite sides", nov.battle_causality_ok(st_co, baima_ev) == false)
+-- Both on attacker side -> allowed
+st_co.battle_history = {}
+state.record_battle(st_co, {
+  turn = st_co.turn_count or 0, year = st_co.year, month = st_co.month,
+  attacker_faction = cc_co.faction_id, defender_faction = ys_co.faction_id,
+  attacker_general = cc_co.name, attacker_general_id = cc_co.id,
+  attacker_generals = { { id = cc_co.id, name = cc_co.name }, { id = zl_co.id, name = zl_co.name } },
+  defender_generals = { { id = ys_co.id, name = ys_co.name } },
+  winner = "attacker", captured = false,
+})
+check("same-faction co-battle allowed when both on attacker side", nov.battle_causality_ok(st_co, baima_ev) == true)
+-- Both on defender side -> allowed
+st_co.battle_history = {}
+state.record_battle(st_co, {
+  turn = st_co.turn_count or 0, year = st_co.year, month = st_co.month,
+  attacker_faction = ys_co.faction_id, defender_faction = cc_co.faction_id,
+  defender_general = cc_co.name, defender_general_id = cc_co.id,
+  attacker_generals = { { id = ys_co.id, name = ys_co.name } },
+  defender_generals = { { id = cc_co.id, name = cc_co.name }, { id = zl_co.id, name = zl_co.name } },
+  winner = "defender", captured = false,
+})
+check("same-faction co-battle allowed when both on defender side", nov.battle_causality_ok(st_co, baima_ev) == true)
+-- Save roundtrip preserves attacker_generals / defender_generals
+local co_loaded = save.loads(save.dumps(st_co))
+check("save roundtrip preserves defender_generals", co_loaded and co_loaded.battle_history[1] and #co_loaded.battle_history[1].defender_generals == 2)
+-- Also verify battle.attack populated attacker_generals
+check("battle.attack populates attacker_generals", type(rec.attacker_generals) == "table" and (#att_gens == 0 or #rec.attacker_generals >= 1))
+
+-- 10. R3-2: battle_require_win direction check
+check("nov_guandu_supply_burn has battle_require_win", guandu_ev and guandu_ev.battle_require_win == true)
+local st_win = engine.new({ scenario = "s200", seed = 401 })
+local cc_w = find_gen(st_win, "조조")
+local ys_w = find_gen(st_win, "원소")
+-- Speaker(조조) loses -> blocked
+state.record_battle(st_win, {
+  turn = st_win.turn_count or 0, year = st_win.year, month = st_win.month,
+  attacker_faction = cc_w.faction_id, defender_faction = ys_w.faction_id,
+  attacker_general = cc_w.name, attacker_general_id = cc_w.id,
+  defender_general = ys_w.name, defender_general_id = ys_w.id,
+  winner = "defender", captured = false,
+})
+check("battle_require_win blocks when speaker(조조) loses", nov.battle_causality_ok(st_win, guandu_ev) == false)
+-- Speaker(조조) wins -> allowed
+st_win.battle_history = {}
+state.record_battle(st_win, {
+  turn = st_win.turn_count or 0, year = st_win.year, month = st_win.month,
+  attacker_faction = cc_w.faction_id, defender_faction = ys_w.faction_id,
+  attacker_general = cc_w.name, attacker_general_id = cc_w.id,
+  defender_general = ys_w.name, defender_general_id = ys_w.id,
+  winner = "attacker", captured = false,
+})
+check("battle_require_win allows when speaker(조조) wins", nov.battle_causality_ok(st_win, guandu_ev) == true)
+-- Check total battle_type & battle_require_win counts
+local bt_total, bw_total = 0, 0
+for _, e in ipairs(nov_data) do
+  if e.battle_type == true then bt_total = bt_total + 1 end
+  if e.battle_require_win == true then bw_total = bw_total + 1 end
+end
+check("battle_type count == 28", bt_total == 28, tostring(bt_total))
+check("battle_require_win count == 7", bw_total == 7, tostring(bw_total))
+
 print(string.format("ROTTK-1 R2 event causality tests: %d passed, %d failed", pass, fail))
 os.exit(fail == 0 and 0 or 1)
