@@ -11,6 +11,23 @@
 - **돌발 (`M.EMERGENT_SCENES`)**: action_kind(ambition_move 등), axis, 유명 장수 이름 키.
 - **lookup 우선순위**: SCENES[event_id] → PAIR_SCENES[pair_key] → SCENES[pair_key] → DOMESTIC_SCENES[event_id] → EMERGENT_SCENES[event_id] → opts(kind/task/axis/action_kind).
 
+
+## '발동 조건' 읽는 법 (평문)
+
+삽화는 별도 갤러리 메뉴가 아니라 **이벤트/대화 모달이 열릴 때 그 모달 안에 자동으로 뜬다.**
+
+- **소설 이벤트**: 턴을 끝낼 때(`engine/turn.lua` 턴 종료 → `engine/novel_events.lua check()`) 엔진이 아직 안 본 소설 이벤트를 `data/novel_events.lua` 파일 순서로 검사한다. 조건은 ①현재 연도가 `min_year`~`max_year` 안 ②`scenario` 지정이 있으면 그 시나리오일 때 ③`required_generals`의 모든 인물이 현재 **어느 세력에든** 장수로 재직 중(`faction_id ≠ nil`) — 이 셋뿐이다. 맞는 첫 1개만 그 턴에 발동하고(1턴 최대 1개), 한 번 발동한 이벤트는 `seen_novel_events`에 기록되어 다시 안 뜬다.
+- `화자 → 청자`는 대화창 좌우에 누구 초상화를 띄울지일 뿐 **발동 조건이 아니다.** 같은 세력·적대 관계 조건도 없다.
+
+### 예: `bowang_expulse` (박망파의 화공)
+
+이 삽화는 소설 이벤트 4개 + 조우 쌍 1개 + 돌발 1개에 매핑되어 있다. 가장 먼저 걸리는 것은:
+
+- `nov_bowang_fire` (제목 '박망파의 화공'): 연도 200~208 사이의 어느 턴에 **제갈량과 하후돈이 둘 다 어느 세력에든 장수로 살아 있으면**, 그 턴을 끝낼 때 대화 모달이 뜨고 이 삽화가 나온다. 화자는 제갈량, 청자는 하후돈.
+- 그 밖에 `nov_liubei_xinye_fire`(202~208, 제갈량+조운), `nov_liubei_bowang_retreat`(204~208, 유비+서서), `nov_liubei_enters_shu`(211~218, 유비+방통) 이벤트에서도 같은 삽화가 뜬다.
+- 조우 대화: `조조|하후돈` 쌍이 대화할 때.
+- 돌발: 기질 축 `daring`일 때.
+
 ## 전체 매핑 표 (삽화별)
 
 | scene_key | 제목 | 소설 | 조우 | 내정 | 돌발 | 대표 발동 조건 |
