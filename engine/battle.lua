@@ -237,6 +237,24 @@ function M.attack(st, from_city_id, to_city_id, troops, attacker_general_id, opt
     end
   end
 
+  if type(state.record_battle) == "function" then
+    state.record_battle(st, {
+      turn = st.turn_count or 0,
+      year = st.year,
+      month = st.month,
+      from_city_id = from_c.id,
+      to_city_id = to_c.id,
+      attacker_faction = from_c.faction_id,
+      defender_faction = old_defender,
+      attacker_general = att_gen and att_gen.name or nil,
+      defender_general = def_gen and def_gen.name or nil,
+      attacker_general_id = att_gen and att_gen.id or nil,
+      defender_general_id = def_gen and def_gen.id or nil,
+      winner = winner,
+      captured = captured and true or false,
+    })
+  end
+
   return true, {
     from_city_id = from_c.id,
     to_city_id = to_c.id,

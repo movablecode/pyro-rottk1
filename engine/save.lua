@@ -125,6 +125,8 @@ function M.loads(text)
   if type(st.officer_relations) ~= "table" then st.officer_relations = {} end
   if type(st.active_plots) ~= "table" then st.active_plots = {} end
   if type(st.logs) ~= "table" then st.logs = {} end
+  if type(st.battle_history) ~= "table" then st.battle_history = {} end
+  while #st.battle_history > 40 do table.remove(st.battle_history, 1) end
   -- A1: Backward-compatible default & migration for officer-centric task assignments
   if type(st.officer_tasks) ~= "table" then st.officer_tasks = {} end
   if type(st.cities) == "table" then

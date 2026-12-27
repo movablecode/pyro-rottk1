@@ -1,5 +1,20 @@
 # CHANGELOG — ROTTK-1
 
+## v0.122.340 — 2026-12-27 (GOAL R2 Event Causality — Battle History Ring Buffer & Causal Battle Events — Full Suite `215/215`)
+- **R2-1 Battle History Recording (`engine/state.lua`, `engine/battle.lua`, `engine/tactics.lua`, `engine/save.lua`)**:
+  - Added `st.battle_history` ring buffer (`MAX_BATTLE_HISTORY = 40`), initialized in `state.new`, normalized/trimmed in `save.loads`, and populated via `state.record_battle(st, rec)`.
+  - Every completed `battle.attack` and `tactics.finish` now records `turn`, `year`, `month`, `from_city_id`, `to_city_id`, pre-capture `attacker_faction` / `defender_faction`, `attacker_general` / `defender_general` (name + id), `winner`, and `captured`.
+- **R2-2 Battle Event Causality (`data/novel_events.lua`, `engine/novel_events.lua`)**:
+  - Explicitly tagged **22** verified adversarial/solo battle events with `battle_type = true` (excluded 15 pre-battle vows/memorials/planning/same-faction companion scenes).
+  - `engine/novel_events.lua` now enforces `M.BATTLE_LOOKBACK_TURNS = 6` via `battle_causality_ok(st, entry)`: a `battle_type` event only fires if (1) `st.battle_history` contains a battle within the last 6 turns with opposing factions where at least 1 `required_generals` entry fought on their current faction's side, and (2) when `#required_generals >= 2`, they currently belong to different factions. Unmet events are skipped without marking `seen_novel_events`.
+- **R2-3 Tests**:
+  - Added `tests/run_r2_event_causality.lua` (`36/0`) covering bare-scenario blocking, real `battle.attack` recording, matching-battle unlocking, same-faction blocking, 6-turn lookback expiry, 40-entry ring cap + save roundtrip, and non-battle pass-through.
+  - Updated `tests/run_p3_novel.lua` (`24995/0`) for R2 policy.
+- **R2-4 Docs & Metadata**:
+  - Updated `docs/scene-usage.md` ("발동 규칙" & `bowang_expulse` example), `tools/dump_scene_meta.lua`, and `tools/make_scene_usage_xlsx.py` to reflect the 6-turn battle causality condition.
+- **Release Packaging**: Built via `bash scripts/package.sh` (excludes `dist/`, `portraits_src`, `scenes_src`); includes tracked `dist/rottk-1-0.122.340.tar.gz`.
+- **Full Suite Verification (`215/215` modern suites green)**.
+
 ## v0.122.339 — 2026-12-27 (GOAL R1 Playability Hotfix — ESC Safety, 128px Portraits, Hidden Traits, Layout Audit & 12-Turn Playthrough — Full Suite `214/214`)
 - **R1-1 ESC Safety (`src/input.lua`)**:
   - Removed single-press `ESC`/`q` game exit across `map`, `start`, `load`, `detail`, `relations`, `bio`, `policy`, `log`, and `gameover`. Pressing `ESC`/`q` on the map now opens the safe pause/settings menu (`settings`), and `ESC` on every modal returns cleanly to the previous screen with `ctx.running == true`.

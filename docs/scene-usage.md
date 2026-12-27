@@ -5,7 +5,10 @@
 - 매핑 0건 삽화: 0장
 
 ## 발동 규칙
-- **소설 이벤트 (`data/novel_events.lua` → `data/scene_art.lua M.SCENES`)**: 턴 종료 후 `engine/novel_events.lua check()`가 미발동 이벤트를 순서대로 검사. `min_year ≤ 연도 ≤ max_year`, `scenario` 일치, `required_generals` 전원이 현재 세력 장수로 존재하면 발동. 1턴 최대 1개, 발동 후 `seen_novel_events`에 기록되어 1회성. 대화 모달에 삽화 표시.
+- **소설 이벤트 (`data/novel_events.lua` → `data/scene_art.lua M.SCENES`)**: 턴 종료 후 `engine/novel_events.lua check()`가 미발동 이벤트를 순서대로 검사.
+  - 공통 조건: `min_year ≤ 연도 ≤ max_year`, `scenario` 일치, `required_generals` 전원이 현재 세력 장수로 존재.
+  - **전투 일화(`battle_type = true`, 22건) 인과 조건 (R2)**: 위 공통 조건에 더해 ① `st.battle_history` 최근 **6턴 이내**(`turn ≥ turn_count - 6`) 전투 중 `required_generals` 최소 1명이 현재 소속 세력 편으로 실제 교전에 참가했고 ② `required_generals`가 2명 이상이면 현재 **서로 다른 세력** 소속이어야 발동한다. 미충족 시 `seen_novel_events`에 기록하지 않고 건너뛴다.
+  - 1턴 최대 1개, 발동 후 `seen_novel_events`에 기록되어 1회성. 대화 모달에 삽화 표시.
 - **조우 대화 (`M.PAIR_SCENES`)**: 두 장수 이름 쌍(`A|B`)으로 매칭.
 - **내정/기질 (`M.DOMESTIC_SCENES`)**: task(agri/commerce/develop/fortify/order/recruit), axis(cold/daring/dominance/principle/social/suspicion), task:axis 조합.
 - **돌발 (`M.EMERGENT_SCENES`)**: action_kind(ambition_move 등), axis, 유명 장수 이름 키.
@@ -16,14 +19,17 @@
 
 삽화는 별도 갤러리 메뉴가 아니라 **이벤트/대화 모달이 열릴 때 그 모달 안에 자동으로 뜬다.**
 
-- **소설 이벤트**: 턴을 끝낼 때(`engine/turn.lua` 턴 종료 → `engine/novel_events.lua check()`) 엔진이 아직 안 본 소설 이벤트를 `data/novel_events.lua` 파일 순서로 검사한다. 조건은 ①현재 연도가 `min_year`~`max_year` 안 ②`scenario` 지정이 있으면 그 시나리오일 때 ③`required_generals`의 모든 인물이 현재 **어느 세력에든** 장수로 재직 중(`faction_id ≠ nil`) — 이 셋뿐이다. 맞는 첫 1개만 그 턴에 발동하고(1턴 최대 1개), 한 번 발동한 이벤트는 `seen_novel_events`에 기록되어 다시 안 뜬다.
-- `화자 → 청자`는 대화창 좌우에 누구 초상화를 띄울지일 뿐 **발동 조건이 아니다.** 같은 세력·적대 관계 조건도 없다.
+- **소설 이벤트**: 턴을 끝낼 때(`engine/turn.lua` 턴 종료 → `engine/novel_events.lua check()`) 엔진이 아직 안 본 소설 이벤트를 `data/novel_events.lua` 파일 순서로 검사한다.
+  - 공통 조건: ①현재 연도가 `min_year`~`max_year` 안 ②`scenario` 지정이 있으면 그 시나리오일 때 ③`required_generals`의 모든 인물이 현재 **어느 세력에든** 장수로 재직 중(`faction_id ≠ nil`).
+  - **전투 일화(`battle_type = true`) 추가 조건 (R2)**: ④최근 **6턴 이내** `st.battle_history`에 `required_generals` 중 최소 1명이 현재 소속 세력 편으로 실제 참가한 전투 기록이 있고(상대 세력이 존재하는 교전) ⑤`required_generals`가 2명 이상이면 현재 **서로 다른 세력**에 있어야 한다. 조건 미충족 시 건너뛰고 `seen_novel_events`에 기록하지 않으며, 연도 범위가 지나면 자연스럽게 미발동 처리된다.
+  - 맞는 첫 1개만 그 턴에 발동하고(1턴 최대 1개), 한 번 발동한 이벤트는 `seen_novel_events`에 기록되어 다시 안 뜬다.
+- `화자 → 청자`는 대화창 좌우에 누구 초상화를 띄울지일 뿐 **발동 조건이 아니다.**
 
 ### 예: `bowang_expulse` (박망파의 화공)
 
 이 삽화는 소설 이벤트 4개 + 조우 쌍 1개 + 돌발 1개에 매핑되어 있다. 가장 먼저 걸리는 것은:
 
-- `nov_bowang_fire` (제목 '박망파의 화공'): 연도 200~208 사이의 어느 턴에 **제갈량과 하후돈이 둘 다 어느 세력에든 장수로 살아 있으면**, 그 턴을 끝낼 때 대화 모달이 뜨고 이 삽화가 나온다. 화자는 제갈량, 청자는 하후돈.
+- `nov_bowang_fire` (제목 '박망파의 화공', **`battle_type = true`**): 연도 200~208 사이의 어느 턴에 ①제갈량과 하후돈이 **서로 다른 세력** 장수로 살아 있고, ②최근 **6턴 이내** 두 인물 중 최소 1명이 현재 소속 세력 편으로 실제 전투(`battle.attack` / `tactics.finish`)에 참가한 기록이 있어야 그 턴 종료 시 대화 모달이 뜨고 이 삽화가 나온다. 화자는 제갈량, 청자는 하후돈.
 - 그 밖에 `nov_liubei_xinye_fire`(202~208, 제갈량+조운), `nov_liubei_bowang_retreat`(204~208, 유비+서서), `nov_liubei_enters_shu`(211~218, 유비+방통) 이벤트에서도 같은 삽화가 뜬다.
 - 조우 대화: `조조|하후돈` 쌍이 대화할 때.
 - 돌발: 기질 축 `daring`일 때.

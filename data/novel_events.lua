@@ -70,6 +70,7 @@ return {
   },
   {
     id = "nov_red_cliffs_fire",
+    battle_type = true,
     title = "적벽대전 화공",
     min_year = 208, max_year = 220,
     required_generals = { "주유", "제갈량", "조조" },
@@ -86,6 +87,7 @@ return {
   },
   {
     id = "nov_guandu_supply_burn",
+    battle_type = true,
     title = "관도대전 병량 소각",
     min_year = 200, max_year = 210,
     required_generals = { "조조", "원소" },
@@ -118,6 +120,7 @@ return {
   },
   {
     id = "nov_jingzhou_flood",
+    battle_type = true,
     title = "형주 수호 · 칠군 수몰",
     min_year = 219, max_year = 230,
     required_generals = { "관우" },
@@ -214,6 +217,7 @@ return {
   },
   {
     id = "nov_empty_fort",
+    battle_type = true,
     title = "공성계",
     min_year = 226, max_year = 236,
     required_generals = { "제갈량", "사마의" },
@@ -246,6 +250,7 @@ return {
   },
   {
     id = "nov_ten_ambushes",
+    battle_type = true,
     title = "십면매복",
     min_year = 198, max_year = 208,
     required_generals = { "조조" },
@@ -390,6 +395,7 @@ return {
   },
   {
     id = "nov_hefei_800",
+    battle_type = true,
     title = "합비의 팔백 기병",
     min_year = 212, max_year = 222,
     required_generals = { "장료" },
@@ -406,6 +412,7 @@ return {
   },
   {
     id = "nov_yiling_fire",
+    battle_type = true,
     title = "이릉의 화염",
     min_year = 219, max_year = 226,
     required_generals = { "육손", "유비" },
@@ -519,6 +526,7 @@ return {
   },
   {
     id = "nov_bowang_fire",
+    battle_type = true,
     title = "박망파의 화공",
     min_year = 200, max_year = 208,
     required_generals = { "제갈량", "하후돈" },
@@ -535,6 +543,7 @@ return {
   },
   {
     id = "nov_white_coat_cross",
+    battle_type = true,
     title = "백의도강",
     min_year = 216, max_year = 224,
     required_generals = { "여몽", "관우" },
@@ -583,6 +592,7 @@ return {
   },
   {
     id = "nov_baima_duel",
+    battle_type = true,
     title = "백마의 일격",
     min_year = 198, max_year = 206,
     required_generals = { "관우", "원소" },
@@ -599,6 +609,7 @@ return {
   },
   {
     id = "nov_wuchao_fire",
+    battle_type = true,
     title = "오소의 군량 화공",
     min_year = 198, max_year = 206,
     required_generals = { "조조", "장합" },
@@ -615,6 +626,7 @@ return {
   },
   {
     id = "nov_guandu_victory",
+    battle_type = true,
     title = "관도대전의 결말",
     min_year = 199, max_year = 207,
     required_generals = { "조조", "원소" },
@@ -647,6 +659,7 @@ return {
   },
   {
     id = "nov_fancheng_siege",
+    battle_type = true,
     title = "번성 공방",
     min_year = 217, max_year = 223,
     required_generals = { "관우", "조조" },
@@ -663,6 +676,7 @@ return {
   },
   {
     id = "nov_liaodong_campaign",
+    battle_type = true,
     title = "요동 백일 정벌",
     min_year = 234, max_year = 245,
     required_generals = { "사마의" },
@@ -727,6 +741,7 @@ return {
   },
   {
     id = "nov_tongguan_chase",
+    battle_type = true,
     title = "동관의 추격",
     min_year = 209, max_year = 216,
     required_generals = { "마초", "조조" },
@@ -759,6 +774,7 @@ return {
   },
   {
     id = "nov_sword_pass",
+    battle_type = true,
     title = "검각의 대치",
     min_year = 258, max_year = 266,
     required_generals = { "강유", "등애" },
@@ -983,6 +999,7 @@ return {
   },
   {
     id = "nov_guanyu_flood",
+    battle_type = true,
     title = "수엄칠군",
     min_year = 218, max_year = 221,
     required_generals = { "관우", "우금" },
@@ -1047,6 +1064,7 @@ return {
   },
   {
     id = "nov_dengai_yinping",
+    battle_type = true,
     title = "음평의 기습",
     min_year = 262, max_year = 265,
     required_generals = { "등애", "종회" },
@@ -1175,6 +1193,7 @@ return {
   },
   {
     id = "nov_sunce_taishici_duel",
+    battle_type = true,
     title = "신정의 일기토",
     min_year = 194, max_year = 199,
     required_generals = { "손책", "태사자" },
@@ -1239,6 +1258,7 @@ return {
   },
   {
     id = "nov_jiangwei_taozhou_stand",
+    battle_type = true,
     title = "검각의 대치",
     min_year = 262, max_year = 265,
     required_generals = { "강유", "종회" },
@@ -1511,6 +1531,7 @@ return {
   },
   {
     id = "nov_zhouyu_nan_jun",
+    battle_type = true,
     title = "남군 공방전",
     min_year = 208, max_year = 211,
     required_generals = { "주유", "조인" },
@@ -1607,6 +1628,7 @@ return {
   },
   {
     id = "nov_guanyu_fancheng_siege",
+    battle_type = true,
     title = "번성 수비전의 기세",
     min_year = 218, max_year = 221,
     required_generals = { "관우", "조인" },

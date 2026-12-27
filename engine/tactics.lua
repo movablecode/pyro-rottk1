@@ -418,6 +418,34 @@ function M.finish(st, b)
       end
     end
   end
+  -- R2-1: Record completed tactical battle into st.battle_history
+  local att_g, def_g = b.att_general, b.def_general
+  for _, u in ipairs(b.units or {}) do
+    if u.general_id then
+      if not att_g and u.side == "attacker" then att_g = state.get_general(st, u.general_id) end
+      if not def_g and u.side == "defender" then def_g = state.get_general(st, u.general_id) end
+    end
+  end
+  if not att_g and b.attacker_general_id then att_g = state.get_general(st, b.attacker_general_id) end
+  if not def_g and b.defender_general_id then def_g = state.get_general(st, b.defender_general_id) end
+  if type(state.record_battle) == "function" then
+    state.record_battle(st, {
+      turn = st.turn_count or 0,
+      year = st.year,
+      month = st.month,
+      from_city_id = from_c.id,
+      to_city_id = to_c.id,
+      attacker_faction = b.attacker_faction or from_c.faction_id,
+      defender_faction = b.defender_faction or to_c.faction_id,
+      attacker_general = att_g and att_g.name or nil,
+      defender_general = def_g and def_g.name or nil,
+      attacker_general_id = att_g and att_g.id or nil,
+      defender_general_id = def_g and def_g.id or nil,
+      winner = b.winner,
+      captured = b.captured and true or false,
+    })
+  end
+
   -- M13: officers who fought gain experience
   local okg, growth = pcall(require, "engine.growth")
   if okg and growth.apply_battle then growth.apply_battle(st, b) end

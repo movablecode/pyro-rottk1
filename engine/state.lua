@@ -5,6 +5,7 @@ local rng_mod = require("engine.rng")
 local M = {}
 
 local MAX_LOG_ENTRIES = 50
+local MAX_BATTLE_HISTORY = 40
 local VALID_DIFFICULTIES = { easy = true, normal = true, hard = true }
 
 local function deep_copy(val, seen)
@@ -148,6 +149,7 @@ function M.new(opts)
     _city_map = index_by_id(cities),
     _general_map = index_by_id(generals),
     logs = {},
+    battle_history = {},
     stats = { captures = 0, battles = 0, losses = 0 },
   }
 
@@ -312,6 +314,32 @@ function M.log(st, msg)
   st.logs[#st.logs + 1] = entry
   while #st.logs > MAX_LOG_ENTRIES do
     table.remove(st.logs, 1)
+  end
+  return entry
+end
+
+-- R2-1: Record a completed battle in st.battle_history (ring cap 40)
+function M.record_battle(st, rec)
+  if not st or type(rec) ~= "table" then return nil end
+  if type(st.battle_history) ~= "table" then st.battle_history = {} end
+  local entry = {
+    turn = rec.turn or st.turn_count or 0,
+    year = rec.year or st.year,
+    month = rec.month or st.month,
+    from_city_id = rec.from_city_id,
+    to_city_id = rec.to_city_id,
+    attacker_faction = rec.attacker_faction,
+    defender_faction = rec.defender_faction,
+    attacker_general = rec.attacker_general,
+    defender_general = rec.defender_general,
+    attacker_general_id = rec.attacker_general_id,
+    defender_general_id = rec.defender_general_id,
+    winner = rec.winner,
+    captured = rec.captured and true or false,
+  }
+  st.battle_history[#st.battle_history + 1] = entry
+  while #st.battle_history > MAX_BATTLE_HISTORY do
+    table.remove(st.battle_history, 1)
   end
   return entry
 end

@@ -71,10 +71,39 @@ local e184_2 = nov.check(st184)
 check("s184 does not repeat 도원결의", not e184_2 or e184_2.id ~= "nov_oath_peach_garden")
 
 local st200 = engine.new({ scenario = "s200", seed = 200 })
+-- R2: battle_type events must NOT fire without a matching recent battle
+local e200_bare = nov.check(st200)
+check("s200 bare does not trigger 관도대전 병량 소각", not e200_bare or e200_bare.id ~= "nov_guandu_supply_burn", e200_bare and e200_bare.id)
+-- Inject matching recent battle between 조조 and 원소
+local cc200, ys200
+for _, g in ipairs(st200.generals) do
+  if g.name == "조조" and g.faction_id then cc200 = g end
+  if g.name == "원소" and g.faction_id then ys200 = g end
+end
+st200.active_dialogue = nil
+engine.state.record_battle(st200, {
+  turn = st200.turn_count or 0, year = st200.year, month = st200.month,
+  attacker_faction = cc200.faction_id, defender_faction = ys200.faction_id,
+  attacker_general = cc200.name, attacker_general_id = cc200.id,
+  defender_general = ys200.name, defender_general_id = ys200.id,
+  winner = "attacker", captured = false,
+})
 local e200 = nov.check(st200)
-check("s200 triggers 관도대전 병량 소각", e200 ~= nil and e200.id == "nov_guandu_supply_burn", e200 and e200.id)
+check("s200 triggers 관도대전 병량 소각 after battle", e200 ~= nil and e200.id == "nov_guandu_supply_burn", e200 and e200.id)
 
 local st208 = engine.new({ scenario = "s208", seed = 300 })
+local zhouyu208, caocao208
+for _, g in ipairs(st208.generals) do
+  if g.name == "주유" and g.faction_id then zhouyu208 = g end
+  if g.name == "조조" and g.faction_id then caocao208 = g end
+end
+engine.state.record_battle(st208, {
+  turn = st208.turn_count or 0, year = st208.year, month = st208.month,
+  attacker_faction = zhouyu208.faction_id, defender_faction = caocao208.faction_id,
+  attacker_general = zhouyu208.name, attacker_general_id = zhouyu208.id,
+  defender_general = caocao208.name, defender_general_id = caocao208.id,
+  winner = "attacker", captured = false,
+})
 local seen208 = {}
 for _ = 1, 3 do
   local ev = nov.check(st208)
@@ -84,7 +113,7 @@ for _ = 1, 3 do
   end
 end
 check("s208 triggers 삼고초려", seen208["nov_three_visits"] == true)
-check("s208 triggers 적벽대전", seen208["nov_red_cliffs_fire"] == true)
+check("s208 triggers 적벽대전 after battle", seen208["nov_red_cliffs_fire"] == true)
 
 local st234 = engine.new({ scenario = "s234", seed = 400 })
 local seen234 = {}

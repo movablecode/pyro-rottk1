@@ -6,6 +6,8 @@ local novel_data = require("data.novel_events")
 
 local M = {}
 
+M.BATTLE_LOOKBACK_TURNS = 6
+
 local function find_general_by_name(st, name)
   if not st or not st.generals or not name then return nil end
   for _, g in ipairs(st.generals) do
@@ -68,6 +70,63 @@ local function build_dialogue_payload(entry, speaker_g, listener_g)
   }
 end
 
+local function battle_causality_ok(st, entry)
+  if not entry or entry.battle_type ~= true then return true end
+  local hist = st and st.battle_history
+  if type(hist) ~= "table" or #hist == 0 then return false end
+
+  local req_names = entry.required_generals or {}
+  local req_gens = {}
+  local distinct_factions = {}
+  local fac_count = 0
+  for _, name in ipairs(req_names) do
+    local g = find_general_by_name(st, name)
+    if g then
+      req_gens[#req_gens + 1] = g
+      if g.faction_id and not distinct_factions[g.faction_id] then
+        distinct_factions[g.faction_id] = true
+        fac_count = fac_count + 1
+      end
+    end
+  end
+  -- Rule 2: 2+ required generals must currently belong to different factions
+  if #req_gens >= 2 and fac_count < 2 then
+    return false
+  end
+
+  local cur_turn = tonumber(st.turn_count) or 1
+  local min_turn = cur_turn - M.BATTLE_LOOKBACK_TURNS
+
+  -- Rule 1: Must have a matching battle within the last BATTLE_LOOKBACK_TURNS turns
+  for i = #hist, 1, -1 do
+    local rec = hist[i]
+    if type(rec) == "table" and (tonumber(rec.turn) or 0) >= min_turn then
+      local has_opponent = (rec.attacker_faction ~= nil and rec.defender_faction ~= nil and rec.attacker_faction ~= rec.defender_faction)
+      if has_opponent then
+        for _, g in ipairs(req_gens) do
+          local is_att = (rec.attacker_general_id and rec.attacker_general_id == g.id)
+            or (rec.attacker_general and rec.attacker_general == g.name)
+          local is_def = (rec.defender_general_id and rec.defender_general_id == g.id)
+            or (rec.defender_general and rec.defender_general == g.name)
+          local side_ok = (is_att and rec.attacker_faction == g.faction_id)
+            or (is_def and rec.defender_faction == g.faction_id)
+          if side_ok then
+            if entry.battle_require_win then
+              local won = (is_att and rec.winner == "attacker") or (is_def and rec.winner == "defender")
+              if won then return true end
+            else
+              return true
+            end
+          end
+        end
+      end
+    end
+  end
+  return false
+end
+
+M.battle_causality_ok = battle_causality_ok
+
 -- Check conditions and trigger at most 1 unseen novel event per turn.
 function M.check(st)
   if not st or st.active_dialogue then return nil end
@@ -80,7 +139,7 @@ function M.check(st)
       local year_ok = ((entry.min_year == nil) or year >= entry.min_year)
                   and ((entry.max_year == nil) or year <= entry.max_year)
       local scen_ok = (entry.scenario == nil) or (st.scenario_id == entry.scenario)
-      if year_ok and scen_ok and has_all_generals(st, entry.required_generals) then
+      if year_ok and scen_ok and has_all_generals(st, entry.required_generals) and battle_causality_ok(st, entry) then
         local sp_g = find_general_by_name(st, entry.speaker)
         local ls_g = entry.listener and find_general_by_name(st, entry.listener) or nil
         local active = build_dialogue_payload(entry, sp_g, ls_g)
